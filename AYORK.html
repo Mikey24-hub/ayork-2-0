@@ -11,12 +11,70 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 @media(max-width:1050px){.app{grid-template-columns:205px 1fr}.cards{grid-template-columns:repeat(2,1fr)}.circuitgrid{grid-template-columns:repeat(3,minmax(95px,1fr))}.formgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.app{display:block}.side{padding:10px 12px;gap:8px}.brand{padding:4px 6px 8px;border:0}.brandmark{width:34px;height:34px}.brand b{font-size:16px}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.sidefoot{display:none}.top{height:52px;padding:0 15px}.content{padding:17px 13px}.head{display:block}.head .actions{margin-top:12px}.head h1{font-size:22px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card,.panel{padding:13px}.two,.three{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr 1fr}.circuitgrid{grid-template-columns:1fr 1fr}.results{grid-template-columns:repeat(2,1fr)}.metric b{font-size:20px}}
 @media print{.side,.top,.actions,.btn{display:none!important}.app{display:block}.content{padding:0;max-width:none}.page{display:block!important;page-break-after:always}.card,.panel{box-shadow:none;break-inside:avoid}body{background:white}}
+
+/* === Logo AYORK y Animaciones === */
+:root{--e:cubic-bezier(.2,.8,.2,1)}
+.brand .logo{width:clamp(42px,4.5vw,52px);height:auto;flex:none}
+.hero-brand{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(14px,4vw,36px);margin-bottom:14px;border-radius:22px;padding:clamp(22px,4vw,40px) 12px;background:radial-gradient(circle at 30% 20%,#2b2dab,#0a0f2e 70%)}
+.hero-brand canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-brand .logo{width:clamp(110px,24vw,175px);height:auto;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(80,140,255,.55))}
+.ayname{display:inline-flex;font-weight:900;letter-spacing:.06em}
+.ayname i{font-style:normal;animation:letter .6s calc(.5s + var(--i)*.12s) cubic-bezier(.2,1.6,.4,1) both}
+.hero-brand .ayname{font-size:clamp(40px,10vw,82px);background:linear-gradient(100deg,#1d1e8c,#e4072f,#fca400,#009457,#1d1e8c);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tint 7s linear infinite}
+.hero-brand .ayname i{background:inherit;-webkit-background-clip:text;background-clip:text;animation:letter .6s calc(.5s + var(--i)*.12s) both,tint 7s linear infinite}
+.logo .cube{transform-origin:184px 192px;animation:pop .9s cubic-bezier(.2,1.5,.4,1) both}
+.logo .f{animation:face 3s ease-in-out infinite}.logo .f2{animation-delay:1s}.logo .f3{animation-delay:2s}
+.logo .ring{stroke-dasharray:1119;animation:draw 1.4s ease-out both}
+.logo .rays{stroke-dasharray:104;animation:rays 1.2s .6s ease-out both}
+.orb{position:relative;display:grid;place-items:center;padding:14px}
+.orb::before,.orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#fca400;border-bottom-color:#009457;animation:spin 5s linear infinite}
+.orb::after{inset:-9px;border-width:1px;border-top-color:#e4072f;border-bottom-color:#5fd0ff;animation-duration:9s;animation-direction:reverse}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle,#1d1e8c,#070b22 75%);animation:out .5s 1.7s var(--e) forwards;cursor:pointer}
+#splash .logo{width:min(46vw,200px)}#splash .ayname{color:#fff;font-size:44px}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;z-index:40;background:linear-gradient(90deg,#009457,#fca400,#e4072f);transform-origin:left;transform:scaleX(0)}
+#bar.go{animation:load .7s var(--e)}
+.page.active{animation:up .5s ease both}
+.page.active .panel,.page.active .result,.page.active .card{animation:up .6s ease both;transition:transform .25s var(--e),box-shadow .25s,opacity .6s var(--e)}
+.page.active .panel:nth-child(2),.page.active .result:nth-child(2),.page.active .card:nth-child(2){animation-delay:.08s}
+.page.active .result:nth-child(3),.page.active .card:nth-child(3){animation-delay:.16s}
+.page.active .card:nth-child(4){animation-delay:.24s}
+.result:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(38,117,216,.22)}
+.card.metric:hover,.panel:hover{box-shadow:0 16px 34px rgba(29,30,140,.14)}
+.btn{position:relative;overflow:hidden;flex-shrink:0;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn:active{transform:scale(.96)}
+.nav button{position:relative;overflow:hidden;flex-shrink:0;transition:background .25s,padding .25s var(--e)}
+.nav button.active{box-shadow:inset 3px 0 #fca400;padding-left:18px}
+.fill{animation:grow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:left;position:relative;overflow:hidden}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55),transparent 70%);animation:shine 2.2s linear infinite}
+.grid-svg{width:100%;height:110px;background:linear-gradient(135deg,#10243a,#183652);border-radius:14px;margin-bottom:16px}
+.wire{fill:none;stroke-width:3;stroke-dasharray:14 10;animation:flow 1s linear infinite}
+.rv{opacity:0;transform:translateY(24px) scale(.97)}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(120,190,255,.55);pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes glow{50%{box-shadow:0 0 22px #36c4d1}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes flow{to{stroke-dashoffset:-48}}
+@keyframes draw{from{stroke-dashoffset:1119}}
+@keyframes rays{from{stroke-dashoffset:104}}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-120deg)}}
+@keyframes face{15%{filter:brightness(1.3)}30%{filter:none}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes letter{from{opacity:0;transform:translateY(30px)}}
+@keyframes tint{to{background-position:300% 0}}
+@keyframes out{to{opacity:0;visibility:hidden;transform:scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes load{0%{transform:scaleX(0)}70%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+@keyframes beat{10%{transform:scale(1.18) rotate(-8deg)}20%{transform:none}}
+@keyframes rip{to{transform:scale(12);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}#splash,#bar,.hero-brand canvas{display:none}.rv{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
- <div class="brand"><div class="brandmark">ϟ</div><div><b>AYORK</b><small>DISEÑO ELÉCTRICO RESIDENCIAL</small></div></div>
+ <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle class="ring" cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g class="cube"><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon class="f f1" fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon class="f f2" fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon class="f f3" fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path class="rays" stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg><div><b><span class="ayname" aria-label="AYORK"><i aria-hidden="true" style="--i:0">A</i><i aria-hidden="true" style="--i:1">Y</i><i aria-hidden="true" style="--i:2">O</i><i aria-hidden="true" style="--i:3">R</i><i aria-hidden="true" style="--i:4">K</i></span></b><small>DISEÑO ELÉCTRICO RESIDENCIAL</small></div></div>
  <nav class="nav" id="nav">
   <button class="active" data-page="dashboard"><span class="ico">▦</span>Panel principal</button>
   <button data-page="project"><span class="ico">⌂</span>Proyecto</button>
@@ -34,7 +92,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 <main class="main">
 <header class="top"><div><div class="crumb">AYORK / <strong id="crumb">Panel principal</strong></div></div><span class="status">ESTADO: PREDISEÑO</span></header>
 <div class="content">
-<section class="page active" id="dashboard">
+<section class="page active" id="dashboard"><div class="hero-brand"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle class="ring" cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g class="cube"><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon class="f f1" fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon class="f f2" fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon class="f f3" fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path class="rays" stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg><span class="ayname" aria-label="AYORK"><i aria-hidden="true" style="--i:0">A</i><i aria-hidden="true" style="--i:1">Y</i><i aria-hidden="true" style="--i:2">O</i><i aria-hidden="true" style="--i:3">R</i><i aria-hidden="true" style="--i:4">K</i></span></div><svg class="grid-svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M70 115V15M530 115V15M45 30H95M505 30H555" stroke="#9db2c7" stroke-width="6"/><path class="wire" stroke="#e45b5b" d="M70 30Q300 62 530 30"/><path class="wire" stroke="#2ba878" d="M70 48Q300 80 530 48"/><path class="wire" stroke="#428bd6" d="M70 66Q300 98 530 66"/></svg>
  <div class="head"><div><div class="eyebrow">Resumen del proyecto</div><h1>Panel principal</h1><p>Herramienta de cálculo preliminar para instalaciones residenciales. Completa los datos reales antes de interpretar resultados.</p></div><div class="actions"><button class="btn" onclick="newProject()">Nuevo proyecto</button><button class="btn primary" onclick="go('loads')">Abrir cuadro de cargas</button></div></div>
  <div class="notice"><strong>Control de validez</strong>AYORK no declara conformidad RETIE ni reemplaza la memoria firmada por una persona competente. Los campos sin respaldo documental permanecen como pendientes; no se rellenan con valores supuestos.</div>
  <div class="grid cards">
@@ -260,5 +318,36 @@ function download(blob,name){const a=document.createElement('a'),url=URL.createO
 function printReport(){projectRead();go('reports');window.print()}
 $('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.project||!Array.isArray(d.circuits))throw new Error('Formato no reconocido');if(!confirm('¿Reemplazar el proyecto actual con el respaldo?'))return;state={project:{...blankProject,...d.project},circuits:d.circuits,assemblies:Array.isArray(d.assemblies)&&d.assemblies.length?d.assemblies:initialAssemblies.map(x=>({...x}))};persist();projectWrite();alert('Respaldo importado.')}catch(err){alert('No se pudo importar: '+err.message)}e.target.value=''});
 loadState();projectWrite();checklist('protectionChecks',protectionList);renderAll();
+
+/* === Motion AYORK (Splash, Orb, Partículas, Ripple, Scroll Reveal, 3D Tilt) === */
+(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,q=s=>document.querySelectorAll(s);
+const hero=document.querySelector('.hero-brand');if(!hero)return;
+const logo=hero.querySelector('.logo');if(!logo)return;
+const orb=document.createElement('div');orb.className='orb';logo.before(orb);orb.append(logo);
+if(calm)return;
+const sp=document.createElement('div');sp.id='splash';sp.title='Toque para omitir';
+sp.append(logo.cloneNode(true),hero.querySelector('.ayname').cloneNode(true));
+document.body.append(sp);sp.onclick=()=>sp.remove();setTimeout(()=>sp.remove(),2300);
+const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
+addEventListener('click',e=>{const b=e.target.closest('.btn,.nav button');if(!b)return;
+ const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';
+ s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),600);
+ bar.classList.remove('go');void bar.offsetWidth;bar.classList.add('go')});
+const io=new IntersectionObserver(es=>es.filter(x=>x.isIntersecting).forEach((x,i)=>{
+ x.target.style.transitionDelay=i*80+'ms';x.target.classList.remove('rv');io.unobserve(x.target);
+ setTimeout(()=>x.target.style.transitionDelay='',900)}));
+q('.card.metric').forEach(el=>{el.classList.add('rv');io.observe(el);
+ el.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`};
+ el.onpointerleave=()=>el.style.transform=''});
+const cv=document.createElement('canvas');hero.prepend(cv);const c=cv.getContext('2d'),col=['#009457','#fca400','#e4072f','#5fd0ff'];
+const P=Array.from({length:38},(_,i)=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0012,vy:(Math.random()-.5)*.002,c:col[i%4]}));
+(function loop(){requestAnimationFrame(loop);const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}c.clearRect(0,0,w,h);
+ P.forEach((p,i)=>{p.x=(p.x+p.vx+1)%1;p.y=(p.y+p.vy+1)%1;c.globalAlpha=.9;c.fillStyle=p.c;
+  c.beginPath();c.arc(p.x*w,p.y*h,2,0,7);c.fill();
+  for(let j=i+1;j<P.length;j++){const o=P[j],d=Math.hypot((p.x-o.x)*w,(p.y-o.y)*h);
+   if(d<90){c.globalAlpha=(1-d/90)*.35;c.strokeStyle=p.c;c.beginPath();c.moveTo(p.x*w,p.y*h);c.lineTo(o.x*w,o.y*h);c.stroke()}}})})()})();
+
 </script>
 </body></html>
