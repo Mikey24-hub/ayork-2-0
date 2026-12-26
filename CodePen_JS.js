@@ -373,3 +373,83 @@ COLOMBIA_ASSEMBLIES.push(
  {or:'EPM / CENS',level:'MT 34,5 kV',tag:'mt',angle:'Fin de línea / Retención',code:'NC-RA1-543 (PDF Directo)',title:'Estructura en Hache terminal 34,5 kV (cruceta 4500 mm)',meaning:'NC = Norma Construcción · RA1 = Red Aérea 34,5 kV · 543 = Estructura en H terminal.',desc:'Estructura doble poste (en Hache) configuración terminal con cruceta de 4500 mm para 34,5 kV.',mats:['2 postes de concreto según esfuerzo','Cruceta de 4500 mm','Aisladores de suspensión clase 35 kV','Vientos y SPT RA6-010'],rev:'PDF oficial CENS/EPM · 2023',url:'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-34.5kv/NC-RA1-543.pdf'}
 );
 document.addEventListener('DOMContentLoaded',()=>renderCatalog());
+
+
+/* === Visor de PDF integrado === */
+function ensurePdfModal(){
+ let m=document.getElementById('pdfModal');
+ if(m)return m;
+ m=document.createElement('div');m.id='pdfModal';m.className='pdf-modal';
+ m.innerHTML=`<div class="pdf-box" role="dialog" aria-modal="true">
+  <div class="pdf-head"><b id="pdfTitle">Documento</b><div class="pdf-actions"><a id="pdfDownload" href="#" download>⬇ Descargar</a><a id="pdfExt" href="#" target="_blank" rel="noopener">↗ Abrir aparte</a><button class="close" onclick="closePdf()">Cerrar ✕</button></div></div>
+  <iframe id="pdfFrame" class="pdf-frame" title="Visor de norma técnica"></iframe>
+ </div>`;
+ m.addEventListener('click',e=>{if(e.target===m)closePdf()});
+ document.body.appendChild(m);
+ return m;
+}
+function openPdf(title,src,fallbackUrl){
+ const m=ensurePdfModal();
+ document.getElementById('pdfTitle').textContent=title;
+ document.getElementById('pdfFrame').src=src;
+ document.getElementById('pdfDownload').href=src;
+ document.getElementById('pdfExt').href=fallbackUrl||src;
+ m.classList.add('open');
+}
+function closePdf(){
+ const m=document.getElementById('pdfModal');
+ if(!m)return;
+ m.classList.remove('open');
+ document.getElementById('pdfFrame').src='about:blank';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePdf()});
+
+
+/* === Vincular PDFs integrados localmente en docs/normas/ === */
+const LOCAL_PDF_MAP={
+ 'https://likinormas.enelcol.com.co/node/439/pdf':'docs/normas/Enel_LA321_FinLinea_BT.pdf',
+ 'https://likinormas.enelcol.com.co/node/434/pdf':'docs/normas/Enel_LA321-1_FinLinea_Preformado_BT.pdf',
+ 'https://likinormas.enelcol.com.co/node/429/pdf':'docs/normas/Enel_LA322_Derivacion_BT.pdf',
+ 'https://likinormas.enelcol.com.co/node/905/pdf':'docs/normas/Enel_AE301_CajaMedidor_Monofasico.pdf',
+ 'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-13.2kv/NC-RA2-209.pdf':'docs/normas/CENS_NC-RA2-209_13.2kV_Semibandera.pdf',
+ 'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-13.2kv/NC-RA2-301.pdf':'docs/normas/CENS_NC-RA2-301_13.2kV.pdf',
+ 'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-13.2kv/NC-RA2-304.pdf':'docs/normas/CENS_NC-RA2-304_13.2kV.pdf',
+ 'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-13.2kv/NC-RA2-402.pdf':'docs/normas/CENS_NC-RA2-402_13.2kV.pdf',
+ 'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-13.2kv/NC-RA2-709.pdf':'docs/normas/CENS_NC-RA2-709_13.2kV_Compacta_Terminal.pdf',
+ 'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-13.2kv/NC-RA2-1002.pdf':'docs/normas/CENS_NC-RA2-1002_13.2kV_DobleCircuito_Angulo.pdf',
+ 'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/estructuras-homologadas-7.6kv/NC-RA3-404.pdf':'docs/normas/CENS_NC-RA3-404_7.62kV.pdf',
+ 'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-34.5kv/NC-RA1-543.pdf':'docs/normas/CENS_NC-RA1-543_34.5kV_Hache_Terminal.pdf',
+ 'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-34.5kv/NC-RA1-707.pdf':'docs/normas/CENS_NC-RA1-707_34.5kV_Retencion.pdf'
+};
+COLOMBIA_ASSEMBLIES.forEach(a=>{if(LOCAL_PDF_MAP[a.url])a.localPdf=LOCAL_PDF_MAP[a.url]});
+
+const _origRenderCatalog=renderCatalog;
+renderCatalog=function(){
+ _origRenderCatalog();
+ const cards=document.querySelectorAll('#asmCatalog .asm-card');
+ const fOr=(document.getElementById('catOR')||{}).value||'Todos';
+ const fLv=(document.getElementById('catLevel')||{}).value||'Todos';
+ const fAng=(document.getElementById('catAngle')||{}).value||'Todos';
+ const q=((document.getElementById('catSearch')||{}).value||'').trim().toLowerCase();
+ const items=COLOMBIA_ASSEMBLIES.filter(a=>{
+  const okOr=fOr==='Todos'||a.or.includes(fOr);
+  const okLv=fLv==='Todos'||a.level===fLv;
+  const okAng=fAng==='Todos'||(a.angle||'').toLowerCase().includes(fAng.toLowerCase());
+  const okQ=!q||[a.code,a.title,a.desc,a.meaning,a.or,a.level,a.angle].join(' ').toLowerCase().includes(q);
+  return okOr&&okLv&&okAng&&okQ;
+ });
+ cards.forEach((card,i)=>{
+  const a=items[i];if(!a)return;
+  const foot=card.querySelector('.asm-foot');if(!foot)return;
+  if(a.localPdf){
+   const link=foot.querySelector('a');
+   if(link){
+    link.textContent='📄 Ver PDF aquí';
+    link.removeAttribute('target');
+    link.href='#';
+    link.onclick=e=>{e.preventDefault();openPdf(a.code+' — '+a.title,a.localPdf,a.url)};
+   }
+  }
+ });
+};
+document.addEventListener('DOMContentLoaded',()=>renderCatalog());
