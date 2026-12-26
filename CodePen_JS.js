@@ -566,3 +566,77 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  renderSeniorExtras();
 });
+
+
+/* === Modo Minimalista (Toggle) y Widgets del Panel Principal === */
+function initMotionToggle(){
+ const top=document.querySelector('.top');
+ if(!top||document.getElementById('motionToggle'))return;
+ const saved=localStorage.getItem('ayork-calm')==='1';
+ if(saved)document.body.classList.add('calm');
+ const btn=document.createElement('button');
+ btn.id='motionToggle';btn.className='motion-toggle';
+ const sync=()=>{const c=document.body.classList.contains('calm');btn.textContent=c?'○ Animación: Baja':'✦ Animación: Minimalista'};
+ btn.onclick=()=>{document.body.classList.toggle('calm');localStorage.setItem('ayork-calm',document.body.classList.contains('calm')?'1':'0');sync()};
+ sync();
+ top.appendChild(btn);
+}
+
+function renderWidgets(){
+ const box=document.getElementById('dashboardWidgets');
+ if(!box)return;
+ const t=totals(),p=state.project;
+ const hasLoad=t.valid>0;
+ const unb=t.unbalance;
+ const unbClass=!hasLoad?'':(unb<=10?'ok':(unb<=20?'warn':'bad'));
+ const unbLabel=!hasLoad?'Pendiente':(unb<=10?'Equilibrado':(unb<=20?'Aceptable':'Revisar balance'));
+ const rho=n(p.soilRho),L=n(p.rodL),d=n(p.rodD);
+ let rEst=null;if(rho>0&&L>0&&d>0&&8*L/d>1)rEst=rho/(2*Math.PI*L)*(Math.log(8*L/d)-1);
+ const pdfCount=typeof COLOMBIA_ASSEMBLIES!=='undefined'?COLOMBIA_ASSEMBLIES.filter(a=>a.localPdf).length:13;
+ box.innerHTML=`
+  <div class="w-card">
+   <div class="w-head"><span>Equilibrio de fases</span><i class="w-dot ${unbClass}"></i></div>
+   <div class="w-val">${hasLoad?fmt(unb,1)+' %':'—'}</div>
+   <div class="w-sub">${unbLabel}${hasLoad?' · Neutro: '+fmt(t.neutralA,1)+' A':''}</div>
+  </div>
+  <div class="w-card">
+   <div class="w-head"><span>Puesta a tierra (SPT)</span><i class="w-dot ${rEst!==null||p.earthMeasured!==''?'ok':''}"></i></div>
+   <div class="w-val">${p.earthMeasured!==''?fmt(n(p.earthMeasured),1)+' Ω':(rEst!==null?fmt(rEst,1)+' Ω':'—')}</div>
+   <div class="w-sub">${p.earthMeasured!==''?'Medición registrada':'Estimación varilla aislada'}</div>
+  </div>
+  <div class="w-card">
+   <div class="w-head"><span>Normas integradas</span><i class="w-dot ok"></i></div>
+   <div class="w-val">${pdfCount} PDFs</div>
+   <div class="w-sub">Enel Colombia y CENS/EPM listos para ver dentro de la app.</div>
+   <div class="w-actions" style="grid-template-columns:1fr"><button onclick="go('assemblies')">📄 Abrir biblioteca BT / MT</button></div>
+  </div>
+  <div class="w-card">
+   <div class="w-head"><span>Accesos rápidos</span><i class="w-dot ok"></i></div>
+   <div class="w-actions">
+    <button onclick="addCircuit();go('loads')">＋ Circuito</button>
+    <button onclick="autoSizeAll()">⚡ Dimensionar</button>
+    <button onclick="go('reports')">▤ Unifilar / Memo</button>
+    <button onclick="exportJSON()">⬇ Respaldo JSON</button>
+   </div>
+  </div>
+ `;
+}
+
+const _origRenderAllWidgets=renderAll;
+renderAll=function(){
+ _origRenderAllWidgets();
+ renderWidgets();
+};
+
+document.addEventListener('DOMContentLoaded',()=>{
+ initMotionToggle();
+ const dash=document.getElementById('dashboard');
+ const cards=dash&&dash.querySelector('.grid.cards');
+ if(cards && !document.getElementById('dashboardWidgets')){
+  const w=document.createElement('div');
+  w.id='dashboardWidgets';
+  w.className='widgets-row';
+  cards.after(w);
+  renderWidgets();
+ }
+});

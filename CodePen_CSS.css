@@ -114,3 +114,32 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 .pfc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
 .pfc-grid label{display:block;font-size:11px;font-weight:700;color:#4a5d70;margin-bottom:4px}
 .pfc-grid input{width:100%;padding:8px 10px;border:1px solid #d5e0ec;border-radius:7px;font-size:12px}
+
+
+/* === Estilo Minimalista & Widgets del Panel Principal === */
+#splash{animation:out .4s .75s cubic-bezier(.2,.8,.2,1) forwards !important}
+.hero-brand{padding:clamp(18px,3vw,30px) 16px !important;border-radius:18px !important;background:linear-gradient(135deg,#0f1f33 0%,#16324f 100%) !important}
+.hero-brand .logo{width:clamp(84px,16vw,124px) !important;animation:float 6s ease-in-out infinite !important;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35)) !important}
+.hero-brand .ayname{font-size:clamp(32px,7vw,58px) !important;animation:none !important;background:none !important;color:#fff !important;-webkit-text-fill-color:#fff !important;letter-spacing:.1em !important}
+.hero-brand .ayname i{animation:letter .45s calc(.1s + var(--i)*.06s) cubic-bezier(.2,.8,.2,1) both !important;background:none !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+.orb::before,.orb::after{opacity:.45 !important;animation-duration:12s !important}
+.orb::after{animation-duration:18s !important}
+.grid-svg{height:76px !important;border-radius:12px !important;opacity:.92}
+.wire{animation-duration:2.2s !important}
+.motion-toggle{border:1px solid #d5e0ec;background:#fff;color:#334659;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,border-color .2s}
+.motion-toggle:hover{background:#f3f7fc;border-color:#9db8d4}
+body.calm *,body.calm *::before,body.calm *::after{animation:none !important;transition:none !important}
+body.calm .hero-brand canvas,body.calm #bar{display:none !important}
+.widgets-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.w-card{background:#fff;border:1px solid #e1e8f0;border-radius:12px;padding:15px 16px;box-shadow:0 4px 14px rgba(18,42,66,.04);display:flex;flex-direction:column;gap:6px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.w-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(18,42,66,.09)}
+.w-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#5c6f82;text-transform:uppercase;letter-spacing:.5px}
+.w-val{font-size:22px;font-weight:800;color:#10243a;letter-spacing:-.4px}
+.w-sub{font-size:11.5px;color:#66788a;line-height:1.4}
+.w-dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#cbd5e1}
+.w-dot.ok{background:#16845b;box-shadow:0 0 0 4px rgba(22,132,91,.14)}
+.w-dot.warn{background:#d99a31;box-shadow:0 0 0 4px rgba(217,154,49,.16)}
+.w-dot.bad{background:#b93838;box-shadow:0 0 0 4px rgba(185,56,56,.16)}
+.w-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.w-actions button{border:1px solid #dce5ef;background:#f7faff;color:#1b3654;border-radius:7px;padding:6px 8px;font-size:11px;font-weight:600;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.w-actions button:hover{background:#e8f1fd;border-color:#9bbce0}
