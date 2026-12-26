@@ -69,6 +69,25 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 @keyframes rip{to{transform:scale(12);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}#splash,#bar,.hero-brand canvas{display:none}.rv{opacity:1;transform:none}}
 
+
+/* === Upgrade: Catálogo de Armados BT/MT, Auto-dimensionamiento y Filtros === */
+.cat-filters{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.cat-filters select{padding:9px 12px;border:1px solid #d5e0ec;border-radius:8px;background:#fff;color:#1b2b3b;font-size:12px;min-width:170px}
+.asm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:12px}
+.asm-card{background:#fff;border:1px solid #dce5ef;border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(18,42,66,.06);display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
+.asm-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(29,30,140,.14)}
+.asm-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.asm-badge{font-size:10px;font-weight:700;padding:4px 8px;border-radius:999px;background:#e8f1fd;color:#1d4e89}
+.asm-badge.mt{background:#fdeceb;color:#a62626}.asm-badge.bt{background:#e7f6ef;color:#146c43}.asm-badge.ac{background:#fff4df;color:#946200}
+.asm-card h4{margin:2px 0;font-size:14px;color:#10243a}
+.asm-card p{margin:0;font-size:12px;line-height:1.5;color:#4a5d70}
+.asm-mats{margin:4px 0 0;padding-left:18px;font-size:11.5px;color:#334659;line-height:1.55}
+.asm-card .asm-foot{margin-top:auto;padding-top:8px;border-top:1px solid #edf2f7;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#66788a}
+.asm-card .asm-foot a{color:#1d5fbf;font-weight:700;text-decoration:none}
+.asm-card .asm-foot a:hover{text-decoration:underline}
+.btn.accent{background:#16845b;color:#fff;border-color:#16845b}
+.badge-info{display:inline-block;padding:3px 8px;border-radius:6px;background:#edf4fd;color:#205696;font-size:11px;font-weight:600;margin-right:6px}
+
 </style>
 </head>
 <body>
@@ -348,6 +367,148 @@ const P=Array.from({length:38},(_,i)=>({x:Math.random(),y:Math.random(),vx:(Math
   c.beginPath();c.arc(p.x*w,p.y*h,2,0,7);c.fill();
   for(let j=i+1;j<P.length;j++){const o=P[j],d=Math.hypot((p.x-o.x)*w,(p.y-o.y)*h);
    if(d<90){c.globalAlpha=(1-d/90)*.35;c.strokeStyle=p.c;c.beginPath();c.moveTo(p.x*w,p.y*h);c.lineTo(o.x*w,o.y*h);c.stroke()}}})})()})();
+
+
+/* === Motor de Auto-dimensionamiento (Tablas de Referencia Cu THHN/THWN-2 en PVC) === */
+const REF_WIRES=[
+ {awg:'14',mm2:2.08,iz60:15,iz75:20,iz90:25,r:10.2,x:0.19,maxBk:15},
+ {awg:'12',mm2:3.31,iz60:20,iz75:25,iz90:30,r:6.6,x:0.177,maxBk:20},
+ {awg:'10',mm2:5.26,iz60:30,iz75:35,iz90:40,r:3.9,x:0.164,maxBk:30},
+ {awg:'8',mm2:8.37,iz60:40,iz75:50,iz90:55,r:2.56,x:0.171,maxBk:999},
+ {awg:'6',mm2:13.3,iz60:55,iz75:65,iz90:75,r:1.61,x:0.167,maxBk:999},
+ {awg:'4',mm2:21.2,iz60:70,iz75:85,iz90:95,r:1.02,x:0.157,maxBk:999},
+ {awg:'3',mm2:26.7,iz60:85,iz75:100,iz90:115,r:0.82,x:0.154,maxBk:999},
+ {awg:'2',mm2:33.6,iz60:95,iz75:115,iz90:130,r:0.62,x:0.148,maxBk:999},
+ {awg:'1',mm2:42.4,iz60:110,iz75:130,iz90:145,r:0.49,x:0.151,maxBk:999},
+ {awg:'1/0',mm2:53.5,iz60:125,iz75:150,iz90:170,r:0.39,x:0.144,maxBk:999},
+ {awg:'2/0',mm2:67.4,iz60:145,iz75:175,iz90:195,r:0.33,x:0.141,maxBk:999},
+ {awg:'3/0',mm2:85.0,iz60:165,iz75:200,iz90:225,r:0.259,x:0.138,maxBk:999},
+ {awg:'4/0',mm2:107.2,iz60:195,iz75:230,iz90:260,r:0.207,x:0.135,maxBk:999},
+ {awg:'250',mm2:127.0,iz60:215,iz75:255,iz90:290,r:0.171,x:0.135,maxBk:999},
+ {awg:'300',mm2:152.0,iz60:240,iz75:285,iz90:320,r:0.144,x:0.135,maxBk:999},
+ {awg:'350',mm2:177.0,iz60:260,iz75:310,iz90:350,r:0.125,x:0.131,maxBk:999},
+ {awg:'500',mm2:253.0,iz60:320,iz75:380,iz90:430,r:0.089,x:0.128,maxBk:999}
+];
+const STD_BREAKERS=[15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400];
+const refGndAwg=bk=>bk<=15?'14':bk<=20?'12':bk<=60?'10':bk<=100?'8':bk<=200?'6':bk<=300?'4':'3';
+
+function autoSizeCircuit(c){
+ const r=circuitCalc(c);
+ if(!r.valid) return {ok:false,msg:r.error};
+ const L=n(c.length)>0?n(c.length):15;
+ const vdLim=n(c.vdLimit)>0?n(c.vdLimit):3;
+ const tF=n(c.tempFactor)>0?n(c.tempFactor):1.0;
+ const gF=n(c.groupFactor)>0?n(c.groupFactor):1.0;
+ const isCont=c.continuous||/Iluminación|Aire|Motor|Calentador|Estufa/i.test(c.type||'');
+ const iReq=r.I*(isCont?1.25:1.0);
+ const minBk=c.type==='Iluminación'?15:20;
+ const bk=STD_BREAKERS.find(b=>b>=Math.max(iReq,minBk));
+ if(!bk) return {ok:false,msg:'Corriente supera rango de interruptores de referencia (400 A).'};
+ const cos=r.pf,sin=Math.sqrt(Math.max(0,1-cos*cos)),k=c.connection==='ABC'?Math.sqrt(3):2;
+ const chosen=REF_WIRES.find(w=>{
+  const izBase=Math.min(w.iz75,w.iz90);
+  const izCorr=izBase*tF*gF;
+  const drop=k*r.I*L*(w.r*cos+w.x*sin)/1000/r.V*100;
+  return izCorr>=bk && bk<=w.maxBk && drop<=vdLim;
+ });
+ if(!chosen) return {ok:false,msg:'Ningún calibre de referencia cumple ampacidad y caída ≤ '+vdLim+'%.'};
+ const izBase=Math.min(chosen.iz75,chosen.iz90);
+ c.length=L; c.vdLimit=vdLim; c.tempFactor=tF; c.groupFactor=gF;
+ c.ampacity=izBase; c.r=chosen.r; c.x=chosen.x; c.breaker=bk;
+ if(!c.icu) c.icu=10; if(!c.isc) c.isc=6;
+ c.source='Ref. NTC 2050 Cu THHN/THWN-2 (75°C) AWG '+chosen.awg+' · Tierra AWG '+refGndAwg(bk);
+ return {ok:true,awg:chosen.awg,bk,gnd:refGndAwg(bk)};
+}
+
+function autoSizeAll(){
+ if(!state.circuits.length){alert('Primero agrega circuitos o carga el ejemplo residencial.');return}
+ let ok=0,fail=0;
+ state.circuits.forEach(c=>{const res=autoSizeCircuit(c);if(res.ok)ok++;else fail++});
+ persist();renderAll();
+ alert(`Auto-dimensionamiento de prediseño completado: ${ok} circuito(s) calculado(s)`+(fail?`, ${fail} con error/pendiente.`:'.')+'\nNota: Valores de referencia Cu THHN 75°C PVC. Verifica contra RETIE/NTC 2050 vigente y fabricante.');
+}
+
+function loadResidentialExample(){
+ if(state.circuits.length && !confirm('¿Cargar el proyecto residencial de ejemplo? Esto reemplazará los circuitos actuales.'))return;
+ state.project={
+  ...blankProject,
+  name:'Vivienda Unifamiliar Ejemplo — Montería',
+  dept:'Córdoba',city:'Montería',address:'Cra. 14 # 45-20 (Ejemplo)',
+  or:'Afinia (confirmar factura)',designer:'Ing. Ejemplo (Reemplazar)',license:'Por registrar',
+  accounts:1,capacity:12,type:'residencial',stage:'Prediseño',
+  phases:3,vLN:120,vLL:208,freq:60,sequence:'ABC',earthing:'TN-C-S',
+  demandFactor:0.75,demandRef:'Ref. prediseño — verificar Art. 220 NTC 2050',
+  demandNote:'Factor referencial editable para demostración',
+  soilRho:85,rodL:2.4,rodD:0.016,earthFault:1200,earthTime:0.15,earthMeasured:''
+ };
+ state.circuits=[
+  {id:crypto.randomUUID(),name:'Iluminación general',type:'Iluminación',qty:16,w:15,pf:0.95,connection:'AN',length:18,continuous:true,ampacity:'',tempFactor:'',groupFactor:'',breaker:'',icu:'',isc:'',r:'',x:'',vdLimit:3,source:''},
+  {id:crypto.randomUUID(),name:'Tomacorrientes sala / comedor',type:'Tomacorrientes',qty:8,w:180,pf:0.9,connection:'AN',length:22,continuous:false,ampacity:'',tempFactor:'',groupFactor:'',breaker:'',icu:'',isc:'',r:'',x:'',vdLimit:3,source:''},
+  {id:crypto.randomUUID(),name:'Cocina (artefactos pequeños)',type:'Cocina',qty:2,w:1200,pf:0.95,connection:'BN',length:15,continuous:false,ampacity:'',tempFactor:'',groupFactor:'',breaker:'',icu:'',isc:'',r:'',x:'',vdLimit:3,source:''},
+  {id:crypto.randomUUID(),name:'Zona de lavandería',type:'Lavandería',qty:1,w:1500,pf:0.85,connection:'CN',length:20,continuous:false,ampacity:'',tempFactor:'',groupFactor:'',breaker:'',icu:'',isc:'',r:'',x:'',vdLimit:3,source:''},
+  {id:crypto.randomUUID(),name:'Aire acondicionado 18.000 BTU',type:'Aire acondicionado',qty:1,w:1950,pf:0.88,connection:'AB',length:16,continuous:true,ampacity:'',tempFactor:'',groupFactor:'',breaker:'',icu:'',isc:'',r:'',x:'',vdLimit:3,source:''},
+  {id:crypto.randomUUID(),name:'Calentador eléctrico ducha',type:'Electrodoméstico fijo',qty:1,w:3500,pf:1.0,connection:'BC',length:12,continuous:false,ampacity:'',tempFactor:'',groupFactor:'',breaker:'',icu:'',isc:'',r:'',x:'',vdLimit:3,source:''},
+  {id:crypto.randomUUID(),name:'Motobomba trifásica 1.5 HP',type:'Motor / bomba',qty:1,w:1120,pf:0.82,connection:'ABC',length:28,continuous:true,ampacity:'',tempFactor:'',groupFactor:'',breaker:'',icu:'',isc:'',r:'',x:'',vdLimit:3,source:''}
+ ];
+ state.circuits.forEach(c=>autoSizeCircuit(c));
+ persist();projectWrite();renderAll();
+}
+
+/* === Catálogo Ilustrativo de Armados BT / MT y Acometidas en Colombia === */
+const COLOMBIA_ASSEMBLIES=[
+ {or:'Enel Colombia',level:'Acometida BT',tag:'ac',code:'AE201 / AE301 (Ref. Likinormas)',title:'Acometida aérea BT monofásica / trifásica a medidor',desc:'Derivación aérea desde red trenzada secundaria de BT hacia poste/mástil y caja de medidor residencial, con protección termomagnética y SPT.',mats:['Conductor concéntrico o trenzado Cu/Al según calibre de diseño','Conector de perforación (IPC) para derivación en red BT','Aislador tipo carrete / tensor y percha porta-aislador','Tubo conduit galvanizado / capacete de entrada','Caja de medidor homologada por el OR e interruptor totalizador','Varilla de puesta a tierra 2,4 m + conector y conductor desnudo'],rev:'Consultar vigencia en Likinormas',url:'https://likinormas.enelcol.com.co/'},
+ {or:'Enel Colombia',level:'BT',tag:'bt',code:'LA320',title:'Circuito secundario sencillo en conductor trenzado (en línea)',desc:'Estructura de paso en línea para red aérea urbana de baja tensión en conductor trenzado autoportante.',mats:['Poste de concreto de 8 m / 9 m según diseño','Herraje de suspensión / grapa de suspensión para neutro mensajero','Percha o cinta metálica acero inoxidable + hebillas','Aislador de retención / carrete donde aplique derivación','Conductor multiplexado trenzado (según proyecto)'],rev:'Rev. 2 · 17/06/2019 · revalidar',url:'https://likinormas.enelcol.com.co/normas/lineas-aereas-urbanas-de-distribucion/lineas-aereas-de-baja-tension/la320-circuito-secundario-sencillo-en-conductor-trenzado-construccion-en-line'},
+ {or:'Enel Colombia',level:'BT',tag:'bt',code:'LA321 / LA322 (Ref. Likinormas)',title:'Retención / fin de línea BT en conductor trenzado',desc:'Anclaje final o cambio de dirección en redes secundarias trenzadas para absorber tracción mecánica del conductor.',mats:['Poste de concreto con resistencia mecánica según esfuerzo','Grapa de retención tipo cuña para neutro mensajero','Gancho o ojo de retención con cinta inoxidable','Conector bimetálico / capuchón aislante en puntas'],rev:'Consultar vigencia en Likinormas',url:'https://likinormas.enelcol.com.co/normas/lineas-aereas-urbanas-de-distribucion/lineas-aereas-de-baja-tension/'},
+ {or:'EPM / CENS',level:'MT 13,2 kV',tag:'mt',code:'NC-RA2-304',title:'Estructura MT 13,2 kV homologada (RA2-304)',desc:'Armado aéreo de media tensión 13,2 kV homologado por CENS/EPM para distribución rural o urbana.',mats:['Poste de concreto 12 m (o 14 m según vano y despejes RETIE)','Cruceta metálica o fibra de vidrio según especificación','Aisladores de pin / suspensión 15 kV homologados','Diagonales (pie de amigo), pernos de máquina y arandelas','Amarras preformadas o grapas según conductor','Sistema de puesta a tierra cuando aplique'],rev:'Rev. 0 · 2020 · revalidar',url:'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-13.2kv/NC-RA2-304.pdf'},
+ {or:'EPM / CENS',level:'MT 13,2 kV',tag:'mt',code:'NC-RA2-402',title:'Estructura MT 13,2 kV homologada (RA2-402)',desc:'Armado de retención/transición homologado en 13,2 kV según norma técnica CENS / EPM.',mats:['Poste de concreto 12 m con carga de rotura adecuada','Doble cruceta metálica / canal U galvanizada','Aisladores poliméricos tipo suspensión 15 kV','Grapas de retención de aluminio / acero galvanizado','Pernos roscados, espigos y tuercas con contratuerca','Bajante de protección / retenida si el esfuerzo lo requiere'],rev:'Rev. 0 · 2020 · revalidar',url:'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-13.2kv/NC-RA2-402.pdf'},
+ {or:'EPM / CENS',level:'MT 7,62 kV',tag:'mt',code:'NC-RA3-404',title:'Estructura MT 7,62 kV homologada (RA3-404)',desc:'Armado monofásico/bifásico homologado para redes rurales de 7,62 kV.',mats:['Poste de concreto de 10 m o 12 m según vano','Soporte / cruceta galvanizada','Aisladores de suspensión / pin clase 15 kV','Herrajes de fijación y conector de línea viva','Retenida o contrapeso según ángulo'],rev:'Rev. 0 · 2020 · revalidar',url:'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/estructuras-homologadas-7.6kv/NC-RA3-404.pdf'},
+ {or:'EPM / CENS',level:'Transformación',tag:'mt',code:'Normas de Construcción EPM',title:'Subestación / montaje de transformador en poste MT/BT',desc:'Portal oficial de normas de construcción para montaje de transformadores, cortacircuitos, DPS y bajantes BT.',mats:['Transformador de distribución (potencia según estudio de demanda)','Cortacircuitos fusible tipo expulsión 15 kV + eslabón fusible','Pararrayos / DPS de media tensión tipo distribución','Soporte / abrazadera para montaje de transformador en poste','Bajantes BT en conductor aislado y caja de protección/medida','Malla o sistema de puesta a tierra (neutro y tanque interconectados)'],rev:'Portal oficial EPM',url:'https://www.epm.com.co/clientesyusuarios/energia/proveedores-y-contratistas/normas-de-construccion/'},
+ {or:'Air-e / Afinia',level:'Acometida BT',tag:'ac',code:'Normas Técnicas Región Caribe',title:'Acometidas, medidores y redes BT/MT — Afinia / Air-e',desc:'Referencia de entrada para proyectos en Córdoba, Atlántico, Bolívar, Magdalena, Cesar, La Guajira y Sucre.',mats:['Caja de medidor y tablero conforme a manual vigente del OR','Acometida aérea concéntrica o subterránea en ducto PVC/PEAD','Interruptor automático general y barraje de neutro/tierra','Conector bimetálico de derivación y tubería de bajada','Sistema de puesta a tierra accesible para medición'],rev:'Confirmar con manual vigente del OR',url:'https://afinia.com.co/'},
+ {or:'RETIE / General',level:'BT',tag:'bt',code:'Resolución 40284 de 2026',title:'Reglamento Técnico de Instalaciones Eléctricas (RETIE)',desc:'Marco obligatorio de seguridad en Colombia para diseño, construcción, distancias de seguridad, SPT y certificación de instalaciones.',mats:['Documentación y memorias de cálculo firmadas por persona competente','Certificados de conformidad de producto vigentes','Verificación de distancias mínimas de seguridad y espacios de trabajo','Protocolos de prueba de aislamiento y puesta a tierra'],rev:'Diario Oficial · 1-jul-2026',url:'https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-instalaciones-el%C3%A9ctricas-retie/'}
+];
+
+function renderCatalog(){
+ const grid=document.getElementById('asmCatalog');
+ if(!grid)return;
+ const fOr=(document.getElementById('catOR')||{}).value||'Todos';
+ const fLv=(document.getElementById('catLevel')||{}).value||'Todos';
+ const items=COLOMBIA_ASSEMBLIES.filter(a=>(fOr==='Todos'||a.or.includes(fOr))&&(fLv==='Todos'||a.level===fLv));
+ if(!items.length){grid.innerHTML='<div class="empty">No hay armados para ese filtro.</div>';return}
+ grid.innerHTML=items.map(a=>`<article class="asm-card">
+  <div class="asm-top"><span class="asm-badge ${a.tag}">${escapeHTML(a.level)}</span><small style="color:#5c6f82;font-weight:700">${escapeHTML(a.or)}</small></div>
+  <h4>${escapeHTML(a.code)} — ${escapeHTML(a.title)}</h4>
+  <p>${escapeHTML(a.desc)}</p>
+  <b style="font-size:11px;color:#10243a;margin-top:4px">Materiales principales de referencia:</b>
+  <ul class="asm-mats">${a.mats.map(m=>`<li>${escapeHTML(m)}</li>`).join('')}</ul>
+  <div class="asm-foot"><span>${escapeHTML(a.rev)}</span><a target="_blank" rel="noopener" href="${escapeHTML(a.url)}">Ver documento oficial ↗</a></div>
+ </article>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const dashAct=document.querySelector('#dashboard .head .actions');
+ if(dashAct && !document.getElementById('btnLoadEx')){
+  const b=document.createElement('button');b.id='btnLoadEx';b.className='btn accent';b.textContent='⚡ Cargar ejemplo residencial';b.onclick=loadResidentialExample;dashAct.prepend(b);
+ }
+ const condHead=document.querySelector('#conductors .head');
+ if(condHead && !document.getElementById('btnAutoSize')){
+  const d=document.createElement('div');d.className='actions';
+  const b=document.createElement('button');b.id='btnAutoSize';b.className='btn accent';b.textContent='⚡ Auto-dimensionar todo (NTC 2050 Ref.)';b.onclick=autoSizeAll;
+  d.append(b);condHead.append(d);
+ }
+ const asmSec=document.getElementById('assemblies');
+ if(asmSec && !document.getElementById('asmCatalog')){
+  const wrap=document.createElement('div');wrap.className='panel';wrap.style.marginTop='16px';
+  wrap.innerHTML=`<h3>Catálogo de Armados BT / MT y Acometidas (Colombia)</h3>
+   <p class="hint">Referencias documentales de operadores de red en Colombia con materiales principales típicos. Verifica siempre la última revisión en el portal oficial del OR antes de construir.</p>
+   <div class="cat-filters">
+    <select id="catOR" onchange="renderCatalog()"><option value="Todos">Todos los operadores</option><option value="Enel Colombia">Enel Colombia</option><option value="EPM / CENS">EPM / CENS</option><option value="Air-e / Afinia">Air-e / Afinia</option><option value="RETIE">RETIE / General</option></select>
+    <select id="catLevel" onchange="renderCatalog()"><option value="Todos">Todos los niveles</option><option value="Acometida BT">Acometida BT</option><option value="BT">Baja tensión (BT)</option><option value="MT 13,2 kV">MT 13,2 kV</option><option value="MT 7,62 kV">MT 7,62 kV</option><option value="Transformación">Transformación</option></select>
+   </div>
+   <div id="asmCatalog" class="asm-grid"></div>`;
+  asmSec.append(wrap);
+  renderCatalog();
+ }
+});
 
 </script>
 </body></html>

@@ -61,3 +61,22 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 @keyframes beat{10%{transform:scale(1.18) rotate(-8deg)}20%{transform:none}}
 @keyframes rip{to{transform:scale(12);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}#splash,#bar,.hero-brand canvas{display:none}.rv{opacity:1;transform:none}}
+
+
+/* === Upgrade: Catálogo de Armados BT/MT, Auto-dimensionamiento y Filtros === */
+.cat-filters{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.cat-filters select{padding:9px 12px;border:1px solid #d5e0ec;border-radius:8px;background:#fff;color:#1b2b3b;font-size:12px;min-width:170px}
+.asm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:12px}
+.asm-card{background:#fff;border:1px solid #dce5ef;border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(18,42,66,.06);display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
+.asm-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(29,30,140,.14)}
+.asm-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.asm-badge{font-size:10px;font-weight:700;padding:4px 8px;border-radius:999px;background:#e8f1fd;color:#1d4e89}
+.asm-badge.mt{background:#fdeceb;color:#a62626}.asm-badge.bt{background:#e7f6ef;color:#146c43}.asm-badge.ac{background:#fff4df;color:#946200}
+.asm-card h4{margin:2px 0;font-size:14px;color:#10243a}
+.asm-card p{margin:0;font-size:12px;line-height:1.5;color:#4a5d70}
+.asm-mats{margin:4px 0 0;padding-left:18px;font-size:11.5px;color:#334659;line-height:1.55}
+.asm-card .asm-foot{margin-top:auto;padding-top:8px;border-top:1px solid #edf2f7;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#66788a}
+.asm-card .asm-foot a{color:#1d5fbf;font-weight:700;text-decoration:none}
+.asm-card .asm-foot a:hover{text-decoration:underline}
+.btn.accent{background:#16845b;color:#fff;border-color:#16845b}
+.badge-info{display:inline-block;padding:3px 8px;border-radius:6px;background:#edf4fd;color:#205696;font-size:11px;font-weight:600;margin-right:6px}
