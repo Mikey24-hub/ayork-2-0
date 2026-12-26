@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AYORK | Sistema Integral de Diseño Eléctrico Residencial</title>
+<style>:root{--navy:#10243a;--navy2:#183652;--blue:#2675d8;--cyan:#27b5c8;--bg:#f3f6fa;--card:#fff;--text:#1b2b3b;--muted:#718096;--line:#e5ebf1;--green:#16845b;--amber:#a76508;--red:#b93838;--shadow:0 8px 24px rgba(18,42,66,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text)}button,input,select{font:inherit}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}.sidebar{background:linear-gradient(180deg,var(--navy),#0c1b2c);color:#dbe7f3;padding:25px 16px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px}.brandmark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#36c4d1,#2777d9);display:grid;place-items:center;color:white;font-weight:800;font-size:18px}.brand strong{display:block;font-size:17px;letter-spacing:.7px}.brand small{color:#9db2c7;font-size:10px;letter-spacing:1.1px}.nav-label{font-size:10px;color:#7f9ab3;text-transform:uppercase;letter-spacing:1.4px;padding:14px 12px 8px}.nav button{border:0;background:transparent;color:#c3d2e1;width:100%;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0;cursor:pointer;font-size:13px;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#214565;color:#fff}.nav .ico{width:18px;text-align:center;font-size:15px}.side-bottom{margin-top:auto;border-top:1px solid #294158;padding:18px 10px 0;color:#91a8bd;font-size:11px;line-height:1.6}.main{min-width:0}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--text)}.top-right{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted)}.avatar{width:31px;height:31px;border-radius:50%;background:#e5effb;color:#2468b5;display:grid;place-items:center;font-weight:700}.content{padding:30px 34px 50px;max-width:1500px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:23px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--blue);font-weight:800;text-transform:uppercase}.pagehead h1{margin:6px 0 5px;font-size:25px;letter-spacing:-.5px}.pagehead p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:8px;color:#34495e;font-size:12px;font-weight:650;cursor:pointer}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.notice{display:flex;gap:12px;align-items:flex-start;background:#fff8e9;border:1px solid #f3dfb7;border-left:4px solid #d99a31;padding:13px 15px;border-radius:9px;margin-bottom:20px;font-size:12px;line-height:1.55;color:#76501a}.notice b{display:block;color:#71480c;margin-bottom:2px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat,.panel,.module-card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:31px;height:31px;border-radius:9px;background:#edf4fd;color:var(--blue);display:grid;place-items:center;font-size:15px}.stat-value{font-size:25px;font-weight:750;margin:12px 0 3px;letter-spacing:-.6px}.stat-sub{font-size:10px;color:var(--muted)}.grid-main{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:17px}.panel{padding:19px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel h3{margin:0;font-size:14px}.panel-head span{font-size:10px;color:var(--muted)}.phase-row{display:grid;grid-template-columns:58px 1fr 65px;gap:10px;align-items:center;margin:16px 0;font-size:11px}.phase-name{font-weight:700}.bar{height:9px;background:#edf1f5;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.phase-val{text-align:right;font-variant-numeric:tabular-nums;color:#526273}.phase-legend{display:flex;gap:14px;margin-top:20px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.status-pill{padding:5px 8px;border-radius:20px;font-size:10px;background:#fff2d9;color:#94600f;font-weight:700}.activity{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px}.activity:last-child{border:0}.activity-icon{width:27px;height:27px;border-radius:8px;background:#eef4fb;display:grid;place-items:center;color:var(--blue)}.activity b{display:block;font-size:11px;margin-bottom:3px}.activity small{color:var(--muted)}.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.module-card{padding:16px;cursor:pointer;transition:.15s}.module-card:hover{transform:translateY(-2px);border-color:#b9d2ef}.module-icon{width:34px;height:34px;background:#edf4fd;color:var(--blue);border-radius:10px;display:grid;place-items:center;margin-bottom:12px;font-size:16px}.module-card h4{margin:0 0 5px;font-size:12px}.module-card p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}.section{display:none}.section.active{display:block}.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.field label{display:block;font-size:10px;font-weight:700;color:#566779;margin-bottom:6px}.field input,.field select{width:100%;padding:10px 11px;border:1px solid #dce4ec;border-radius:7px;background:white;color:#26394c;font-size:12px;outline:none}.field input:focus,.field select:focus{border-color:#6ca4e4;box-shadow:0 0 0 3px #e8f2ff}.panel-section{margin-bottom:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;background:#f6f8fb;color:#637487;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:11px 10px}td{padding:11px 10px;border-bottom:1px solid var(--line);font-size:11px}td input,td select{max-width:100%;width:100%;padding:7px;border:1px solid #e0e6ed;border-radius:5px;font-size:11px}tfoot td{font-weight:800;background:#fafbfd}.muted{color:var(--muted)}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.result{background:#f7f9fc;border:1px solid var(--line);padding:14px;border-radius:9px}.result small{display:block;color:var(--muted);font-size:10px}.result b{display:block;font-size:18px;margin-top:7px}.inline-note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:13px}.tag{font-size:10px;padding:4px 7px;border-radius:5px;background:#edf4fd;color:#2866a9}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}.checkline{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#596b7c;margin:10px 0;line-height:1.5}.checkline input{margin-top:2px}.empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}.footer{margin-top:24px;text-align:center;color:#9aa8b6;font-size:10px}.hidden{display:none!important}
+@media(max-width:1000px){.app{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.modules{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}.content{padding:24px}.topbar{padding:0 24px}}
+@media(max-width:680px){.app{display:block}.sidebar{padding:12px 13px}.brand{padding:0 4px 10px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.side-bottom{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:11px}.nav button .ico{display:none}.topbar{height:52px;padding:0 16px}.content{padding:20px 14px 35px}.pagehead{display:block}.actions{margin-top:14px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:21px}.form-grid,.two-col{grid-template-columns:1fr}.result-grid{grid-template-columns:repeat(2,1fr)}.modules{gap:9px}.module-card{padding:13px}.pagehead h1{font-size:22px}}
+
+/* Animaciones */
+.section.active{animation:up .5s ease both}
+.section.active .panel,.section.active .result{animation:up .6s ease both;transition:transform .2s,box-shadow .2s}
+.section.active .panel:nth-child(2),.section.active .result:nth-child(2){animation-delay:.1s}
+.section.active .result:nth-child(3){animation-delay:.2s}
+.result:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(38,117,216,.22)}
+.btn{transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn:active{transform:scale(.96)}
+.brandmark{animation:glow 2s ease-in-out infinite}
+.fill{animation:grow .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:left;position:relative;overflow:hidden}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55),transparent 70%);animation:shine 2.2s linear infinite}
+.grid-svg{width:100%;height:120px;background:linear-gradient(135deg,#10243a,#183652);border-radius:14px;margin-bottom:16px}
+.wire{fill:none;stroke-width:3;stroke-dasharray:14 10;animation:flow 1s linear infinite}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes glow{50%{box-shadow:0 0 22px #36c4d1}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes flow{to{stroke-dashoffset:-48}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+.table-wrap,#cond{overflow-x:auto}
+
+/* Marca AYORK */
+.brand .logo{width:clamp(44px,5vw,56px);height:auto;flex:none}
+.hero-brand{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(14px,4vw,36px);margin-bottom:14px}
+.hero-brand .logo{width:clamp(120px,28vw,190px);height:auto;animation:float 4s ease-in-out infinite}
+.ayname{display:inline-flex;font-weight:900;letter-spacing:.06em}
+.ayname i{font-style:normal;animation:letter .6s calc(.5s + var(--i)*.12s) cubic-bezier(.2,1.6,.4,1) both}
+.hero-brand .ayname{font-size:clamp(44px,11vw,88px);background:linear-gradient(100deg,#1d1e8c,#e4072f,#fca400,#009457,#1d1e8c);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tint 7s linear infinite}
+.hero-brand .ayname i{background:inherit;-webkit-background-clip:text;background-clip:text;animation:letter .6s calc(.5s + var(--i)*.12s) both,tint 7s linear infinite}
+.logo .cube{transform-origin:184px 192px;animation:pop .9s cubic-bezier(.2,1.5,.4,1) both}
+.logo .f{animation:face 3s ease-in-out infinite}.logo .f2{animation-delay:1s}.logo .f3{animation-delay:2s}
+.logo .ring{stroke-dasharray:1119;animation:draw 1.4s ease-out both}
+.logo .rays{stroke-dasharray:104;animation:rays 1.2s .6s ease-out both}
+@keyframes draw{from{stroke-dashoffset:1119}}@keyframes rays{from{stroke-dashoffset:104}}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-120deg)}}
+@keyframes face{15%{filter:brightness(1.3)}30%{filter:none}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes letter{from{opacity:0;transform:translateY(30px)}}
+@keyframes tint{to{background-position:300% 0}}
+@media(prefers-reduced-motion:reduce){.logo *,.ayname,.ayname i{animation:none!important}}
+/* Motion AYORK */
+:root{--e:cubic-bezier(.2,.8,.2,1)}
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle,#1d1e8c,#070b22 75%);animation:out .5s 1.7s var(--e) forwards;cursor:pointer}
+#splash .logo{width:min(46vw,200px)}#splash .ayname{color:#fff;font-size:44px}
+@keyframes out{to{opacity:0;visibility:hidden;transform:scale(1.12)}}
+.hero-brand{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:clamp(22px,4vw,40px) 12px;background:radial-gradient(circle at 30% 20%,#2b2dab,#0a0f2e 70%)}
+.hero-brand canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-brand .logo{filter:drop-shadow(0 0 22px rgba(80,140,255,.55))}
+.orb{position:relative;display:grid;place-items:center;padding:14px}
+.orb::before,.orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#fca400;border-bottom-color:#009457;animation:spin 5s linear infinite}
+.orb::after{inset:-9px;border-width:1px;border-top-color:#e4072f;border-bottom-color:#5fd0ff;animation-duration:9s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;z-index:40;background:linear-gradient(90deg,#009457,#fca400,#e4072f);transform-origin:left;transform:scaleX(0)}
+#bar.go{animation:load .7s var(--e)}
+@keyframes load{0%{transform:scaleX(0)}70%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.stat,.module{transition:transform .25s var(--e),box-shadow .25s,opacity .6s var(--e)}
+.stat:hover,.module:hover{box-shadow:0 16px 34px rgba(29,30,140,.2)}
+.rv{opacity:0;transform:translateY(26px) scale(.97)}
+.stat-icon{animation:beat 2.8s ease-in-out infinite}@keyframes beat{10%{transform:scale(1.18) rotate(-8deg)}20%{transform:none}}
+.nav button{position:relative;overflow:hidden;transition:background .25s,padding .25s var(--e)}
+.nav button.active{box-shadow:inset 3px 0 #fca400;padding-left:18px}
+.btn,.nav button{position:relative;overflow:hidden;flex-shrink:0}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(120,190,255,.55);pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(12);opacity:0}}
+@media(prefers-reduced-motion:reduce){#splash,#bar,.hero-brand canvas{display:none}.rv{opacity:1;transform:none}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22logo%22%20viewBox%3D%220%200%20368%20368%22%20role%3D%22img%22%20aria-label%3D%22Logo%20AYORK%22%20%3E%3Ccircle%20cx%3D%22184%22%20cy%3D%22184%22%20r%3D%22166%22%20fill%3D%22%231d1e8c%22/%3E%3Ccircle%20class%3D%22ring%22%20cx%3D%22184%22%20cy%3D%22184%22%20r%3D%22178%22%20fill%3D%22none%22%20stroke%3D%22%23e4072f%22%20stroke-width%3D%228%22/%3E%3Ccircle%20cx%3D%22184%22%20cy%3D%22184%22%20r%3D%22169%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22/%3E%3Cg%20class%3D%22cube%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M184%2062%20301%20127V255L184%20322%2066%20255V127Z%22/%3E%3Cpolygon%20class%3D%22f%20f1%22%20fill%3D%22%23009457%22%20points%3D%22184%2C70%20294%2C131%20184%2C192%2074%2C131%22/%3E%3Cpolygon%20class%3D%22f%20f2%22%20fill%3D%22%23fca400%22%20points%3D%2274%2C131%20184%2C192%20184%2C314%2074%2C251%22/%3E%3Cpolygon%20class%3D%22f%20f3%22%20fill%3D%22%23e4072f%22%20points%3D%22294%2C131%20294%2C251%20184%2C314%20184%2C192%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20stroke-width%3D%2215%22%20d%3D%22M184%2062%20301%20127V255L184%20322%2066%20255V127Z%22/%3E%3Cpath%20stroke-width%3D%2213%22%20d%3D%22M66%20127%20184%20192%20301%20127M184%20192V322%22/%3E%3Cpath%20class%3D%22rays%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%20d%3D%22M184%20192V91M184%20192%2097%20240M184%20192%20271%20240%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"></head><body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK" ><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle class="ring" cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g class="cube"><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon class="f f1" fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon class="f f2" fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon class="f f3" fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path class="rays" stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg><div><strong><span class="ayname" aria-label="AYORK"><i aria-hidden="true" style="--i:0">A</i><i aria-hidden="true" style="--i:1">Y</i><i aria-hidden="true" style="--i:2">O</i><i aria-hidden="true" style="--i:3">R</i><i aria-hidden="true" style="--i:4">K</i></span></strong><small>DISEÑO ELÉCTRICO</small></div></div>
+ <div class="nav-label">Espacio de trabajo</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Panel principal</button>
+  <button data-page="project"><span class="ico">⌂</span>Proyecto</button>
+  <button data-page="loads"><span class="ico">▤</span>Cuadro de cargas</button>
+  <button data-page="balance"><span class="ico">⇄</span>Equilibrio de fases</button>
+  <button data-page="conductors"><span class="ico">⌁</span>Conductores</button>
+  <button data-page="protections"><span class="ico">⬡</span>Protecciones</button>
+  <button data-page="assemblies"><span class="ico">⌘</span>Armados BT / MT</button>
+  <button data-page="reports"><span class="ico">▧</span>Informes y Excel</button>
+ </nav>
+ <div class="side-bottom">Versión de demostración<br>Interfaz conceptual · AYORK<br>Colombia</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">AYORK <span class="muted">/</span> <b id="crumb">Panel principal</b></div><div class="top-right"><span>Proyecto de demostración</span><div class="avatar">JD</div></div></header>
+ <div class="content">
+  <section class="section active" id="dashboard"><div class="hero-brand"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK" ><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle class="ring" cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g class="cube"><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon class="f f1" fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon class="f f2" fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon class="f f3" fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path class="rays" stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg><span class="ayname" aria-label="AYORK"><i aria-hidden="true" style="--i:0">A</i><i aria-hidden="true" style="--i:1">Y</i><i aria-hidden="true" style="--i:2">O</i><i aria-hidden="true" style="--i:3">R</i><i aria-hidden="true" style="--i:4">K</i></span></div><svg class="grid-svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M70 115V15M530 115V15M45 30H95M505 30H555" stroke="#9db2c7" stroke-width="6"/><path class="wire" stroke="#e45b5b" d="M70 30Q300 62 530 30"/><path class="wire" stroke="#2ba878" d="M70 48Q300 80 530 48"/><path class="wire" stroke="#428bd6" d="M70 66Q300 98 530 66"/></svg>
+   <div class="pagehead"><div><div class="eyebrow">Centro de diseño</div><h1>Panel principal</h1><p>Resumen del proyecto y acceso a las herramientas de diseño eléctrico.</p></div><div class="actions"><button class="btn" onclick="go('project')">Configurar proyecto</button><button class="btn primary" onclick="go('loads')">＋ Agregar cargas</button></div></div>
+   <div class="notice"><div>⚠</div><div><b>Prediseño — no válido para construcción sin revisión profesional</b>Esta demostración permite explorar la navegación y el flujo de trabajo. Calcula conductores y equilibrio; las tablas y factores deben confrontarse con la norma vigente y validarse antes de utilizar AYORK en un diseño real.</div></div>
+   <div class="stats">
+    <div class="stat"><div class="stat-top">Circuitos registrados <span class="stat-icon">▤</span></div><div class="stat-value" id="stat-circuits">5</div><div class="stat-sub">Datos de ejemplo</div></div>
+    <div class="stat"><div class="stat-top">Potencia instalada <span class="stat-icon">ϟ</span></div><div class="stat-value" id="stat-power">6.71 kW</div><div class="stat-sub">Suma de cargas ingresadas</div></div>
+    <div class="stat"><div class="stat-top">Fases configuradas <span class="stat-icon">⇄</span></div><div class="stat-value" id="nf">2</div><div class="stat-sub">Según el sistema elegido</div></div>
+    <div class="stat"><div class="stat-top">Circuitos con error <span class="stat-icon">!</span></div><div class="stat-value" id="alertas">0</div><div class="stat-sub">Faltan datos o sin conductor</div></div>
+   </div>
+   <div class="grid-main">
+    <div class="panel"><div class="panel-head"><h3>Distribución de potencia por fase</h3><span>Corriente según el cuadro</span></div><div id="dash-bars"></div><div class="phase-legend"><span><i class="dot" style="background:#e45b5b"></i>Fase A</span><span><i class="dot" style="background:#2ba878"></i>Fase B</span><span><i class="dot" style="background:#428bd6"></i>Fase C</span></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h3>Estado del proyecto</h3><span class="status-pill">En revisión</span></div>
+     <div class="activity"><div class="activity-icon">⌂</div><div><b>Datos generales</b><small>Proyecto de vivienda · Pendiente de confirmar tensión y operador.</small></div></div>
+     <div class="activity"><div class="activity-icon">▤</div><div><b>Cuadro de cargas</b><small>5 circuitos de ejemplo cargados.</small></div></div>
+     <div class="activity"><div class="activity-icon">⌁</div><div><b>Dimensionamiento</b><small>Requiere condiciones reales de instalación.</small></div></div>
+     <div class="activity"><div class="activity-icon">⬡</div><div><b>Protecciones</b><small>Falta información de cortocircuito disponible.</small></div></div>
+    </div>
+   </div>
+   <div class="panel-head"><h3>Módulos de trabajo</h3><span>Selecciona para explorar</span></div>
+   <div class="modules">
+    <div class="module-card" onclick="go('project')"><div class="module-icon">⌂</div><h4>Datos del proyecto</h4><p>Ubicación, tipo de vivienda y características del suministro.</p></div>
+    <div class="module-card" onclick="go('loads')"><div class="module-icon">▤</div><h4>Cuadro de cargas</h4><p>Registro de circuitos, potencias y características de carga.</p></div>
+    <div class="module-card" onclick="go('balance')"><div class="module-icon">⇄</div><h4>Equilibrio de fases</h4><p>Distribución de cargas y revisión de desequilibrios.</p></div>
+    <div class="module-card" onclick="go('conductors')"><div class="module-icon">⌁</div><h4>Conductores</h4><p>Parámetros de diseño y verificaciones de selección.</p></div>
+    <div class="module-card" onclick="go('protections')"><div class="module-icon">⬡</div><h4>Protecciones</h4><p>Coordinación entre carga, conductor y dispositivo.</p></div>
+    <div class="module-card" onclick="go('assemblies')"><div class="module-icon">⌘</div><h4>Armados BT / MT</h4><p>Biblioteca técnica por operador de red y nivel de tensión.</p></div>
+    <div class="module-card" onclick="go('reports')"><div class="module-icon">▧</div><h4>Informes y Excel</h4><p>Preparación de cuadros y memorias de cálculo.</p></div>
+   </div>
+  </section>
+  <section class="section" id="project">
+   <div class="pagehead"><div><div class="eyebrow">Configuración</div><h1>Datos del proyecto</h1><p>Define las condiciones generales de la instalación.</p></div></div>
+   <div class="panel panel-section"><div class="panel-head"><h3>Identificación</h3><span class="tag">Información general</span></div><div class="form-grid">
+    <div class="field"><label>Nombre del proyecto</label><input id="project-name" value="Vivienda de demostración"></div>
+    <div class="field"><label>Tipo de instalación</label><select><option>Residencial unifamiliar</option><option>Residencial multifamiliar</option></select></div>
+    <div class="field"><label>Uso de la edificación</label><select><option>Vivienda</option><option>Vivienda con local comercial</option></select></div>
+    <div class="field"><label>Departamento</label><select><option>Córdoba</option><option>Antioquia</option><option>Atlántico</option><option>Bogotá D.C.</option><option>Otro</option></select></div>
+    <div class="field"><label>Municipio</label><input value="Montería"></div>
+    <div class="field"><label>Operador de red</label><select><option>Seleccionar operador</option><option>Afinia</option><option>Air-e</option><option>Enel Colombia</option><option>Otro / por confirmar</option></select></div>
+    <div class="field"><label>Sistema de alimentación</label><select><option>Por definir</option><option>Monofásico</option><option>Bifásico</option><option>Trifásico</option></select></div>
+    <div class="field"><label>Tensión nominal</label><input placeholder="Ej. según disponibilidad del OR"></div>
+    <div class="field"><label>Frecuencia (Hz)</label><input value="60" type="number"></div>
+   </div><div class="inline-note">La tensión y el esquema de conexión deben confirmarse con la información del operador de red. No se asigna una tensión predeterminada a todos los municipios.</div></div>
+   <button class="btn primary" onclick="saveProject()">Guardar datos del proyecto</button>
+  </section>
+  <section class="section" id="loads">
+   <div class="pagehead"><div><div class="eyebrow">Diseño de la instalación</div><h1>Cuadro de cargas</h1><p>Registra las cargas previstas y organiza los circuitos del proyecto.</p></div><div class="actions"><button class="btn primary" onclick="addLoad()">＋ Agregar circuito</button></div></div>
+   <div class="notice"><div>⚠</div><div><b>Datos demostrativos</b>La potencia de los equipos y la asignación de fases son editables. Se calcula con fp 0,9 (1 en resistivas), 30 °C y terminales de 60 °C; para el cálculo definitivo se requieren tensión, factor de potencia, eficiencia y características reales de cada carga.</div></div>
+   <div class="panel panel-section"><div class="panel-head"><h3>Listado de circuitos</h3><span id="load-count">5 circuitos</span></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Descripción</th><th>Tipo</th><th>Cantidad</th><th>Potencia unitaria (W)</th><th>Potencia total (W)</th><th>Fase</th><th>Long. (m)</th><th></th></tr></thead><tbody id="loads-body"></tbody><tfoot><tr><td colspan="5">Potencia instalada (suma simple)</td><td id="load-total">6.705 W</td><td colspan="2"></td></tr></tfoot></table></div></div>
+   <div class="result-grid"><div class="result"><small>Potencia instalada</small><b id="load-kw">6.705 kW</b></div><div class="result"><small>Número de circuitos</small><b id="load-number">5</b></div><div class="result"><small>Demanda (NTC 2050, sin área)</small><b id="demanda">-</b></div></div>
+   <p class="inline-note">La demanda no se calcula aplicando un porcentaje arbitrario. Se implementará con los criterios normativos que correspondan al uso, tipo de carga y edición aplicable de la normativa.</p>
+  </section>
+  <section class="section" id="balance">
+   <div class="pagehead"><div><div class="eyebrow">Análisis de distribución</div><h1>Equilibrio de fases</h1><p>Visualiza la distribución de cargas y prepara la revisión de balance.</p></div><button class="btn primary" onclick="applyBalance()">Aplicar propuesta</button></div>
+   <div class="notice"><div>⚠</div><div><b>Sin declaración automática de cumplimiento</b>El balance requiere conocer el sistema real, las tensiones, la naturaleza de las cargas y, cuando corresponda, sus componentes armónicas. La corriente de neutro se determina mediante suma fasorial, no mediante el promedio aritmético de corrientes.</div></div>
+   <div class="panel panel-section"><div class="panel-head"><h3>Corriente por fase (suma fasorial)</h3><span>Según fase asignada en el cuadro</span></div><div id="balance-bars"></div></div>
+   <div class="panel"><h3>Resultado del análisis</h3><div class="field"><label>Sistema</label><select id="sis"></select></div><div class="result-grid"><div class="result"><small>Desbalance de corriente</small><b id="des">-</b></div><div class="result"><small>Neutro (sin armónicos)</small><b id="neu">-</b></div></div><p id="prop"></p></div></div><section class="section" id="conductors">
+   <div class="pagehead"><div><div class="eyebrow">Dimensionamiento</div><h1>Selección de conductores</h1><p>Ingresa las condiciones de diseño para preparar la verificación.</p></div></div>
+   <div class="notice"><div>⚠</div><div><b>Prediseño</b>Cobre en PVC, caída máx. 3 %, 30 °C. Verifique contra NTC 2050 y RETIE vigentes. El formulario de abajo aún no calcula.</div></div><div class="panel panel-section"><div class="panel-head"><h3>Resultados por circuito</h3></div><div id="cond"></div></div><div class="panel panel-section"><div class="panel-head"><h3>Condiciones del circuito</h3><span class="tag">Datos de entrada</span></div><div class="form-grid">
+    <div class="field"><label>Corriente de diseño (A)</label><input id="ci" type="number" min="0" placeholder="Ej. 25"></div>
+    <div class="field"><label>Longitud de recorrido (m)</label><input id="cl" type="number" min="0" placeholder="Ej. 30"></div>
+    <div class="field"><label>Tensión del circuito (V)</label><input id="cv" type="number" min="0" placeholder="Confirmar suministro"></div>
+    <div class="field"><label>Material</label><select><option>Cobre</option><option>Aluminio</option></select></div>
+    <div class="field"><label>Aislamiento</label><select><option>Seleccionar aislamiento</option><option>THHN/THWN-2</option><option>THW</option><option>XHHW</option></select></div>
+    <div class="field"><label>Método de instalación</label><select><option>Seleccionar método</option><option>Canalización / tubería</option><option>Bandeja portacables</option><option>Enterrado directamente</option><option>Aéreo</option></select></div>
+    <div class="field"><label>Temperatura ambiente (°C)</label><input type="number" placeholder="Dato de diseño"></div>
+    <div class="field"><label>Conductores portadores de corriente</label><input type="number" min="1" placeholder="Cantidad"></div>
+    <div class="field"><label>Caída de tensión objetivo (%)</label><input type="number" min="0" step=".1" placeholder="Criterio de diseño"></div>
+   </div><div style="margin-top:16px"><button class="btn primary" onclick="alert('El motor de selección se habilitará cuando estén incorporadas y verificadas las tablas normativas y condiciones de instalación.')">Preparar verificación</button></div></div>
+   <div class="panel"><h3>Verificaciones que realizará el motor</h3><div class="result-grid" style="margin-top:14px"><div class="result"><small>Capacidad de corriente</small><b>Pendiente</b></div><div class="result"><small>Caída de tensión</small><b>Pendiente</b></div><div class="result"><small>Correcciones</small><b>Pendiente</b></div></div></div>
+  </section>
+  <section class="section" id="protections">
+   <div class="pagehead"><div><div class="eyebrow">Seguridad eléctrica</div><h1>Sistemas de protección</h1><p>Configuración de los datos requeridos para la selección y coordinación.</p></div></div>
+   <div class="notice"><div>⚠</div><div><b>No se asignan protecciones por aproximación</b>La selección requiere verificar la corriente de diseño, ampacidad corregida del conductor, condiciones de falla, capacidad de interrupción y requisitos de protección aplicables.</div></div>
+   <div class="two-col"><div class="panel"><h3>Tipo de protección</h3><div class="checkline"><input type="checkbox"> Interruptor automático termomagnético</div><div class="checkline"><input type="checkbox"> Interruptor diferencial / protección residual</div><div class="checkline"><input type="checkbox"> Dispositivo de protección contra sobretensiones (DPS)</div><div class="checkline"><input type="checkbox"> Protección contra falla de arco, cuando aplique</div></div><div class="panel"><h3>Datos requeridos</h3><div class="field" style="margin:12px 0"><label>Corriente de diseño (A)</label><input type="number" placeholder="Por definir"></div><div class="field" style="margin:12px 0"><label>Corriente de cortocircuito disponible (kA)</label><input type="number" placeholder="Dato de red / cálculo"></div><div class="field" style="margin:12px 0"><label>Conductor seleccionado</label><input placeholder="Resultado del módulo de conductores"></div></div></div>
+   <div class="panel" style="margin-top:15px"><h3>Estado de coordinación</h3><p class="inline-note">Pendiente de datos de cortocircuito, curvas características y verificación de coordinación entre dispositivos y conductores. No se declara selectividad ni cumplimiento sin evidencia técnica.</p></div>
+  </section>
+  <section class="section" id="assemblies">
+   <div class="pagehead"><div><div class="eyebrow">Biblioteca técnica</div><h1>Armados eléctricos BT / MT</h1><p>Catálogo organizado por nivel de tensión y operador de red.</p></div></div>
+   <div class="notice"><div>ⓘ</div><div><b>Biblioteca por documentar</b>Las fichas definitivas incluirán imágenes procedentes de manuales oficiales, código del armado, componentes, dimensiones, aplicación, revisión documental y enlace a la fuente. No se presentan imágenes genéricas como si fueran armados oficiales.</div></div>
+   <div class="form-grid" style="margin-bottom:15px"><div class="field"><label>Nivel de tensión</label><select><option>Todos</option><option>Baja tensión</option><option>Media tensión</option></select></div><div class="field"><label>Operador de red</label><select><option>Todos</option><option>Afinia</option><option>Air-e</option><option>Enel Colombia</option><option>Otro</option></select></div><div class="field"><label>Tipo de estructura</label><select><option>Todos</option><option>Retención</option><option>Suspensión</option><option>Derivación</option><option>Transformación</option></select></div></div>
+   <div class="modules">
+    <div class="module-card"><div class="module-icon">⚡</div><h4>Red aérea BT</h4><p>Fichas y planos oficiales pendientes de incorporar.</p><span class="tag">En preparación</span></div>
+    <div class="module-card"><div class="module-icon">⌁</div><h4>Red subterránea BT</h4><p>Canalizaciones, cajas y accesorios por documentar.</p><span class="tag">En preparación</span></div>
+    <div class="module-card"><div class="module-icon">ϟ</div><h4>Red aérea MT</h4><p>Estructuras, aisladores y herrajes por operador.</p><span class="tag">En preparación</span></div>
+    <div class="module-card"><div class="module-icon">▣</div><h4>Transformación</h4><p>Montajes y componentes según especificación oficial.</p><span class="tag">En preparación</span></div>
+   </div>
+  </section>
+  <section class="section" id="reports">
+   <div class="pagehead"><div><div class="eyebrow">Documentación</div><h1>Informes y exportación</h1><p>Organiza las salidas documentales del proyecto.</p></div></div>
+   <div class="notice"><div>ⓘ</div><div><b>Exportaciones de demostración</b>Los archivos finales se habilitarán cuando los motores de cálculo estén implementados y validados. No se generarán memorias con resultados incompletos o no verificados.</div></div>
+   <div class="modules">
+    <div class="module-card"><div class="module-icon">▦</div><h4>Cuadro de cargas Excel</h4><p>Hoja editable con circuitos, cargas, fases y resumen.</p><button class="btn" style="margin-top:12px" onclick="exportCSV()">Descargar CSV de ejemplo</button></div>
+    <div class="module-card"><div class="module-icon">▧</div><h4>Memoria de cálculo</h4><p>Datos del proyecto, criterios, resultados y verificaciones.</p><span class="tag">Pendiente</span></div>
+    <div class="module-card"><div class="module-icon">⌘</div><h4>Diagrama unifilar</h4><p>Representación de circuitos, tableros y protecciones.</p><span class="tag">Pendiente</span></div>
+    <div class="module-card"><div class="module-icon">✓</div><h4>Lista de verificaciones</h4><p>Control de información, cálculos y referencias técnicas.</p><span class="tag">Pendiente</span></div>
+   </div>
+  </section>
+  <div class="footer">AYORK · Prototipo navegable de interfaz · No sustituye el diseño, cálculo ni revisión de un profesional competente.</div>
+ </div>
+</main>
+</div>
+
+
+<script>const SIS={"Bifásico 120/208":{v2:208,div:240,ph:"AB",a:[0,-120,120],two:[30,-90,150]},"Bifásico 120/240":{v2:240,div:240,ph:"AB",a:[0,180,0],two:[0,0,0]},"Trifásico 208/120":{v2:208,div:360,ph:"ABC",a:[0,-120,120],two:[30,-90,150]},"Monofásico 120":{v2:0,div:120,ph:"A",a:[0,0,0],two:[0,0,0]}};
+const TIPOS=["Iluminación","Tomas generales","Cocina (artefactos)","Lavandería","Electrodoméstico fijo","Estufa eléctrica","Secadora","Aire/Calefacción","Motor/Bomba","Otro"];
+// AWG, Iz60, Iz90, R, X (Ω/km, Cu en PVC)
+const W=[["14",15,25,10.2,.19],["12",20,30,6.6,.177],["10",30,40,3.9,.164],["8",40,55,2.56,.171],["6",55,75,1.61,.167],["4",70,95,1.02,.157],["3",85,115,.82,.154],["2",95,130,.62,.148],["1",110,145,.49,.151],["1/0",125,170,.39,.144],["2/0",145,195,.33,.141],["3/0",165,225,.259,.138],["4/0",195,260,.207,.135],["250",215,290,.171,.135],["300",240,320,.144,.135],["350",260,350,.125,.131],["500",320,430,.089,.128]];
+const BK=[15,20,25,30,35,40,45,50,60,70,80,90,100,110,125,150,175,200,225,250,300,350,400];
+const PAIR=["AB","BC","CA"],rad=d=>d*Math.PI/180;
+const fT=t=>t<=25?1.04:t<=30?1:t<=35?.96:t<=40?.91:t<=45?.87:t<=50?.82:.76;
+const fG=n=>n<=3?1:n<=6?.8:n<=9?.7:n<=20?.5:.45;
+const gnd=a=>a<=15?"14":a<=20?"12":a<=60?"10":a<=100?"8":a<=200?"6":a<=300?"4":"3";
+function wire(P,prot,I,L,fp,V,k,min){for(let i=min;i<W.length;i++){const[g,i60,i90,R,X]=W[i];
+const iz=Math.min(i90*fT(P.temp)*fG(P.agr),i60),small=[15,20,30][i]||1e4;
+const vd=k*I*L*(R*fp+X*Math.sin(Math.acos(fp)))/1000/V*100;
+if(iz>=prot&&prot<=small&&vd<=3)return{g,iz,vd}}return null}
+function vec(c){ // vectores de corriente por fase
+return(s,ph)=>{const phi=Math.acos(c.fp)*180/Math.PI,z=[[0,0],[0,0],[0,0]];
+const add=(i,ang,sg)=>{z[i][0]+=sg*c.I*Math.cos(rad(ang-phi));z[i][1]+=sg*c.I*Math.sin(rad(ang-phi))};
+if(ph==="ABC")[0,1,2].forEach(i=>add(i,s.a[i],1));
+else if(ph.length===1)add("ABC".indexOf(ph),s.a["ABC".indexOf(ph)],1);
+else{const t=s.two[PAIR.indexOf(ph)];add("ABC".indexOf(ph[0]),t,1);add("ABC".indexOf(ph[1]),t,-1)}return z}}
+const sum=(a,b)=>a.map((v,i)=>[v[0]+b[i][0],v[1]+b[i][1]]),mag=z=>z.map(v=>Math.hypot(...v)),sq=z=>z.reduce((n,v)=>n+v[0]**2+v[1]**2,0);
+const Z=()=>[[0,0],[0,0],[0,0]];
+function options(s,p){return p===3?(s.ph==="ABC"?["ABC"]:[]):p===2?PAIR.filter(x=>s.ph.includes(x[0])&&s.ph.includes(x[1])):[...s.ph]}
+function calc(P){const s=SIS[P.sis],acc={};
+return P.circ.map(r=>{const c={...r};const q=+r.cant*+r.w;
+c.fp=Math.min(1,+r.fp||(/Cocina|Estufa|Secadora/.test(r.tipo)?1:.9));
+c.p=+r.polos||(s.v2&&/Estufa|Secadora|Aire/.test(r.tipo)?2:1);
+const op=options(s,c.p);if(!q||q<0||!(+r.len>0)||!op.length){c.err=!op.length?"Polos no válidos":"Faltan cantidad, W o longitud";return c}
+c.VA=q/c.fp;c.V=c.p===1?120:s.v2;c.I=c.VA/(c.V*(c.p===3?Math.sqrt(3):1));
+const a=acc[r.tab]||(acc[r.tab]={A:0,B:0,C:0});
+c.ph=op.includes(r.fase)?r.fase:op.reduce((m,x)=>[...x].reduce((n,l)=>n+a[l],0)/x.length<[...m].reduce((n,l)=>n+a[l],0)/m.length?x:m);
+[...c.ph].forEach(l=>a[l]+=c.VA/c.ph.length);
+const id=c.I*(/Aire|Motor/.test(r.tipo)?1.25:1);
+c.prot=BK.find(b=>b>=Math.max(id,r.tipo==="Iluminación"?15:20));
+c.wire=c.prot&&wire(P,c.prot,c.I,+r.len,c.fp,c.V,c.p===3?Math.sqrt(3):2,r.tipo==="Iluminación"?0:1);
+if(!c.wire)c.err="Sin conductor: revise longitud o carga";
+c.gf=/Tomas|Cocina|Lavand/.test(r.tipo)?(r.humedo||/Cocina|Lavand/.test(r.tipo)?"GFCI":"Verificar 210.8"):"";
+c.z=vec(c)(s,c.ph);return c})}
+function balance(P,list){const s=SIS[P.sis];let st=Z();const prop=new Map();
+[...list].sort((a,b)=>b.VA-a.VA).forEach(c=>{const best=options(s,c.p).map(x=>({x,z:sum(st,vec(c)(s,x))})).reduce((m,o)=>sq(o.z)<sq(m.z)?o:m);st=best.z;prop.set(c,best.x)});
+const stat=z=>{const m=mag(z).filter((_,i)=>s.ph.includes("ABC"[i])),avg=m.reduce((a,b)=>a+b,0)/m.length;return{I:m,des:avg?Math.max(...m.map(v=>Math.abs(v-avg)))/avg*100:0}};
+const neutral=l=>s.ph==="A"?mag(l.reduce((z,c)=>sum(z,c.z),Z()))[0]:Math.hypot(...l.filter(c=>c.p===1).reduce((n,c)=>c.z.reduce((m,v)=>[m[0]+v[0],m[1]+v[1]],n),[0,0]));
+return{now:stat(list.reduce((z,c)=>sum(z,c.z),Z())),next:stat(st),prop,neutral:neutral(list)}}
+function demand(P,parts){ // parts: [{list,area,n}]  NTC 2050 art. 220, método estándar
+let g=0,fix=0,nf=0,st=0,ns=0,oth=0,motor=0;
+parts.forEach(({list,area,n})=>{const S=t=>list.filter(c=>t.test(c.tipo)).reduce((a,c)=>a+c.VA,0),N=t=>list.filter(c=>t.test(c.tipo)).length;
+g+=n*Math.max(S(/Ilum|Tomas|Cocina|Lavand/),area>0?area*32+4500:0);
+fix+=n*S(/fijo/);nf+=n*N(/fijo/);st+=n*S(/Estufa/);ns+=n*N(/Estufa/);
+const dry=S(/Secadora/);oth+=n*((dry?Math.max(5000,dry):0)+S(/Aire|Motor|Otro/));
+list.filter(c=>/Motor/.test(c.tipo)).forEach(c=>motor=Math.max(motor,c.VA))});
+const gen=Math.min(g,3000)+.35*Math.max(0,Math.min(g,120000)-3000)+.25*Math.max(0,g-120000);
+const kw=!ns?0:ns<=5?[8,11,14,17,20][ns-1]:ns<=40?15+ns:25+.75*ns;
+return gen+fix*(nf>=4?.75:1)+Math.min(st,kw*1000)+oth+.25*motor}
+function feeder(P,va,len){const s=SIS[P.sis],I=va/s.div,prot=BK.find(b=>b>=I);
+const tri=s.ph==="ABC"||s.v2===208,w=prot&&wire(P,prot,I,len,.9,s.ph==="A"?120:s.v2,tri?Math.sqrt(3):2,3);return{va,I,prot,w}}
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const titles={dashboard:"Panel principal",project:"Datos del proyecto",loads:"Cuadro de cargas",balance:"Equilibrio de fases",conductors:"Conductores",protections:"Protecciones",assemblies:"Armados BT / MT",reports:"Informes y Excel"};
+function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=titles[id];scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+const MAP={"Iluminación":"Iluminación","Tomacorriente":"Tomas generales","Motor":"Motor/Bomba","Resistiva":"Electrodoméstico fijo","Otra":"Otro"};
+let sys="Bifásico 120/208",loads=[["Iluminación general","Iluminación",15,15,"A"],["Tomacorrientes salón","Tomacorriente",6,180,"A"],["Aire acondicionado","Motor",1,1800,"AB"],["Lavadora","Motor",1,1200,"A"],["Calentador eléctrico","Resistiva",1,3000,"AB"]].map(([desc,type,qty,w,phase])=>({desc,type,qty,w,phase,len:10}));
+try{const d=JSON.parse(localStorage.getItem('sider-cp'));if(d){loads=d.loads;sys=d.sys}}catch(e){}
+function save(){try{localStorage.setItem('sider-cp',JSON.stringify({loads,sys}));return true}catch(e){return false}}
+let res=[],bal=null;
+const sel=(i,k,v,list)=>`<select data-i="${i}" data-k="${k}">${list.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
+const inp=(i,k,v,t='number')=>`<input data-i="${i}" data-k="${k}" type="${t}" min="0" value="${esc(v)}">`;
+function count(el,to,dec,unit){const from=+el.dataset.v||0,t0=performance.now();el.dataset.v=to;const step=t=>{if(+el.dataset.v!==to)return;const k=Math.min(1,(t-t0)/600);el.textContent=(from+(to-from)*k).toFixed(dec)+unit;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function renderLoads(){
+ const opts=[...options(SIS[sys],1),...options(SIS[sys],2)];
+ loads.forEach(l=>{if(!opts.includes(l.phase))l.phase=l.phase.length>1&&opts.find(o=>o.length>1)||opts[0]});
+ const P={sis:sys,temp:30,agr:3,circ:loads.map(l=>({tab:'T',desc:l.desc,tipo:MAP[l.type],cant:l.qty,w:l.w,len:l.len,polos:l.phase.length,fase:l.phase,fp:l.type==='Resistiva'?1:0}))};
+ res=calc(P);const ok=res.filter(c=>!c.err);bal=ok.length?balance(P,ok):null;
+ $('loads-body').innerHTML=loads.map((l,i)=>`<tr><td>${i+1}</td><td>${inp(i,'desc',l.desc,'text')}</td><td>${sel(i,'type',l.type,Object.keys(MAP))}</td><td>${inp(i,'qty',l.qty)}</td><td>${inp(i,'w',l.w)}</td><td>${(l.qty*l.w).toLocaleString('es-CO')}</td><td>${sel(i,'phase',l.phase,opts)}</td><td>${inp(i,'len',l.len)}</td><td><button class="btn" onclick="removeLoad(${i})">×</button></td></tr>`).join('');
+ const total=loads.reduce((s,l)=>s+l.qty*l.w,0);
+ $('load-total').textContent=total.toLocaleString('es-CO')+' W';count($('load-kw'),total/1000,3,' kW');count($('stat-power'),total/1000,2,' kW');
+ $('load-number').textContent=$('stat-circuits').textContent=loads.length;$('load-count').textContent=loads.length+' circuitos';
+ $('demanda').textContent=ok.length?Math.round(demand(P,[{list:ok,area:0,n:1}])).toLocaleString('es-CO')+' VA':'-';
+ $('cond').innerHTML='<table><thead><tr><th>Circuito</th><th>I (A)</th><th>Breaker</th><th>Cobre AWG</th><th>Tierra</th><th>Caída %</th></tr></thead><tbody>'+res.map((c,i)=>`<tr><td>${esc(loads[i].desc)}</td>`+(c.err?`<td colspan="5">⚠ ${c.err}</td>`:`<td>${c.I.toFixed(1)}</td><td>${c.p}×${c.prot} A</td><td>${c.wire.g}</td><td>${gnd(c.prot)}</td><td>${c.wire.vd.toFixed(2)}</td>`)+'</tr>').join('')+'</tbody></table>';
+ renderBalance();save()}
+function renderBalance(){
+ const box=$('balance-bars');if(!bal){box.innerHTML='Sin circuitos válidos.';$('des').textContent=$('neu').textContent='-';return}
+ const max=Math.max(1,...bal.now.I);
+ box.innerHTML=bal.now.I.map((v,i)=>`<div class="phase-row"><div class="phase-name">Fase ${'ABC'[i]}</div><div class="bar"><div class="fill" style="width:${v/max*100}%;background:${['#e45b5b','#2ba878','#428bd6'][i]}"></div></div><div class="phase-val">${v.toFixed(1)} A</div></div>`).join('');
+ $('dash-bars').innerHTML=box.innerHTML;$('nf').textContent=SIS[sys].ph.length;$('alertas').textContent=res.length-res.filter(c=>!c.err).length;
+ count($('des'),bal.now.des,1,' %');count($('neu'),bal.neutral,1,' A');
+ $('prop').textContent=bal.next.des<bal.now.des-.05?`La redistribución bajaría el desbalance a ${bal.next.des.toFixed(1)} %.`:'La distribución actual no se mejora.'}
+function applyBalance(){if(!bal||bal.next.des>=bal.now.des-.05)return;const ok=res.filter(c=>!c.err);ok.forEach(c=>loads[res.indexOf(c)].phase=bal.prop.get(c));renderLoads()}
+function addLoad(){loads.push({desc:'Nuevo circuito',type:'Otra',qty:1,w:100,phase:'A',len:10});renderLoads()}
+function removeLoad(i){loads.splice(i,1);renderLoads()}
+function saveProject(){alert(save()?'Cargas guardadas en este navegador (los datos de identificación aún no se guardan).':'Este navegador no permitió guardar.')}
+function exportCSV(){const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+ const rows=[["Descripción","Cantidad","W","Fase","I (A)","Breaker","AWG","Caída %"],...res.map((c,i)=>[loads[i].desc,loads[i].qty,loads[i].w,loads[i].phase,c.I&&c.I.toFixed(1),c.prot,c.wire&&c.wire.g,c.wire&&c.wire.vd.toFixed(2)])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\n')],{type:'text/csv'}));a.download='AYORK_cuadro_cargas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('loads-body').addEventListener('change',e=>{const {i,k}=e.target.dataset;loads[i][k]=['qty','w','len'].includes(k)?Math.max(0,+e.target.value):e.target.value;renderLoads()});
+$('sis').innerHTML=Object.keys(SIS).map(o=>`<option ${o===sys?'selected':''}>${o}</option>`).join('');
+$('sis').onchange=e=>{sys=e.target.value;renderLoads()};
+renderLoads();
+</script><script>(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,q=s=>document.querySelectorAll(s);
+const hero=document.querySelector('.hero-brand'),logo=hero.querySelector('.logo'),orb=document.createElement('div');orb.className='orb';logo.before(orb);orb.append(logo);
+if(calm)return;
+const sp=document.createElement('div');sp.id='splash';sp.title='Toque para omitir';sp.append(logo.cloneNode(true),hero.querySelector('.ayname').cloneNode(true));document.body.append(sp);sp.onclick=()=>sp.remove();setTimeout(()=>sp.remove(),2300);
+const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
+addEventListener('click',e=>{const b=e.target.closest('.btn,.nav button,.module');if(!b)return;
+ if(b.matches('.btn,.nav button')){const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';b.append(s);setTimeout(()=>s.remove(),600)}
+ bar.classList.remove('go');void bar.offsetWidth;bar.classList.add('go')});
+const io=new IntersectionObserver(es=>es.filter(x=>x.isIntersecting).forEach((x,i)=>{x.target.style.transitionDelay=i*80+'ms';x.target.classList.remove('rv');io.unobserve(x.target);setTimeout(()=>x.target.style.transitionDelay='',900)}));
+q('.stat,.module').forEach(el=>{el.classList.add('rv');io.observe(el);
+ el.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`};
+ el.onpointerleave=()=>el.style.transform=''});
+const cv=document.createElement('canvas');hero.prepend(cv);const c=cv.getContext('2d'),col=['#009457','#fca400','#e4072f','#5fd0ff'];
+const P=Array.from({length:38},(_,i)=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0012,vy:(Math.random()-.5)*.002,c:col[i%4]}));
+(function loop(){requestAnimationFrame(loop);const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}c.clearRect(0,0,w,h);
+ P.forEach((p,i)=>{p.x=(p.x+p.vx+1)%1;p.y=(p.y+p.vy+1)%1;c.globalAlpha=.9;c.fillStyle=p.c;c.beginPath();c.arc(p.x*w,p.y*h,2,0,7);c.fill();
+  for(let j=i+1;j<P.length;j++){const o=P[j],d=Math.hypot((p.x-o.x)*w,(p.y-o.y)*h);if(d<90){c.globalAlpha=(1-d/90)*.35;c.strokeStyle=p.c;c.beginPath();c.moveTo(p.x*w,p.y*h);c.lineTo(o.x*w,o.y*h);c.stroke()}}})})()})();
+</script></body></html>

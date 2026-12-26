@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>AYORK | Diseño eléctrico residencial</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="brandmark">ϟ</div><div><b>AYORK</b><small>DISEÑO ELÉCTRICO RESIDENCIAL</small></div></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Panel principal</button>
+  <button data-page="project"><span class="ico">⌂</span>Proyecto</button>
+  <button data-page="loads"><span class="ico">▤</span>Cuadro de cargas</button>
+  <button data-page="balance"><span class="ico">◉</span>Equilibrio de fases</button>
+  <button data-page="conductors"><span class="ico">∿</span>Conductores</button>
+  <button data-page="protections"><span class="ico">⛨</span>Protecciones</button>
+  <button data-page="grounding"><span class="ico">⏚</span>Puesta a tierra</button>
+  <button data-page="assemblies"><span class="ico">⌁</span>Armados BT / MT</button>
+  <button data-page="norms"><span class="ico">▣</span>Normativa</button>
+  <button data-page="reports"><span class="ico">⇩</span>Informes</button>
+ </nav>
+ <div class="sidefoot">AYORK · versión 2.0<br>Prediseño y memoria técnica asistida<br>Los resultados requieren revisión profesional.</div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="crumb">AYORK / <strong id="crumb">Panel principal</strong></div></div><span class="status">ESTADO: PREDISEÑO</span></header>
+<div class="content">
+<section class="page active" id="dashboard">
+ <div class="head"><div><div class="eyebrow">Resumen del proyecto</div><h1>Panel principal</h1><p>Herramienta de cálculo preliminar para instalaciones residenciales. Completa los datos reales antes de interpretar resultados.</p></div><div class="actions"><button class="btn" onclick="newProject()">Nuevo proyecto</button><button class="btn primary" onclick="go('loads')">Abrir cuadro de cargas</button></div></div>
+ <div class="notice"><strong>Control de validez</strong>AYORK no declara conformidad RETIE ni reemplaza la memoria firmada por una persona competente. Los campos sin respaldo documental permanecen como pendientes; no se rellenan con valores supuestos.</div>
+ <div class="grid cards">
+  <div class="card metric"><small>Potencia activa instalada</small><b id="mW">0 W</b><span>Σ cantidad × potencia unitaria</span></div>
+  <div class="card metric"><small>Potencia aparente instalada</small><b id="mVA">0 VA</b><span>Calculada desde el factor de potencia ingresado</span></div>
+  <div class="card metric"><small>Circuitos registrados</small><b id="mN">0</b><span>Cuadro de cargas</span></div>
+  <div class="card metric"><small>Verificaciones pendientes</small><b id="mPend">0</b><span>Faltan datos o soporte técnico</span></div>
+ </div>
+ <div class="grid two">
+  <div class="panel"><h3>Corriente por fase · fundamental</h3><div id="dashPhases" class="empty">Agrega circuitos para ver el balance.</div><p class="hint">La estimación fasorial no incorpora armónicos, corrientes de secuencia cero ni perfiles variables de carga.</p></div>
+  <div class="panel"><h3>Ficha del proyecto</h3><div id="projectSummary" class="muted">Completa los datos del proyecto.</div><div class="actions" style="margin-top:15px"><button class="btn" onclick="go('project')">Editar datos</button><button class="btn" onclick="exportJSON()">Respaldo JSON</button></div></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>Ruta de trabajo recomendada</h3><div class="checklist"><div class="check"><span>01</span><div><strong>Identificar alcance y suministro</strong><small>Uso, número de cuentas, tensión, fases, operador de red y capacidad instalada.</small></div></div><div class="check"><span>02</span><div><strong>Completar cuadro de cargas</strong><small>Potencia de placa, tensión, conexión, factor de potencia y simultaneidad sustentada.</small></div></div><div class="check"><span>03</span><div><strong>Verificar conductores y protecciones</strong><small>Tablas aplicables, material, aislamiento, terminales, agrupamiento, temperatura y cortocircuito.</small></div></div><div class="check"><span>04</span><div><strong>Documentar puesta a tierra, DPS, canalizaciones y planos</strong><small>Incluir datos de campo y criterios del operador de red.</small></div></div></div></div>
+</section>
+<section class="page" id="project">
+ <div class="head"><div><div class="eyebrow">Identificación y alcance</div><h1>Datos del proyecto</h1><p>La clasificación normativa se orienta con base en el RETIE vigente. La decisión final depende de las condiciones reales y de la persona competente.</p></div><div class="actions"><button class="btn primary" onclick="saveProject()">Guardar proyecto</button></div></div>
+ <div class="panel"><h3>Identificación</h3><div class="formgrid">
+  <div class="field"><label>Nombre del proyecto</label><input id="pName" placeholder="Vivienda unifamiliar"></div>
+  <div class="field"><label>Departamento</label><input id="pDept" placeholder="Departamento"></div>
+  <div class="field"><label>Municipio</label><input id="pCity" placeholder="Municipio"></div>
+  <div class="field"><label>Dirección / ubicación</label><input id="pAddress" placeholder="Dirección del proyecto"></div>
+  <div class="field"><label>Operador de red (confirmar factura)</label><input id="pOR" placeholder="Operador de red"></div>
+  <div class="field"><label>Diseñador responsable</label><input id="pDesigner" placeholder="Nombre completo"></div>
+  <div class="field"><label>Matrícula profesional</label><input id="pLicense" placeholder="Número y consejo"></div>
+  <div class="field"><label>Número de cuentas de energía</label><input id="pAccounts" type="number" min="1" step="1" value="1"></div>
+  <div class="field"><label>Capacidad instalable estimada (kVA)</label><input id="pCapacity" type="number" min="0" step=".01" placeholder="No confundir con demanda"></div>
+  <div class="field"><label>Tipo de instalación</label><select id="pType"><option value="residencial">Residencial básica</option><option value="multifamiliar">Edificación multifamiliar / agrupación</option><option value="especial">Instalación especial</option><option value="publica">Atención al público / alta concentración</option><option value="urbanizacion">Urbanización / agrupación de edificaciones</option><option value="educacion">Institución de enseñanza</option><option value="grandesuperficies">Gran superficie</option><option value="generacion">Incluye generación FNCER</option></select></div>
+  <div class="field"><label>Fecha de inicio de obra</label><input id="pStart" type="date"></div>
+  <div class="field"><label>Estado del proyecto</label><select id="pStage"><option>Prediseño</option><option>Diseño básico</option><option>Diseño detallado</option><option>Construcción</option><option>As-built</option></select></div>
+ </div><div id="scopeResult" class="notice" style="margin-top:16px"></div></div>
+ <div class="panel" style="margin-top:16px"><h3>Datos del suministro eléctrico</h3><div class="formgrid">
+  <div class="field"><label>Fases disponibles</label><select id="phases"><option value="">Seleccionar sistema</option><option value="1">Monofásico · 1 fase</option><option value="2">Bifásico / split-phase · 2 fases</option><option value="3">Trifásico · 3 fases</option></select></div>
+  <div class="field"><label>Tensión fase-neutro (V)</label><input id="vLN" type="number" min="1" step=".1" placeholder="Ej. 120"></div>
+  <div class="field"><label>Tensión fase-fase (V)</label><input id="vLL" type="number" min="1" step=".1" placeholder="Ej. 208"></div>
+  <div class="field"><label>Frecuencia (Hz)</label><input id="freq" type="number" min="1" step=".1" placeholder="Dato de suministro"></div>
+  <div class="field"><label>Secuencia / ángulo fases</label><select id="sequence"><option value="ABC">ABC (A=0°, B=-120°, C=+120°)</option><option value="ACB">ACB (A=0°, C=-120°, B=+120°)</option><option value="SPLIT">Split-phase (A=0°, B=180°)</option></select></div>
+  <div class="field"><label>Régimen de conexión a tierra</label><select id="earthing"><option value="">Seleccionar según suministro</option><option>TN-S</option><option>TN-C-S</option><option>TT</option><option>IT</option><option>Otro / por confirmar</option></select></div>
+ </div><p class="hint">No se asignan tensiones automáticamente por municipio. Registra las tensiones de la factura, certificación del operador o medición.</p></div>
+ <div class="panel" style="margin-top:16px"><h3>Demanda y simultaneidad</h3><div class="formgrid">
+  <div class="field"><label>Factor global adoptado (0 a 1)</label><input id="demandFactor" type="number" min="0" max="1" step=".01" placeholder="Solo si está sustentado"></div>
+  <div class="field"><label>Referencia normativa / memoria</label><input id="demandRef" placeholder="Artículo, tabla, método y edición"></div>
+  <div class="field"><label>Justificación del factor</label><input id="demandNote" placeholder="Tipo de ocupación y cargas consideradas"></div>
+ </div><p class="hint">El factor no se propone automáticamente: el diseñador debe justificar el método de demanda aplicable y evitar aplicar factores genéricos a categorías de carga incompatibles.</p></div>
+</section>
+<section class="page" id="loads">
+ <div class="head"><div><div class="eyebrow">Inventario eléctrico</div><h1>Cuadro de cargas</h1><p>Registra cada circuito con sus parámetros reales. La aplicación calcula potencia aparente y corriente nominal; no inventa demanda ni calibre.</p></div><div class="actions"><button class="btn" onclick="addCircuit()">+ Agregar circuito</button><button class="btn primary" onclick="exportCSV()">Exportar CSV</button></div></div>
+ <div class="notice"><strong>Datos mínimos</strong>La potencia debe corresponder a placa o criterio documentado. Define si la carga es monofásica fase-neutro, monofásica fase-fase o trifásica. No se asume que todos los circuitos usan 120 V.</div>
+ <div id="circuits"><div class="empty">No hay circuitos. Usa «Agregar circuito» para comenzar.</div></div>
+ <div class="panel"><h3>Resumen de cargas</h3><div class="results"><div class="result"><small>Potencia activa instalada</small><b id="sumP">0 W</b></div><div class="result"><small>Potencia aparente</small><b id="sumS">0 VA</b></div><div class="result"><small>Reactiva estimada</small><b id="sumQ">0 var</b></div><div class="result"><small>Demanda adoptada</small><b id="sumDemand">Pendiente</b></div></div></div>
+</section>
+<section class="page" id="balance">
+ <div class="head"><div><div class="eyebrow">Análisis fasorial</div><h1>Equilibrio de fases</h1><p>Corrientes fundamentales por fase y corriente de neutro estimada para cargas lineales, según las conexiones indicadas.</p></div><div class="actions"><button class="btn" onclick="suggestBalance()">Proponer redistribución</button><button class="btn primary" onclick="applyBalance()">Aplicar propuesta</button></div></div>
+ <div class="notice"><strong>Alcance del cálculo</strong>El balance se calcula vectorialmente con el factor de potencia como ángulo de desplazamiento (se supone carga inductiva/FP atrasado). No representa armónicos ni cargas no lineales; el neutro real puede ser mayor por armónicos triples y otros efectos. No se aplica un límite porcentual fijo de desbalance como criterio normativo universal.</div>
+ <div class="grid two"><div class="panel"><h3>Corriente por fase</h3><div id="phaseBars" class="empty">Agrega circuitos y define el suministro.</div></div><div class="panel"><h3>Indicadores</h3><div class="results"><div class="result"><small>Corriente fase A</small><b id="iA">—</b></div><div class="result"><small>Corriente fase B</small><b id="iB">—</b></div><div class="result"><small>Corriente fase C</small><b id="iC">—</b></div><div class="result"><small>Neutro fundamental</small><b id="iN">—</b></div></div><div class="result" style="margin-top:10px"><small>Desbalance máximo respecto al promedio de magnitudes</small><b id="unbalance">—</b></div><p class="hint">Indicador matemático descriptivo; no se interpreta como aprobación RETIE.</p></div></div>
+ <div class="panel" style="margin-top:16px"><h3>Propuesta de asignación</h3><div id="balanceProposal" class="muted">Ejecuta la propuesta después de completar el cuadro de cargas.</div></div>
+</section>
+<section class="page" id="conductors">
+ <div class="head"><div><div class="eyebrow">Dimensionamiento</div><h1>Conductores y caída de tensión</h1><p>Verificación parametrizada con valores de ampacidad y R/X respaldados por la tabla técnica y las condiciones reales.</p></div></div>
+ <div class="notice"><strong>No se incorpora una tabla de ampacidades supuestamente normativa</strong>La ampacidad base debe introducirse desde la tabla aplicable y edición adoptada. Se corrige con los factores documentados de temperatura y agrupamiento; no se deduce automáticamente del calibre.</div>
+ <div id="conductorResults" class="empty">Agrega circuitos para visualizar sus verificaciones.</div>
+ <div class="panel" style="margin-top:16px"><h3>Cómo interpretar</h3><p class="small">Ampacidad corregida = ampacidad tabulada × factor de temperatura × factor de ajuste/agrupamiento. La comprobación simplificada compara el valor corregido con la corriente de carga y la protección indicada. Deben revisarse además las reglas de protección del conductor, terminales, conductores en paralelo, neutro, armónicos, caída de tensión, cortocircuito y excepciones aplicables.</p><p class="small">Caída monofásica aproximada: ΔV = 2·I·L·(R·cosφ + X·sinφ)/1000. Trifásica equilibrada: ΔV = √3·I·L·(R·cosφ + X·sinφ)/1000. R y X se ingresan en Ω/km; L es longitud unidireccional en m. Para trayectos complejos o factor de potencia adelantado, revisar el modelo fasorial completo.</p></div>
+</section>
+<section class="page" id="protections">
+ <div class="head"><div><div class="eyebrow">Coordinación y seguridad</div><h1>Protecciones</h1><p>Cribado preliminar de ampacidad e Icu con datos aportados. No se seleccionan curvas ni se declara selectividad.</p></div></div>
+ <div class="notice red"><strong>Advertencia</strong>Una protección no se valida solo comparando amperajes. Deben verificarse corriente de diseño, ampacidad corregida, capacidad de interrupción frente a la corriente de cortocircuito disponible, tiempo de despeje, curvas, protección de falla a tierra, coordinación/selectividad y requisitos específicos del uso.</div>
+ <div id="protectionResults" class="empty">Completa en cada circuito el interruptor, Icu y corriente de cortocircuito disponible.</div>
+ <div class="panel" style="margin-top:16px"><h3>Lista de comprobación documental</h3><div class="checklist" id="protectionChecks"></div></div>
+</section>
+<section class="page" id="grounding">
+ <div class="head"><div><div class="eyebrow">Seguridad de la instalación</div><h1>Puesta a tierra</h1><p>Registro de datos de terreno y diseño. La resistencia de una varilla aislada es una aproximación, no un diseño de sistema de puesta a tierra.</p></div></div>
+ <div class="notice"><strong>Requisito de diseño</strong>El RETIE exige considerar resistividad, corriente de falla, tiempo de despeje, tensiones de paso y contacto, tensiones transferidas y condiciones particulares. Una medición de resistencia aislada no demuestra por sí sola seguridad.</div>
+ <div class="panel"><h3>Datos medidos / definidos</h3><div class="formgrid">
+  <div class="field"><label>Resistividad del suelo ρ (Ω·m)</label><input id="soilRho" type="number" min="0" step=".1" placeholder="Medición Wenner"></div>
+  <div class="field"><label>Longitud de electrodo (m)</label><input id="rodL" type="number" min="0" step=".01" placeholder="Dato real"></div>
+  <div class="field"><label>Diámetro de electrodo (m)</label><input id="rodD" type="number" min="0" step=".001" placeholder="Dato real"></div>
+  <div class="field"><label>Corriente de falla a tierra (A)</label><input id="earthFault" type="number" min="0" step=".1" placeholder="Dato del OR / estudio"></div>
+  <div class="field"><label>Tiempo de despeje (s)</label><input id="earthTime" type="number" min="0" step=".001" placeholder="Curva de protección"></div>
+  <div class="field"><label>Resistencia medida (Ω)</label><input id="earthMeasured" type="number" min="0" step=".01" placeholder="Telurómetro"></div>
+ </div><div class="results"><div class="result"><small>Estimación ideal de varilla aislada</small><b id="rodEstimate">—</b></div><div class="result"><small>Estado</small><b id="earthState">Pendiente</b></div></div><p class="hint">R ≈ ρ/[2πL] · [ln(8L/d) − 1]. No considera estratificación, acoplamiento entre electrodos, mallas, geometría, humedad variable ni potenciales de paso/contacto.</p></div>
+ <div class="panel" style="margin-top:16px"><h3>Documentos que deben quedar anexos</h3><div class="checklist" id="groundChecks"></div></div>
+</section>
+<section class="page" id="assemblies">
+ <div class="head"><div><div class="eyebrow">Biblioteca técnica</div><h1>Armados BT / MT</h1><p>Registro documental por operador de red. Solo se consideran oficiales los planos y fichas enlazados a publicaciones verificables del operador.</p></div><div class="actions"><button class="btn" onclick="addAssembly()">Agregar referencia</button></div></div>
+ <div class="notice"><strong>Control de versiones</strong>Los armados no se deben copiar entre operadores ni asumir equivalencia por apariencia. Antes de construir, verificar código, tensión, conductor, herrajes, cargas mecánicas, revisión y vigencia del estándar del OR correspondiente.</div>
+ <div class="panel"><h3>Referencias del proyecto</h3><div class="tablewrap"><table><thead><tr><th>Operador</th><th>Nivel</th><th>Código / documento</th><th>Revisión</th><th>Enlace oficial</th><th>Acción</th></tr></thead><tbody id="assemblyRows"></tbody></table></div><p class="hint">Las referencias que estaban dentro del ZIP original se mantienen en la carpeta de documentación como fuentes por verificar; no se presentan aquí como vigentes sin confirmar su revisión.</p></div>
+</section>
+<section class="page" id="norms">
+ <div class="head"><div><div class="eyebrow">Base reglamentaria</div><h1>Normativa y criterios</h1><p>Registro de fuentes consultadas y alcance de su uso dentro de AYORK.</p></div></div>
+ <div class="notice"><strong>Base normativa consultada</strong>RETIE modificado por Resolución 40284 del 23 de junio de 2026. El alcance de la NTC 2050 debe determinarse por las remisiones expresas del RETIE y el criterio técnico aplicable; no se declara que toda la norma sea obligatoria en bloque.</div>
+ <div class="panel links">
+  <h3>Fuentes oficiales</h3>
+  <div class="check"><div><strong><a target="_blank" rel="noopener" href="https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-instalaciones-el%C3%A9ctricas-retie/">Ministerio de Minas y Energía · RETIE vigente</a></strong><small>Portal oficial con la Resolución 40284 de 2026 y los cuatro libros que la integran.</small></div></div>
+  <div class="check"><div><strong><a target="_blank" rel="noopener" href="https://minenergia.gov.co/documents/16522/Resolucion-40284-23062026-compilada.pdf">Resolución 40284 de 2026 · texto compilado PDF</a></strong><small>Fuente principal: Libros 1, 2, 3, 4 y anexos.</small></div></div>
+  <div class="check"><div><strong><a target="_blank" rel="noopener" href="https://normograma.mintic.gov.co/mintic/compilacion/docs/resolucion_minminas_40284_2026.htm">Normograma · Resolución 40284 de 2026</a></strong><small>Texto jurídico consultable y buscable.</small></div></div>
+  <div class="check"><div><strong><a target="_blank" rel="noopener" href="https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-instalaciones-el%C3%A9ctricas-retie/?concepto=960">Ministerio · aclaración sobre NTC 2050</a></strong><small>La NTC 2050 no se incorpora en bloque de manera automática; se aplican las remisiones del RETIE.</small></div></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>Artículos del RETIE integrados como controles de alcance</h3>
+  <div class="check"><div><strong>Libro 3 · Art. 3.3.1 y 3.3.2</strong><small>Clasificación de instalaciones que requieren diseño y casos de esquema constructivo. Hasta cuatro cuentas, capacidad instalable ≤15 kVA y tensión ≤240 V para el supuesto de instalación básica no señalada en 3.3.1; revisar exclusiones y condiciones completas.</small></div></div>
+  <div class="check"><div><strong>Libro 3 · Art. 3.3.1.1 y 3.3.1.2</strong><small>Diseño detallado y diseño básico: análisis de riesgos, cargas, cortocircuito, puesta a tierra, conductores, protecciones, canalizaciones, regulación, diagramas y planos, según aplique.</small></div></div>
+  <div class="check"><div><strong>Libro 3 · Art. 3.3.2.1</strong><small>El esquema constructivo incluye ubicación de puesta a tierra, medida, tableros, canalizaciones, conductores, aparatos, cuadro de convenciones, cuadro de cargas y espacios de montaje.</small></div></div>
+  <div class="check"><div><strong>Libro 3 · Art. 3.3.3.1 y 3.3.3.3</strong><small>Evaluación técnica del riesgo de sobretensiones para decidir DPS en baja tensión; diseño de puesta a tierra con resistividad, falla, tiempo, resistencia, paso y contacto según el tipo de instalación.</small></div></div>
+  <div class="check"><div><strong>Libro 3 · Art. 3.2.3</strong><small>Responsabilidad del diseñador: memorias, especificaciones y planos deben identificar al responsable y su matrícula, firma y aceptación de responsabilidad.</small></div></div>
+ </div>
+ <div class="notice" style="margin-top:16px">La NTC 2050 y normas IEC/IEEE son referencias técnicas que deben consultarse en su edición aplicable y con acceso legítimo al texto íntegro. AYORK no reproduce tablas protegidas ni suplanta el juicio del diseñador.</div>
+</section>
+<section class="page" id="reports">
+ <div class="head"><div><div class="eyebrow">Entregables del proyecto</div><h1>Informes y exportación</h1><p>Genera respaldos y reportes con los datos registrados. Los documentos indican expresamente las verificaciones pendientes.</p></div></div>
+ <div class="grid three">
+  <div class="panel"><h3>Respaldo completo</h3><p class="muted small">JSON con datos del proyecto, circuitos y parámetros de cálculo.</p><button class="btn primary" onclick="exportJSON()">Descargar JSON</button></div>
+  <div class="panel"><h3>Cuadro de cargas</h3><p class="muted small">CSV compatible con Excel, con resultados y verificaciones.</p><button class="btn primary" onclick="exportCSV()">Descargar CSV</button></div>
+  <div class="panel"><h3>Memoria preliminar</h3><p class="muted small">Informe imprimible del navegador. Selecciona guardar como PDF en el diálogo de impresión.</p><button class="btn primary" onclick="printReport()">Generar / imprimir PDF</button></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>Estado de verificación del proyecto</h3><div id="reportStatus"></div></div>
+ <div class="panel" style="margin-top:16px"><h3>Importar respaldo</h3><input type="file" id="importFile" accept=".json,application/json"><p class="hint">La importación reemplaza los datos actuales del navegador. Descarga un respaldo antes de importar.</p></div>
+</section>
+<div class="footer">AYORK v2.0 · Herramienta de apoyo al prediseño eléctrico residencial · Datos guardados localmente en este navegador.</div>
+</div>
+</main>
+</div>
+<script src="script.js"></script>
+</body></html>

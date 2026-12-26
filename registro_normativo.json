@@ -1,0 +1,54 @@
+{
+  "producto": "AYORK 2.0",
+  "fecha_revision": "2026-12-25",
+  "alcance": "Prediseño residencial y organización de datos. No es software certificado ni reemplaza diseño firmado.",
+  "fuente_principal": {
+    "nombre": "RETIE modificado por Resolución 40284 de 23 de junio de 2026",
+    "url": "https://minenergia.gov.co/documents/16522/Resolucion-40284-23062026-compilada.pdf",
+    "portal": "https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-instalaciones-el%C3%A9ctricas-retie/"
+  },
+  "articulos_integrados": [
+    {
+      "ref": "Libro 3, Art. 3.3.1",
+      "tema": "Instalaciones que requieren diseño; incluye, entre otras, más de cuatro cuentas, instalaciones especiales, capacidad individual básica >15 kVA y otros supuestos."
+    },
+    {
+      "ref": "Libro 3, Art. 3.3.1.1",
+      "tema": "Contenido del diseño detallado según aplique: riesgos, cargas, cortocircuito, puesta a tierra, conductores, protecciones, canalizaciones, regulación, diagramas y planos."
+    },
+    {
+      "ref": "Libro 3, Art. 3.3.1.2",
+      "tema": "Diseño básico para el supuesto específico de cinco cuentas, capacidad total ≤15 kVA, tensión ≤240 V y condiciones adicionales."
+    },
+    {
+      "ref": "Libro 3, Art. 3.3.2",
+      "tema": "Esquema constructivo para instalaciones básicas hasta cuatro cuentas, ≤15 kVA, ≤240 V y no incluidas en Art. 3.3.1."
+    },
+    {
+      "ref": "Libro 3, Art. 3.3.2.1",
+      "tema": "Contenido mínimo del esquema constructivo."
+    },
+    {
+      "ref": "Libro 3, Art. 3.3.3.1",
+      "tema": "Evaluación técnica objetiva del riesgo por sobretensiones para determinar DPS en baja tensión."
+    },
+    {
+      "ref": "Libro 3, Art. 3.3.3.3",
+      "tema": "Diseño del sistema de puesta a tierra con resistividad, falla, tiempo, resistencia, tensiones de paso/contacto/transferidas según aplique."
+    },
+    {
+      "ref": "Libro 3, Art. 3.2.3",
+      "tema": "Responsabilidad del diseñador y datos de identificación, matrícula, firma y responsabilidad."
+    }
+  ],
+  "nota_ntc2050": "No se presume obligatoria la totalidad de NTC 2050 por defecto. Aplicar los requisitos incorporados o remitidos expresamente por RETIE y documentar edición y artículo utilizados.",
+  "limitaciones_software": [
+    "No incluye un motor normativo de demanda por categorías de carga; el factor global es manual y exige referencia y justificación.",
+    "No contiene tablas de ampacidad ni factores de corrección embebidos: deben ingresarse desde una fuente técnica aplicable y documentarse.",
+    "La comparación ampacidad-protección e Icu-Icc es un cribado preliminar, no coordinación completa.",
+    "La caída de tensión usa R/X ingresados por el usuario y un modelo simplificado.",
+    "La corriente de neutro es fundamental; no incluye armónicos triples ni distorsión.",
+    "La estimación de varilla aislada no constituye diseño del SPT ni verificación de tensiones de paso/contacto.",
+    "No calcula canalizaciones, cortocircuito IEC 60909, arco eléctrico, coordinación/selectividad, iluminación, RETILAP ni planos constructivos."
+  ]
+}

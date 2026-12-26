@@ -1,0 +1,24 @@
+INFORME DE PRUEBAS — AYORK 2.0
+==============================
+
+Comprobaciones automatizadas realizadas:
+- Se comprobó la sintaxis JavaScript del archivo separado con Node.js (node --check).
+- Se generaron HTML independiente y archivos separados para CodePen a partir de una misma fuente.
+- Se eliminaron los valores de ejemplo de la hoja Verificaciones de la plantilla Excel.
+- Se añadieron guardas para que las verificaciones de cortocircuito, sección térmica y electrodo no muestren resultados favorables cuando falten datos.
+- Se eliminó la constante k=115 fija: ahora el valor k debe ser ingresado y documentado por el diseñador.
+- El libro de ejemplo está rotulado como ilustrativo.
+
+Pruebas funcionales recomendadas al ejecutar:
+1. Abrir AYORK.html y crear un proyecto sin datos de tensión.
+2. Confirmar que no aparecen corrientes calculadas sin tensión configurada.
+3. Registrar suministro monofásico, bifásico split-phase y trifásico, con tensiones verificadas.
+4. Agregar cargas AN, AB y ABC según la topología; confirmar que la aplicación rechaza conexiones incompatibles.
+5. Verificar I=S/V para monofásica y I=S/(√3·VLL) para trifásica.
+6. Verificar suma fasorial de fases y neutro fundamental para cargas lineales.
+7. Comprobar que una ampacidad, factor, longitud, R/X o protección ausente deja el cribado como PENDIENTE.
+8. Ingresar datos documentados y revisar las comprobaciones preliminares de ampacidad, caída e Icu/Icc.
+9. Exportar CSV/JSON e importar el JSON.
+10. Imprimir el reporte preliminar.
+
+No se declara validación integral de ingeniería ni conformidad RETIE por la comprobación de sintaxis o generación de archivos. Antes de usar en un proyecto real, una persona competente debe contrastar métodos y datos contra el RETIE, la NTC 2050 en los apartados aplicables, los requisitos del OR, fichas de fabricante y condiciones de campo.

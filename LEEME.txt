@@ -1,0 +1,39 @@
+AYORK 2.0 — ENTREGA EJECUTABLE
+================================
+
+ARCHIVOS
+- AYORK.html: aplicación independiente. No requiere instalación ni servidor.
+- CodePen_HTML.html, CodePen_CSS.css, CodePen_JS.js: archivos separados para CodePen.
+- Diseno_Electrico_Plantilla_CORREGIDA.xlsx: plantilla original corregida para eliminar datos de ejemplo en verificaciones.
+- Diseno_Electrico_Ejemplo_MARCADO.xlsx: libro ilustrativo marcado expresamente como ejemplo.
+- registro_normativo.json: base normativa, alcance y limitaciones.
+
+EJECUCIÓN LOCAL
+1. Extrae el ZIP.
+2. Abre AYORK.html con Chrome, Edge o Firefox.
+3. Los datos se guardan localmente en el navegador mediante localStorage.
+4. Usa «Respaldo JSON» para exportar y recuperar proyectos.
+
+CODEPEN
+1. Abre https://codepen.io/pen/
+2. Pega CodePen_HTML.html en HTML, CodePen_CSS.css en CSS y CodePen_JS.js en JS.
+3. En Settings > JavaScript no se requiere preprocesador.
+4. Los enlaces y estilos son locales al Pen. La app no necesita librerías externas.
+
+CRITERIOS Y SEGURIDAD
+- RETIE consultado: Resolución 40284 del 23-jun-2026, publicada en el Diario Oficial el 1-jul-2026.
+- AYORK no declara «CUMPLE RETIE». Clasifica datos y realiza cálculos preliminares trazables.
+- No incorpora tablas de ampacidad ni factores de corrección supuestamente normativos; el usuario debe registrar los valores de la edición aplicable, material, aislamiento, terminales y método de instalación.
+- No se automatiza el cálculo de demanda porque depende de la clasificación y método normativo de las cargas; el factor global es editable y exige referencia/justificación.
+- Los resultados fasoriales consideran cargas fundamentales lineales y no sustituyen análisis armónico.
+- La verificación de conductor/protección es un cribado; no reemplaza curvas, coordinación, selectividad, Icc máxima/mínima, tiempo de despeje ni verificación completa de conductores de protección/neutro.
+- La estimación de electrodo vertical aislado no reemplaza diseño de puesta a tierra ni análisis de tensiones de paso y contacto.
+- Los armados BT/MT deben proceder de manuales oficiales vigentes del operador de red de la zona. No se inventan referencias ni se asume equivalencia entre OR.
+
+BASE LEGAL CONSULTADA
+https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-instalaciones-el%C3%A9ctricas-retie/
+https://minenergia.gov.co/documents/16522/Resolucion-40284-23062026-compilada.pdf
+https://normograma.mintic.gov.co/mintic/compilacion/docs/resolucion_minminas_40284_2026.htm
+
+IMPORTANTE
+La herramienta es un apoyo de prediseño y documentación. El diseño, construcción, declaración de cumplimiento y certificación deben estar a cargo de las personas y organismos competentes conforme al RETIE y a la legislación profesional aplicable.
