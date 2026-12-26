@@ -88,6 +88,17 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 .btn.accent{background:#16845b;color:#fff;border-color:#16845b}
 .badge-info{display:inline-block;padding:3px 8px;border-radius:6px;background:#edf4fd;color:#205696;font-size:11px;font-weight:600;margin-right:6px}
 
+
+/* === Decodificador de Nomenclatura y Filtros por Ángulo === */
+.nomen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0 18px}
+.nomen-card{background:#f7faff;border:1px solid #d5e2f2;border-left:4px solid #1d4e89;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.5}
+.nomen-card b{display:block;color:#10243a;margin-bottom:4px;font-size:13px}
+.nomen-code{display:inline-block;background:#10243a;color:#fff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;padding:2px 6px;border-radius:5px;margin-right:4px}
+.cat-filters input{padding:9px 12px;border:1px solid #d5e0ec;border-radius:8px;background:#fff;color:#1b2b3b;font-size:12px;min-width:210px;flex:1}
+.asm-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:10.5px}
+.asm-angle{background:#eef2ff;color:#3730a3;padding:3px 7px;border-radius:6px;font-weight:700}
+.asm-meaning{background:#f4f7fb;border-radius:7px;padding:7px 9px;font-size:11px;color:#2c3e50;line-height:1.45;border:1px dashed #c8d6e5}
+
 </style>
 </head>
 <body>
@@ -508,6 +519,89 @@ document.addEventListener('DOMContentLoaded',()=>{
   asmSec.append(wrap);
   renderCatalog();
  }
+});
+
+
+/* === Catálogo Ampliado de Estructuras Aéreas BT/MT y Decodificador (Colombia) === */
+COLOMBIA_ASSEMBLIES.push(
+ {or:'Enel Colombia',level:'BT',tag:'bt',angle:'En línea / 0°–5°',code:'LA320',title:'Circuito secundario sencillo trenzado — En línea (0°–5°)',meaning:'LA = Línea Aérea · 3 = Baja Tensión (BT) · 20 = Configuración sencilla en línea (tangente).',desc:'Paso recto de conductor trenzado autoportante BT con deflexión mínima (0° a 5°).',mats:['Poste concreto 8 m / 9 m','Grapa de suspensión para neutro mensajero','Percha o cinta acero inoxidable + hebillas','Conductor trenzado multiplexado'],rev:'Rev. 2 · 17/06/2019 · revalidar',url:'https://likinormas.enelcol.com.co/normas/lineas-aereas-urbanas-de-distribucion/lineas-aereas-de-baja-tension/la320-circuito-secundario-sencillo-en-conductor-trenzado-construccion-en-line'},
+ {or:'Enel Colombia',level:'BT',tag:'bt',angle:'Ángulo 5°–30°',code:'LA32x (Ref. Ángulo suave BT)',title:'Cambio de dirección suave en red trenzada BT (5°–30°)',meaning:'LA = Línea Aérea · 3 = BT · Serie 32x = Configuraciones de red secundaria trenzada según ángulo.',desc:'Aplica cuando la red secundaria BT hace una curva leve entre 5° y 30°. Verificar código exacto en Likinormas según calibre.',mats:['Poste concreto con esfuerzo acorde al tiro','Grapa de suspensión/retención angular','Cinta metálica acero inoxidable + hebillas','Aislador/soporte según ángulo y calibre'],rev:'Consultar código exacto en Likinormas',url:'https://likinormas.enelcol.com.co/normas/lineas-aereas-urbanas-de-distribucion/lineas-aereas-de-baja-tension/'},
+ {or:'Enel Colombia',level:'BT',tag:'bt',angle:'Ángulo 30°–60°',code:'LA32x (Ref. Ángulo medio BT)',title:'Ángulo medio en red trenzada BT (30°–60°)',meaning:'LA = Línea Aérea · 3 = BT · Configuraciones de doble anclaje o retención angular.',desc:'Se usa cuando la línea BT gira entre 30° y 60°; exige retención mecánica en ambos lados del poste.',mats:['Poste concreto de mayor rotura (según vano)','2 grapas de retención tipo cuña para neutro','Gancho / ojo de retención + cinta inoxidable','Conectores y capuchones aislantes'],rev:'Consultar código exacto en Likinormas',url:'https://likinormas.enelcol.com.co/normas/lineas-aereas-urbanas-de-distribucion/lineas-aereas-de-baja-tension/'},
+ {or:'Enel Colombia',level:'BT',tag:'bt',angle:'Ángulo 60°–90°',code:'LA32x (Ref. Ángulo fuerte / 90° BT)',title:'Ángulo fuerte / esquina 90° en red BT trenzada',meaning:'LA = Línea Aérea · 3 = BT · Estructuras de doble retención para deflexión severa (60° a 90°).',desc:'Para esquinas pronunciadas de 60° a 90° en baja tensión. Requiere cálculo mecánico de tiro y eventualmente retenida.',mats:['Poste de concreto de alta carga de rotura','2 grapas de retención tipo cuña','Soporte de doble anclaje / percha','Retenida o viento si el esfuerzo lo exige'],rev:'Consultar código exacto en Likinormas',url:'https://likinormas.enelcol.com.co/normas/lineas-aereas-urbanas-de-distribucion/lineas-aereas-de-baja-tension/'},
+ {or:'Enel Colombia',level:'BT',tag:'bt',angle:'Fin de línea / Retención',code:'LA32x (Ref. Fin de línea BT)',title:'Retención terminal / Fin de línea BT en conductor trenzado',meaning:'LA = Línea Aérea · 3 = BT · Terminal de circuito secundario para absorber el 100 % de la tensión mecánica.',desc:'Se utiliza al final de un circuito secundario BT o en puntos de seccionamiento mecánico.',mats:['Poste de concreto con esfuerzo terminal','Grapa de retención tipo cuña','Gancho / ojo de retención + cinta inoxidable','Capuchones termocontraíbles en extremos libres'],rev:'Consultar código exacto en Likinormas',url:'https://likinormas.enelcol.com.co/normas/lineas-aereas-urbanas-de-distribucion/lineas-aereas-de-baja-tension/'},
+ {or:'Enel Colombia',level:'MT 13,2 kV',tag:'mt',angle:'En línea / 0°–5°',code:'LA2xx (Ref. Tangente MT)',title:'Estructuras aéreas MT 11,4 / 13,2 kV — En línea y ángulos',meaning:'LA = Línea Aérea · 2 = Media Tensión (MT 11,4/13,2 kV) · xx = Geometría (alineación, bandera, volada, ángulo, retención).',desc:'Catálogo completo de Enel Colombia para líneas aéreas de media tensión: tangente (0°–5°), ángulos (5°–30°, 30°–60°, 60°–90°), fin de línea y derivaciones.',mats:['Poste concreto 12 m / 14 m','Cruceta metálica o polimérica','Aisladores pin o suspensión 15 kV','Diagonales, pernos, arandelas y SPT'],rev:'Portal oficial Likinormas MT',url:'https://likinormas.enelcol.com.co/normas/lineas-aereas-urbanas-de-distribucion/'},
+ {or:'EPM / CENS',level:'MT 13,2 kV',tag:'mt',angle:'Ángulo 0°–5° / En línea',code:'NC-RA2-0xx / 1xx (Serie)',title:'Estructuras RA2 — Alineación y ángulos suaves MT 13,2 kV',meaning:'NC = Norma Construcción · RA = Red Aérea · 2 = 13,2 kV · Primer dígito del sufijo indica función estructural (alineación/ángulo/retención/derivación).',desc:'Serie oficial de EPM/CENS para tramos rectos y deflexiones suaves en 13,2 kV.',mats:['Poste concreto 12 m','Cruceta galvanizada o FRP','Aisladores pin 15 kV + espigos','Amarras preformadas y pernos de máquina'],rev:'Portal oficial CENS / EPM',url:'https://www.cens.com.co/proveedores-y-contratistas/normas-de-construccion'},
+ {or:'EPM / CENS',level:'MT 13,2 kV',tag:'mt',angle:'Ángulo 30°–60° / 60°–90°',code:'NC-RA2-304 / NC-RA2-402',title:'Estructuras homologadas MT 13,2 kV — Retención y ángulos',meaning:'NC = Norma Construcción · RA2 = Red Aérea 13,2 kV · 304 / 402 = Código específico de configuración en doble cruceta / retención / ángulo.',desc:'Documentos oficiales de CENS/EPM para estructuras homologadas de 13,2 kV (retención, cambio de dirección y transición).',mats:['Poste concreto 12 m / 14 m','Doble cruceta metálica','Aisladores de suspensión poliméricos 15 kV','Grapas de retención + retenida si aplica'],rev:'Rev. 0 · 2020 · revalidar',url:'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/Estructuras-homologadas-13.2kv/NC-RA2-402.pdf'},
+ {or:'EPM / CENS',level:'MT 7,62 kV',tag:'mt',angle:'Fin de línea / Retención',code:'NC-RA3-404',title:'Estructura homologada MT 7,62 kV (RA3-404)',meaning:'NC = Norma Construcción · RA = Red Aérea · 3 = Nivel 7,62 kV · 404 = Configuración de retención / ángulo.',desc:'Aplicable a circuitos rurales monofásicos/bifásicos de 7,62 kV del grupo EPM/CENS.',mats:['Poste concreto 10 m / 12 m','Cruceta/soporte galvanizado','Aisladores suspensión/pin clase 15 kV','Herrajes de retención y conectores'],rev:'Rev. 0 · 2020 · revalidar',url:'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/estructuras-homologadas-7.6kv/NC-RA3-404.pdf'},
+ {or:'Air-e / Afinia',level:'BT',tag:'bt',angle:'Todos (0°–90° y Fin de línea)',code:'Normas BT / MT Caribe',title:'Estructuras aéreas y acometidas — Afinia / Air-e',meaning:'Los códigos se clasifican por nivel de tensión, número de fases, configuración (alineación, ángulo suave/medio/fuerte 90°, retención/fin de línea) y tipo de conductor.',desc:'Referencia oficial de entrada para proyectos en la región Caribe (Córdoba, Atlántico, Bolívar, Magdalena, Cesar, La Guajira y Sucre).',mats:['Postes de concreto según vano y ángulo','Crucetas, perchas, aisladores y grapas homologadas','Conductores trenzados BT o desnudos/ecológicos MT','Caja de medidor y SPT conforme a manual vigente'],rev:'Confirmar con manual vigente del OR',url:'https://afinia.com.co/'},
+ {or:'ESSA / Grupo EPM',level:'MT 13,2 kV',tag:'mt',angle:'Derivación',code:'Normas Técnicas ESSA / EPM',title:'Derivaciones, crucetas y estructuras aéreas Grupo EPM',meaning:'Comparte la lógica NC-RA (Red Aérea) con sufijo por nivel de tensión y función (tangente, ángulo, fin de línea, derivación, transformación).',desc:'Portal de normas técnicas para consulta de planos constructivos vigentes de redes aéreas y subterráneas.',mats:['Según plano específico de la norma NC-RA','Verificar calibre, herrajes, vano máximo y retenidas','Incluir SPT y distancias mínimas RETIE'],rev:'Portal oficial EPM',url:'https://www.epm.com.co/clientesyusuarios/energia/proveedores-y-contratistas/normas-de-construccion/'}
+);
+
+// Normalizar campo angle en los registros iniciales que no lo tenían
+COLOMBIA_ASSEMBLIES.forEach(a=>{
+ if(!a.angle){
+  if(a.level==='Acometida BT') a.angle='Acometida';
+  else if(a.level==='Transformación') a.angle='Transformación';
+  else a.angle='En línea / 0°–5°';
+ }
+ if(!a.meaning){
+  a.meaning='Consulta el significado exacto de cada dígito en el manual oficial enlazado del operador.';
+ }
+});
+
+function renderCatalog(){
+ const grid=document.getElementById('asmCatalog');
+ if(!grid)return;
+ const fOr=(document.getElementById('catOR')||{}).value||'Todos';
+ const fLv=(document.getElementById('catLevel')||{}).value||'Todos';
+ const fAng=(document.getElementById('catAngle')||{}).value||'Todos';
+ const q=((document.getElementById('catSearch')||{}).value||'').trim().toLowerCase();
+ const items=COLOMBIA_ASSEMBLIES.filter(a=>{
+  const okOr=fOr==='Todos'||a.or.includes(fOr);
+  const okLv=fLv==='Todos'||a.level===fLv;
+  const okAng=fAng==='Todos'||(a.angle||'').toLowerCase().includes(fAng.toLowerCase());
+  const okQ=!q||[a.code,a.title,a.desc,a.meaning,a.or,a.level,a.angle].join(' ').toLowerCase().includes(q);
+  return okOr&&okLv&&okAng&&okQ;
+ });
+ if(!items.length){grid.innerHTML='<div class="empty">No hay armados para ese filtro o búsqueda.</div>';return}
+ grid.innerHTML=items.map(a=>`<article class="asm-card">
+  <div class="asm-top"><div class="asm-meta"><span class="asm-badge ${a.tag}">${escapeHTML(a.level)}</span><span class="asm-angle">${escapeHTML(a.angle||'General')}</span></div><small style="color:#5c6f82;font-weight:700">${escapeHTML(a.or)}</small></div>
+  <h4>${escapeHTML(a.code)} — ${escapeHTML(a.title)}</h4>
+  <div class="asm-meaning"><b>¿Qué significa el código?</b> ${escapeHTML(a.meaning)}</div>
+  <p>${escapeHTML(a.desc)}</p>
+  <b style="font-size:11px;color:#10243a;margin-top:2px">Materiales principales:</b>
+  <ul class="asm-mats">${a.mats.map(m=>`<li>${escapeHTML(m)}</li>`).join('')}</ul>
+  <div class="asm-foot"><span>${escapeHTML(a.rev)}</span><a target="_blank" rel="noopener" href="${escapeHTML(a.url)}">Ver documento oficial ↗</a></div>
+ </article>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const filters=document.querySelector('#assemblies .cat-filters');
+ if(filters && !document.getElementById('catAngle')){
+  filters.insertAdjacentHTML('beforeend',`
+   <select id="catAngle" onchange="renderCatalog()">
+    <option value="Todos">Todos los ángulos / funciones</option>
+    <option value="En línea">En línea / 0°–5° (Tangente)</option>
+    <option value="5°–30°">Curva / Ángulo 5°–30°</option>
+    <option value="30°–60°">Curva / Ángulo 30°–60°</option>
+    <option value="60°–90°">Curva / Ángulo 60°–90° (Esquina)</option>
+    <option value="Fin de línea">Fin de línea / Retención</option>
+    <option value="Derivación">Derivación</option>
+    <option value="Acometida">Acometida</option>
+    <option value="Transformación">Transformación</option>
+   </select>
+   <input id="catSearch" type="search" placeholder="Buscar código (ej. LA320, RA2, 90°, fin de línea)..." oninput="renderCatalog()">
+  `);
+ }
+ const catalogGrid=document.getElementById('asmCatalog');
+ if(catalogGrid && !document.getElementById('nomenGuide')){
+  catalogGrid.insertAdjacentHTML('beforebegin',`<div id="nomenGuide" class="nomen-grid">
+   <div class="nomen-card"><b>Enel Colombia (Likinormas)</b><span class="nomen-code">LA</span> Línea Aérea · <span class="nomen-code">2xx</span> MT (11,4 / 13,2 kV) · <span class="nomen-code">3xx</span> BT (Baja Tensión) · <span class="nomen-code">AE</span> Acometidas.<br>Los últimos dígitos indican si es en línea, ángulo (5°–30°, 30°–60°, 60°–90°), fin de línea o derivación.</div>
+   <div class="nomen-card"><b>EPM / CENS / ESSA (Grupo EPM)</b><span class="nomen-code">NC</span> Norma Construcción · <span class="nomen-code">RA</span> Red Aérea · <span class="nomen-code">1</span> BT · <span class="nomen-code">2</span> 13,2 kV · <span class="nomen-code">3</span> 7,62 kV.<br>El sufijo numérico (ej. <b>-304</b>, <b>-402</b>, <b>-404</b>) define la geometría (alineación, retención, ángulo o transición).</div>
+   <div class="nomen-card"><b>Air-e / Afinia (Región Caribe)</b>Se clasifican por nivel de tensión (BT / MT), número de fases, función mecánica (tangente, ángulo suave/medio/fuerte 90°, fin de línea) y tipo de conductor. Verifica siempre la revisión vigente en el portal del OR.</div>
+  </div>`);
+ }
+ renderCatalog();
 });
 
 </script>

@@ -80,3 +80,14 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 .asm-card .asm-foot a:hover{text-decoration:underline}
 .btn.accent{background:#16845b;color:#fff;border-color:#16845b}
 .badge-info{display:inline-block;padding:3px 8px;border-radius:6px;background:#edf4fd;color:#205696;font-size:11px;font-weight:600;margin-right:6px}
+
+
+/* === Decodificador de Nomenclatura y Filtros por Ángulo === */
+.nomen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0 18px}
+.nomen-card{background:#f7faff;border:1px solid #d5e2f2;border-left:4px solid #1d4e89;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.5}
+.nomen-card b{display:block;color:#10243a;margin-bottom:4px;font-size:13px}
+.nomen-code{display:inline-block;background:#10243a;color:#fff;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;padding:2px 6px;border-radius:5px;margin-right:4px}
+.cat-filters input{padding:9px 12px;border:1px solid #d5e0ec;border-radius:8px;background:#fff;color:#1b2b3b;font-size:12px;min-width:210px;flex:1}
+.asm-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:10.5px}
+.asm-angle{background:#eef2ff;color:#3730a3;padding:3px 7px;border-radius:6px;font-weight:700}
+.asm-meaning{background:#f4f7fb;border-radius:7px;padding:7px 9px;font-size:11px;color:#2c3e50;line-height:1.45;border:1px dashed #c8d6e5}
