@@ -640,3 +640,193 @@ document.addEventListener('DOMContentLoaded',()=>{
   renderWidgets();
  }
 });
+
+
+/* === Sección de Ajustes + Widgets Avanzados === */
+const DEFAULT_SETTINGS={calm:false,vdDefault:3,tempDefault:1,groupDefault:1};
+function loadSettings(){
+ try{return {...DEFAULT_SETTINGS,...JSON.parse(localStorage.getItem('ayork-settings')||'{}')}}catch(e){return {...DEFAULT_SETTINGS}}
+}
+function saveSettings(s){
+ try{localStorage.setItem('ayork-settings',JSON.stringify(s));localStorage.setItem('ayork-calm',s.calm?'1':'0')}catch(e){}
+}
+function applySettings(){
+ const s=loadSettings();
+ document.body.classList.toggle('calm',!!s.calm);
+}
+function renderSettingsPage(){
+ const sec=document.getElementById('settings');
+ if(!sec)return;
+ const s=loadSettings();
+ const chk=document.getElementById('setCalm');if(chk)chk.checked=!s.calm;
+ const vd=document.getElementById('setVd');if(vd)vd.value=s.vdDefault;
+ const tf=document.getElementById('setTemp');if(tf)tf.value=s.tempDefault;
+ const gf=document.getElementById('setGroup');if(gf)gf.value=s.groupDefault;
+}
+
+function updateSettingFromUI(){
+ const s=loadSettings();
+ const chk=document.getElementById('setCalm');
+ const vd=document.getElementById('setVd');
+ const tf=document.getElementById('setTemp');
+ const gf=document.getElementById('setGroup');
+ if(chk) s.calm=!chk.checked;
+ if(vd && n(vd.value)>0) s.vdDefault=n(vd.value);
+ if(tf && n(tf.value)>0) s.tempDefault=n(tf.value);
+ if(gf && n(gf.value)>0) s.groupDefault=n(gf.value);
+ saveSettings(s);
+ applySettings();
+}
+
+function clearAllLocalData(){
+ if(!confirm('¿Eliminar todos los proyectos y circuitos guardados localmente en este navegador? Se recomienda exportar un respaldo JSON antes.'))return;
+ localStorage.removeItem('ayork-v2');
+ state={project:{...blankProject},circuits:[],assemblies:initialAssemblies.map(x=>({...x}))};
+ persist();projectWrite();renderAll();
+ alert('Datos locales restablecidos.');
+}
+
+// Sobrescribir renderWidgets con los 3 widgets adicionales de ingeniería
+renderWidgets=function(){
+ const box=document.getElementById('dashboardWidgets');
+ if(!box)return;
+ const t=totals(),p=state.project;
+ const hasLoad=t.valid>0;
+ const unb=t.unbalance;
+ const unbClass=!hasLoad?'':(unb<=10?'ok':(unb<=20?'warn':'bad'));
+ const unbLabel=!hasLoad?'Pendiente':(unb<=10?'Equilibrado':(unb<=20?'Aceptable':'Revisar balance'));
+
+ const rho=n(p.soilRho),L=n(p.rodL),d=n(p.rodD);
+ let rEst=null;if(rho>0&&L>0&&d>0&&8*L/d>1)rEst=rho/(2*Math.PI*L)*(Math.log(8*L/d)-1);
+
+ const pdfCount=typeof COLOMBIA_ASSEMBLIES!=='undefined'?COLOMBIA_ASSEMBLIES.filter(a=>a.localPdf).length:13;
+
+ // Caída de tensión máxima entre todos los circuitos
+ let maxVd=null,maxVdLim=3,maxVdName='';
+ state.circuits.forEach(c=>{
+  const v=conductorCalc(c);
+  if(v.drop!==undefined && (maxVd===null || v.drop>maxVd)){
+   maxVd=v.drop;maxVdLim=n(c.vdLimit)||3;maxVdName=c.name||'Circuito';
+  }
+ });
+ const vdPct=maxVd!==null?Math.min(100,maxVd/Math.max(1,maxVdLim)*100):0;
+ const vdClass=maxVd===null?'':(maxVd<=maxVdLim?'ok':'bad');
+
+ // Capacidad vs Carga instalada (kVA)
+ const capKVA=n(p.capacity);
+ const loadKVA=t.S/1000;
+ const capPct=capKVA>0?Math.min(100,loadKVA/capKVA*100):0;
+ const capClass=capKVA<=0?'':(capPct<=80?'ok':(capPct<=100?'warn':'bad'));
+
+ // Progreso de circuitos verificados
+ const totalC=state.circuits.length;
+ const okC=state.circuits.filter(c=>conductorCalc(c).status==='REVISAR OK*').length;
+ const progPct=totalC?Math.round(okC/totalC*100):0;
+
+ box.innerHTML=`
+  <div class="w-card">
+   <div class="w-head"><span>Equilibrio de fases</span><i class="w-dot ${unbClass}"></i></div>
+   <div class="w-val">${hasLoad?fmt(unb,1)+' %':'—'}</div>
+   <div class="w-sub">${unbLabel}${hasLoad?' · Neutro: '+fmt(t.neutralA,1)+' A':''}</div>
+  </div>
+  <div class="w-card">
+   <div class="w-head"><span>Caída de tensión máx.</span><i class="w-dot ${vdClass}"></i></div>
+   <div class="w-val">${maxVd!==null?fmt(maxVd,2)+' %':'—'}</div>
+   <div class="w-sub">${maxVd!==null?escapeHTML(maxVdName)+' (límite '+maxVdLim+' %)':'Completa L, R y X en circuitos'}</div>
+   ${maxVd!==null?`<div class="w-bar"><i class="${vdClass}" style="width:${vdPct}%"></i></div>`:''}
+  </div>
+  <div class="w-card">
+   <div class="w-head"><span>Uso de capacidad (kVA)</span><i class="w-dot ${capClass}"></i></div>
+   <div class="w-val">${capKVA>0?fmt(capPct,0)+' %':'—'}</div>
+   <div class="w-sub">${fmt(loadKVA,2)} kVA / ${capKVA>0?fmt(capKVA,1)+' kVA':'Sin definir'}</div>
+   ${capKVA>0?`<div class="w-bar"><i class="${capClass}" style="width:${capPct}%"></i></div>`:''}
+  </div>
+  <div class="w-card">
+   <div class="w-head"><span>Avance de verificación</span><i class="w-dot ${totalC&&okC===totalC?'ok':(totalC?'warn':'')}"></i></div>
+   <div class="w-val">${totalC?progPct+' %':'—'}</div>
+   <div class="w-sub">${okC} de ${totalC} circuitos con cribado favorable*</div>
+   <div class="w-bar"><i class="${totalC&&okC===totalC?'ok':'warn'}" style="width:${progPct}%"></i></div>
+  </div>
+  <div class="w-card">
+   <div class="w-head"><span>Puesta a tierra (SPT)</span><i class="w-dot ${rEst!==null||p.earthMeasured!==''?'ok':''}"></i></div>
+   <div class="w-val">${p.earthMeasured!==''?fmt(n(p.earthMeasured),1)+' Ω':(rEst!==null?fmt(rEst,1)+' Ω':'—')}</div>
+   <div class="w-sub">${p.earthMeasured!==''?'Medición registrada':'Estimación varilla aislada'}</div>
+  </div>
+  <div class="w-card">
+   <div class="w-head"><span>Normas integradas</span><i class="w-dot ok"></i></div>
+   <div class="w-val">${pdfCount} PDFs</div>
+   <div class="w-sub">Enel Colombia y CENS/EPM con visor integrado.</div>
+   <div class="w-actions" style="grid-template-columns:1fr"><button onclick="go('assemblies')">📄 Abrir biblioteca BT / MT</button></div>
+  </div>
+  <div class="w-card">
+   <div class="w-head"><span>Accesos rápidos</span><i class="w-dot ok"></i></div>
+   <div class="w-actions">
+    <button onclick="addCircuit();go('loads')">＋ Circuito</button>
+    <button onclick="autoSizeAll()">⚡ Dimensionar</button>
+    <button onclick="go('reports')">▤ Unifilar / Memo</button>
+    <button onclick="go('settings')">⚙ Ajustes</button>
+   </div>
+  </div>
+ `;
+};
+
+// Soportar navegación a 'settings'
+const _origGoSettings=go;
+go=function(id){
+ if(id==='settings'){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='settings'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='settings'));
+  const cr=$('crumb');if(cr)cr.textContent='Ajustes';
+  renderSettingsPage();
+  window.scrollTo({top:0,behavior:'smooth'});
+  return;
+ }
+ _origGoSettings(id);
+};
+
+document.addEventListener('DOMContentLoaded',()=>{
+ applySettings();
+ // Añadir botón Ajustes en la barra lateral
+ const nav=document.getElementById('nav');
+ if(nav && !nav.querySelector('button[data-page="settings"]')){
+  nav.insertAdjacentHTML('beforeend','<button data-page="settings"><span class="ico">⚙</span>Ajustes</button>');
+ }
+ // Crear sección Ajustes dentro de .content
+ const content=document.querySelector('.content');
+ if(content && !document.getElementById('settings')){
+  content.insertAdjacentHTML('beforeend',`
+   <section class="page" id="settings">
+    <div class="head"><div><div class="eyebrow">Preferencias del sistema</div><h1>Ajustes</h1><p>Personaliza las animaciones, parámetros de prediseño y gestión de datos locales de AYORK 2.0.</p></div></div>
+    <div class="set-grid">
+     <div class="panel">
+      <h3>Interfaz y animaciones</h3>
+      <div class="set-row">
+       <div><b>Activar animaciones minimalistas</b><small>Si lo desactivas, se eliminan transiciones, splash y partículas para máximo rendimiento.</small></div>
+       <label class="switch"><input id="setCalm" type="checkbox" checked onchange="updateSettingFromUI()"><span class="slider"></span></label>
+      </div>
+     </div>
+     <div class="panel">
+      <h3>Criterios de prediseño por defecto</h3>
+      <p class="hint">Valores de referencia editables. No sustituyen el criterio profesional ni la edición vigente de RETIE / NTC 2050.</p>
+      <div class="formgrid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+       <div class="field"><label>Caída máx. por defecto (%)</label><input id="setVd" type="number" step="0.5" min="1" max="10" onchange="updateSettingFromUI()"></div>
+       <div class="field"><label>Factor temperatura (fT)</label><input id="setTemp" type="number" step="0.01" min="0.5" max="1.2" onchange="updateSettingFromUI()"></div>
+       <div class="field"><label>Factor agrupamiento (fG)</label><input id="setGroup" type="number" step="0.05" min="0.4" max="1" onchange="updateSettingFromUI()"></div>
+      </div>
+     </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+     <h3>Gestión de datos locales</h3>
+     <p class="hint">Todos tus proyectos se guardan localmente en el navegador (<code>localStorage</code>). Exporta respaldos JSON para moverlos entre equipos.</p>
+     <div class="actions" style="margin-top:12px">
+      <button class="btn" onclick="exportJSON()">⬇ Exportar respaldo JSON</button>
+      <button class="btn" onclick="document.getElementById('importFile').click()">⬆ Importar respaldo JSON</button>
+      <button class="btn danger" onclick="clearAllLocalData()">🗑 Restablecer datos locales</button>
+     </div>
+    </div>
+   </section>
+  `);
+  renderSettingsPage();
+ }
+ renderWidgets();
+});

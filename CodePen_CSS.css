@@ -143,3 +143,21 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 .w-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
 .w-actions button{border:1px solid #dce5ef;background:#f7faff;color:#1b3654;border-radius:7px;padding:6px 8px;font-size:11px;font-weight:600;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
 .w-actions button:hover{background:#e8f1fd;border-color:#9bbce0}
+
+
+/* === Sección Ajustes, limpieza hero y widgets avanzados === */
+.grid-svg{display:none !important}
+.motion-toggle{display:none !important}
+.set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #edf2f7}
+.set-row:last-child{border-bottom:0}
+.set-row small{display:block;color:#66788a;font-size:11px;margin-top:2px}
+.switch{position:relative;display:inline-block;width:44px;height:24px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:#cbd5e1;border-radius:999px;transition:.2s}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.switch input:checked+.slider{background:#16845b}
+.switch input:checked+.slider:before{transform:translateX(20px)}
+.w-bar{height:7px;background:#edf2f7;border-radius:999px;overflow:hidden;margin-top:6px}
+.w-bar i{display:block;height:100%;border-radius:999px;background:#1d5fbf;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.w-bar i.ok{background:#16845b}.w-bar i.warn{background:#d99a31}.w-bar i.bad{background:#b93838}
