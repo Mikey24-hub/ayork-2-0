@@ -2,11 +2,10 @@
 
 Aplicación web independiente de prediseño y documentación eléctrica, lista para ejecutarse desde cualquier navegador mediante **GitHub Pages** o de forma local sin instalación ni servidor.
 
-## Ejecutar en línea (GitHub Pages)
+## Ejecutar en línea
 
-Una vez activado GitHub Pages en la rama `main`, la aplicación estará disponible en:
-
-`https://Mikey24-hub.github.io/ayork-2-0/`
+- **App principal (Vercel):** https://ayork.vercel.app/
+- **Respaldo (GitHub Pages):** https://mikey24-hub.github.io/ayork-2-0/
 
 ## Ejecutar localmente
 
