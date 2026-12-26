@@ -111,6 +111,17 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 .pdf-actions button.close{background:#b93838}
 .pdf-frame{flex:1;width:100%;border:0;background:#f3f6fa}
 
+
+/* === Upgrade Multidisciplinario: Unifilar SVG, Memoria Paso a Paso y FP === */
+.memo-card{background:#f8fbff;border:1px solid #d5e2f2;border-left:4px solid #1d4e89;border-radius:10px;padding:13px 15px;margin-bottom:10px;font-size:12px;line-height:1.55}
+.memo-card b{color:#10243a}
+.memo-formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef3fa;color:#10243a;padding:6px 9px;border-radius:6px;margin:6px 0;font-size:11.5px;overflow-x:auto}
+.unifilar-wrap{background:#fff;border:1px solid #dce5ef;border-radius:12px;padding:14px;overflow-x:auto;text-align:center}
+.unifilar-wrap svg{max-width:100%;height:auto}
+.pfc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.pfc-grid label{display:block;font-size:11px;font-weight:700;color:#4a5d70;margin-bottom:4px}
+.pfc-grid input{width:100%;padding:8px 10px;border:1px solid #d5e0ec;border-radius:7px;font-size:12px}
+
 </style>
 </head>
 <body>
@@ -710,6 +721,119 @@ renderCatalog=function(){
  });
 };
 document.addEventListener('DOMContentLoaded',()=>renderCatalog());
+
+
+/* === Upgrade Multidisciplinario: Memoria Paso a Paso, Unifilar SVG y Corrección FP === */
+function buildMemoHTML(){
+ const p=state.project,t=totals();
+ if(!state.circuits.length) return '<div class="empty">Agrega circuitos o carga el ejemplo residencial para generar la memoria de cálculo paso a paso.</div>';
+ let html=`<div class="memo-card"><b>Resumen General del Sistema</b><div class="memo-formula">P = Σ(qty × W) = ${fmt(t.P,1)} W · S = Σ(P/fp) = ${fmt(t.S,1)} VA · Q = ${fmt(t.Q,1)} var · I_N (fundamental) = ${fmt(t.neutralA,2)} A</div><span>Tensión L-N: ${p.vLN||'—'} V · Tensión L-L: ${p.vLL||'—'} V · Fases: ${p.phases||'—'} · Desbalance: ${fmt(t.unbalance,2)} %</span></div>`;
+ state.circuits.forEach((c,i)=>{
+  const r=circuitCalc(c),v=conductorCalc(c);
+  if(!r.valid){html+=`<div class="memo-card"><b>${i+1}. ${escapeHTML(c.name)}</b><br><span style="color:#b93838">Pendiente: ${escapeHTML(r.error)}</span></div>`;return}
+  const fI=c.connection==='ABC'?'I = S / (√3 × V_LL)':'I = S / V';
+  const subI=c.connection==='ABC'?`${fmt(r.S,1)} / (1.732 × ${fmt(r.V,1)}) = ${fmt(r.I,2)} A`:`${fmt(r.S,1)} / ${fmt(r.V,1)} = ${fmt(r.I,2)} A`;
+  const k=c.connection==='ABC'?'1.732':'2';
+  const fVd=v.drop!==undefined?`ΔV% = (${k} × ${fmt(r.I,2)} × ${c.length} × (${c.r}×${r.pf} + ${c.x}×${fmt(Math.sin(r.phi),3)})) / (1000 × ${fmt(r.V,1)}) × 100 = ${fmt(v.drop,2)} %`:'Faltan L, R, X o límite de caída.';
+  html+=`<div class="memo-card"><b>${i+1}. ${escapeHTML(c.name)} (${escapeHTML(c.connection)})</b>
+   <div class="memo-formula">P = ${c.qty} × ${c.w} W = ${fmt(r.P,1)} W · S = P / fp = ${fmt(r.P,1)} / ${r.pf} = ${fmt(r.S,1)} VA<br>${fI} → ${subI}<br>${fVd}</div>
+   <span><b>Iz corregida:</b> ${v.amp!==undefined?fmt(v.amp,1)+' A':'Pendiente'} · <b>Interruptor:</b> ${c.breaker?c.breaker+' A':'—'} · <b>Estado cribado:</b> ${v.status}</span></div>`;
+ });
+ const rho=n(p.soilRho),L=n(p.rodL),d=n(p.rodD);
+ if(rho>0&&L>0&&d>0&&8*L/d>1){
+  const R=rho/(2*Math.PI*L)*(Math.log(8*L/d)-1);
+  html+=`<div class="memo-card"><b>Sistema de Puesta a Tierra (Electrodo vertical aislado)</b><div class="memo-formula">R ≈ ρ / (2πL) × [ln(8L/d) − 1] = ${rho} / (2π×${L}) × [ln(8×${L}/${d}) − 1] = ${fmt(R,2)} Ω</div><span>Nota: Aproximación preliminar; no reemplaza estudio de resistividad ni tensiones de paso y contacto RETIE.</span></div>`;
+ }
+ return html;
+}
+
+function renderUnifilarSVG(){
+ const wrap=document.getElementById('unifilarBox');
+ if(!wrap)return;
+ const p=state.project,cs=state.circuits;
+ if(!cs.length){wrap.innerHTML='<div class="empty">Agrega circuitos para generar el diagrama unifilar dinámico.</div>';return}
+ const colW=120,pad=60,W=Math.max(520,pad*2+cs.length*colW),H=290,busY=110;
+ let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Diagrama unifilar preliminar">`;
+ svg+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff" rx="8"/>`;
+ svg+=`<text x="${W/2}" y="26" text-anchor="middle" font-family="Segoe UI,Arial" font-size="14" font-weight="700" fill="#10243a">DIAGRAMA UNIFILAR PRELIMINAR — ${escapeHTML(p.name||'PROYECTO AYORK')}</text>`;
+ svg+=`<text x="${W/2}" y="44" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" fill="#5c6f82">Sistema: ${p.phases||'—'} fase(s) · ${p.vLN||'—'}/${p.vLL||'—'} V · ${p.freq||60} Hz</text>`;
+ // Alimentador principal
+ svg+=`<line x1="${W/2}" y1="56" x2="${W/2}" y2="${busY}" stroke="#10243a" stroke-width="4"/>`;
+ svg+=`<circle cx="${W/2}" cy="76" r="10" fill="#edf4fd" stroke="#1d4e89" stroke-width="2"/><text x="${W/2}" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#1d4e89">M</text>`;
+ // Barraje
+ svg+=`<line x1="${pad-10}" y1="${busY}" x2="${W-pad+10}" y2="${busY}" stroke="#e4072f" stroke-width="6" stroke-linecap="round"/>`;
+ svg+=`<text x="${pad-10}" y="${busY-10}" font-size="10" font-weight="700" fill="#e4072f">BARRAJE PRINCIPAL</text>`;
+ cs.forEach((c,i)=>{
+  const x=pad+i*colW+colW/2;
+  const r=circuitCalc(c);
+  const label=(c.name||'C'+(i+1)).slice(0,15);
+  svg+=`<line x1="${x}" y1="${busY}" x2="${x}" y2="${busY+36}" stroke="#10243a" stroke-width="2"/>`;
+  svg+=`<rect x="${x-16}" y="${busY+36}" width="32" height="22" rx="4" fill="#fff8e9" stroke="#d99a31" stroke-width="2"/>`;
+  svg+=`<text x="${x}" y="${busY+50}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#76501a">${c.breaker?c.breaker+'A':'—'}</text>`;
+  svg+=`<line x1="${x}" y1="${busY+58}" x2="${x}" y2="${busY+92}" stroke="#10243a" stroke-width="2"/>`;
+  svg+=`<polygon points="${x-7},${busY+92} ${x+7},${busY+92} ${x},${busY+106}" fill="#16845b"/>`;
+  svg+=`<text x="${x}" y="${busY+124}" text-anchor="middle" font-size="10" font-weight="700" fill="#10243a">${escapeHTML(label)}</text>`;
+  svg+=`<text x="${x}" y="${busY+138}" text-anchor="middle" font-size="9.5" fill="#4a5d70">${escapeHTML(c.connection)} · ${r.valid?fmt(r.I,1)+' A':'—'}</text>`;
+  svg+=`<text x="${x}" y="${busY+152}" text-anchor="middle" font-size="9" fill="#6b7f93">${r.valid?fmt(r.P,0)+' W':'Pendiente'}</text>`;
+ });
+ svg+=`</svg>`;
+ wrap.innerHTML=svg;
+}
+
+function calcPFC(){
+ const P=n((document.getElementById('pfcP')||{}).value);
+ const pf1=n((document.getElementById('pfc1')||{}).value);
+ const pf2=n((document.getElementById('pfc2')||{}).value);
+ const out=document.getElementById('pfcOut');
+ if(!out)return;
+ if(!(P>0&&pf1>0&&pf1<1&&pf2>pf1&&pf2<=1)){
+  out.innerHTML='Ingresa P (kW) > 0, FP actual (0 < FP₁ < 1) y FP objetivo (FP₁ < FP₂ ≤ 1).';
+  return;
+ }
+ const t1=Math.tan(Math.acos(pf1)),t2=Math.tan(Math.acos(pf2));
+ const Qc=P*(t1-t2);
+ const S1=P/pf1,S2=P/pf2;
+ out.innerHTML=`<div class="memo-formula">Qc = P × [tan(arccos(FP₁)) − tan(arccos(FP₂))]<br>Qc = ${fmt(P,2)} × [${fmt(t1,3)} − ${fmt(t2,3)}] = <b>${fmt(Qc,2)} kVAR</b></div><span>Potencia aparente antes: <b>${fmt(S1,2)} kVA</b> → después: <b>${fmt(S2,2)} kVA</b> (reducción de ${fmt(S1-S2,2)} kVA).</span>`;
+}
+
+function renderSeniorExtras(){
+ const memo=document.getElementById('memoBox');
+ if(memo) memo.innerHTML=buildMemoHTML();
+ renderUnifilarSVG();
+}
+
+const _origRenderAllSenior=renderAll;
+renderAll=function(){
+ _origRenderAllSenior();
+ renderSeniorExtras();
+};
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const balSec=document.getElementById('balance');
+ if(balSec && !document.getElementById('pfcPanel')){
+  const p=document.createElement('div');p.id='pfcPanel';p.className='panel';p.style.marginTop='16px';
+  p.innerHTML=`<h3>Corrección del Factor de Potencia (Banco de Condensadores)</h3>
+   <p class="hint">Cálculo preliminar de potencia reactiva capacitiva requerida (kVAR) para mejorar el factor de potencia.</p>
+   <div class="pfc-grid">
+    <div><label>Potencia activa P (kW)</label><input id="pfcP" type="number" step="0.1" value="10" oninput="calcPFC()"></div>
+    <div><label>FP actual (FP₁)</label><input id="pfc1" type="number" step="0.01" min="0.1" max="0.99" value="0.75" oninput="calcPFC()"></div>
+    <div><label>FP objetivo (FP₂)</label><input id="pfc2" type="number" step="0.01" min="0.1" max="1" value="0.95" oninput="calcPFC()"></div>
+   </div>
+   <div id="pfcOut" class="memo-card" style="margin-top:10px"></div>`;
+  balSec.append(p);
+  calcPFC();
+ }
+ const repSec=document.getElementById('reports');
+ if(repSec && !document.getElementById('unifilarBox')){
+  const u=document.createElement('div');u.className='panel';u.style.marginTop='16px';
+  u.innerHTML=`<h3>Diagrama Unifilar Dinámico (Preliminar)</h3><p class="hint">Se genera automáticamente a partir de los circuitos registrados en el cuadro de cargas.</p><div id="unifilarBox" class="unifilar-wrap"></div>`;
+  repSec.append(u);
+  const m=document.createElement('div');m.className='panel';m.style.marginTop='16px';
+  m.innerHTML=`<h3>Memoria de Cálculo Paso a Paso (Fórmula, Sustitución y Resultado)</h3><div id="memoBox"></div>`;
+  repSec.append(m);
+ }
+ renderSeniorExtras();
+});
 
 </script>
 </body></html>

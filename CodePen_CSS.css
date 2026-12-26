@@ -103,3 +103,14 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 .pdf-actions a,.pdf-actions button{background:#214565;color:#fff;border:0;border-radius:7px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none}
 .pdf-actions button.close{background:#b93838}
 .pdf-frame{flex:1;width:100%;border:0;background:#f3f6fa}
+
+
+/* === Upgrade Multidisciplinario: Unifilar SVG, Memoria Paso a Paso y FP === */
+.memo-card{background:#f8fbff;border:1px solid #d5e2f2;border-left:4px solid #1d4e89;border-radius:10px;padding:13px 15px;margin-bottom:10px;font-size:12px;line-height:1.55}
+.memo-card b{color:#10243a}
+.memo-formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef3fa;color:#10243a;padding:6px 9px;border-radius:6px;margin:6px 0;font-size:11.5px;overflow-x:auto}
+.unifilar-wrap{background:#fff;border:1px solid #dce5ef;border-radius:12px;padding:14px;overflow-x:auto;text-align:center}
+.unifilar-wrap svg{max-width:100%;height:auto}
+.pfc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.pfc-grid label{display:block;font-size:11px;font-weight:700;color:#4a5d70;margin-bottom:4px}
+.pfc-grid input{width:100%;padding:8px 10px;border:1px solid #d5e0ec;border-radius:7px;font-size:12px}
