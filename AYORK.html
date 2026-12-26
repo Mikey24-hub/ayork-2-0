@@ -1146,5 +1146,128 @@ document.addEventListener('DOMContentLoaded',()=>{
  renderWidgets();
 });
 
+
+/* === Módulo Solar FV (Prediseño §2.4) y Llenado de Tubería PVC === */
+function calcSolar(){
+ const kwhMes=n((document.getElementById('solKwh')||{}).value);
+ const hsp=n((document.getElementById('solHsp')||{}).value);
+ const pr=n((document.getElementById('solPr')||{}).value);
+ const panelW=n((document.getElementById('solPanelW')||{}).value);
+ const out=document.getElementById('solOut');
+ if(!out)return;
+ if(!(kwhMes>0&&hsp>0&&pr>0&&pr<=1&&panelW>0)){
+  out.innerHTML='Completa consumo mensual (>0), HSP (>0), PR (0–1) y potencia del panel (>0).';
+  return;
+ }
+ const kwhDia=kwhMes/30;
+ const kwp=kwhDia/(hsp*pr);
+ const nPanels=Math.ceil((kwp*1000)/panelW);
+ const realKwp=nPanels*panelW/1000;
+ const genMes=realKwp*hsp*pr*30;
+ const invKw=Math.max(1,Math.ceil(realKwp/0.5)*0.5);
+ out.innerHTML=`<div class="memo-card">
+  <b>Resultado de Prediseño Fotovoltaico</b>
+  <div class="memo-formula">E_día = ${fmt(kwhMes,0)} / 30 = ${fmt(kwhDia,2)} kWh/día<br>P_FV = E_día / (HSP × PR) = ${fmt(kwhDia,2)} / (${hsp} × ${pr}) = <b>${fmt(kwp,2)} kWp</b><br>N° Paneles = ⌈(${fmt(kwp,2)} × 1000) / ${panelW}⌉ = <b>${nPanels} paneles de ${panelW} W</b></div>
+  <div class="results" style="margin-top:10px">
+   <div class="result"><small>Potencia real instalada</small><b>${fmt(realKwp,2)} kWp</b></div>
+   <div class="result"><small>Generación mensual est.</small><b>${fmt(genMes,0)} kWh/mes</b></div>
+   <div class="result"><small>Inversor sugerido (ref.)</small><b>${fmt(invKw,1)} kW</b></div>
+   <div class="result"><small>Cobertura estimada</small><b>${fmt(genMes/kwhMes*100,0)} %</b></div>
+  </div>
+  <p class="hint" style="margin-top:8px">Nota: Estimación preliminar. Para conexión a red (AGPE/FNCER) verificar requisitos de inversor, protecciones DC/AC, DPS, puesta a tierra y trámite ante el operador de red conforme al RETIE vigente.</p>
+ </div>`;
+}
+
+// Áreas aproximadas de referencia (mm²) THHN/THWN-2 y áreas internas de PVC Schedule 40
+const CONDUIT_PVC={
+ '1/2"':196,
+ '3/4"':343,
+ '1"':556,
+ '1 1/4"':962,
+ '1 1/2"':1314,
+ '2"':2165
+};
+const WIRE_AREA_MM2={
+ '14':6.26,'12':8.58,'10':13.6,'8':23.6,'6':32.7,'4':53.2,'2':74.7,'1/0':119.7,'2/0':143.4,'3/0':172.8,'4/0':208.8
+};
+function calcConduit(){
+ const size=(document.getElementById('cndSize')||{}).value||'3/4"';
+ const awg=(document.getElementById('cndAwg')||{}).value||'12';
+ const qty=n((document.getElementById('cndQty')||{}).value);
+ const out=document.getElementById('cndOut');
+ if(!out)return;
+ if(!(qty>=1)){out.innerHTML='Ingresa una cantidad válida de conductores (≥ 1).';return}
+ const aTube=CONDUIT_PVC[size]||343;
+ const aWire=(WIRE_AREA_MM2[awg]||8.58)*qty;
+ const pct=aWire/aTube*100;
+ const lim=qty===1?53:(qty===2?31:40);
+ const ok=pct<=lim;
+ out.innerHTML=`<div class="memo-card" style="border-left-color:${ok?'#16845b':'#b93838'}">
+  <b>Ocupación estimada: ${fmt(pct,1)} % (máx. ref. ${lim} % para ${qty} conductor${qty>1?'es':''})</b>
+  <div class="memo-formula">Área conductores = ${qty} × ${WIRE_AREA_MM2[awg]} mm² = ${fmt(aWire,1)} mm² · Área PVC ${size} = ${aTube} mm²</div>
+  <span>${ok?'✅ Dentro del límite de referencia.':'⚠ Excede el límite de referencia: selecciona una tubería de mayor diámetro.'}</span>
+ </div>`;
+}
+
+// Ampliar go() para incluir 'solar'
+const _origGoSolar=go;
+go=function(id){
+ if(id==='solar'){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='solar'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='solar'));
+  const cr=$('crumb');if(cr)cr.textContent='Solar FV';
+  calcSolar();
+  window.scrollTo({top:0,behavior:'smooth'});
+  return;
+ }
+ _origGoSolar(id);
+};
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const nav=document.getElementById('nav');
+ const settingsBtn=nav&&nav.querySelector('button[data-page="settings"]');
+ if(nav && !nav.querySelector('button[data-page="solar"]')){
+  const btn='<button data-page="solar"><span class="ico">☀</span>Solar FV</button>';
+  if(settingsBtn) settingsBtn.insertAdjacentHTML('beforebegin',btn);
+  else nav.insertAdjacentHTML('beforeend',btn);
+ }
+ const content=document.querySelector('.content');
+ if(content && !document.getElementById('solar')){
+  content.insertAdjacentHTML('beforeend',`
+   <section class="page" id="solar">
+    <div class="head"><div><div class="eyebrow">Energías renovables</div><h1>Dimensionamiento Solar FV</h1><p>Estimación preliminar de paneles e inversor según consumo mensual y radiación solar local (HSP).</p></div></div>
+    <div class="panel">
+     <h3>Parámetros del sistema</h3>
+     <div class="formgrid">
+      <div class="field"><label>Consumo mensual (kWh/mes)</label><input id="solKwh" type="number" min="1" value="350" oninput="calcSolar()"></div>
+      <div class="field"><label>Horas Solar Pico — HSP (h/día)</label><input id="solHsp" type="number" step="0.1" min="1" max="8" value="5.0" oninput="calcSolar()"></div>
+      <div class="field"><label>Factor de desempeño (PR)</label><input id="solPr" type="number" step="0.01" min="0.5" max="0.95" value="0.80" oninput="calcSolar()"></div>
+      <div class="field"><label>Potencia por panel (W)</label><input id="solPanelW" type="number" min="100" value="550" oninput="calcSolar()"></div>
+     </div>
+     <p class="hint">Referencia HSP Colombia: Costa Caribe ~5.0–5.5 h/día · Valle/Eje Cafetero ~4.5–4.9 h/día · Altiplano/Bogotá ~4.0–4.4 h/día (verificar con atlas solar IDEAM).</p>
+    </div>
+    <div id="solOut" style="margin-top:16px"></div>
+   </section>
+  `);
+  calcSolar();
+ }
+ const condSec=document.getElementById('conductors');
+ if(condSec && !document.getElementById('conduitPanel')){
+  condSec.insertAdjacentHTML('beforeend',`
+   <div id="conduitPanel" class="panel" style="margin-top:16px">
+    <h3>Cálculo rápido de llenado de tubería PVC (Ref. NTC 2050)</h3>
+    <p class="hint">Regla de referencia de ocupación máxima: 53 % (1 conductor), 31 % (2 conductores), 40 % (3 o más conductores). Verificar áreas exactas con ficha del fabricante.</p>
+    <div class="formgrid">
+     <div class="field"><label>Diámetro tubería PVC</label><select id="cndSize" onchange="calcConduit()"><option value='1/2"'>1/2"</option><option value='3/4"' selected>3/4"</option><option value='1"'>1"</option><option value='1 1/4"'>1 1/4"</option><option value='1 1/2"'>1 1/2"</option><option value='2"'>2"</option></select></div>
+     <div class="field"><label>Calibre Cu THHN (AWG)</label><select id="cndAwg" onchange="calcConduit()"><option>14</option><option selected>12</option><option>10</option><option>8</option><option>6</option><option>4</option><option>2</option><option>1/0</option><option>2/0</option><option>3/0</option><option>4/0</option></select></div>
+     <div class="field"><label>Cantidad de conductores</label><input id="cndQty" type="number" min="1" value="3" oninput="calcConduit()"></div>
+    </div>
+    <div id="cndOut" style="margin-top:12px"></div>
+   </div>
+  `);
+  calcConduit();
+ }
+});
+
 </script>
 </body></html>
