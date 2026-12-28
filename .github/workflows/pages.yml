@@ -1,4 +1,4 @@
-name: Deploy AYORK 2.0 to GitHub Pages
+name: Deploy AYORK to GitHub Pages
 
 on:
   push:

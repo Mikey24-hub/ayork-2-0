@@ -1,4 +1,4 @@
-INFORME DE PRUEBAS — AYORK 2.0
+INFORME DE PRUEBAS — AYORK
 ==============================
 
 Comprobaciones automatizadas realizadas:

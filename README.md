@@ -1,4 +1,4 @@
-# AYORK 2.0
+# AYORK
 
 Aplicación web independiente de prediseño y documentación eléctrica, lista para ejecutarse desde cualquier navegador mediante **GitHub Pages** o de forma local sin instalación ni servidor.
 

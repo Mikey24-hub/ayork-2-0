@@ -799,7 +799,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(content && !document.getElementById('settings')){
   content.insertAdjacentHTML('beforeend',`
    <section class="page" id="settings">
-    <div class="head"><div><div class="eyebrow">Preferencias del sistema</div><h1>Ajustes</h1><p>Personaliza las animaciones, parámetros de prediseño y gestión de datos locales de AYORK 2.0.</p></div></div>
+    <div class="head"><div><div class="eyebrow">Preferencias del sistema</div><h1>Ajustes</h1><p>Personaliza las animaciones, parámetros de prediseño y gestión de datos locales de AYORK.</p></div></div>
     <div class="set-grid">
      <div class="panel">
       <h3>Interfaz y animaciones</h3>
