@@ -12,9 +12,9 @@
 - [ ] **7.** Registrar transformador, corriente de falla, número de cuentas y fecha de inicio de obra. *(Prioridad: Media)*
 
 ## C. Cuadro de cargas *(1° en orden recomendado)*
-- [ ] **8.** Columnas de W, var, VA, fp, fases, longitud, carga continua y observaciones. *(Prioridad: Alta)*
-- [ ] **9.** Demanda por tipo de carga, mostrando cada factor y su sustento. *(Prioridad: Alta)*
-- [ ] **10.** Reserva para ampliaciones. *(Prioridad: Alta)*
+- [x] **8.** Columnas de W, var, VA, fp, fases, longitud, carga continua y observaciones. *(Prioridad: Alta — tabla resumen filtrable con totales en Cuadro de cargas)*
+- [x] **9.** Demanda por tipo de carga, mostrando cada factor y su sustento. *(Prioridad: Alta — desglose automático en Cuadro de cargas con sustento y escape seguro)*
+- [x] **10.** Reserva para ampliaciones. *(Prioridad: Alta — porcentaje sincronizado al 20% por defecto, respetando 0%)*
 - [x] **11.** Importar desde Excel/CSV, duplicar circuitos y tener un ejemplo precargado. *(Prioridad: Alta — ejemplo precargado ya existe; agregar duplicar circuito e importación CSV/Excel)*
 
 ## D. Equilibrio de fases

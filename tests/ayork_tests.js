@@ -34,7 +34,8 @@ const requiredSymbols = [
   'updateProjectProgress',
   'runSelfTest',
   'buildWireExplainHTML',
-  'renderProtExtras'
+  'renderProtExtras',
+  'renderLoadsTable'
 ];
 for (const sym of requiredSymbols) {
   assert(jsCode.includes(sym), `Missing required symbol: ${sym}`);
@@ -61,5 +62,10 @@ console.log('PASS: Hand calc Wenner resistivity =', rho.toFixed(2), 'ohm-m');
 const nLum = Math.ceil((20 * 300) / (3200 * 0.6 * 0.8));
 assert.strictEqual(nLum, 4, 'RETILAP luminaire count mismatch');
 console.log('PASS: Hand calc RETILAP luminaires =', nLum);
+
+// 4. Regression checks
+assert(!jsCode.includes('duplicateCircuit(state.circuits.length-1)'), 'duplicateCircuit must pass circuit id, not array index');
+assert(jsCode.includes('viewBox="-24 -24 416 416"'), 'Logo inspector SVG viewBox must include padding for orbital rings');
+console.log('PASS: Regression checks (duplicateCircuit id & logo inspector padding)');
 
 console.log('ALL TESTS PASSED!');
