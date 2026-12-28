@@ -69,7 +69,7 @@ function renderCircuits(){const box=$('circuits');if(!state.circuits.length){box
 function field(c,key,label,type,opts){let value=c[key]??'';if(key==='continuous')value=value?'Sí':'No';let input=type==='select'?`<select data-key="${key}">${opts.map(o=>`<option ${String(value)===String(o)?'selected':''}>${escapeHTML(o)}</option>`).join('')}</select>`:`<input data-key="${key}" type="${type}" ${type==='number'?'step="any"':''} value="${escapeHTML(value)}">`;return `<div class="cell"><label>${label}</label>${input}</div>`}
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function addCircuit(){state.circuits.push(defaults());persist();renderAll()}
-function duplicateCircuit(id){const orig=state.circuits.find(c=>c.id===id);if(!orig)return;const copy=JSON.parse(JSON.stringify(orig));copy.id=(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()));copy.name=(orig.name||'Circuito')+' (copia)';state.circuits.push(copy);persist();renderAll()}
+function duplicateCircuit(id){const orig=state.circuits.find(c=>c.id===id);if(!orig)return;const copy=JSON.parse(JSON.stringify(orig));copy.id=(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()));copy.name=(orig.name||'Circuito')+' (copia)';copy.locked=false;state.circuits.push(copy);persist();renderAll()}
 function removeCircuit(id){state.circuits=state.circuits.filter(c=>c.id!==id);persist();renderAll()}
 function renderBalance(){const t=totals(),bar=$('phaseBars');if(!t.valid){bar.textContent='No hay cargas válidas o faltan tensiones.';return}const max=Math.max(1,...t.mags);bar.innerHTML=t.names.map((ph,i)=>`<div class="barrow"><b class="phase">${ph}</b><div class="bar"><i style="width:${t.mags[i]/max*100}%"></i></div><b>${fmt(t.mags[i],2)} A</b></div>`).join('');['A','B','C'].forEach(ph=>$('i'+ph).textContent=t.names.includes(ph)?fmt(cabs(t.phase[ph]),2)+' A':'—');$('iN').textContent=fmt(t.neutralA,2)+' A';$('unbalance').textContent=fmt(t.unbalance,2)+' %'}
 function suggestBalance(){const p=state.project;if(n(p.phases)!==3){$('balanceProposal').textContent='La propuesta automática está limitada a suministros trifásicos. Para otros sistemas, asigna manualmente y revisa el resultado.';proposal=null;return}
@@ -1122,13 +1122,6 @@ const DEMAND_FACTORS={
  'Calentador':{f:1.00,ref:'Carga resistiva continua'},
  'General':{f:0.85,ref:'Factor de demanda preliminar'}
 };
-
-function duplicateCircuit(idx){
- const c=state.circuits[idx];if(!c)return;
- const copy={...c,name:(c.name||'Circuito')+' (copia)',locked:false};
- state.circuits.splice(idx+1,0,copy);
- persist();renderAll();
-}
 
 function toggleLockCircuit(idx){
  const c=state.circuits[idx];if(!c)return;

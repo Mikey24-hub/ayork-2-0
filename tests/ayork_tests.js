@@ -65,6 +65,7 @@ console.log('PASS: Hand calc RETILAP luminaires =', nLum);
 
 // 4. Regression checks
 assert(!jsCode.includes('duplicateCircuit(state.circuits.length-1)'), 'duplicateCircuit must pass circuit id, not array index');
+assert((jsCode.match(/^function\s+duplicateCircuit\s*\(/gm)||[]).length===1, 'duplicateCircuit must be defined exactly once');
 assert(jsCode.includes('viewBox="-24 -24 416 416"'), 'Logo inspector SVG viewBox must include padding for orbital rings');
 console.log('PASS: Regression checks (duplicateCircuit id & logo inspector padding)');
 
