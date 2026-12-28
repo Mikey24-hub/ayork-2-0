@@ -1797,18 +1797,104 @@ window.addEventListener('DOMContentLoaded',()=>{
 (function(){
  const style=document.createElement('style');
  style.textContent=`
-  .ayork-about-hero{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding:26px;border-radius:18px;background:linear-gradient(135deg,#0f1f33 0%,#1d1e8c 65%,#16324f 100%);color:#fff;margin-bottom:18px;box-shadow:0 12px 32px rgba(15,31,51,.18)}
-  .ayork-about-hero svg.logo{width:96px;height:96px;flex-shrink:0;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35));animation:float 6s ease-in-out infinite}
-  .ayork-about-hero h2{margin:0 0 6px;font-size:clamp(1.4rem,3vw,2rem);letter-spacing:.08em}
-  .ayork-about-hero p{margin:0;color:rgba(255,255,255,.88);max-width:680px;line-height:1.5}
+  @keyframes ayorkFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes ayorkPopIn{0%{opacity:0;transform:scale(.82) translateY(10px)}70%{transform:scale(1.04) translateY(-2px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+  @keyframes ayorkHeroSheen{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(220%) skewX(-18deg)}}
+  @keyframes ayorkOrbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  @keyframes ayorkOrbitSpinRev{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+  @keyframes ayorkRingPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.03)}}
+  @keyframes ayorkRayPulse{0%,100%{stroke-dashoffset:0;filter:drop-shadow(0 0 0 rgba(255,255,255,0))}50%{stroke-dashoffset:-26;filter:drop-shadow(0 0 6px rgba(255,255,255,.95))}}
+  @keyframes ayorkNodeGlow{0%,100%{r:11;opacity:.85}50%{r:17;opacity:1}}
+  @keyframes ayorkFaceBreathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+  @keyframes ayorkBarProgress{from{width:0%}to{width:100%}}
+  @keyframes ayorkBorderFlow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  @keyframes ayorkFloatSoft{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(1.2deg)}}
+
+  .ayork-about-hero{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:28px;border-radius:18px;background:linear-gradient(135deg,#0f1f33 0%,#1d1e8c 60%,#16324f 100%);background-size:200% 200%;color:#fff;margin-bottom:18px;box-shadow:0 14px 36px rgba(15,31,51,.22);border:1px solid rgba(255,255,255,.1)}
+  .ayork-about-hero::before{content:"";position:absolute;inset:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none;animation:ayorkHeroSheen 7s ease-in-out infinite}
+  .ayork-about-hero-logo{position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ayork-about-hero-logo::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px dashed rgba(124,192,255,.45);animation:ayorkOrbitSpin 22s linear infinite;pointer-events:none}
+  .ayork-about-hero svg.logo{position:relative;z-index:1;width:96px;height:96px;flex-shrink:0;filter:drop-shadow(0 8px 18px rgba(0,0,0,.38));animation:ayorkFloatSoft 5.5s ease-in-out infinite}
+  .ayork-about-hero .hero-ring-accent{transform-origin:184px 184px;animation:ayorkRingPulse 3.6s ease-in-out infinite}
+  .ayork-about-title{display:flex;gap:4px;margin:0 0 6px;font-size:clamp(1.5rem,3vw,2.15rem);font-weight:800;letter-spacing:.08em}
+  .ayork-about-title span{display:inline-block;transition:transform .25s,color .25s,text-shadow .25s}
+  .ayork-about-title span:hover{transform:translateY(-4px) scale(1.1);color:#fca400;text-shadow:0 4px 14px rgba(252,164,0,.55)}
+  .ayork-about-hero p{margin:0;color:rgba(255,255,255,.9);max-width:680px;line-height:1.55}
+
+  #about.active .ayork-about-hero{animation:ayorkFadeUp .55s cubic-bezier(.22,1,.36,1) both}
+  #about.active .ayork-about-title span{animation:ayorkPopIn .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 80ms + 120ms)}
+  #about.active .ayork-hero-copy{animation:ayorkFadeUp .55s cubic-bezier(.22,1,.36,1) .28s both}
+
   .ayork-acronym-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:16px 0}
-  .ayork-letter-card{padding:16px 14px;border-radius:14px;background:var(--card,#fff);border:1px solid rgba(29,30,140,.14);border-top:4px solid var(--c,#1d1e8c);transition:transform .25s,box-shadow .25s}
-  .ayork-letter-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(15,31,51,.12)}
-  .ayork-letter-card .big{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;background:var(--c,#1d1e8c);color:#fff;font-size:1.35rem;font-weight:800;margin-bottom:10px}
+  .ayork-letter-card{position:relative;overflow:hidden;padding:16px 14px;border-radius:14px;background:var(--card,#fff);border:1px solid rgba(29,30,140,.14);border-top:4px solid var(--c,#1d1e8c);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s}
+  .ayork-letter-card::after{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transition:left .55s ease;pointer-events:none}
+  .ayork-letter-card:hover{transform:translateY(-6px);box-shadow:0 12px 26px rgba(15,31,51,.14);border-color:var(--c,#1d1e8c)}
+  .ayork-letter-card:hover::after{left:100%}
+  .ayork-letter-card .big{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--c,#1d1e8c);color:#fff;font-size:1.35rem;font-weight:800;margin-bottom:10px;box-shadow:0 4px 12px rgba(15,31,51,.16);transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s}
+  .ayork-letter-card:hover .big{transform:scale(1.12) rotate(-6deg);box-shadow:0 8px 18px rgba(15,31,51,.25)}
   .ayork-letter-card b{display:block;font-size:1.02rem;color:var(--text,#10243a)}
-  .ayork-letter-card small{display:block;color:#5c6f82;margin-top:4px;line-height:1.4}
-  [data-theme="dark"] .ayork-letter-card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
-  [data-theme="dark"] .ayork-letter-card b{color:#f1f5f9}
+  .ayork-letter-card small{display:block;color:#5c6f82;margin-top:4px;line-height:1.45}
+  #about.active .ayork-letter-card{animation:ayorkFadeUp .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 90ms + 220ms)}
+
+  .ayork-logo-panel{position:relative;overflow:hidden}
+  #about.active .ayork-logo-panel{animation:ayorkFadeUp .55s cubic-bezier(.22,1,.36,1) .45s both}
+  #about.active .ayork-scope-panel{animation:ayorkFadeUp .55s cubic-bezier(.22,1,.36,1) .6s both}
+
+  .ayork-logo-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .ayork-logo-controls{display:flex;flex-wrap:wrap;gap:8px}
+  .ayork-logo-btn{border:1px solid rgba(29,30,140,.22);background:#f4f7fb;color:#10243a;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s,transform .2s,border-color .2s}
+  .ayork-logo-btn:hover{transform:translateY(-1px);border-color:#1d1e8c;background:#e8eef8}
+  .ayork-logo-btn.active{background:#1d1e8c;color:#fff;border-color:#1d1e8c}
+
+  .ayork-logo-showcase{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:22px;align-items:center;margin-top:14px}
+  @media(max-width:780px){.ayork-logo-showcase{grid-template-columns:1fr}}
+
+  .ayork-logo-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px 18px;border-radius:16px;background:radial-gradient(circle at 50% 44%,#1c3561 0%,#0f1f33 78%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px rgba(15,31,51,.18);min-height:290px}
+  .ayork-logo-inspector{width:210px;height:210px;overflow:visible;filter:drop-shadow(0 10px 22px rgba(0,0,0,.42));animation:ayorkFloatSoft 6s ease-in-out infinite}
+  .ayork-logo-inspector .orbit-outer{transform-origin:184px 184px;animation:ayorkOrbitSpin 28s linear infinite}
+  .ayork-logo-inspector .orbit-inner{transform-origin:184px 184px;animation:ayorkOrbitSpinRev 20s linear infinite}
+  .ayork-logo-inspector [data-part]{cursor:pointer;transform-origin:184px 184px;transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1),filter .38s ease}
+  .ayork-logo-inspector[data-focus] [data-part]{opacity:.22;filter:saturate(.45)}
+  .ayork-logo-inspector[data-focus="ring"] [data-part="ring"],
+  .ayork-logo-inspector[data-focus="cube"] [data-part="cube"],
+  .ayork-logo-inspector[data-focus="faces"] [data-part="faces"],
+  .ayork-logo-inspector[data-focus="rays"] [data-part="rays"]{opacity:1;transform:scale(1.045);filter:drop-shadow(0 0 14px rgba(255,255,255,.55))}
+  .ayork-logo-inspector[data-focus="faces"] [data-part="faces"] .f1{animation:ayorkFaceBreathe 1.4s ease-in-out infinite}
+  .ayork-logo-inspector[data-focus="faces"] [data-part="faces"] .f2{animation:ayorkFaceBreathe 1.4s ease-in-out .35s infinite}
+  .ayork-logo-inspector[data-focus="faces"] [data-part="faces"] .f3{animation:ayorkFaceBreathe 1.4s ease-in-out .7s infinite}
+  .ayork-logo-inspector .ray-flow{stroke-dasharray:14 12;animation:ayorkRayPulse 2.4s linear infinite;opacity:.85}
+  .ayork-logo-inspector .center-node{animation:ayorkNodeGlow 2.4s ease-in-out infinite}
+  .ayork-logo-inspector:not([data-focus]) .f1{animation:ayorkFaceBreathe 6s ease-in-out 0s infinite}
+  .ayork-logo-inspector:not([data-focus]) .f2{animation:ayorkFaceBreathe 6s ease-in-out 2s infinite}
+  .ayork-logo-inspector:not([data-focus]) .f3{animation:ayorkFaceBreathe 6s ease-in-out 4s infinite}
+
+  .ayork-logo-caption{margin-top:12px;min-height:36px;text-align:center;color:#e6f0ff;font-size:.84rem;line-height:1.4;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);transition:opacity .25s,transform .25s;max-width:260px}
+  .ayork-logo-caption b{color:#fca400}
+
+  .ayork-logo-list{display:flex;flex-direction:column;gap:10px}
+  .ayork-logo-item{position:relative;overflow:hidden;text-align:left;width:100%;padding:13px 15px;border-radius:13px;background:var(--card,#fff);border:1px solid rgba(29,30,140,.14);border-left:4px solid var(--c,#1d1e8c);cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,border-color .25s,background .25s;display:flex;align-items:flex-start;gap:12px;font-family:inherit;color:inherit}
+  .ayork-logo-item:hover,.ayork-logo-item.is-active{transform:translateX(5px);box-shadow:0 8px 20px rgba(15,31,51,.1);border-color:var(--c,#1d1e8c);background:rgba(29,30,140,.035)}
+  .ayork-logo-item .dots{display:flex;gap:4px;padding-top:4px;flex-shrink:0}
+  .ayork-logo-item .dot{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 2px rgba(15,31,51,.12);transition:transform .25s}
+  .ayork-logo-item.is-active .dot{transform:scale(1.22)}
+  .ayork-logo-item .txt b{display:block;font-size:.96rem;color:var(--text,#10243a);margin-bottom:2px}
+  .ayork-logo-item .txt span{display:block;font-size:.88rem;line-height:1.5;color:#4f6275}
+  .ayork-logo-item .tour-bar{position:absolute;left:0;bottom:0;height:3px;width:0%;background:var(--c,#1d1e8c);opacity:0}
+  .ayork-logo-item.is-active.touring .tour-bar{opacity:.9;animation:ayorkBarProgress 3.2s linear forwards}
+
+  .ayork-scope-panel ul li{transition:transform .2s ease}
+  .ayork-scope-panel ul li:hover{transform:translateX(4px)}
+
+  [data-theme="dark"] .ayork-letter-card,[data-theme="dark"] .ayork-logo-item{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+  [data-theme="dark"] .ayork-letter-card b,[data-theme="dark"] .ayork-logo-item .txt b{color:#f1f5f9}
+  [data-theme="dark"] .ayork-logo-item .txt span{color:#b6c4d4}
+  [data-theme="dark"] .ayork-logo-item.is-active{background:rgba(124,192,255,.09)}
+  [data-theme="dark"] .ayork-logo-btn{background:rgba(255,255,255,.08);color:#e2e8f0;border-color:rgba(255,255,255,.2)}
+  [data-theme="dark"] .ayork-logo-btn.active{background:#1d4e89;border-color:#7cc0ff;color:#fff}
+
+  body.calm #about *,body.calm #about *::before,body.calm #about *::after{animation:none!important;transition:none!important}
+  body.calm #about .ayork-about-hero::before{display:none}
+  @media(prefers-reduced-motion:reduce){#about *,#about *::before,#about *::after{animation:none!important;transition:none!important}#about .ayork-about-hero::before{display:none}}
  `;
  document.head.appendChild(style);
 })();
@@ -1826,35 +1912,93 @@ window.addEventListener('DOMContentLoaded',()=>{
    <section class="page" id="about">
     <div class="head"><div><div class="eyebrow">Identidad institucional</div><h1>Acerca de AYORK</h1><p>Concepto de marca, filosofía multidisciplinaria y propósito de la plataforma AYORK.</p></div></div>
     <div class="ayork-about-hero">
-     ${logoSrc}
-     <div>
+     <div class="ayork-about-hero-logo">${logoSrc}</div>
+     <div class="ayork-hero-copy">
       <div style="font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#7cc0ff;font-weight:700;margin-bottom:4px">Identidad institucional</div>
-      <h2>AYORK</h2>
+      <h2 class="ayork-about-title" aria-label="AYORK">
+       <span style="--i:0">A</span><span style="--i:1">Y</span><span style="--i:2">O</span><span style="--i:3">R</span><span style="--i:4">K</span>
+      </h2>
       <p style="font-weight:600;color:#fca400;margin-bottom:6px">Advanced Yield &amp; Optimization for Reliable Knowledge</p>
       <p><strong>Tecnología avanzada y optimización para soluciones de ingeniería confiables.</strong><br>Ingeniería, tecnología e innovación integradas para desarrollar herramientas eficientes, claras y confiables.</p>
      </div>
     </div>
 
     <div class="ayork-acronym-grid">
-     <div class="ayork-letter-card" style="--c:#1d1e8c"><div class="big">A</div><b>Advanced · Avanzado</b><small>Uso de metodologías modernas, automatización y herramientas digitales orientadas a la ingeniería aplicada.</small></div>
-     <div class="ayork-letter-card" style="--c:#009457"><div class="big">Y</div><b>Yield · Rendimiento</b><small>Búsqueda constante de eficiencia energética, desempeño técnico y mejor aprovechamiento de los recursos.</small></div>
-     <div class="ayork-letter-card" style="--c:#fca400"><div class="big">O</div><b>Optimization · Optimización</b><small>Cálculos, comparativas y criterios claros que permiten tomar mejores decisiones de diseño desde el inicio.</small></div>
-     <div class="ayork-letter-card" style="--c:#e4072f"><div class="big">R</div><b>Reliable · Confiable</b><small>Enfoque en seguridad, trazabilidad de datos, supuestos transparentes y verificación rigurosa.</small></div>
-     <div class="ayork-letter-card" style="--c:#1d4e89"><div class="big">K</div><b>Knowledge · Conocimiento</b><small>Transformación de normas, criterios técnicos y experiencia en documentación comprensible y útil.</small></div>
+     <div class="ayork-letter-card" style="--c:#1d1e8c;--i:0"><div class="big">A</div><b>Advanced · Avanzado</b><small>Uso de metodologías modernas, automatización y herramientas digitales orientadas a la ingeniería aplicada.</small></div>
+     <div class="ayork-letter-card" style="--c:#009457;--i:1"><div class="big">Y</div><b>Yield · Rendimiento</b><small>Búsqueda constante de eficiencia energética, desempeño técnico y mejor aprovechamiento de los recursos.</small></div>
+     <div class="ayork-letter-card" style="--c:#fca400;--i:2"><div class="big">O</div><b>Optimization · Optimización</b><small>Cálculos, comparativas y criterios claros que permiten tomar mejores decisiones de diseño desde el inicio.</small></div>
+     <div class="ayork-letter-card" style="--c:#e4072f;--i:3"><div class="big">R</div><b>Reliable · Confiable</b><small>Enfoque en seguridad, trazabilidad de datos, supuestos transparentes y verificación rigurosa.</small></div>
+     <div class="ayork-letter-card" style="--c:#1d4e89;--i:4"><div class="big">K</div><b>Knowledge · Conocimiento</b><small>Transformación de normas, criterios técnicos y experiencia en documentación comprensible y útil.</small></div>
     </div>
 
-    <div class="panel" style="margin-top:14px">
-     <h3>Significado del logotipo AYORK</h3>
-     <p style="line-height:1.65">La geometría modular del logotipo de <strong>AYORK</strong> representa una marca <strong>multidisciplinaria</strong> capaz de crecer hacia distintos campos de la ingeniería, las energías renovables, la automatización y la tecnología:</p>
-     <ul style="margin:8px 0 0 18px;line-height:1.75">
-      <li><strong>Círculo y anillo exterior (azul y rojo):</strong> simbolizan unidad, continuidad, precisión técnica y protección integral en cada proyecto.</li>
-      <li><strong>Cubo isométrico central:</strong> expresa estructura, solidez, pensamiento tridimensional e integración de múltiples áreas de la ingeniería.</li>
-      <li><strong>Tres caras de color (verde, amarillo-naranja y rojo):</strong> reflejan la sinergia entre sostenibilidad y eficiencia energética (verde), energía e innovación (amarillo-naranja) y potencia, seguridad y rigor (rojo).</li>
-      <li><strong>Líneas y vértices blancos internos:</strong> representan conexión, flujo de energía, claridad de cálculo y la unión entre conocimiento y ejecución.</li>
-     </ul>
+    <div class="panel ayork-logo-panel" style="margin-top:14px">
+     <div class="ayork-logo-head">
+      <h3 style="margin:0">Significado del logotipo AYORK</h3>
+      <div class="ayork-logo-controls">
+       <button type="button" class="ayork-logo-btn" id="ayorkLogoTourBtn">▶ Reproducir recorrido</button>
+       <button type="button" class="ayork-logo-btn" id="ayorkLogoResetBtn">Ver todo</button>
+      </div>
+     </div>
+     <p style="line-height:1.65;margin:4px 0 0">La geometría modular del logotipo de <strong>AYORK</strong> representa una marca <strong>multidisciplinaria</strong> capaz de crecer hacia distintos campos de la ingeniería, las energías renovables, la automatización y la tecnología. Toca o pasa el cursor por cada elemento para explorarlo:</p>
+
+     <div class="ayork-logo-showcase">
+      <div class="ayork-logo-stage">
+       <svg id="ayorkLogoInspector" class="ayork-logo-inspector" viewBox="0 0 368 368" role="img" aria-label="Diagrama interactivo del significado del logotipo AYORK">
+        <circle class="orbit-outer" cx="184" cy="184" r="198" fill="none" stroke="rgba(124,192,255,.35)" stroke-width="2" stroke-dasharray="6 10"/>
+        <circle class="orbit-inner" cx="184" cy="184" r="188" fill="none" stroke="rgba(252,164,0,.28)" stroke-width="1.5" stroke-dasharray="3 12"/>
+        <g data-part="ring">
+         <title>Círculo y anillo exterior (azul y rojo)</title>
+         <circle cx="184" cy="184" r="166" fill="#1d1e8c"/>
+         <circle cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/>
+         <circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/>
+        </g>
+        <g data-part="faces">
+         <title>Tres caras de color (verde, amarillo-naranja y rojo)</title>
+         <polygon class="f1" fill="#009457" points="184,70 294,131 184,192 74,131"/>
+         <polygon class="f2" fill="#fca400" points="74,131 184,192 184,314 74,251"/>
+         <polygon class="f3" fill="#e4072f" points="294,131 294,251 184,314 184,192"/>
+        </g>
+        <g data-part="cube" fill="none" stroke="#fff" stroke-linejoin="round">
+         <title>Cubo isométrico central</title>
+         <path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/>
+         <path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/>
+        </g>
+        <g data-part="rays" fill="none" stroke="#fff" stroke-linecap="round">
+         <title>Líneas y vértices blancos internos</title>
+         <path stroke-width="11" opacity=".45" d="M184 192V91M184 192 97 240M184 192 271 240"/>
+         <path class="ray-flow" stroke-width="11" d="M184 192V91M184 192 97 240M184 192 271 240"/>
+         <circle class="center-node" cx="184" cy="192" r="11" fill="#fff" stroke="none"/>
+        </g>
+       </svg>
+       <div class="ayork-logo-caption" id="ayorkLogoCaption"><b>Vista completa:</b> selecciona una capa o reproduce el recorrido animado.</div>
+      </div>
+
+      <div class="ayork-logo-list" id="ayorkLogoList">
+       <button type="button" class="ayork-logo-item" data-part="ring" style="--c:#1d1e8c">
+        <span class="dots"><span class="dot" style="background:#1d1e8c"></span><span class="dot" style="background:#e4072f"></span></span>
+        <span class="txt"><b>Círculo y anillo exterior (azul y rojo)</b><span>Simbolizan unidad, continuidad, precisión técnica y protección integral en cada proyecto.</span></span>
+        <span class="tour-bar"></span>
+       </button>
+       <button type="button" class="ayork-logo-item" data-part="cube" style="--c:#1d4e89">
+        <span class="dots"><span class="dot" style="background:#ffffff"></span></span>
+        <span class="txt"><b>Cubo isométrico central</b><span>Expresa estructura, solidez, pensamiento tridimensional e integración de múltiples áreas de la ingeniería.</span></span>
+        <span class="tour-bar"></span>
+       </button>
+       <button type="button" class="ayork-logo-item" data-part="faces" style="--c:#009457">
+        <span class="dots"><span class="dot" style="background:#009457"></span><span class="dot" style="background:#fca400"></span><span class="dot" style="background:#e4072f"></span></span>
+        <span class="txt"><b>Tres caras de color (verde, amarillo-naranja y rojo)</b><span>Reflejan la sinergia entre sostenibilidad y eficiencia energética (verde), energía e innovación (amarillo-naranja) y potencia, seguridad y rigor (rojo).</span></span>
+        <span class="tour-bar"></span>
+       </button>
+       <button type="button" class="ayork-logo-item" data-part="rays" style="--c:#fca400">
+        <span class="dots"><span class="dot" style="background:#ffffff"></span><span class="dot" style="background:#7cc0ff"></span></span>
+        <span class="txt"><b>Líneas y vértices blancos internos</b><span>Representan conexión, flujo de energía, claridad de cálculo y la unión entre conocimiento y ejecución.</span></span>
+        <span class="tour-bar"></span>
+       </button>
+      </div>
+     </div>
     </div>
 
-    <div class="panel" style="margin-top:14px">
+    <div class="panel ayork-scope-panel" style="margin-top:14px">
      <h3>Sobre AYORK y alcance técnico</h3>
      <ul style="margin:8px 0 0 18px;line-height:1.7">
       <li>Aplicación web independiente: funciona en línea o <strong>100% sin internet</strong> desde el navegador.</li>
@@ -1866,6 +2010,68 @@ window.addEventListener('DOMContentLoaded',()=>{
    </section>
   `);
  }
+
+ // Interactividad y recorrido animado del logotipo AYORK
+ (function setupLogoInspector(){
+  const svg=document.getElementById('ayorkLogoInspector');
+  const list=document.getElementById('ayorkLogoList');
+  const caption=document.getElementById('ayorkLogoCaption');
+  const tourBtn=document.getElementById('ayorkLogoTourBtn');
+  const resetBtn=document.getElementById('ayorkLogoResetBtn');
+  if(!svg||!list||!caption)return;
+  const parts=['ring','cube','faces','rays'];
+  const captions={
+   ring:'<b>Anillo exterior:</b> unidad, continuidad, precisión técnica y protección integral.',
+   cube:'<b>Cubo isométrico:</b> solidez, estructura 3D e integración multidisciplinaria.',
+   faces:'<b>Tres caras:</b> sostenibilidad (verde), innovación (naranja) y rigor (rojo).',
+   rays:'<b>Líneas y vértices:</b> conexión, flujo de energía y claridad entre cálculo y ejecución.'
+  };
+  let tourTimer=null,tourIdx=0;
+  const setFocus=(part,isTour)=>{
+   if(!part){
+    svg.removeAttribute('data-focus');
+    list.querySelectorAll('.ayork-logo-item').forEach(b=>b.classList.remove('is-active','touring'));
+    caption.innerHTML='<b>Vista completa:</b> selecciona una capa o reproduce el recorrido animado.';
+    return;
+   }
+   svg.setAttribute('data-focus',part);
+   list.querySelectorAll('.ayork-logo-item').forEach(b=>{
+    const active=b.dataset.part===part;
+    b.classList.toggle('is-active',active);
+    b.classList.toggle('touring',active&&!!isTour);
+    if(active&&isTour){void b.offsetWidth;}
+   });
+   caption.innerHTML=captions[part]||'';
+  };
+  const stopTour=()=>{
+   if(tourTimer){clearInterval(tourTimer);tourTimer=null;}
+   if(tourBtn){tourBtn.classList.remove('active');tourBtn.textContent='▶ Reproducir recorrido';}
+   list.querySelectorAll('.ayork-logo-item').forEach(b=>b.classList.remove('touring'));
+  };
+  const startTour=()=>{
+   stopTour();
+   tourIdx=0;
+   if(tourBtn){tourBtn.classList.add('active');tourBtn.textContent='⏸ Pausar recorrido';}
+   setFocus(parts[tourIdx],true);
+   tourTimer=setInterval(()=>{
+    tourIdx=(tourIdx+1)%parts.length;
+    setFocus(parts[tourIdx],true);
+   },3200);
+  };
+  if(tourBtn)tourBtn.addEventListener('click',()=>{tourTimer?stopTour():startTour();});
+  if(resetBtn)resetBtn.addEventListener('click',()=>{stopTour();setFocus(null,false);});
+  list.querySelectorAll('.ayork-logo-item').forEach(btn=>{
+   btn.addEventListener('click',()=>{stopTour();setFocus(btn.dataset.part,false);});
+   btn.addEventListener('mouseenter',()=>{if(!tourTimer)setFocus(btn.dataset.part,false);});
+  });
+  list.addEventListener('mouseleave',()=>{if(!tourTimer)setFocus(null,false);});
+  svg.querySelectorAll('[data-part]').forEach(el=>{
+   el.addEventListener('click',()=>{stopTour();setFocus(el.dataset.part,false);});
+   el.addEventListener('mouseenter',()=>{if(!tourTimer)setFocus(el.dataset.part,false);});
+  });
+  svg.addEventListener('mouseleave',()=>{if(!tourTimer)setFocus(null,false);});
+ })();
+
  // Re-sincronizar si la página guardada al recargar era #about
  const hash=(location.hash||'').replace(/^#/,'').trim();
  let saved='';try{saved=(localStorage.getItem('ayork_active_page')||'').trim()}catch(e){}
