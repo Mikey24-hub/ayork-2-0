@@ -797,7 +797,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  // Crear sección Ajustes dentro de .content
  const content=document.querySelector('.content');
  if(content && !document.getElementById('settings')){
-  content.insertAdjacentHTML('beforeend',`
+  const _ft=content.querySelector('.footer');
+  (_ft||content).insertAdjacentHTML(_ft?'beforebegin':'beforeend',`
    <section class="page" id="settings">
     <div class="head"><div><div class="eyebrow">Preferencias del sistema</div><h1>Ajustes</h1><p>Personaliza las animaciones, parámetros de prediseño y gestión de datos locales de AYORK.</p></div></div>
     <div class="set-grid">
@@ -923,7 +924,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  const content=document.querySelector('.content');
  if(content && !document.getElementById('solar')){
-  content.insertAdjacentHTML('beforeend',`
+  const _ft=content.querySelector('.footer');
+  (_ft||content).insertAdjacentHTML(_ft?'beforebegin':'beforeend',`
    <section class="page" id="solar">
     <div class="head"><div><div class="eyebrow">Energías renovables</div><h1>Dimensionamiento Solar FV</h1><p>Estimación preliminar de paneles e inversor según consumo mensual y radiación solar local (HSP).</p></div></div>
     <div class="panel">
@@ -1819,7 +1821,8 @@ window.addEventListener('DOMContentLoaded',()=>{
  const content=document.querySelector('.content');
  if(content&&!document.getElementById('about')){
   const logoSrc=document.querySelector('.hero-brand .logo')?.outerHTML||'';
-  content.insertAdjacentHTML('beforeend',`
+  const _ft=content.querySelector('.footer');
+  (_ft||content).insertAdjacentHTML(_ft?'beforebegin':'beforeend',`
    <section class="page" id="about">
     <div class="head"><div><div class="eyebrow">Identidad institucional</div><h1>Acerca de AYORK</h1><p>Concepto de marca, filosofía multidisciplinaria y propósito de la plataforma AYORK.</p></div></div>
     <div class="ayork-about-hero">
