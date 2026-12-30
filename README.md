@@ -24,6 +24,15 @@ Aplicación web independiente de prediseño y documentación eléctrica, lista p
 
 Para importar circuitos usa la cabecera de **Descargar CSV**. Se admiten 23 columnas antiguas o las 27 actuales. Las antiguas no incluyen carga continua, límite de caída, fuente ni fase fija. Revisa esos campos después de importar. El CSV añade filas y requiere reconfirmar cortocircuito. El JSON reemplaza el proyecto.
 
+## Memoria y planos para el cliente
+
+En **Informes y exportación**, completa cliente, código del documento y revisión. Los datos quedan en el respaldo JSON. La fecha corresponde al día de generación. Si no especificas código o revisión, el documento usa AYORK y 01.
+
+- **Imprimir memoria y planos** incluye resumen, corrientes por fase, planos U-01 en adelante y fichas de cálculo. Se añade el anexo de electrodo vertical cuando están disponibles los parámetros del modelo. Selecciona A4 vertical, 100 % y desactiva encabezados y pies del navegador. Comprueba los saltos de página en la vista previa.
+- **Descargar plano SVG** guarda la lámina seleccionada en formato vectorial. Cada lámina muestra hasta siete ramales del mismo tablero. El código de cada circuito sigue el orden del cuadro de cargas. Los nombres largos se abrevian en el plano. Usa la memoria para identificarlos y conserva el respaldo JSON con los campos originales.
+- Cada ficha muestra las sustituciones numéricas con redondeo de presentación. Los cálculos internos conservan la precisión original. Los datos ausentes y las comprobaciones pendientes requieren revisión.
+- La vista interactiva es ilustrativa. Las opciones de animación y componentes no modifican los planos de entrega. Las protecciones generales, tierra, neutro, DPS y diferenciales requieren un diseño específico.
+
 ## Pruebas
 
 - Desde la raíz ejecuta `node tests/ayork_tests.js`.
@@ -45,7 +54,7 @@ Para importar circuitos usa la cabecera de **Descargar CSV**. Se admiten 23 colu
   - **K. Informes y Excel**: exportación a Excel (`.xls`).
   - **L. Diseño y uso**: barra de avance global del proyecto, modo claro/oscuro y funcionamiento sin internet.
   - **M. Calidad y seguridad**: pruebas automáticas en `tests/ayork_tests.js` y autodiagnóstico en la app.
-- **Energía Solar FV y Unifilar normativo RETIE**: widgets/gráfico animado de generación mensual y diagrama unifilar interactivo animado con rótulo normativo.
+- **Energía solar FV y unifilar preliminar**: widgets/gráfico animado de generación mensual y diagrama unifilar interactivo animado con rótulo de proyecto.
 - **Navegación e introducción**: persistencia de la sección activa al recargar (`#hash` y `localStorage`, incluyendo `solar`, `settings` y `about`), barra de avance dentro de `.content` y splash extendido para mostrar todas las letras de AYORK.
 - **Acerca de AYORK**: nueva sección institucional con el concepto A-Y-O-R-K y el significado del logotipo.
 
