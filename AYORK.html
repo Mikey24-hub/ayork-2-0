@@ -33,7 +33,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 #gChecks label{display:flex;align-items:center;gap:9px}
 #gChecks input{width:17px}
 #gMetrics{font-size:14px;font-weight:600}
-#gReview p{margin:7px 0;line-height:1.45}
+#simPanel{overflow-wrap:anywhere}#simView{font-size:14px;line-height:1.55}#simView svg{max-width:100%;height:auto}#simMsg{font-weight:bold;margin:12px 0}#gReview p{margin:7px 0;line-height:1.45}
 #grounding summary{cursor:pointer;font-weight:700}
 #grounding .gRisk{color:#834309;background:#fff4dc;padding:11px 14px;border-radius:9px;font-size:13px}
 #grounding .gSource{font-size:12px;line-height:1.55;margin:8px 0}
@@ -375,6 +375,16 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 <p class="gRisk">Pendiente de verificación normativa integral. Faltan el estudio de potenciales de paso, contacto y transferencia, la coordinación de protecciones y las pruebas que correspondan. Toda intervención requiere personal competente y un procedimiento seguro.</p>
 <div id="gChecks"></div><p class="hint">Las marcas documentan la revisión del usuario. Se guardan con el respaldo JSON y no constituyen aprobación automática.</p>
 <p class="gSource"><a href="https://www.minenergia.gov.co/documents/15921/Libro-3-Resolucion-40284-23-06-2026.pdf#page=42" target="_blank" rel="noopener">RETIE · Libro 3, título 12 · pp. 42–50</a> · <a href="https://minenergia.gov.co/documents/16522/Resolucion-40284-23062026-compilada.pdf#page=5" target="_blank" rel="noopener">Régimen transitorio, art. 3</a> · Consulta 30/12/2026. Confirma la fecha de inicio y el régimen aplicable antes de emitir documentos.</p></div>
+<div class="panel" id="simPanel">
+<div class="eyebrow">Subestaciones · CA · 50 / 60 Hz</div><h3>Simulación de la malla y exposición</h3>
+<p>Configura la malla rectangular, el suelo homogéneo y la frecuencia del proyecto. Define Ig con el estudio de falla anterior o calcula Ig a partir de la falla simétrica del operador. El modelo solo representa una malla aislada equipotencial en terreno uniforme.</p>
+<div class="gg" id="simInputs"></div>
+<details open><summary>Transferencia de potencial</summary>
+<p class="hint">El origen (0, 0) está en la esquina superior izquierda de la planta. X crece hacia la derecha e Y hacia abajo. Indica dónde están los pies del receptor. Para una ruta real usa el fasor en el extremo recibido, referido a tierra lejana y con fase relativa a Ig. Las rutas ideales ignoran las pérdidas y los retornos.</p>
+<div class="gg" id="simTransfer"></div></details>
+<div class="gToolbar"><button class="btn primary" id="simRun">Simular y anexar a la memoria</button><button class="btn" id="simDemo">Ver caso de referencia</button><button class="btn" id="simSave" disabled>Descargar campo CSV</button><button class="btn" id="simClear">Retirar simulación</button></div>
+<p class="gRisk">Prediseño · Ecuaciones contrastadas con IEEE Std 80-2013 con Cor 1-2015, §§7.4, 8.4, 14.2 y 16.5. Confirmar aplicabilidad. Los resultados numéricos no certifican seguridad. La tabla RETIE de tensión aplicada se revisa aparte.</p>
+<div id="simMsg" role="status"></div><div id="simView"></div></div>
 </section>
 <section class="page" id="assemblies">
  <div class="head"><div><div class="eyebrow">Biblioteca técnica</div><h1>Armados BT / MT</h1><p>Registro documental por operador de red. Solo se consideran oficiales los planos y fichas enlazados a publicaciones verificables del operador.</p></div><div class="actions"><button class="btn" onclick="addAssembly()">Agregar referencia</button></div></div>
@@ -516,7 +526,7 @@ function projectRead(){const p=state.project;
  Object.entries(map).forEach(([id,k])=>{const el=$(id);if(el)p[k]=el.value});p.accounts=n(p.accounts)||0;p.phases=p.phases===''?'':n(p.phases);
  if(supply!==[p.phases,p.vLN,p.vLL,p.sequence].join('|'))Ground.invalidate(); if(supply!==[p.phases,p.vLN,p.vLL,p.sequence].join('|')){p.billConfirmed=false;state.circuits.forEach(c=>c.scVerified=false)}
  p.operator=p.or;p.startDate=p.start;syncProjectExtras(p);persist();renderAll()}
-function projectWrite(){const p=state.project;syncProjectExtras(p);const map={docClient:'docClient',docCode:'docCode',docRev:'docRev',pName:'name',pDept:'dept',pCity:'city',pAddress:'address',pOR:'or',pDesigner:'designer',pLicense:'license',pAccounts:'accounts',pCapacity:'capacity',pType:'type',pStart:'start',pStage:'stage',phases:'phases',vLN:'vLN',vLL:'vLL',freq:'freq',sequence:'sequence',earthing:'earthing',demandFactor:'demandFactor',demandRef:'demandRef',demandNote:'demandNote',soilRho:'soilRho',rodL:'rodL',rodD:'rodD',earthFault:'earthFault',earthTime:'earthTime',earthMeasured:'earthMeasured'};Object.entries(map).forEach(([id,k])=>{if($(id))$(id).value=p[k]??''});renderAll()}
+function projectWrite(){MeshStudy.clear();const p=state.project;syncProjectExtras(p);const map={docClient:'docClient',docCode:'docCode',docRev:'docRev',pName:'name',pDept:'dept',pCity:'city',pAddress:'address',pOR:'or',pDesigner:'designer',pLicense:'license',pAccounts:'accounts',pCapacity:'capacity',pType:'type',pStart:'start',pStage:'stage',phases:'phases',vLN:'vLN',vLL:'vLL',freq:'freq',sequence:'sequence',earthing:'earthing',demandFactor:'demandFactor',demandRef:'demandRef',demandNote:'demandNote',soilRho:'soilRho',rodL:'rodL',rodD:'rodD',earthFault:'earthFault',earthTime:'earthTime',earthMeasured:'earthMeasured'};Object.entries(map).forEach(([id,k])=>{if($(id))$(id).value=p[k]??''});renderAll()}
 function projectScope(){const p=state.project,accounts=n(p.accounts),cap=n(p.capacity),vmax=Math.max(n(p.vLN)||0,n(p.vLL)||0),special=p.type==='especial'||p.type==='publica'||p.type==='multifamiliar',gen=p.type==='generacion';
  let detailed=accounts>5||cap>15||vmax>240||p.type==='especial'||p.type==='publica'||p.type==='urbanizacion'||p.type==='educacion'||p.type==='grandesuperficies'||(p.type==='multifamiliar'&&accounts>4)||(p.type==='generacion'&&cap>=10);
  let basic=accounts===5&&cap>0&&cap<=15&&vmax>0&&vmax<=240&&p.type==='residencial';
@@ -754,7 +764,7 @@ function renderReport(){
    (geo?'<div style="width:420px;margin:6px auto">'+Ground.svg(geo,true,12,true)+'</div><div class="fnotes">'+escapeHTML(Ground.quantities(geo,p))+'</div>':'<div class="fband">Geometría pendiente. No se incluyen cantidades.</div>')+
    (p.gSample?'<div class="fband">Geometría de ejemplo. Sustituir por el levantamiento del proyecto.</div>':'')+
    '<div class="fgrid">'+pair('Trazado',esc(p.gWire,45)+' · '+docValue(p.gWireArea,' mm²'))+pair('Uniones',esc(p.gJoint,45))+pair('Suelo',esc(p.gSoil)+' · '+docValue(p.soilRho,' Ω·m'))+pair('Falla y despeje',docValue(p.earthFault,' A')+' · '+docValue(p.earthTime,' s',5))+'</div>'+
-   '<div class="fsub">Revisión documental</div><div class="fnotes">'+Ground.checks.map((x,i)=>'<div>'+(p['gCheck'+i]===true?'Registrado':'Pendiente')+' · '+x+'</div>').join('')+'</div><div class="fband">Esquema conceptual. Sin cálculo de campos de potencial. Las marcas de revisión corresponden al usuario.</div>');
+   '<div class="fsub">Revisión documental</div><div class="fnotes">'+Ground.checks.map((x,i)=>'<div>'+(p['gCheck'+i]===true?'Registrado':'Pendiente')+' · '+x+'</div>').join('')+'</div><div class="fband">Esquema conceptual. El estudio de campo se anexa al simular. Las marcas de revisión corresponden al usuario.</div>');
   sheets.push(title('SPT-02   /   Resolución 40284 de 2026','Contraste por criterio')+
    '<div class="fnotes">RETIE · Libro 3, título 12 · Consulta 30/12/2026. Verificar el régimen del proyecto.</div>'+
    groundCriteria(p).map(([k,v])=>'<div class="fsub">'+escapeHTML(k)+'</div><div>'+escapeHTML(v)+'</div>').join('')+
@@ -768,6 +778,7 @@ function renderReport(){
    '<div style="margin-top:15px;font-size:12px">'+['Fila|a (m)|b (m)|R (Ω)|ρa (Ω·m)',...data.slice(i,i+14).map(x=>[x.line,gFmt(x.a,5),gFmt(x.b,5),gFmt(x.R,5),x.issue||gFmt(x.rho)].join('|'))].map(row=>'<div style="display:grid;grid-template-columns:50px 1fr 1fr 1fr 2fr;border-bottom:1px solid #bed0dc;padding:6px">'+row.split('|').map(x=>'<span>'+escapeHTML(x)+'</span>').join('')+'</div>').join('')+'</div><div class="fband">La resistividad aparente no establece por sí sola el número de capas ni la resistencia del sistema.</div>');
   }
  }
+ MeshStudy.append(sheets,p,title);
  const brand='<div class="fbrand"><svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg>AYORK</div>';
  $('reportStatus').innerHTML=sheets.map((body,i)=>`<div class="folio"><div class="between fhead">${brand}<div style="text-align:right"><div class="kicker">${code} · Rev. ${rev}</div><div class="fmuted">${date} · Prediseño</div></div></div>
  ${body}<div class="ffoot"><div class="between"><span>${esc(p.name||'Proyecto sin nombre',58)} · Requiere revisión profesional</span><span class="fpage">${docNo(i+1)} / ${docNo(sheets.length)}</span></div></div></div>`).join('');
@@ -871,7 +882,7 @@ function groundCriteria(p){
  const rise=gPos(p.gIg)*gPos(p.gRg);
  const gpr=rise>0&&Number.isFinite(rise)&&String(p.gStudy||'').trim()?'GPR ≈ '+gFmt(rise)+' V · Ig × Rg, modelo resistivo externo. No equivale a contacto.':'Pendiente · requiere Ig y Rg del mismo estudio, con referencia.';
  const transition=!p.start?'Registrar fecha de inicio y soporte.':p.start<'2026-01-01'?'Inicio anterior a 2026. Verificar soporte de inicio y transición antes de aplicar estos criterios.':'Revisar reglamento del proyecto, acreditación del organismo y transición del art. 3.';
- return [['Transición · art. 3',transition],['R del sistema · tabla 3.12.3.a',resistance],['Contacto · tabla 3.12.1.a',calcTouchStep(p)],['Conductor del electrodo · 3.12.2.2',thermal],['Elevación de potencial',gpr],['Paso y transferencia','Pendientes de estudio independiente. Verificar mediciones según 3.12.4.3.']];
+ return [['Transición · art. 3',transition],['R del sistema · tabla 3.12.3.a',resistance],['Contacto · tabla 3.12.1.a',calcTouchStep(p)],['Conductor del electrodo · 3.12.2.2',thermal],['Elevación de potencial',gpr],['Paso y transferencia','Revisar el anexo de simulación si está disponible. Verificar mediciones según 3.12.4.3.']];
 }
 function groundGeometry(p){
  const kind=p.gShape,rod=kind==='Varilla aislada',grid=kind==='Malla rectangular';
@@ -893,6 +904,210 @@ function groundGeometry(p){
  if(!Number.isFinite(total)||Math.max(X,Y,h,corners.length?length:0)>1e5||[X,Y,h,corners.length?length:0].some(v=>v>0&&v<.0001))return null;
  return {kind,X,Y,h,nx,ny,paths,nodes,rods,total,vertical:rods.length?length*rods.length:0};
 }
+// Modelo de baja frecuencia. Semiespacio uniforme, electrodos delgados equipotenciales.
+function meshAnalytic(m,rho,d,ig){
+ const A=m.X*m.Y,D=m.X/m.nx,h=m.h,L=m.total,V=m.vertical;
+ const R=rho*(1/(L+V)+(1+1/(1+h*Math.sqrt(20/A)))/Math.sqrt(20*A));
+ if(Math.abs(D-m.Y/m.ny)>1e-7*D||h<=.25||h>=2.5||A<6.25||A>10000||D<2.5||D>22.5)return {R};
+ const p=2*(m.X+m.Y),N=2*L/p*Math.sqrt(p/(4*Math.sqrt(A)));
+ const kii=V?1:(2*N)**(-2/N),kh=Math.sqrt(1+h),ki=.644+.148*N;
+ const km=(Math.log(D*D/(16*h*d)+(D+2*h)**2/(8*D*d)-h/(4*d))+kii/kh*Math.log(8/(Math.PI*(2*N-1))))/(2*Math.PI);
+ const ks=(1/(2*h)+1/(D+h)+(1-.5**(N-2))/D)/Math.PI;
+ const lm=L+(1.55+1.22*(m.rods[0]?.m||0)/Math.hypot(m.X,m.Y))*V,ls=.75*L+.85*V;
+ if(!(km>0&&ks>0))return {R};
+ return {R,N,kii,kh,ki,km,ks,lm,ls,Em:rho*ig*km*ki/lm,Es:rho*ig*ks*ki/ls};
+}
+function meshLimits(p,rho){
+ const ts=gPos(p.simShock),coated=p.gCover==='Con capa superficial';
+ const rs=coated?gPos(p.simSurface):rho,hs=coated?gPos(p.simThickness):0;
+ if(!['Sin capa superficial','Con capa superficial'].includes(p.gCover)||!(ts>=.03&&ts<=3&&rs>=rho&&Number.isFinite(hs)))return null;
+ const cs=coated?1-.09*(1-rho/rs)/(2*hs+.09):1;
+ const ib=.116/Math.sqrt(ts),i70=.157/Math.sqrt(ts);
+ return {cs,rs,hs,ts,touch70:(1000+1.5*cs*rs)*i70,step70:(1000+6*cs*rs)*i70,touch:(1000+1.5*cs*rs)*ib,step:(1000+6*cs*rs)*ib,metal:1000*ib};
+}
+function meshField(m,rho,d,dr,ig,split){
+ const seg=[];
+ // Segmentar en las intersecciones y refinar cada celda.
+ for(const l of [...m.paths,...m.rods]){
+  const axis=l.id[0]==='X'?0:l.id[0]==='Y'?1:2;
+  const count=(axis===0?m.nx:axis===1?m.ny:2)*split,len=l.m/count;
+  for(let i=0;i<count;i++){
+   const q=l.a.slice();q[axis]+=(i+.5)*len*(axis===2?-1:1);
+   seg.push({q,axis,len,rad:(axis===2?dr:d)/2});
+  }
+ }
+ const size=seg.length;
+ if(size>490)throw Error('Más de 490 elementos. Revisa la discretización con software especializado.');
+ const coeff=rho/(4*Math.PI);
+ function influence(x,y,z,j,self=false){
+  const {q,axis,len,rad}=seg[j],u=x-q[0],v=y-q[1];
+  function line(w,own=false){
+   const a=axis===0?u:axis===1?v:w;
+   const b2=axis===0?v*v+w*w:axis===1?u*u+w*w:u*u+v*v;
+   const r2=own?rad*rad:b2;
+   const r1=Math.sqrt((a-len/2)**2+r2),r3=Math.sqrt((a+len/2)**2+r2);
+   const den=r1+r3-len;
+   if(!(den>0))throw Error('Geometría singular. Revisa diámetros y separaciones.');
+   return Math.log1p(2*len/den)/len;
+  }
+  return coeff*(z===0?2*line(-q[2]):line(z-q[2],self)+line(z+q[2]));
+ }
+ const M=seg.map(({q},i)=>{
+  const row=new Float64Array(size+1);row[size]=1;
+  for(let j=0;j<size;j++)row[j]=influence(q[0],q[1],q[2],j,i===j);
+  return row;
+ });
+ for(let k=0;k<size;k++){
+  let pivot=k;
+  for(let i=k+1;i<size;i++)if(Math.abs(M[i][k])>Math.abs(M[pivot][k]))pivot=i;
+  [M[k],M[pivot]]=[M[pivot],M[k]];
+  const a=M[k];if(!(Math.abs(a[k])>1e-14))throw Error('Matriz singular.');
+  for(let i=k+1;i<size;i++){const b=M[i],f=b[k]/a[k];for(let j=k+1;j<=size;j++)b[j]-=f*a[j]}
+ }
+ const I=new Float64Array(size);
+ for(let i=size-1;i>=0;i--){let b=M[i][size];for(let j=i+1;j<size;j++)b-=M[i][j]*I[j];I[i]=b/M[i][i]}
+ const conductance=I.reduce((a,b)=>a+b,0),R=1/conductance;
+ if(!(R>0&&Number.isFinite(R))||I.some(v=>!Number.isFinite(v)||v<0))throw Error('Solución no física. Revisar el modelo.');
+ const gpr=R*ig;
+ function phi(x,y){
+  let v=0;for(let j=0;j<size;j++)v+=I[j]*influence(x,y,0,j);
+  return v*gpr;
+ }
+ return {phi,R,gpr,size};
+}
+function meshSimulation(p){
+ const m=groundGeometry(p),rho=gPos(p.soilRho),d=gPos(p.simD)/1000,dr=gPos(p.rodD);
+ const direct=p.simMode==='Ig documentada',sf=gPos(p.simSf),df=gPos(p.simDf);
+ const ig=direct?gPos(p.gIg):gPos(p.earthFault)*sf*df;
+ if(!m||m.kind!=='Malla rectangular')throw Error('Completa la malla rectangular, incluyendo las varillas si las hay.');
+ if(p.gSoil!=='Homogéneo'||![50,60].includes(gPos(p.freq)))throw Error('Se requiere suelo homogéneo y frecuencia de proyecto de 50 o 60 Hz.');
+ if(!(rho>0&&d>0&&d<Math.min(m.X/m.nx,m.Y/m.ny,m.h)*.1&&(!m.rods.length||dr>0&&dr<m.rods[0].m*.1)))throw Error('Revisa resistividad y diámetros. El modelo de hilo delgado exige diámetro inferior al 10 % de la dimensión característica.');
+ if(!['Ig documentada','Falla × Sf × Df'].includes(p.simMode)||!String(p.gStudy||'').trim()||!Number.isFinite(ig)||ig<=0||(!direct&&(!(sf>0&&sf<=1&&df>=1)||!String(p.gOR||'').trim())))throw Error('Falta el estudio y la Ig máxima o la falla simétrica del operador con 0 < Sf ≤ 1 y Df ≥ 1.');
+ const analytical=meshAnalytic(m,rho,d,ig),limits=meshLimits(p,rho);
+ const coarse=meshField(m,rho,d,dr,ig,1),fine=coarse.size<=245?meshField(m,rho,d,dr,ig,2):coarse;
+ const delta=fine===coarse?null:100*Math.abs(fine.R-coarse.R)/fine.R;
+ const phi=fine.phi,spanX=m.X+4,spanY=m.Y+4;
+ const count=32,map=[];
+ let touch={v:0},step={v:0};
+ function check(x,y,angles){
+  const v=phi(x,y),gap=Math.hypot(Math.max(0,-x,x-m.X),Math.max(0,-y,y-m.Y));
+  if(gap<=1&&Math.abs(fine.gpr-v)>=touch.v)touch={v:Math.abs(fine.gpr-v),x,y};
+  for(let k=0;k<angles;k++){
+   const a=2*Math.PI*k/angles,x2=x+Math.cos(a),y2=y+Math.sin(a),diff=Math.abs(v-phi(x2,y2));
+   if(diff>=step.v)step={v:diff,x,y,x2,y2};
+  }
+  return v;
+ }
+ // Simetría en los dos ejes. Barrido de paso de 1 m en 16 orientaciones.
+ for(let j=0;j<=count;j++){
+  const line=[];
+  for(let i=0;i<=count;i++){
+   const x=-2+i*spanX/count,y=-2+j*spanY/count;
+   line.push(i<=count/2&&j<=count/2?check(x,y,16):i>count/2?line[count-i]:map[count-j][i]);
+  }
+  map.push(line);
+ }
+ for(let i=0;i<m.nx;i++)for(let j=0;j<m.ny;j++)check(m.X*(i+.5)/m.nx,m.Y*(j+.5)/m.ny,0);
+ for(const [x,y] of [[0,0],[-1,0],[0,-1],[-Math.SQRT1_2,-Math.SQRT1_2],[m.X/2,-1],[-1,m.Y/2]])check(x,y,32);
+ for(let level=1;level<=3;level++){
+  const center={...step},dx=Math.min(1,spanX/count)/(2**level),dy=Math.min(1,spanY/count)/(2**level);
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)check(center.x+i*dx,center.y+j*dy,32);
+ }
+ const coords=[p.simX,p.simY].map(v=>String(v??'').trim().replace(',','.'));
+ let transfer=null;
+ if(coords.every(v=>/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v)&&Math.abs(Number(v))<=1e5)&&['Malla a punto externo','Tierra remota hacia la malla','Fasor externo del estudio'].includes(p.simPath)&&String(p.simAsset||'').trim()){
+  const [x,y]=coords.map(Number),soil=phi(x,y);
+  const local=p.simPath==='Malla a punto externo',remote=p.simPath==='Tierra remota hacia la malla';
+  const conductor=local?fine.gpr:remote?0:gNum(p.simV);
+  const angle=local||remote?0:gNum(p.simAngle);
+  if((!local||x<0||x>m.X||y<0||y>m.Y)&&Number.isFinite(conductor)&&angle>=0&&angle<=360){
+   const rad=angle*Math.PI/180;
+   transfer={x,y,soil,conductor,angle,v:Math.hypot(conductor*Math.cos(rad)-soil,conductor*Math.sin(rad)),metal:Math.hypot(conductor*Math.cos(rad)-fine.gpr,conductor*Math.sin(rad))};
+  }
+ }
+ if(![...Object.values(analytical),...Object.values(limits||{}),...Object.values(transfer||{}),fine.R,fine.gpr,step.v,touch.v,analytical.R,...map.flat()].every(Number.isFinite))throw Error('Datos fuera del dominio numérico.');
+ return {m,rho,d,ig,analytical,limits,R:fine.R,gpr:fine.gpr,size:fine.size,delta,step,touch,transfer,map};
+}
+const MeshStudy=(()=>{
+ const key=p=>JSON.stringify(Object.entries(p).filter(([k])=>/^(g[A-Z]|sim|freq|earth|soil|rod|name)/.test(k)).map(([k,v])=>[k,String(v)]));
+ let result=null,signature='',sample=false;
+ const value=x=>gFmt(x,3);
+ function scene(r){
+  const {m,map,gpr,step,touch}=r,L=map.length,dx=404/L,dy=254/L;
+  const px=x=>46+dx/2+(x+2)/(m.X+4)*(404-dx),py=y=>44+dy/2+(y+2)/(m.Y+4)*(254-dy);
+  const palette=['#152d49','#164768','#126281','#007d8b','#18968a','#65ae7b','#aac567','#dfce61','#f5a643','#d96838'];
+  const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+  const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="#153348" font-size="13" font-weight="600">'+escapeHTML(s)+'</text>';
+  let html='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Potencial superficial en voltios" viewBox="0 0 640 345" style="width:100%;max-width:750px;background:#f5f9fa;border-radius:10px;font-family:Arial">'+txt(18,23,'POTENCIAL SUPERFICIAL   /   V RMS')+txt(465,23,'Ig = '+value(r.ig)+' A');
+  map.forEach((row,j)=>row.forEach((v,i)=>{
+   const x=i*(m.X+4)/(L-1)-2,y=j*(m.Y+4)/(L-1)-2;
+   html+='<g><title>X '+value(x)+' m · Y '+value(y)+' m · '+value(v)+' V</title>'+rect(46+i*dx,44+j*dy,dx+.3,dy+.3,palette[Math.max(0,Math.min(9,Math.floor(v/gpr*10)))])+'</g>';
+  }));
+  for(const l of m.paths)html+='<line x1="'+px(l.a[0])+'" y1="'+py(l.a[1])+'" x2="'+px(l.b[0])+'" y2="'+py(l.b[1])+'" stroke="#fff" opacity=".68" stroke-width="1"/>';
+  palette.forEach((c,i)=>{html+=rect(474,44+22*(9-i),17,22,c)+txt(498,59+22*(9-i),value(i*gpr/10)+' V')});
+  html+='<path d="M'+px(step.x)+' '+py(step.y)+'L'+px(step.x2)+' '+py(step.y2)+'" stroke="#102c3d" stroke-width="4"/><circle cx="'+px(touch.x)+'" cy="'+py(touch.y)+'" r="5" fill="white" stroke="#102c3d" stroke-width="2"/>';
+  return html+txt(46,320,'X: −2 … '+value(m.X+2)+' m   /   Y: −2 … '+value(m.Y+2)+' m ↓')+txt(474,287,'○ Contacto')+txt(474,307,'━ Paso de 1 m')+txt(474,327,'Escala hasta GPR')+'</svg>';
+ }
+ const point=(x,y)=>'('+value(x)+' ; '+value(y)+') m';
+ function summary(r,p){
+  const a=r.analytical,l=r.limits,t=r.transfer;
+  const comp=(v,limit)=>!limit?'Sin umbral':v>limit?'Supera '+value(limit)+' V':'Dentro de '+value(limit)+' V en este escenario';
+  return [
+   ['Malla',value(r.m.X)+' × '+value(r.m.Y)+' m · h '+value(r.m.h)+' m · d '+value(r.d*1000)+' mm · ρ '+value(r.rho)+' Ω·m'],
+   ['Corriente',value(r.ig)+' A · '+(p.simMode==='Ig documentada'?'Ig del estudio':'If × Sf × Df = '+value(gPos(p.earthFault))+' × '+value(gPos(p.simSf))+' × '+value(gPos(p.simDf)))],
+   ['Rg / GPR',value(r.R)+' Ω / '+value(r.gpr)+' V · estimación simplificada '+value(a.R)+' Ω / '+value(a.R*r.ig)+' V'],
+   ['Contacto accesible¹',value(r.touch.v)+' V en '+point(r.touch.x,r.touch.y)+' · '+comp(r.touch.v,l?.touch)],
+   ['Paso de 1 m¹',value(r.step.v)+' V · '+point(r.step.x,r.step.y)+' → '+point(r.step.x2,r.step.y)+' · '+comp(r.step.v,l?.step)],
+   ['Malla Em / paso Es',a.Em?value(a.Em)+' V / '+value(a.Es)+' V · método simplificado. '+comp(a.Em,l?.touch)+' (Em). '+comp(a.Es,l?.step)+' (Es).':'Fuera de alcance simplificado. Usar celdas cuadradas, 0,25 < h < 2,5 m, 6,25–10 000 m², separación de 2,5 a 22,5 m.'],
+   ['Exposición de 50 kg',l?'ts '+value(l.ts)+' s · Cs '+value(l.cs)+' · hs '+value(l.hs)+' m · ρs '+value(l.rs)+' Ω·m · contacto '+value(l.touch)+' V · paso '+value(l.step)+' V':'Pendiente. Definir superficie, ts de 0,03 a 3 s y, si hay capa, espesor positivo y ρs ≥ ρ.'],
+   ['Referencia de 70 kg',l?'Contacto '+value(l.touch70)+' V · paso '+value(l.step70)+' V. Solo si se justifica la población expuesta. El contraste usa 50 kg.':'Pendiente'],
+   ['Transferencia',t?docShort(p.simAsset,42)+' en '+point(t.x,t.y)+' · '+value(t.v)+' V entre servicio y suelo · '+(p.gCover==='Sin capa superficial'?comp(t.v,l?.touch):'Verificar superficie del receptor'):'Indica trayectoria, elemento, coordenadas y, si procede, fasor del estudio.'],
+   ['Metal a metal',t?value(t.metal)+' V entre el servicio y un elemento conectado a la malla, solo si ambos son accesibles · '+comp(t.metal,l?.metal):'Sin ruta documentada'],
+   ['Discretización',r.size+' segmentos · '+(r.delta===null?'Sin refinamiento por límite de tamaño':'variación de Rg al refinar: '+value(r.delta)+' %')+' · comprobar convergencia espacial.']
+  ];
+ }
+ function rows(r,p){return summary(r,p).map(([a,b])=>'<div style="display:grid;grid-template-columns:29% 1fr;gap:8px;border-top:1px solid #bdcfd7;padding:6px 0"><b>'+escapeHTML(a)+'</b><span>'+escapeHTML(b)+'</span></div>').join('')}
+ function note(r,p){
+  const a=r.analytical,t=r.transfer;
+  return '<div class="fnotes"><div>¹ Máximos muestreados. Se supone metal unido a malla accesible dentro del perímetro y hasta 1 m fuera. El contacto calculado es prospectivo. No introducirlo como tensión aplicada al cuerpo en la tabla RETIE.</div>'+
+   '<div>Suelo uniforme, sin impedancia longitudinal ni retorno externo modelado. La capa modifica los umbrales, no el campo. El mapa usa celdas gráficas de relación de aspecto fija y niveles respecto de GPR.</div>'+
+   (a.Em?'<div>n = '+value(a.N)+' · Km = '+value(a.km)+' · Ks = '+value(a.ks)+' · Ki = '+value(a.ki)+' · Lm = '+value(a.lm)+' m · Ls = '+value(a.ls)+' m.</div>':'')+
+   (t?'<div>'+escapeHTML(p.simPath)+' · V del servicio '+value(t.conductor)+' V ∠ '+value(t.angle)+'° · V del suelo '+value(t.soil)+' V. Confirmar retorno, impedancias, accesibilidad y superficie del receptor.</div>':'')+
+   '<div>Usar el escenario más desfavorable y contrastar con el estudio de cortocircuito y mediciones. Dentro de un umbral no significa cumplimiento global.</div></div>';
+ }
+ function clear(){
+  result=null;signature='';sample=false;$('simView').innerHTML='';$('simSave').disabled=true;$('simMsg').textContent='Sin simulación activa. Simula de nuevo después de editar datos o restaurar un respaldo.';
+ }
+ function run(demo){
+  clear();
+  const p=demo?{"gShape":"Malla rectangular","gX":70,"gY":70,"gNx":10,"gNy":10,"gDepth":0.5,"gSoil":"Homogéneo","gRods":"Sin varillas","freq":60,"soilRho":400,"simD":10,"gStudy":"Anexo B.1","gOR":"Ejemplo","earthFault":3180,"simSf":0.6,"simDf":1,"simMode":"Falla × Sf × Df","simSurface":2500,"simThickness":0.102,"simShock":0.5,"gCover":"Con capa superficial","simPath":"Malla a punto externo","simX":150,"simY":35,"simAsset":"Servicio de ejemplo"}:state.project;
+  try{
+   result=meshSimulation(p);sample=demo;signature=key(state.project);
+   $('simMsg').textContent=demo?'Ejemplo B.1 adaptado · datos didácticos y ruta ficticia. No modifica el proyecto ni se imprime.':'Simulación activa · revisa ambos métodos y todas las trayectorias pertinentes.';
+   $('simView').innerHTML=scene(result)+rows(result,p)+note(result,p);
+   $('simSave').disabled=false;
+  }catch(e){clear();$('simMsg').textContent=e.message}
+  renderReport();
+ }
+ function sync(p){if(result&&key(p)!==signature)clear()}
+ function append(sheets,p,title){
+  sync(p);if(!result||sample)return;
+  sheets.push(title('SPT-04   /   Escenario de falla','Exposición en la malla')+'<div class="fmuted">'+escapeHTML(docShort(p.gStudy,90))+' · '+gFmt(gPos(p.freq))+' Hz</div>'+rows(result,p)+note(result,p)+'<div class="fband">Prediseño con IEEE Std 80-2013/Cor 1-2015 §16.5 y modelo numérico independiente. Verificar edición aplicable y RETIE 3.3.3.3 y 3.12.1.g antes de emitir.</div>');
+  sheets.push(title('SPT-05   /   Potencial respecto de tierra remota','Mapa de superficie')+scene(result)+
+   '<div class="fsub">Método y alcance</div><div class="fnotes">Matriz de coeficientes de potencial con fuentes lineales y sus imágenes, corriente constante por segmento y colocación en los puntos medios. V de contacto = |GPR − φ|. Paso = |φ₁ − φ₂| a un metro. Transferencia = |V del servicio − φ del receptor|.</div>'+
+   '<div class="fsub">Criterios de exposición</div><div class="fnotes">Ib = 0,116 / √ts. Tensión tolerable de contacto = (1000 + 1,5 Cs ρs) Ib y de paso = (1000 + 6 Cs ρs) Ib. Para metal a metal se toma 1000 Ib. La capa se evalúa solo para la exposición local.</div><div class="fband">Las ecuaciones 27, 29 y 32 se aplican al caso de 50 kg. Las ecuaciones 30 y 33 se muestran como referencia. El modelo supone conductores equipotenciales en suelo uniforme y muestreo finito. No permite deducir el máximo real en cualquier punto. Requiere análisis especializado de capas, cercas, equipos y servicios.</div>');
+ }
+ $('simRun').onclick=()=>run(false);$('simDemo').onclick=()=>run(true);
+ $('simClear').onclick=()=>{clear();renderReport()};
+ $('simSave').onclick=()=>{
+  sync(state.project);if(!result)return;
+  const {m,map,ig}=result,out=[['Caso','Ig_A','X_m','Y_m','V_RMS']];
+  map.forEach((row,j)=>row.forEach((v,i)=>out.push([sample?'Ejemplo':state.project.gStudy,ig,i*(m.X+4)/32-2,j*(m.Y+4)/32-2,v])));
+  download(new Blob(['\ufeff'+out.map(row=>row.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'AYORK-campo.csv');
+ };
+ clear();
+ return {sync,append,clear};
+})();
 const Ground=(()=>{
  const stages=[
  ['Delimitar el área','Comprueba linderos, servicios enterrados y estructuras cercanas.'],
@@ -929,6 +1144,8 @@ const Ground=(()=>{
  inputs('gGeom',[['gX','Largo X (m)'],['gY','Ancho Y (m)'],['gDepth','Profundidad (m)'],['gNx','Celdas en X (1–20)'],['gNy','Celdas en Y (1–20)'],['gRods','Varillas verticales',['Sin varillas','Cuatro esquinas']],['gWire','Material del trazado','text'],['gWireArea','Sección trazado (mm²)'],['gJoint','Tipo de unión','text']]);
  inputs('gField',[['gDate','Fecha','date'],['gPlace','Lugar y orientación','text'],['gMoist','Condición del terreno','text'],['gInstrument','Instrumento y serie','text'],['gCal','Calibración','date'],['gPerson','Operador de medida','text']]);
  inputs('gFault',[['gRef','Finalidad de la medición',['Neutro de acometida BT','Subestación MT','Subestación AT/EAT','Protección contra rayos','Equipos sensibles']],['gOR','Soporte de falla del OR','text'],['gMetal','Conductor del electrodo',materials],['gArea','Sección propuesta (mm²)'],['gAmbient','Ambiente de la tabla',['40 °C confirmados','Otra condición']],['gCover','Superficie',['Sin capa superficial','Con capa superficial']],['gAccess','Exposición',['Público general','Ocupacional con EPP']],['gContact','Contacto aplicado (V RMS)'],['gStep','Paso del estudio (V RMS)'],['gIg','Ig máxima a malla (A)'],['gRg','Rg del estudio (Ω)'],['gStudy','Estudio y escenario','text'],['gRate','Costo de trazado COP/m'],['gRateV','Costo por varilla COP']]);
+ inputs('simInputs',[['simMode','Corriente de malla',['Ig documentada','Falla × Sf × Df']],['simSf','División Sf (0–1)'],['simDf','Decremento Df (≥ 1)'],['simD','Diámetro horizontal (mm)'],['simShock','Exposición ts (s)'],['simSurface','ρ superficial (Ω·m)'],['simThickness','Espesor superficial (m)']]);
+ inputs('simTransfer',[['simPath','Trayectoria',['Malla a punto externo','Tierra remota hacia la malla','Fasor externo del estudio']],['simAsset','Elemento o servicio','text'],['simX','X del receptor (m)','text'],['simY','Y del receptor (m)','text'],['simV','V recibido RMS (V)'],['simAngle','Fase relativa (0–360°)']]);
  $('gRaw').maxLength=100000;fields.gRaw='text';$('gRaw').dataset.ground='1';
  const checks=['Perfil de suelo y mediciones','Estudio de falla y despeje','Tensiones y potenciales transferidos','Plano y especificaciones de uniones','Continuidad y resistencia final','Equipotencialidad y protecciones'];
  $('gChecks').innerHTML=checks.map((x,i)=>'<label><input type="checkbox" id="gCheck'+i+'">'+x+'</label>').join('');

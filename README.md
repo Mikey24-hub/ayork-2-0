@@ -42,6 +42,12 @@ Abre **Puesta a tierra** y pulsa **Reproducir** para ver una demostración sin i
 3. Revisa cada criterio y conserva las fuentes y los pendientes. Descarga la planta SVG, el CSV de tramos y nodos y el respaldo JSON. Los anexos se imprimen desde **Informes y exportación**.
 4. Consulta [alcance y evidencia](docs/AYORK-SPT.md) y [registro de métodos](registro_normativo.json). El resultado no sustituye estudios especializados ni equivale a certificación.
 
+## Estudio de la malla y hojas de cálculo
+
+En **Puesta a tierra** usa **Ver caso de referencia** para explorar el campo sin cambiar los datos del proyecto. **Simular y anexar a la memoria** genera SPT-04 y SPT-05 con el escenario actual. Después de editar datos del estudio o recargar, vuelve a simular. Revisa los [métodos, límites y pruebas](docs/AYORK-IEEE80.md).
+
+Para los cálculos nuevos usa [la plantilla revisada](excel/AYORK-Plantilla.xlsx). El [ejemplo revisado](excel/AYORK-Ejemplo.xlsx) incluye datos didácticos. Las copias originales se conservan en la raíz solo como referencia histórica. Valida cada selección antes de usarla en obra.
+
 ## Pruebas
 
 - Desde la raíz ejecuta `node tests/ayork_tests.js`.
