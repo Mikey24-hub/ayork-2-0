@@ -245,6 +245,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 .w-bar i.ok{background:#16845b}.w-bar i.warn{background:#d99a31}.w-bar i.bad{background:#b93838}
 
 </style>
+<style>#studio{overflow-wrap:anywhere}#studio .panel{min-width:0;margin-bottom:16px}#studio .stGrid{display:grid;grid-template-columns:1.68fr 1fr;gap:16px}#studio .stBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}#studio .stBar :is(select,input){width:auto;max-width:100%}#studio label{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}#studio .actions{margin:12px 0;flex-wrap:wrap}#studio .stText,#studio details,#stInfo,#stList{font-size:13px;line-height:1.6}#studio .stText{color:#43576b}#studio details,#studio form{padding:14px 0;border-top:1px solid #dce4ea}#studio summary{cursor:pointer;font-weight:650}#studio [hidden]{display:none!important}#stScene svg{width:100%;border-radius:12px}#stScene [data-i]{cursor:pointer}#studio :focus-visible{outline:3px solid #df8a16;outline-offset:2px}#studio .stRow{padding:10px 0;border-bottom:1px solid #dce4ea}#studio .stData{padding:12px;background:#edf6f5;border-radius:9px;margin:12px 0;color:#174855}#studio .stData b{display:block;font-size:18px}#studio a{color:#006956;text-decoration:underline}#studio h3{margin:0 0 12px}#studio [role=status]{font-size:14px;font-weight:bold;color:#814110}#studio select,#studio input{min-width:0;max-width:100%}#stMsg{scroll-margin-top:80px}@media(max-width:1050px){#studio .stGrid{grid-template-columns:1fr}}@media(max-width:580px){#studio .formgrid{grid-template-columns:1fr}#studio .actions .btn{white-space:normal}}#studio :is(select,input:not([type=range])){padding:9px 11px;border:1px solid #bccdd6;border-radius:7px;background:white;color:#15354a;font:inherit;width:100%;box-sizing:border-box}#studio .stBar :is(select,input:not([type=range])){width:auto;font-size:13px}#studio input[type=range]{accent-color:#037765;width:165px}#studio .btn.primary{background:#00715f;color:white}#studio .stBar label{display:flex;align-items:center}#studio .stRow{white-space:normal}#stScene svg{background:#102b40}#studio h1{line-height:1.15}#studio .actions input{flex:1;min-width:160px}</style>
 </head>
 <body>
 <div class="app">
@@ -254,6 +255,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
   <button class="active" data-page="dashboard"><span class="ico">▦</span>Panel principal</button>
   <button data-page="project"><span class="ico">⌂</span>Proyecto</button>
   <button data-page="loads"><span class="ico">▤</span>Cuadro de cargas</button>
+  <button data-page="studio"><span class="ico">◇</span>Modelo y equipo</button>
   <button data-page="balance"><span class="ico">◉</span>Equilibrio de fases</button>
   <button data-page="conductors"><span class="ico">∿</span>Conductores</button>
   <button data-page="protections"><span class="ico">⛨</span>Protecciones</button>
@@ -313,6 +315,36 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
   <div class="field"><label>Justificación del factor</label><input id="demandNote" placeholder="Tipo de ocupación y cargas consideradas"></div>
  </div><p class="hint">El factor no se propone automáticamente: el diseñador debe justificar el método de demanda aplicable y evitar aplicar factores genéricos a categorías de carga incompatibles.</p></div>
 </section>
+<section class="page" id="studio">
+<div class="head"><div><div class="eyebrow">Ingeniería · Activos · Equipo</div><h1>Modelo de instalación</h1><p id="stName"></p></div><div class="actions"><button class="btn" id="stReport">Ver planos</button><button class="btn primary" id="stNew">Registrar componente</button></div></div>
+<div class="stGrid"><div class="panel">
+<div class="stBar"><h3>Gemelo de ingeniería</h3><select aria-label="Vista del modelo" id="stView"><option value="0.58">Isométrica</option><option value="1.57079632679">Planta</option><option value="0.16">Perfil</option></select></div>
+<div id="stScene"></div>
+<div class="stBar"><label>Giro <input type="range" id="stYaw" min="-180" max="180" value="-32"></label><button class="btn" id="stSvg">Descargar SVG</button></div>
+<p class="stText">Distribución conceptual por circuito. La posición y el tamaño son ilustrativos. Las líneas indican vínculos de diseño. Sin telemetría.</p>
+</div><div class="panel"><h3>Inspector</h3><label>Elemento del modelo<select id="stPick"></select></label><div id="stInfo"></div>
+<div class="actions"><button class="btn" id="stLoad">Cuadro de cargas</button><button class="btn" id="stExport">Inventario CSV</button></div></div></div>
+<p role="status" id="stMsg"></p>
+<div class="panel"><div class="stBar"><h3>Biblioteca del proyecto</h3><input type="search" id="stSearch" placeholder="Buscar fabricante o referencia" aria-label="Buscar componente"></div>
+<form id="stPart" hidden><h3>Nueva ficha de catálogo</h3><div class="formgrid" id="stFields"></div>
+<p class="stText">Cada revisión queda fija. Los datos aportados requieren contraste con el fabricante y no sustituyen los valores del cálculo.</p>
+<div class="actions"><button class="btn primary">Guardar ficha</button><button class="btn" type="button" id="stCancel">Cancelar</button></div></form>
+<div id="stList"></div>
+<form id="stAsset"><h3>Vincular al diseño</h3><div class="formgrid"><label>Ficha y revisión<select id="stRef" required></select></label><label>Circuito del unifilar<select id="stCircuit" required></select></label><label>Etiqueta de activo<input id="stTag" placeholder="Ej. QF-01" required maxlength="32"></label></div><div class="actions"><button class="btn primary" id="stBind">Añadir activo</button></div></form>
+</div>
+<div class="panel"><div class="stBar"><h3>Revisión de equipo</h3><span id="stRole"></span></div>
+<p class="stText" id="stLocal">Para compartir una revisión abre el servidor local incluido en el paquete. Puedes trabajar sin conexión y transferir tu proyecto mediante Respaldo JSON.</p>
+<div id="stRemote" hidden>
+<p class="stText">Sesión temporal en este equipo. Utiliza perfiles de navegador separados. Descarga tu JSON y el historial antes de salir. Compartirás solo la ficha de ingeniería que ves en la vista previa.</p>
+<div class="actions"><input type="password" autocomplete="off" id="stKey" placeholder="Código de sesión" aria-label="Código de sesión"><button class="btn primary" id="stJoin">Entrar</button></div>
+<div id="stWork" hidden>
+<div class="actions"><button class="btn" id="stRefresh">Actualizar</button><button class="btn" id="stHistory">Exportar historial</button><button class="btn" id="stExit">Salir</button></div>
+<details id="stPreview"><summary>Vista previa del envío local</summary><div id="stDraft"></div></details>
+<div id="stVersions"></div>
+<label id="stTargetLabel">Elemento que se comenta<select id="stTarget"></select></label>
+<label id="stNoteLabel">Comentario o motivo de la decisión<input id="stNote" maxlength="500"></label>
+<div class="actions" id="stCommands"></div></div><p role="status" id="stResponse"></p></div>
+</div></section>
 <section class="page" id="loads">
  <div class="head"><div><div class="eyebrow">Inventario eléctrico</div><h1>Cuadro de cargas</h1><p>Registra cada circuito con sus parámetros reales. La aplicación calcula potencia aparente y corriente nominal; no inventa demanda ni calibre.</p></div><div class="actions"><button class="btn" onclick="addCircuit()">+ Agregar circuito</button><button class="btn primary" onclick="exportCSV()">Exportar CSV</button></div></div>
  <div class="notice"><strong>Datos mínimos</strong>La potencia debe corresponder a placa o criterio documentado. Define si la carga es monofásica fase-neutro, monofásica fase-fase o trifásica. No se asume que todos los circuitos usan 120 V.</div>
@@ -491,10 +523,12 @@ function readProject(d){
  for(const key of ['phases','vLN','vLL','freq','designTemp','altitude','txKVA','iccMax','accounts','reservePct']){
   if(project[key]!=null&&project[key]!==''&&!Number.isFinite(Number(project[key])))throw Error('Revisa el dato numérico '+key);
  }
+ if(d.studio!==undefined){if(circuits.some((c,i)=>c.id!==d.circuits[i].id))throw Error('El respaldo contiene identificadores de circuito ambiguos.');return {project,circuits,assemblies,studio:Studio.validate(d.studio,circuits)}}
  return {project,circuits,assemblies};
 }
 function numericFields(){return ['qty','w','pf','length','ampacity','tempFactor','groupFactor','breaker','isc','icu','r','x','vdLimit']}
 function loadState(){
+ if(Studio.localReview)return;
  try{
   const raw=localStorage.getItem('ayork-v2');
   if(raw!==null)state=readProject(JSON.parse(raw));
@@ -507,6 +541,7 @@ function persist(){
  saved=false;
  proposal=null;
  if($('balanceProposal'))$('balanceProposal').textContent='';
+ if(Studio.localReview){saveNotice('Revisión temporal. Descarga un respaldo JSON antes de cerrar.');return false}
  if(saveBlocked)return false;
  try{
   localStorage.setItem('ayork-v2',JSON.stringify(state));
@@ -567,12 +602,13 @@ function totals(){let P=0,S=0,Q=0;const phase={A:{re:0,im:0},B:{re:0,im:0},C:{re
  const df=state.project.demandFactor===''?null:n(state.project.demandFactor);
  return {P,S,Q,phase,neutral,neutralA:cabs(neutral),mags,names,unbalance,valid,df,demandVA:df!==null&&df>=0&&df<=1?S*df:null};
 }
-function conductorCalc(c){const r=circuitCalc(c);if(!r.valid)return {status:'PENDIENTE',reason:r.error};const vals=[c.ampacity,c.tempFactor,c.groupFactor,c.length,c.r,c.x,c.vdLimit];if(vals.some(v=>String(v).trim()===''||v===null||!Number.isFinite(n(v)))||n(c.length)<=0||n(c.ampacity)<=0||n(c.tempFactor)<=0||n(c.groupFactor)<=0||n(c.vdLimit)<=0||n(c.r)<=0||n(c.x)<0)return {status:'PENDIENTE',reason:'Faltan datos o hay valores no válidos: ampacidad, factores, longitud, R/X y límite de caída.'};
+function conductorCalc(c){const r=circuitCalc(c);if(!r.valid)return {status:'PENDIENTE',reason:r.error};const vals=[c.ampacity,c.tempFactor,c.groupFactor,c.length,c.r,c.x,c.vdLimit];if(vals.some(v=>String(v).trim()===''||v===null||!Number.isFinite(n(v)))||n(c.length)<=0||n(c.ampacity)<=0||n(c.tempFactor)<=0||n(c.groupFactor)<=0||n(c.groupFactor)>1||n(c.vdLimit)<=0||n(c.r)<=0||n(c.x)<0)return {status:'PENDIENTE',reason:'Verifica ampacidad, temperatura, agrupamiento mayor que 0 y hasta 1, longitud, R/X y límite de caída.'};
  const amp=n(c.ampacity)*n(c.tempFactor)*n(c.groupFactor),breaker=n(c.breaker),isc=n(c.isc),icu=n(c.icu);
  const designI=r.I*(c.continuous?1.25:1);
  const ampOk=Number.isFinite(amp)&&amp>=designI&&breaker>=designI&&breaker<=amp;
  const cos=r.pf,sin=Math.sqrt(Math.max(0,1-cos*cos)),k=c.connection==='ABC'?Math.sqrt(3):2;
  const drop=k*r.I*n(c.length)*(n(c.r)*cos+n(c.x)*sin)/1000/r.V*100;
+ if(!Number.isFinite(drop)||!Number.isFinite(amp))return {status:'PENDIENTE',reason:'Valores fuera del rango numérico.'};
  const vdOk=drop<=n(c.vdLimit);
  const scReady=isc>0&&icu>0&&Number.isFinite(isc)&&Number.isFinite(icu)&&c.scVerified===true,scOk=scReady&&icu>=isc;
  const issues=[];
@@ -584,13 +620,13 @@ function conductorCalc(c){const r=circuitCalc(c);if(!r.valid)return {status:'PEN
 }
 function connectionOptions(){const ph=Object.keys(phaseAngles());const opts=[];ph.forEach(x=>opts.push(x+'N'));if(ph.length>=2){[['A','B'],['B','C'],['C','A']].forEach(pair=>{if(ph.includes(pair[0])&&ph.includes(pair[1]))opts.push(pair.join(''))})}if(ph.length===3)opts.push('ABC');return opts.length?opts:['AN']}
 function renderCircuits(){const box=$('circuits');if(!state.circuits.length){box.innerHTML='<div class="empty">No hay circuitos registrados. Agrega el primero.</div>';return}
- box.innerHTML=state.circuits.map((c,i)=>{const connOpts=connectionOptions();if(!connOpts.includes(c.connection))connOpts.unshift(c.connection);const r=circuitCalc(c);return `<article class="circuit" data-id="${c.id}"><div class="circuithead"><b>${i+1}. ${escapeHTML(c.name||'Circuito sin nombre')}</b><div class="actions"><span class="tag ${r.valid?'ok':'pending'}">${r.valid?'Calculado':'Incompleto'}</span><button class="btn" onclick="duplicateCircuit('${c.id}')" title="Duplicar circuito">Duplicar</button><button class="btn danger" onclick="removeCircuit('${c.id}')">Eliminar</button></div></div><div class="circuitgrid">${field(c,'name','Descripción','text')}${field(c,'type','Tipo','select',types)}${field(c,'qty','Cantidad','number')}${field(c,'w','W por unidad','number')}${field(c,'pf','Factor de potencia','number')}${field(c,'connection','Conexión','select',connOpts)}${field(c,'length','Longitud unidireccional (m)','number')}${field(c,'continuous','Carga continua','select',['No','Sí'])}${field(c,'ampacity','Ampacidad tabulada (A)','number')}${field(c,'tempFactor','Factor temperatura','number')}${field(c,'groupFactor','Factor agrupamiento','number')}${field(c,'breaker','Interruptor (A)','number')}${field(c,'icu','Icu / Icn equipo (kA)','number')}${field(c,'isc','Icc disponible (kA)','number')}${field(c,'scVerified','Icc e Icu/Icn verificadas por el responsable','select',['No','Sí'])}${field(c,'locked','Fijar fase','select',['No','Sí'])}${field(c,'r','R conductor (Ω/km)','number')}${field(c,'x','X conductor (Ω/km)','number')}${field(c,'vdLimit','Límite caída adoptado (%)','number')}${field(c,'source','Fuente tabla / fabricante','text')}${field(c,'notes','Observaciones','text')}</div><div class="results"><div class="result"><small>Potencia aparente</small><b>${r.valid?fmt(r.S,1)+' VA':'—'}</b></div><div class="result"><small>Corriente nominal</small><b>${r.valid?fmt(r.I,2)+' A':'—'}</b></div><div class="result"><small>Potencia reactiva</small><b>${r.valid?fmt(r.Q,1)+' var':'—'}</b></div><div class="result"><small>Verificación parametrizada</small><b>${r.valid?(conductorCalc(c).status):'Pendiente'}</b></div></div><p class="hint">${r.valid?'Tensión utilizada: '+fmt(r.V,1)+' V · ':''}${r.error||conductorCalc(c).reason}</p></article>`}).join('');
+ box.innerHTML=state.circuits.map((c,i)=>{const connOpts=connectionOptions();if(!connOpts.includes(c.connection))connOpts.unshift(c.connection);const r=circuitCalc(c);return `<article class="circuit" data-id="${c.id}"><div class="circuithead"><b>${i+1}. ${escapeHTML(c.name||'Circuito sin nombre')}</b><div class="actions"><span class="tag ${r.valid?'ok':'pending'}">${r.valid?'Calculado':'Incompleto'}</span><button class="btn" onclick="Studio.openCircuit('${c.id}')">Activos</button><button class="btn" onclick="duplicateCircuit('${c.id}')" title="Duplicar circuito">Duplicar</button><button class="btn danger" onclick="removeCircuit('${c.id}')">Eliminar</button></div></div><div class="circuitgrid">${field(c,'name','Descripción','text')}${field(c,'type','Tipo','select',types)}${field(c,'qty','Cantidad','number')}${field(c,'w','W por unidad','number')}${field(c,'pf','Factor de potencia','number')}${field(c,'connection','Conexión','select',connOpts)}${field(c,'length','Longitud unidireccional (m)','number')}${field(c,'continuous','Carga continua','select',['No','Sí'])}${field(c,'ampacity','Ampacidad tabulada (A)','number')}${field(c,'tempFactor','Factor temperatura','number')}${field(c,'groupFactor','Agrupamiento (0–1]','number')}${field(c,'breaker','Interruptor (A)','number')}${field(c,'icu','Icu / Icn equipo (kA)','number')}${field(c,'isc','Icc disponible (kA)','number')}${field(c,'scVerified','Icc e Icu/Icn verificadas por el responsable','select',['No','Sí'])}${field(c,'locked','Fijar fase','select',['No','Sí'])}${field(c,'r','R conductor (Ω/km)','number')}${field(c,'x','X conductor (Ω/km)','number')}${field(c,'vdLimit','Límite caída adoptado (%)','number')}${field(c,'source','Fuente tabla / fabricante','text')}${field(c,'notes','Observaciones','text')}</div><div class="results"><div class="result"><small>Potencia aparente</small><b>${r.valid?fmt(r.S,1)+' VA':'—'}</b></div><div class="result"><small>Corriente nominal</small><b>${r.valid?fmt(r.I,2)+' A':'—'}</b></div><div class="result"><small>Potencia reactiva</small><b>${r.valid?fmt(r.Q,1)+' var':'—'}</b></div><div class="result"><small>Verificación parametrizada</small><b>${r.valid?(conductorCalc(c).status):'Pendiente'}</b></div></div><p class="hint">${r.valid?'Tensión utilizada: '+fmt(r.V,1)+' V · ':''}${r.error||conductorCalc(c).reason}</p></article>`}).join('');
 }
 function field(c,key,label,type,opts){let value=c[key]??'';if(['continuous','locked','scVerified'].includes(key))value=value?'Sí':'No';if(type==='select'&&!opts.includes(value))opts=[value,...opts];let input=type==='select'?`<select aria-label="${escapeHTML(label)}" data-key="${key}">${opts.map(o=>`<option ${String(value)===String(o)?'selected':''}>${escapeHTML(o)}</option>`).join('')}</select>`:`<input aria-label="${escapeHTML(label)}" data-key="${key}" type="${type}" ${type==='number'?'step="any"':''} value="${escapeHTML(value)}">`;return `<div class="cell"><label>${label}</label>${input}</div>`}
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function addCircuit(){state.circuits.push(defaults());persist();renderAll()}
 function duplicateCircuit(id){const orig=state.circuits.find(c=>c.id===id);if(!orig)return;const copy=JSON.parse(JSON.stringify(orig));copy.id=(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()));copy.name=(orig.name||'Circuito')+' (copia)';copy.locked=false;copy.scVerified=false;state.circuits.push(copy);persist();renderAll()}
-function removeCircuit(id){state.circuits=state.circuits.filter(c=>c.id!==id);persist();renderAll()}
+function removeCircuit(id){if(!Studio.remove(id))return;state.circuits=state.circuits.filter(c=>c.id!==id);persist();renderAll()}
 function renderBalance(){const t=totals(),bar=$('phaseBars');if(!t.valid){for(const id of ['iA','iB','iC','iN','unbalance'])$(id).textContent='—';bar.textContent='No hay cargas válidas o faltan tensiones.';return}const max=Math.max(1,...t.mags);bar.innerHTML=t.names.map((ph,i)=>`<div class="barrow"><b class="phase">${ph}</b><div class="bar"><i style="width:${t.mags[i]/max*100}%"></i></div><b>${fmt(t.mags[i],2)} A</b></div>`).join('');['A','B','C'].forEach(ph=>$('i'+ph).textContent=t.names.includes(ph)?fmt(cabs(t.phase[ph]),2)+' A':'—');$('iN').textContent=fmt(t.neutralA,2)+' A';$('unbalance').textContent=fmt(t.unbalance,2)+' %'}
 function suggestBalance(){const p=state.project;if(n(p.phases)!==3){$('balanceProposal').textContent='La propuesta automática está limitada a suministros trifásicos. Para otros sistemas, asigna manualmente y revisa el resultado.';proposal=null;return}
  const eligible=state.circuits.filter(c=>!c.locked&&c.connection.endsWith('N')&&circuitCalc(c).valid);let ph={A:{re:0,im:0},B:{re:0,im:0},C:{re:0,im:0}},assign=Object.create(null);
@@ -648,9 +684,10 @@ function sheetSVG(rows,index,count){
  for(const [x,label] of [[112,'PROTECCIÓN'],[219,'CIRCUITO'],[497,'CARGA'],[616,'CORRIENTE']])svg+=text(x,123,label,10.8,700,gray);
  rows.forEach(({c,r,v,id},j)=>{
   const y=base+j*step;
-  svg+='<g><title>'+escapeHTML(id+' · '+c.name)+'</title>'+line(65,y-29,700,y-29,1,'#d6e1e6')+dot(38,y,4)+line(38,y,115,y)+breaker(129,y)+line(143,y,198,y)+
+  const tags=state.studio?.assets.filter(a=>a.circuit===c.id).map(a=>a.tag)||[];
+  svg+='<g><title>'+escapeHTML([id,c.name,...tags].join(' · '))+'</title>'+line(65,y-29,700,y-29,1,'#d6e1e6')+dot(38,y,4)+line(38,y,115,y)+breaker(129,y)+line(143,y,198,y)+
    '<path d="M190 '+(y-5)+'l9 5 -9 5Z" fill="'+ink+'"/>'+
-   text(70,y-8,id,13,700,green,'middle')+text(130,y+19,docValue(c.breaker,' A'),12,700,ink,'middle',70)+
+   text(70,y-8,id,13,700,green,'middle')+(tags.length?text(67,y+18,tags.length>1?tags.length+' act.':docShort(tags[0],8),10,700,green,'middle',48):'')+text(130,y+19,docValue(c.breaker,' A'),12,700,ink,'middle',70)+
    text(219,y-4,docShort(c.name||'Sin nombre',34),14,700,ink,'start',259)+
    text(219,y+16,docShort(c.connection||'—',6)+'   /   '+docValue(c.length,' m')+'   /   '+(v.drop===undefined?'ΔV pendiente':'ΔV '+fmt(v.drop,2)+' %'),12,400,gray,'start',255)+
    text(497,y-4,r.valid?fmt(r.P,1)+' W':'Pendiente',13,700,r.valid?ink:amber,'start',100)+
@@ -779,6 +816,7 @@ function renderReport(){
   }
  }
  MeshStudy.append(sheets,p,title);
+ Studio.append(sheets,title);
  const brand='<div class="fbrand"><svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg>AYORK</div>';
  $('reportStatus').innerHTML=sheets.map((body,i)=>`<div class="folio"><div class="between fhead">${brand}<div style="text-align:right"><div class="kicker">${code} · Rev. ${rev}</div><div class="fmuted">${date} · Prediseño</div></div></div>
  ${body}<div class="ffoot"><div class="between"><span>${esc(p.name||'Proyecto sin nombre',58)} · Requiere revisión profesional</span><span class="fpage">${docNo(i+1)} / ${docNo(sheets.length)}</span></div></div></div>`).join('');
@@ -792,8 +830,8 @@ function updateDelivery(){
  for(const id of ['docClient','docCode','docRev'])state.project[id]=$(id).value.trim();
  persist();renderReport();
 }
-function renderAll(){renderCircuits();renderBalance();renderConductors();renderProtections();renderEarth();renderAssemblies();renderDashboard();renderScope();renderReport();const t=totals();$('sumP').textContent=fmt(t.P,0)+' W';$('sumS').textContent=fmt(t.S,0)+' VA';$('sumQ').textContent=fmt(t.Q,0)+' var';$('sumDemand').textContent=t.demandVA===null?'Pendiente':fmt(t.demandVA,0)+' VA';}
-function go(id,opts){if(!id||!document.getElementById(id))return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const crumbs={dashboard:'Panel principal',project:'Datos del proyecto',loads:'Cuadro de cargas',balance:'Equilibrio de fases',conductors:'Conductores',protections:'Protecciones',grounding:'Puesta a tierra',assemblies:'Armados BT / MT',norms:'Normativa',reports:'Informes',settings:'Ajustes',solar:'Energía Solar FV'};const navBtn=document.querySelector(`.nav button[data-page="${id}"]`);const crumb=$('crumb');if(crumb)crumb.textContent=crumbs[id]||(navBtn?navBtn.textContent.replace(/^[^\wÁÉÍÓÚáéíóúÑñ]+/,'').trim():'Panel principal');try{localStorage.setItem('ayork_active_page',id)}catch(e){}try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}if(navBtn&&navBtn.scrollIntoView)try{navBtn.scrollIntoView({block:'nearest'})}catch(e){}if(!(opts&&opts.noScroll)){window.scrollTo({top:0,behavior:(opts&&opts.instant)?'auto':'smooth'})}}
+function renderAll(){if($('studio').classList.contains('active'))Studio.render();renderCircuits();renderBalance();renderConductors();renderProtections();renderEarth();renderAssemblies();renderDashboard();renderScope();renderReport();const t=totals();$('sumP').textContent=fmt(t.P,0)+' W';$('sumS').textContent=fmt(t.S,0)+' VA';$('sumQ').textContent=fmt(t.Q,0)+' var';$('sumDemand').textContent=t.demandVA===null?'Pendiente':fmt(t.demandVA,0)+' VA';}
+function go(id,opts){if(id==='studio')Studio.render();if(!id||!document.getElementById(id))return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const crumbs={dashboard:'Panel principal',project:'Datos del proyecto',loads:'Cuadro de cargas',balance:'Equilibrio de fases',conductors:'Conductores',protections:'Protecciones',grounding:'Puesta a tierra',assemblies:'Armados BT / MT',norms:'Normativa',reports:'Informes',settings:'Ajustes',solar:'Energía Solar FV'};const navBtn=document.querySelector(`.nav button[data-page="${id}"]`);const crumb=$('crumb');if(crumb)crumb.textContent=crumbs[id]||(navBtn?navBtn.textContent.replace(/^[^\wÁÉÍÓÚáéíóúÑñ]+/,'').trim():'Panel principal');try{localStorage.setItem('ayork_active_page',id)}catch(e){}try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}if(navBtn&&navBtn.scrollIntoView)try{navBtn.scrollIntoView({block:'nearest'})}catch(e){}if(!(opts&&opts.noScroll)){window.scrollTo({top:0,behavior:(opts&&opts.instant)?'auto':'smooth'})}}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
 $('circuits').addEventListener('change',e=>{const c=e.target.closest('.circuit');if(!c)return;const obj=state.circuits.find(x=>x.id===c.dataset.id);if(!obj)return;const k=e.target.dataset.key;if(!k)return;let v=e.target.value;if(['isc','icu','breaker','connection'].includes(k))obj.scVerified=false;if(['continuous','locked','scVerified'].includes(k))v=v==='Sí';else if(e.target.type==='number')v=v===''?'':n(v);obj[k]=v;persist();renderAll()});
 $('earthing').addEventListener('change',()=>Ground.invalidate());document.querySelectorAll('#project input,#project select').forEach(el=>el.addEventListener('change',projectRead));
@@ -1307,6 +1345,259 @@ const Ground=(()=>{
  return {refresh,svg,quantities,checks,invalidate};
 })();
 function renderElectrodeCompare(){return groundCriteria(state.project)}
+const Studio=(()=>{
+ const esc=escapeHTML,localReview=!!document.querySelector('meta[name="ayork-review"]');
+ const categories=['Transformador','Interruptor','DPS','Conductor','Canalización','Panel FV','Inversor','Batería','Luminaria','Sensor','Medidor','Relé','Fusible','Otro'];
+ const fields={kind:'Categoría',maker:'Fabricante',ref:'Referencia',rev:'Revisión',source:'URL de ficha HTTPS',issued:'Publicación de ficha',checked:'Fecha de consulta',spec:'Parámetro técnico',value:'Valor positivo',unit:'Unidad',license:'Licencia o restricciones',notes:'Compatibilidad y notas (opcional)',cad:'URL CAD (opcional)',model:'URL 3D (opcional)'};
+ const units=['A','V','kA','W','kW','VA','kVA','Wh','kWh','mm','mm²','Ω/km','lm','Hz'];
+ const id=()=>crypto.randomUUID(),validId=v=>typeof v==='string'&&/^[a-z0-9_-]{1,80}$/i.test(v);
+ const opts=a=>a.map(x=>'<option>'+esc(x)+'</option>').join('');
+ const select=(el,list)=>{const old=el.value;el.innerHTML=list.map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');if(list.some(([k])=>k===old))el.value=old};
+ const str=(x,n=160)=>typeof x==='string'&&x.trim().length&&x.length<=n&&!/[\x00-\x1f]/.test(x);
+ const https=s=>{try{const u=new URL(s);return /^https:\/\//i.test(s)&&u.protocol==='https:'&&!u.username&&!u.password}catch{return false}};
+ const date=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s&&s<=new Date().toISOString().slice(0,10);
+ const links=['source','cad','model'],optional=['cad','model','notes'];
+ function validate(d,circuits){
+  if(!d||d.version!==1||!validId(d.id)||!Array.isArray(d.parts)||!Array.isArray(d.assets)||d.parts.length>300||d.assets.length>300)throw Error('Biblioteca incompatible o demasiado grande.');
+  const refs=new Set(),ids=new Set(),tags=new Set();
+  const unique=x=>{if(!validId(x)||ids.has(x))throw Error('Identificador repetido o inválido.');ids.add(x)};
+  const parts=d.parts.map(p=>{
+   unique(p?.id);
+   const q={id:p.id};
+   for(const k in fields){
+    const v=p[k];
+    if(optional.includes(k)&&v===''){q[k]='';continue}
+    if(!str(v,links.includes(k)?500:120)||(links.includes(k)&&!https(v)))throw Error('Revisa '+fields[k]+'.');
+    q[k]=v.trim();
+   }
+   if(!categories.includes(q.kind)||!units.includes(q.unit)||!Number.isFinite(gPos(q.value)))throw Error('Revisa el valor positivo, la unidad y la categoría.');
+   if(!date(q.issued)||!date(q.checked)||q.checked<q.issued)throw Error('Revisa las fechas de publicación y consulta.');
+   const key=JSON.stringify([q.maker,q.ref,q.rev]).toLowerCase();
+   if(refs.has(key))throw Error('La revisión ya existe. Registra una versión distinta.');
+   refs.add(key);return q;
+  });
+  const assets=d.assets.map(a=>{
+   unique(a?.id);
+   if(!str(a.tag,32)||tags.has(a.tag.trim().toLowerCase())||!parts.some(p=>p.id===a.part)||!circuits.some(c=>c.id===a.circuit))throw Error('Activo sin vínculo válido o con etiqueta repetida.');
+   tags.add(a.tag.trim().toLowerCase());return {id:a.id,tag:a.tag.trim(),part:a.part,circuit:a.circuit};
+  });
+  return {version:1,id:d.id,parts,assets};
+ }
+ function data(){if(!state.studio){state.studio={version:1,id:id(),parts:[],assets:[]};}return state.studio}
+ const label=p=>p.maker+' · '+p.ref+' / '+p.rev;
+ const param=p=>p.spec+' · '+p.value+' '+p.unit;
+ const code=i=>'C-'+docNo(i+1);
+ function rows(){
+  const d=data();
+  return state.circuits.flatMap((c,i)=>{
+   const r=circuitCalc(c),v=conductorCalc(c);
+   const calc=r.valid?fmt(r.P,1)+' W · '+fmt(r.V,1)+' V · '+fmt(r.I,3)+' A · ΔV '+(Number.isFinite(v.drop)?fmt(v.drop,2)+' %':'pendiente'):'Cálculo pendiente';
+   const line=code(i)+' · '+String(c.name||'Sin nombre').slice(0,110);
+   const base={c,i,calc,line,id:'c_'+c.id,label:line,summary:'Plano U-'+docNo(1+Math.floor(i/7))+' · '+c.connection+' · '+calc+' · '+v.status+' · Cantidad '+c.qty+' × '+c.w+' W · fp '+c.pf+' · Longitud '+c.length+' m · Interruptor '+c.breaker+' A'};
+   return [base,...d.assets.filter(a=>a.circuit===c.id).map(a=>{
+    const p=d.parts.find(p=>p.id===a.part);
+    return {...base,a,p,id:'a_'+a.id,label:a.tag+' · '+p.kind+' / '+code(i),summary:line+' · '+label(p)+' · '+param(p)+' · Ficha aportada · Consulta '+p.checked};
+   })];
+  });
+ }
+ function snapshot(){
+  return {id:data().id,name:String(state.project.name||'Proyecto sin nombre').slice(0,120),rows:rows().map(({id,label,summary})=>({id,label,summary}))};
+ }
+ function append(sheets,title){
+  if(!state.studio?.assets.length)return;
+  const items=rows().filter(x=>x.a);
+  for(let i=0;i<items.length;i+=6)sheets.push(title('ACT-'+docNo(1+i/6)+'   /   Inventario','Activos por circuito')+
+   items.slice(i,i+6).map(({a,p,line,calc})=>'<div class="fsub">'+esc(a.tag)+' · '+esc(docShort(line,48))+'</div><div class="fnotes">'+esc(docShort(p.kind+' · '+label(p),74))+'<br>'+esc(docShort(param(p),65))+' · Consulta '+esc(p.checked)+'<br>Ramal · '+esc(calc)+'</div>').join('')+
+   '<div class="fband">Fichas aportadas por el usuario. Verificar la selección y la vigencia de cada ficha. Los valores del ramal provienen del cuadro de cargas.</div>');
+ }
+ let selected='',shown=[],active=null;
+ function save(d){
+  state.studio=validate(d,state.circuits);
+  persist();renderReport();render();
+ }
+ function msg(s){$('stMsg').textContent=s;$('stMsg').scrollIntoView({block:'nearest'})}
+ function openCircuit(cid){go('studio');selected='c_'+cid;inspect()}
+ function remove(cid){
+  if(!state.studio)return true;
+  const d=data(),left=d.assets.filter(a=>a.circuit!==cid);
+  if(left.length===d.assets.length)return true;
+  if(!confirm('Este circuito contiene activos. ¿Retirar el circuito y sus activos? Se conservan las fichas.'))return false;
+  d.assets=left;return true;
+ }
+ function scene(){
+  const a=Number($('stYaw').value)*Math.PI/180,b=Number($('stView').value),cs=Math.cos(a),sn=Math.sin(a);
+  const project=([x,y,z])=>[360+cs*x-sn*y,232+Math.sin(b)*(sn*x+cs*y)-Math.cos(b)*z,Math.cos(b)*(sn*x+cs*y)+Math.sin(b)*z];
+  const xy=p=>project(p).slice(0,2).map(x=>x.toFixed(2)).join(',');
+  const line=(p,q,color,w=1)=>'<polyline points="'+[p,q].map(xy).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>';
+  const faces=[],labels=[];
+  function box(x,y,z,w,l,h,palette,i){
+   const corners=Array.from({length:8},(_,j)=>[x+(j&1?w:-w)/2,y+(j&2?l:-l)/2,z+(j&4?h:0)]);
+   const sides=[[4,5,7,6],cs>0?[2,3,7,6]:[0,1,5,4],sn>0?[1,3,7,5]:[0,2,6,4]];
+   sides.forEach((side,k)=>{
+    const pts=side.map(v=>corners[v]);
+    faces.push([pts.reduce((s,v)=>s+project(v)[2],0)/4,'<polygon '+(i>=0?'data-i="'+i+'" ':'')+'points="'+pts.map(xy).join(' ')+'" fill="'+palette[k]+'" stroke="#112e41" stroke-width=".8"/>']);
+   });
+  }
+  const steel=['#e6eff1','#90adba','#527387'],dark=['#54798c','#284859','#193548'],gold=['#ffe2a4','#f9ae47','#bc671d'],aqua=['#86f3df','#21b8aa','#14877f'];
+  let body='<rect width="720" height="458" rx="14" fill="#102b40"/>';
+  for(let i=-240;i<=240;i+=30){
+   body+=line([i,-150,0],[i,150,0],'#214257');
+   if(Math.abs(i)<=150)body+=line([-240,i,0],[240,i,0],'#214257');
+  }
+  const origin=[-160,0,1];
+  box(-160,0,0,56,74,9,dark);box(-160,0,9,47,65,76,steel);box(-160,0,85,49,67,6,aqua);
+  for(let i=-1;i<=1;i++)box(-160,i*17,91,10,10,7,dark);
+  const offset=Math.floor(Math.max(0,shown.findIndex(r=>r.id===selected))/6)*6;
+  const batch=shown.slice(offset,offset+6);
+  batch.forEach((r,k)=>{
+   const i=k+offset,focus=r.id===selected;
+   const x=10+Math.floor(k/3)*144,y=((k%3)-1)*106;
+   const rgb=focus?gold:r.a?aqua:steel,wire=focus?'#ffc264':'#57a6b6';
+   body+=line(origin,[-78,0,1],wire,2)+line([-78,0,1],[-78,y,1],wire,2)+line([-78,y,1],[x,y,1],wire,2);
+   const type=r.p?.kind;
+   box(x,y,0,70,54,6,dark,i);
+   if(type==='Panel FV'){
+    for(let j=-1;j<=1;j++)for(let m=-1;m<=1;m++)box(x+j*21,y+m*16,6,20,15,5,j===0?rgb:steel,i);
+   }else if(type==='Transformador'){
+    box(x,y,6,52,36,39,rgb,i);
+    for(let j=-2;j<=2;j++)box(x+j*9,y,9,4,45,30,steel,i);
+    for(let j=-1;j<=1;j++)box(x+j*17,y,45,7,7,14,dark,i);
+   }else if(type==='Conductor'||type==='Canalización'){
+    for(let m=-1;m<=1;m++)box(x,y+m*12,6,62,8,8,rgb,i);
+   }else{
+    box(x,y,6,46,34,42,rgb,i);box(x,y,48,38,24,4,dark,i);
+    for(let j=-1;j<=1;j++)box(x+j*11,y,52,6,14,4,focus?gold:steel,i);
+   }
+   const [u,v]=project([x,y,67]),tag=r.a?r.a.tag:code(r.i);
+   labels.push('<g data-i="'+i+'" transform="translate('+u+','+v+')"><rect x="-44" y="-17" rx="5" width="88" height="23" fill="'+(focus?'#ffc264':'#193f55')+'"/><text text-anchor="middle" fill="'+(focus?'#102b40':'#f2fbff')+'">'+esc(docShort(tag,10))+'</text></g>');
+  });
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 458" role="img" aria-label="Distribución conceptual de circuitos y activos" font-family="Arial,sans-serif" font-size="14" font-weight="bold">'+body+faces.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')+labels.join('')+
+   '<text x="19" y="28" fill="#85e8d6">AYORK   /   MODELO CONCEPTUAL</text><text x="698" y="28" fill="#fff" text-anchor="end">'+(batch.length?(offset+1)+'–'+(offset+batch.length)+' DE '+shown.length:'SIN CIRCUITOS')+'</text><text x="19" y="438" fill="#bdd5e0">Tablero  /  Ramales y activos · Sin escala</text><text x="697" y="438" text-anchor="end" fill="#ffc264">Selección</text></svg>';
+  $('stScene').innerHTML=svg;return svg;
+ }
+ function inspect(){
+  const r=shown.find(x=>x.id===selected);
+  $('stPick').value=selected;
+  if(r)$('stCircuit').value=r.c.id;
+  $('stInfo').innerHTML=r?'<div class="stData"><strong>'+esc(r.line)+'</strong><b>'+esc(r.c.connection)+'</b>'+esc(r.calc)+'</div><p>Corriente y caída calculadas para el ramal. Ver plano U-'+docNo(1+Math.floor(r.i/7))+'.</p>'+
+    (r.a?'<p><b>'+esc(r.a.tag)+' · '+esc(r.p.kind)+'</b><br>'+esc(label(r.p))+'<br>'+esc(param(r.p))+'</p><p>Dato de catálogo aportado. Verificación pendiente.</p><button class="btn" id="stDetach">Retirar activo</button>':'<p>'+data().assets.filter(a=>a.circuit===r.c.id).length+' activos asociados</p>'):'<p>Agrega un circuito en el cuadro de cargas para visualizarlo y vincular equipos.</p>';
+  if($('stDetach'))$('stDetach').onclick=()=>{if(confirm('¿Retirar este activo del diseño?')){selected='c_'+r.c.id;save({...data(),assets:data().assets.filter(a=>a.id!==r.a.id)})}};
+  scene();
+ }
+ function library(){
+  const term=$('stSearch').value.trim().toLowerCase();
+  const items=data().parts.filter(p=>(label(p)+' '+p.kind+' '+p.spec).toLowerCase().includes(term));
+  $('stList').innerHTML=items.map(p=>'<details><summary>'+esc(p.kind+' · '+label(p))+'</summary>'+esc(param(p))+' · Verificación pendiente<br>'+esc('Publicada '+p.issued+' · Consultada '+p.checked+' · '+p.license)+'<br>'+esc(p.notes)+'<br>'+
+   links.filter(k=>p[k]).map(k=>'<a target="_blank" rel="noreferrer noopener" href="'+esc(p[k])+'">'+esc(fields[k])+'</a>').join(' · ')+'<br><button class="btn" data-ref="'+p.id+'">Usar esta revisión</button></details>').join('')||'<p>Sin fichas para mostrar. Registra una referencia y su fuente.</p>';
+ }
+ function render(){
+  const d=data();
+  if(active!==d.id){active=d.id;selected='';$('stPart').reset();$('stAsset').reset();$('stSearch').value='';$('stPart').hidden=true}
+  shown=rows();
+  if(!shown.some(r=>r.id===selected))selected=shown[0]?.id||'';
+  $('stName').textContent=(state.project.name||'Proyecto sin nombre')+' · '+state.circuits.length+' circuitos · '+d.assets.length+(d.assets.length===1?' activo':' activos');
+  select($('stPick'),shown.map(r=>[r.id,r.label]));
+  select($('stRef'),d.parts.map(p=>[p.id,label(p)]));
+  select($('stCircuit'),shown.filter(r=>!r.a).map(r=>[r.c.id,r.line]));
+  $('stBind').disabled=!d.parts.length||!shown.length;
+  $('stExport').disabled=!d.assets.length;
+  inspect();library();preview();
+ }
+ $('stFields').innerHTML=Object.entries(fields).map(([k,v])=>{
+  const list=k==='kind'?categories:k==='unit'?units:null;
+  const attr=' name="'+k+'" '+(optional.includes(k)?'':'required');
+  return '<label>'+v+(list?'<select'+attr+'>'+opts(list)+'</select>':'<input'+attr+' maxlength="'+(links.includes(k)?500:120)+'" type="'+(links.includes(k)?'url':['issued','checked'].includes(k)?'date':'text')+'">')+'</label>';
+ }).join('');
+ $('stNew').onclick=()=>{$('stPart').hidden=false;$('stPart').scrollIntoView({block:'center'});$('stPart').elements.kind.focus()};
+ $('stCancel').onclick=()=>$('stPart').hidden=true;
+ $('stPart').onsubmit=e=>{
+  e.preventDefault();
+  try{
+   const p={...Object.fromEntries(new FormData(e.target)),id:id()};
+   save({...data(),parts:[...data().parts,p]});$('stRef').value=p.id;
+   e.target.reset();e.target.hidden=true;$('stSearch').value='';library();msg('Ficha registrada. Selecciona el circuito y la etiqueta del activo.');
+  }catch(err){msg(err.message)}
+ };
+ $('stAsset').onsubmit=e=>{
+  e.preventDefault();
+  try{
+   const a={id:id(),part:$('stRef').value,circuit:$('stCircuit').value,tag:$('stTag').value.trim()};
+   save({...data(),assets:[...data().assets,a]});selected='a_'+a.id;inspect();$('stTag').value='';$('stMsg').textContent='Activo vinculado al circuito.';$('stPick').focus();
+  }catch(err){msg(err.message)}
+ };
+ $('stList').onclick=e=>{if(e.target.dataset.ref){$('stRef').value=e.target.dataset.ref;$('stTag').focus()}};
+ $('stSearch').oninput=library;
+ $('stPick').onchange=e=>{selected=e.target.value;inspect()};
+ $('stScene').onclick=e=>{const r=shown[e.target.closest('[data-i]')?.dataset.i];if(r){selected=r.id;inspect()}};
+ $('stYaw').oninput=$('stView').onchange=scene;
+ $('stLoad').onclick=()=>{go('loads');const r=shown.find(x=>x.id===selected);if(r)document.querySelector('[data-id="'+r.c.id+'"]')?.scrollIntoView({block:'center'})};
+ $('stReport').onclick=()=>go('reports');
+ $('stSvg').onclick=()=>download(new Blob([scene()],{type:'image/svg+xml'}),'AYORK-modelo.svg');
+ $('stExport').onclick=()=>{
+  const table=[['ID','Activo','Circuito','Nombre','Categoría','Fabricante','Modelo','Revisión','Parámetro','Valor','Unidad','Fuente','Consulta','Estado'],...rows().filter(r=>r.a).map(({a,p,i,c})=>[a.id,a.tag,code(i),c.name,p.kind,p.maker,p.ref,p.rev,p.spec,p.value,p.unit,p.source,p.checked,'Pendiente'])];
+  download(new Blob(['\ufeff'+table.map(row=>row.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'AYORK-activos.csv');
+ };
+ let token='',room=null,busy=false,expiry;
+ window.addEventListener('pagehide',()=>{if(localReview)logout()});
+ $('stLocal').hidden=localReview;$('stRemote').hidden=!localReview;
+ const rowHTML=r=>'<div class="stRow"><b>'+esc(r.label)+'</b><br>'+esc(r.summary)+'</div>';
+ function preview(){
+  if(!room)return;
+  const model=snapshot();
+  $('stDraft').innerHTML='<b>'+esc(model.name)+'</b>'+model.rows.map(rowHTML).join('');
+ }
+ function logout(){
+  clearTimeout(expiry);token='';room=null;
+  for(const k of ['stVersions','stRole','stTarget','stCommands','stDraft'])$(k).textContent='';
+  $('stWork').hidden=true;$('stNote').value='';$('stJoin').hidden=$('stKey').hidden=false;
+ }
+ function review(){
+  const {me,versions}=room,last=versions.at(-1),editor=me.role==='editor',reader=me.role==='lector',open=last&&last.status!=='Aprobada';
+  $('stWork').hidden=false;$('stJoin').hidden=$('stKey').hidden=true;
+  $('stRole').textContent=me.team+' / '+me.user+' · '+me.role;
+  $('stPreview').hidden=!editor;preview();
+  $('stVersions').innerHTML=versions.slice().reverse().map((v,i)=>{
+   const before=versions[v.v-2]?.model.rows||[],prior=new Map(before.map(r=>[r.id,r]));
+   const removed=before.filter(r=>!v.model.rows.some(x=>x.id===r.id));
+   return '<details '+(!i?'open':'')+'><summary>V'+v.v+' · '+esc(v.model.name)+' · '+v.status+'</summary><p>'+esc(v.author+' · '+v.date+' · '+v.note)+'</p>'+
+   v.model.rows.map(r=>rowHTML({...r,label:(prior.has(r.id)?JSON.stringify(prior.get(r.id))===JSON.stringify(r)?'':'Modificado · ':'Nuevo · ')+r.label})).join('')+
+   removed.map(r=>'<p>Retirado · '+esc(r.label)+'</p>').join('')+
+   v.comments.map(c=>'<p><b>'+esc(v.model.rows.find(r=>r.id===c.target)?.label)+'</b> · '+esc(c.user+' / '+c.role+' · '+c.date+' · '+c.note)+'</p>').join('')+
+   (v.decision?'<p>'+esc(v.decision.user+' / '+v.decision.role+' · '+v.decision.date+' · '+v.decision.note)+'</p>':'')+'</details>';
+  }).join('')||'<p>Aún no se han compartido versiones.</p>';
+  $('stTargetLabel').hidden=reader||!open;
+  $('stNoteLabel').hidden=reader||(!editor&&!open);
+  select($('stTarget'),(last?.model.rows||[]).map(r=>[r.id,r.label]));
+  const btn=(op,t)=>'<button class="btn" data-op="'+op+'">'+t+'</button>';
+  $('stCommands').innerHTML=(editor?btn('submit','Enviar versión a revisión'):'')+(open&&!reader?btn('comment','Comentar'):'')+(me.role==='revisor'&&last?.status==='En revisión'?btn('return','Solicitar cambios')+btn('approve','Aprobar versión'):'');
+ }
+ async function request(op){
+  if(!localReview||busy)return;
+  const model=op==='submit'?snapshot():undefined;
+  if(model&&!confirm('¿Compartir la ficha de ingeniería de '+model.name+' con '+room.me.team+'? Revisa la vista previa antes del envío.'))return;
+  if(op==='approve'&&!confirm('¿Aprobar la ficha V'+room.versions.length+'? Esta decisión interna no certifica la instalación.'))return;
+  busy=true;
+  const status=$('stResponse');status.textContent='Consultando…';
+  try{
+   const res=await fetch('/review',{method:'POST',redirect:'error',credentials:'omit',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({op,model,target:$('stTarget').value,note:$('stNote').value.trim(),version:room?.versions.length||0,revision:room?.revision||'',count:room?.versions.at(-1)?.comments.length||0})});
+   const result=await res.json();
+   if(res.status===401)logout();
+   if(!res.ok)throw Error(result);
+   if(op==='exit'){logout();status.textContent='Sesión finalizada.';return}
+   room=result;clearTimeout(expiry);
+   expiry=setTimeout(()=>{logout();status.textContent='Sesión vencida.'},Math.max(0,room.me.expires-Date.now()));
+   if(op!=='read')$('stNote').value='';review();status.textContent='Historial actualizado. Las decisiones solo aplican a la ficha publicada.';
+  }catch(e){status.textContent=e.message;if(op==='exit')logout()}
+  finally{busy=false}
+ }
+ $('stJoin').onclick=()=>{if(!busy){token=$('stKey').value.trim();$('stKey').value='';request('read')}};
+ $('stRefresh').onclick=()=>request('read');
+ $('stExit').onclick=()=>request('exit');
+ $('stCommands').onclick=e=>{if(e.target.dataset.op)request(e.target.dataset.op)};
+ $('stHistory').onclick=()=>download(new Blob([JSON.stringify({versions:room.versions,events:room.events},null,2)],{type:'application/json'}),'AYORK-revisiones.json');
+ return {render,openCircuit,remove,append,validate,localReview};
+})();
+
 loadState();projectWrite();checklist('protectionChecks',protectionList);renderAll();
 
 /* === Motion AYORK (Splash, Orb, Partículas, Ripple, Scroll Reveal, 3D Tilt) === */
@@ -1367,6 +1658,7 @@ function autoSizeCircuit(c){
  const r=circuitCalc(c);
  if(!r.valid) return {ok:false,msg:r.error};
  if(![c.length,c.vdLimit,c.tempFactor,c.groupFactor].every(v=>Number.isFinite(n(v))&&n(v)>0))return {ok:false,msg:'Completa longitud, límite de caída y factores positivos.'};
+ if(n(c.groupFactor)>1||n(c.tempFactor)>1)return {ok:false,msg:'La selección automática no admite aumentos por agrupación o temperatura. Revisa los límites de las terminales.'};
  const L=n(c.length),vdLim=n(c.vdLimit),tF=n(c.tempFactor),gF=n(c.groupFactor);
 
 
@@ -1402,7 +1694,8 @@ function autoSizeAll(){
 }
 
 function loadResidentialExample(){
- if(state.circuits.length && !confirm('¿Cargar el proyecto residencial de ejemplo? Esto reemplazará los circuitos actuales.'))return;
+ if((state.circuits.length||state.studio?.parts.length) && !confirm('¿Cargar el proyecto residencial de ejemplo? Esto reemplazará los circuitos, fichas y activos actuales.'))return;
+ delete state.studio;
  state.project={
   ...blankProject,
   name:'Vivienda Unifamiliar Ejemplo — Montería',

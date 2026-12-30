@@ -1,0 +1,107 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url'),path=require('node:path');
+const {server,invite,revoke}=require('../review.cjs')();
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const url='http://127.0.0.1:'+server.address().port;
+ const errors=[];
+ async function page(href){
+  const page=await browser.newPage({viewport:{width:1450,height:940}});
+  page.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
+  page.on('dialog',d=>d.accept());
+  await page.goto(href);await page.waitForTimeout(370);return page;
+ }
+ try{
+ const p=await page(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+ await p.evaluate(()=>loadResidentialExample());
+ await p.evaluate(()=>go('loads',{instant:true}));
+ await p.locator('#circuits button').filter({hasText:'Activos'}).first().click();
+ await p.click('#stNew');
+ const part={maker:'Laboratorio de prueba',ref:'Muestra 01',rev:'A',source:'https://example.org/ficha',issued:'2024-01-01',checked:'2025-01-01',spec:'Corriente de referencia',value:'20',license:'Ejemplo didáctico'};
+ for(const [k,v] of Object.entries(part))await p.fill('#stPart [name="'+k+'"]',v);
+ await p.selectOption('#stPart [name=kind]','Interruptor');
+ await p.click('#stPart button[type=submit],#stPart button.primary');
+ await p.fill('#stTag','QF-01');await p.click('#stBind');
+ await p.waitForSelector('#stDetach');
+ const backup=await p.evaluate(()=>JSON.stringify(state));
+ assert.match(await p.innerText('#stInfo'),/20 A/);
+ const test=await p.evaluate(()=>{
+  const clone=()=>JSON.parse(JSON.stringify(state));
+  const errs=[];
+  for(const fn of [d=>d.studio.assets[0].part='missing',d=>d.studio.parts[0].source='javascript:void(0)',d=>d.studio.parts[0].value='-1',d=>d.studio.version=9,d=>d.studio.assets.push(d.studio.assets[0])]){
+   const d=clone();fn(d);try{readProject(d)}catch(e){errs.push(e.message)}
+  }
+  const old=clone();delete old.studio;readProject(old);
+  let r=circuitCalc(state.circuits[0]),before=$('stInfo').textContent;
+  const c=state.circuits[0];
+  if(conductorCalc({...c,groupFactor:1.1}).status!=='PENDIENTE'||autoSizeCircuit({...c,groupFactor:1.1}).ok||autoSizeCircuit({...c,tempFactor:1.05}).ok)throw Error('Factores fuera del alcance');
+  if(conductorCalc({...c,length:1e308,r:1e308}).status!=='PENDIENTE')throw Error('Desbordamiento');
+  const orig=state.circuits[0].w;state.circuits[0].w=2*orig;renderAll();
+  if(before===$('stInfo').textContent||Math.abs(circuitCalc(state.circuits[0]).I-2*r.I)>1e-9)throw Error('Sin vínculo eléctrico');
+  state.circuits[0].w=orig;renderAll();
+  return errs;
+ });
+ assert.equal(test.length,5);
+ if(process.env.AYORK_PREVIEW)require('node:fs').writeFileSync('ejemplo.json',backup);
+ await p.reload();await p.waitForSelector('#studio.active');
+ assert.equal(await p.evaluate(()=>state.studio.assets.length),1);
+ await p.selectOption('#stPick',{index:1});
+ const before=await p.innerHTML('#stScene');
+ await p.selectOption('#stView',{label:'Planta'});assert.notEqual(before,await p.innerHTML('#stScene'));
+ await p.selectOption('#stView',{label:'Isométrica'});
+ for(const [id,name] of [['stExport','activos.csv'],['stSvg','modelo.svg']]){
+  const d=p.waitForEvent('download');await p.click('#'+id);const file=await d;
+  if(process.env.AYORK_PREVIEW)await file.saveAs(name);
+ }
+ if(process.env.AYORK_PREVIEW){await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(800);await p.screenshot({path:'modelo.png'})}
+ await p.setViewportSize({width:390,height:844});await p.waitForTimeout(600);
+ const width=await p.evaluate(()=>document.documentElement.scrollWidth);console.log('Móvil',width);assert(width<=390);
+ await p.setViewportSize({width:1450,height:940});
+ await p.click('#stReport');await p.emulateMedia({media:'print'});
+ assert.match(await p.locator('.folio .diagram').first().textContent(),/QF-01/);
+ assert.match(await p.locator('.folio').last().innerText(),/QF-01/);
+ if(process.env.AYORK_PREVIEW)await p.pdf({path:'inventario.pdf',preferCSSPageSize:true});
+ console.log('OK catálogo, vínculos, recálculo, JSON, móvil, informe y descargas');
+ const edit=invite('A','Ana','editor'),review=invite('A','Luis','revisor'),read=invite('A','Eva','lector'),other=invite('B','Leo','editor');
+ const post=async(key,body,origin=url)=>{const r=await fetch(url+'/review',{method:'POST',headers:{Authorization:'Bearer '+key,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});return [r.status,await r.json()]};
+ const login=async key=>{
+  const x=await page(url+'/#studio');await x.fill('#stKey',key);await x.click('#stJoin');await x.waitForSelector('#stWork:visible');return x;
+ };
+ assert.equal((await post(edit,{op:'submit',version:0,revision:'',count:0,note:'Inválido',model:{id:'Z',name:'Prueba',rows:[]}}))[0],422);
+ assert.equal((await post('invalid',{op:'read'}))[0],401);
+ assert.equal((await post(edit,{op:'read'},'https://example.org'))[0],403);
+ const ed=await login(edit);
+ await ed.setInputFiles('#importFile',{name:'test.json',mimeType:'application/json',buffer:Buffer.from(backup)});
+ await ed.waitForFunction(()=>state.studio?.assets.length===1);
+ assert.equal(await ed.evaluate(()=>localStorage.getItem('ayork-v2')),null);
+ async function act(x,op,note){
+  await x.fill('#stNote',note);
+  const wait=x.waitForResponse(r=>r.url()===url+'/review');
+  await x.click('[data-op='+op+']');const response=await wait;assert.equal(response.status(),200,await response.text());await x.waitForTimeout(120);
+ }
+ await act(ed,'submit','Entrega inicial');
+ const rv=await login(review);
+ assert.match(await rv.innerText('#stVersions'),/QF-01/);
+ const first=(await post(read,{op:'read'}))[1],body={revision:first.revision,version:1,count:0,op:'approve',note:'Prueba'};
+ assert.equal((await post(edit,body))[0],403);assert.equal((await post(read,body))[0],403);
+ assert.equal((await post(other,{op:'read'}))[1].versions.length,0);
+ assert.equal((await post(other,body))[0],409);
+ await rv.selectOption('#stTarget',{index:1});await act(rv,'comment','Revisar <equipo>');assert.equal(await rv.locator('#stVersions equipo').count(),0);
+ assert.equal((await post(review,body))[0],409);
+ await act(rv,'return','Actualizar potencia');
+ await ed.click('#stRefresh');await ed.waitForSelector('#stVersions details');
+ await ed.evaluate(()=>{state.circuits[0].w*=2;renderAll()});
+ await act(ed,'submit','Potencia actualizada');
+ await rv.click('#stRefresh');await rv.waitForSelector('[data-op=approve]');
+ await act(rv,'approve','Visto bueno documental');
+ const last=(await post(read,{op:'read'}))[1];
+ assert.equal(last.versions[1].decision.revision,last.revision);assert.equal(last.versions[0].status,'Observada');
+ assert.equal(last.versions[1].status,'Aprobada');assert.equal(last.versions[0].comments.length,1);
+ assert(!JSON.stringify(last).includes(edit));assert(revoke('A','Eva'));assert.equal((await post(read,{op:'read'}))[0],401);
+ const exp=rv.waitForEvent('download');await rv.click('#stHistory');const history=JSON.parse(require('node:fs').readFileSync(await (await exp).path(),'utf8'));assert.equal(history.versions.length,2);assert(!JSON.stringify(history).includes(review));
+ await rv.click('#stExit');await rv.waitForSelector('#stJoin:visible');assert.equal((await post(review,{op:'read'}))[0],401);
+ assert.deepEqual(errors,[]);
+ console.log('OK dos equipos, tres roles, aislamiento, conflictos, comentarios, decisiones, revocación y salida');
+ }finally{server.close();await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
