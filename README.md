@@ -2,6 +2,12 @@
 
 Aplicación web independiente de prediseño y documentación eléctrica, lista para ejecutarse desde cualquier navegador mediante **GitHub Pages** o de forma local sin instalación ni servidor.
 
+## Modelo y equipo
+
+Abre **Modelo y equipo** o usa **Activos** desde el cuadro de cargas. Cada equipo se vincula a un circuito y a una ficha de catálogo con revisión fija. El inspector, el inventario, el unifilar y los anexos usan esos mismos identificadores.
+
+Para sesiones de revisión en un equipo de confianza, ejecuta `node review.cjs` y abre la dirección local indicada. El servidor es opcional. Los datos de revisión viven solo en memoria. Consulta la [guía de trabajo y pruebas](docs/AYORK-INTEGRAL.md) antes de compartir datos. El alojamiento estático conserva las funciones individuales.
+
 ## Ejecutar en línea
 
 - **App principal (Vercel):** https://ayork.vercel.app/
