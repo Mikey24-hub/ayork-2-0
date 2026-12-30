@@ -1,6 +1,8 @@
 # AYORK 2.0 · Operación local y continuidad de datos
 30 de diciembre de 2026
 
+Consulta también [Históricos y acceso privado](SEGUIMIENTO.md) para la pasarela, el modo TLS opcional y el gráfico de hasta 1.000 muestras.
+
 ## Inicio
 
 1. Extrae el ZIP en una carpeta de trabajo. Usa Node.js 24. Se probó la versión 24.22.3 con el módulo integrado node:sqlite. El servidor funciona sin instalar paquetes adicionales.
@@ -46,7 +48,7 @@ Selecciona un activo de la última ficha en Operación de activos. Para navegar 
 
 ## Preparación de telemetría
 
-El primer adaptador recibe archivos JSON. No conecta redes industriales, no consulta equipos físicos y no ejecuta órdenes de control. No se implementaron alarmas automáticas, mantenimiento predictivo ni verificación criptográfica de sensores.
+El adaptador de archivo recibe JSON. La pasarela opcional solo se comunica con un puente ya autorizado en el mismo equipo. No conecta redes industriales, no consulta equipos físicos y no ejecuta órdenes de control. Los avisos se calculan en la vista activa. No hay notificaciones en segundo plano, mantenimiento predictivo ni verificación criptográfica de sensores.
 
 Para reproducir el ensayo usa proyecto-prueba.json y el activo QF-01. Registra el canal TEMP_01 con magnitud Temperatura, unidad °C, fuente Ensayo de banco, origen Simulado, intervalo 60 s e inicio 2024-01-01. Importa muestras.json una vez. Deben aparecer dos lecturas. La más reciente vale 25,7 °C, está marcada como dudosa y corresponde al ensayo de enero de 2025. La etiqueta de antigüedad evita interpretarla como un estado actual.
 
@@ -62,7 +64,7 @@ Para otro activo descarga **Plantilla JSON** desde su canal. Es una plantilla si
 
 Escribe `respaldo` en la consola del servidor. Se genera otro archivo SQLite con nombre único y se ejecuta una comprobación de integridad. Guarda copias en almacenamiento privado protegido. No existe programación automática de respaldos. El operador debe fijar periodicidad y retención. Para restaurar, detén el servicio, conserva el archivo actual y cualquier archivo auxiliar en una carpeta separada y coloca una copia del respaldo comprobado como equipos.sqlite en un perfil de prueba limpio. Inicia el servidor, renueva los accesos y contrasta las versiones, órdenes, copias y muestras antes de volver a usarlo.
 
-SQLite y los archivos exportados no están cifrados por la aplicación. Usa una cuenta de sistema protegida, cifrado de disco y una estación de confianza. El operador local y cualquier persona con acceso al archivo pueden leerlo. La auditoría no está firmada. No expongas este piloto a Internet o a una LAN. No sustituye un servidor corporativo con autenticación administrada. Los proyectos de la versión anterior que solo estuvieron en memoria no se pueden recuperar si la sesión ya se cerró sin exportarlos.
+SQLite y los archivos exportados no están cifrados por la aplicación. Usa una cuenta de sistema protegida, cifrado de disco y una estación de confianza. El operador local y cualquier persona con acceso al archivo pueden leerlo. La auditoría no está firmada. No publiques el modo HTTP local en la LAN ni en Internet. Consulta la guía de seguimiento para la opción de red privada con TLS mutuo. No sustituye un servidor corporativo con autenticación administrada. Los proyectos de la versión anterior que solo estuvieron en memoria no se pueden recuperar si la sesión ya se cerró sin exportarlos.
 
 Por equipo se admiten 50 revisiones de hasta 300 filas, 100 copias completas de hasta 2 MB, 500 órdenes y 100 canales. Cada lote admite 500 muestras y la interfaz limita el archivo a 145 000 bytes. La base de lecturas crece sin borrado automático. El límite global de solicitudes es 180 por minuto. Los tiempos y el tamaño de la base no han sido validados a escala industrial.
 

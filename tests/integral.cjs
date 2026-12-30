@@ -77,7 +77,7 @@ const {server,invite,revoke}=require('../review.cjs')();
  assert.equal(await ed.evaluate(()=>localStorage.getItem('ayork-v2')),null);
  async function act(x,op,note){
   await x.fill('#stNote',note);
-  const wait=x.waitForResponse(r=>r.url()===url+'/review');
+  const wait=x.waitForResponse(r=>r.url()===url+'/review'&&JSON.parse(r.request().postData()).op!=='series');
   await x.click('[data-op='+op+']');const response=await wait;assert.equal(response.status(),200,await response.text());await x.waitForTimeout(120);
  }
  await act(ed,'submit','Entrega inicial');
@@ -96,7 +96,7 @@ const {server,invite,revoke}=require('../review.cjs')();
  await rv.click('#stRefresh');await rv.waitForSelector('[data-op=approve]');
  await act(rv,'approve','Visto bueno documental');
  async function clickAndCheck(page,selector){
-  const w=page.waitForResponse(r=>r.url()===url+'/review');await page.click(selector);
+  const w=page.waitForResponse(r=>r.url()===url+'/review'&&(selector==='[data-series]'||JSON.parse(r.request().postData()).op!=='series'));await page.click(selector);
   const res=await w;await page.waitForTimeout(180);assert.equal(res.status(),200,selector+' '+res.status());
  }
  await clickAndCheck(ed,'#stRefresh');
@@ -127,10 +127,31 @@ const {server,invite,revoke}=require('../review.cjs')();
  const temp=ed.waitForEvent('download');await ed.click('[data-template]');
  const batch=JSON.parse(require('node:fs').readFileSync(await (await temp).path(),'utf8'));
  batch.samples=[{at:'2025-01-01T12:00:00.000Z',value:23.2,quality:'Buena'},{at:'2025-01-01T12:03:00.000Z',value:25.7,quality:'Dudosa'}];
- const uploaded=ed.waitForResponse(r=>r.url()===url+'/review');
+ const uploaded=ed.waitForResponse(r=>r.url()===url+'/review'&&JSON.parse(r.request().postData()).op!=='series');
  await ed.setInputFiles('[data-import]',{name:'datos.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(batch))});
  assert.equal((await uploaded).status(),200);await ed.waitForSelector('.opMetric');
  assert.match(await ed.innerText('#opSignals'),/Dato antiguo/);
+ await ed.waitForSelector('#trChart svg');
+ await ed.click('#trConfig summary');
+ await ed.fill('#trRule [name=min]','18');
+ await ed.fill('#trRule [name=max]','22');
+ await ed.fill('#trRule [name=reason]','Escenario de prueba, sin valor normativo');
+ await clickAndCheck(ed,'#trRule button');
+ await ed.waitForFunction(()=>document.getElementById('trChart').innerText.includes('1 de 1'));
+ assert.match(await ed.innerText('#trChart'),/No evaluable/);
+ assert.equal(await ed.locator('#trChart svg rect').count(),1);
+ await ed.selectOption('#trAuto','15');
+ await ed.selectOption('#trWindow','3600');
+ await ed.waitForFunction(()=>document.getElementById('trStatus').innerText.includes('Consultado'));
+ const previous=await ed.innerText('#trStatus');
+ await ed.waitForFunction(x=>document.getElementById('trStatus').innerText!==x,previous,{timeout:24000});
+ await ed.selectOption('#trAuto','0');
+ await clickAndCheck(rv,'#stRefresh');
+ await rv.waitForSelector('#trChart svg');
+ assert.equal(await rv.locator('#trConfig').isVisible(),false);
+ assert.match(await rv.innerText('#trChart'),/1 de 1/);
+ console.log('OK límites, calidad, gráfico, actualización periódica y permisos');
+ 
  await ed.selectOption('#stPick',{index:1});
  assert.match(await ed.innerText('#opHint'),/25[.,]7 °C/);
  await ed.click('#opJump');
@@ -142,9 +163,11 @@ const {server,invite,revoke}=require('../review.cjs')();
   await ed.click('#opSignals details summary');
   await ed.locator('#opPanel').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
   await ed.waitForTimeout(500);
-  await ed.locator('#opPanel').screenshot({path:'operacion.png'});
-  require('node:fs').writeFileSync('muestras.json',JSON.stringify(batch,null,2));
-  require('node:fs').writeFileSync('proyecto-prueba.json',JSON.stringify(stored,null,2));
+  await ed.locator('#trend').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await ed.waitForTimeout(400);
+  await ed.locator('#trend').screenshot({path:'historico.png'});
+  require('node:fs').writeFileSync('preview-muestras.json',JSON.stringify(batch,null,2));
+  require('node:fs').writeFileSync('preview-proyecto.json',JSON.stringify(stored,null,2));
  }
  await ed.setViewportSize({width:390,height:844});await ed.waitForTimeout(400);
  assert(await ed.evaluate(()=>document.documentElement.scrollWidth<=390));

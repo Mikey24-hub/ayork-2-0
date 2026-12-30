@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "asset": "a_9392f5b8-e335-45f7-890e-cbac4822d19e",
+  "sensor": "TEMP_01",
+  "unit": "°C",
+  "origin": "Simulado",
+  "source": "Ensayo de banco",
+  "samples": [
+    {
+      "at": "2025-01-01T14:00:00.000Z",
+      "value": 22.84,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:01:00.000Z",
+      "value": 23.05,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:02:00.000Z",
+      "value": 23.16,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:03:00.000Z",
+      "value": 23.2,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:04:00.000Z",
+      "value": 23.2,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:05:00.000Z",
+      "value": 23.21,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:06:00.000Z",
+      "value": 23.27,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:07:00.000Z",
+      "value": 23.39,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:08:00.000Z",
+      "value": 23.57,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:09:00.000Z",
+      "value": 23.78,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:10:00.000Z",
+      "value": 23.96,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:11:00.000Z",
+      "value": 24.07,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:12:00.000Z",
+      "value": 24.07,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:13:00.000Z",
+      "value": 23.93,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:14:00.000Z",
+      "value": 23.66,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:15:00.000Z",
+      "value": 23.3,
+      "quality": "Dudosa"
+    },
+    {
+      "at": "2025-01-01T14:16:00.000Z",
+      "value": 22.89,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:17:00.000Z",
+      "value": 22.5,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:18:00.000Z",
+      "value": 22.19,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:19:00.000Z",
+      "value": 22,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:20:00.000Z",
+      "value": 21.94,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:21:00.000Z",
+      "value": 22.01,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:22:00.000Z",
+      "value": 22.17,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:23:00.000Z",
+      "value": 22.37,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:24:00.000Z",
+      "value": 22.56,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:25:00.000Z",
+      "value": 22.71,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:26:00.000Z",
+      "value": 22.8,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:27:00.000Z",
+      "value": 22.83,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:28:00.000Z",
+      "value": 22.83,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:29:00.000Z",
+      "value": 22.84,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:30:00.000Z",
+      "value": 22.91,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:35:00.000Z",
+      "value": 24.62,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:36:00.000Z",
+      "value": 25.01,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:37:00.000Z",
+      "value": 25.29,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:38:00.000Z",
+      "value": 25.43,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:39:00.000Z",
+      "value": 25.42,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:40:00.000Z",
+      "value": 25.28,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:41:00.000Z",
+      "value": 25.05,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:42:00.000Z",
+      "value": 24.78,
+      "quality": "Inválida"
+    },
+    {
+      "at": "2025-01-01T14:43:00.000Z",
+      "value": 24.53,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:44:00.000Z",
+      "value": 24.35,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:45:00.000Z",
+      "value": 24.24,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:46:00.000Z",
+      "value": 24.22,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:47:00.000Z",
+      "value": 24.23,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:48:00.000Z",
+      "value": 24.26,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:49:00.000Z",
+      "value": 24.24,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:50:00.000Z",
+      "value": 24.16,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:51:00.000Z",
+      "value": 23.99,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:52:00.000Z",
+      "value": 23.76,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:53:00.000Z",
+      "value": 23.49,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:54:00.000Z",
+      "value": 23.25,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:55:00.000Z",
+      "value": 23.08,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:56:00.000Z",
+      "value": 23.03,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:57:00.000Z",
+      "value": 23.14,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:58:00.000Z",
+      "value": 23.39,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T14:59:00.000Z",
+      "value": 23.75,
+      "quality": "Buena"
+    }
+  ]
+}

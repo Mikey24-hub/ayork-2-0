@@ -247,6 +247,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 </style>
 <style>#studio{overflow-wrap:anywhere}#studio .panel{min-width:0;margin-bottom:16px}#studio .stGrid{display:grid;grid-template-columns:1.68fr 1fr;gap:16px}#studio .stBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}#studio .stBar :is(select,input){width:auto;max-width:100%}#studio label{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}#studio .actions{margin:12px 0;flex-wrap:wrap}#studio .stText,#studio details,#stInfo,#stList{font-size:13px;line-height:1.6}#studio .stText{color:#43576b}#studio details,#studio form{padding:14px 0;border-top:1px solid #dce4ea}#studio summary{cursor:pointer;font-weight:650}#studio [hidden]{display:none!important}#stScene svg{width:100%;border-radius:12px}#stScene [data-i]{cursor:pointer}#studio :focus-visible{outline:3px solid #df8a16;outline-offset:2px}#studio .stRow{padding:10px 0;border-bottom:1px solid #dce4ea}#studio .stData{padding:12px;background:#edf6f5;border-radius:9px;margin:12px 0;color:#174855}#studio .stData b{display:block;font-size:18px}#studio a{color:#006956;text-decoration:underline}#studio h3{margin:0 0 12px}#studio [role=status]{font-size:14px;font-weight:bold;color:#814110}#studio select,#studio input{min-width:0;max-width:100%}#stMsg{scroll-margin-top:80px}@media(max-width:1050px){#studio .stGrid{grid-template-columns:1fr}}@media(max-width:580px){#studio .formgrid{grid-template-columns:1fr}#studio .actions .btn{white-space:normal}}#studio :is(select,input:not([type=range])){padding:9px 11px;border:1px solid #bccdd6;border-radius:7px;background:white;color:#15354a;font:inherit;width:100%;box-sizing:border-box}#studio .stBar :is(select,input:not([type=range])){width:auto;font-size:13px}#studio input[type=range]{accent-color:#037765;width:165px}#studio .btn.primary{background:#00715f;color:white}#studio .stBar label{display:flex;align-items:center}#studio .stRow{white-space:normal}#stScene svg{background:#102b40}#studio h1{line-height:1.15}#studio .actions input{flex:1;min-width:160px}</style>
 <style>#opPanel{border-top:2px solid #d5e4ea;padding-top:18px;margin-top:12px}#opPanel .opBox{min-width:0;background:#f7fafc;border:1px solid #dde7ee;padding:16px;border-radius:12px}#opData .stGrid{grid-template-columns:1fr 1fr}#opPanel .formgrid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}#opPanel label{margin:8px 0}#opPanel .opItem{padding:12px;margin:10px 0;background:white;border:1px solid #dce5ed;border-radius:8px;font-size:13px;line-height:1.6}#opPanel .opTag{display:inline-block;padding:2px 7px;margin:3px 0;background:#e3eef5;border-radius:5px;color:#184669;font-weight:600}#opPanel .opAlert{background:#fff0d2;color:#804004}#opPanel .opMetric{font-size:21px;font-weight:650;display:block}#opPanel .opBox summary{color:#006756}#opPanel #opCopies{max-width:330px}#opSummary{font-size:14px}#opPanel #opMsg{position:sticky;bottom:8px;background:#fff9ed}#opPanel #opMsg:not(:empty){padding:9px}#opPanel .btn{white-space:normal}#opHint{font-size:13px;color:#125953}@media(max-width:1040px){#opData .stGrid{grid-template-columns:1fr}}#opPanel,#opAsset,#opOrders,#opSignals{scroll-margin-top:140px}#studio #opPanel .opBox{background:#f5f9fc}#opPanel .opMetric{font-variant-numeric:tabular-nums;color:#123d54}#opPanel .opItem small{font-size:12px;color:#43576b}#opPanel .opItem .opAlert{background:#ffedcb;color:#6e3906}</style>
+<style>#trend{border:1px solid #d5e3ea;background:white;border-radius:14px;margin:14px 0;padding:18px;font-size:13px;line-height:1.5}#trend .trStrip{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:14px;border-radius:10px;background:#102d43;color:white}#trend .trStrip strong{display:block;font-size:20px;line-height:1.35}#trend .trStrip small{color:#bbdadf;font-size:12px}#trChart svg{width:100%;display:block;min-width:570px}#trend .trScroll{overflow-x:auto}#trend .trAlert{padding:10px 14px;background:#fff1d9;border-left:4px solid #b66708;color:#754107}#trend .trNote{margin:10px 0;color:#39515e}#trend summary{color:#00655d}#trend #trStatus{color:#375566;margin:8px 0}#trend .trTable{max-height:240px;overflow:auto}#trend table{font-size:12px}#trend .formgrid{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}#trend input{min-width:0}#trend .trRow{display:flex;flex-wrap:wrap;justify-content:space-between;margin:6px 0;gap:10px}@media(max-width:580px){#trend{padding:10px}}</style>
 </head>
 <body>
 <div class="app">
@@ -347,7 +348,16 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 <p class="stText" id="opEmpty">Envía una ficha con activos a revisión para habilitar el mantenimiento y el registro de canales.</p>
 <div id="opData" hidden>
 <label>Activo en la última ficha compartida<select id="opAsset"></select></label>
-<div id="opSummary" class="stData"></div>
+<div id="opSummary" class="stData"></div><section id="trend" hidden>
+<div class="stBar"><h3>Histórico y condición</h3><button id="trReload" class="btn">Consultar serie</button></div>
+<div class="formgrid"><label>Canal<select id="trSensor"></select></label><label>Ventana hasta la última muestra<select id="trWindow"><option value="0">Últimas 1.000</option><option value="3600">1 hora</option><option value="86400">24 horas</option><option value="604800">7 días</option></select></label><label>Seguimiento<select id="trAuto"><option value="0">Manual</option><option value="15">Cada 15 segundos</option><option value="60">Cada minuto</option></select></label></div>
+<div id="trStatus" role="status"></div><div id="trChart"></div>
+<details id="trConfig"><summary>Configurar límites de aviso</summary>
+<form id="trRule"><div class="formgrid"><label>Mínimo<input name="min" type="number" step="any"></label><label>Máximo<input name="max" type="number" step="any"></label><label>Fuente o justificación<input name="reason" required maxlength="200"></label></div>
+<p>Usa la unidad del canal. Deja ambos límites en blanco para desactivar los avisos por valor. Guarda el criterio con su fuente.</p>
+<button class="btn primary">Guardar criterio</button></form></details>
+<p class="stText">Avisos informativos del canal seleccionado. Los límites se aplican a la vista histórica. Los puntos sin calidad buena y los intervalos largos interrumpen la línea. Sin maniobras automáticas.</p>
+</section>
 <div class="stGrid">
 <div class="opBox"><h3>Órdenes de trabajo</h3>
 <details id="opCreate"><summary>Programar intervención</summary>
@@ -377,7 +387,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 <button class="btn primary">Guardar canal</button>
 </form></details>
 <div id="opSignals"></div>
-<p class="stText">Solo archivos JSON. Las lecturas se atribuyen a la fuente declarada. Sin conexión directa, control remoto ni diagnóstico automático.</p></div>
+<p class="stText">Archivos JSON y pasarela local de lectura. Verifica la procedencia de cada lectura. Sin control remoto.</p></div>
 </div></div>
 <p id="opMsg" role="status"></p>
 </section><details id="stPreview"><summary>Vista previa del envío local</summary><div id="stDraft"></div></details>
@@ -1587,7 +1597,7 @@ const Studio=(()=>{
   const model=snapshot();
   $('stDraft').innerHTML='<b>'+esc(model.name)+'</b>'+model.rows.map(rowHTML).join('');
  }
- function logout(){
+ function logout(){Trend.clear();
   clearTimeout(expiry);token='';room=null;
   for(const k of ['stVersions','stRole','stTarget','stCommands','stDraft'])$(k).textContent='';
   for(const k of ['opAsset','opSignals','opOrders','opCopies','opSummary','opVersion','opMsg','opHint'])$(k).replaceChildren();
@@ -1630,7 +1640,7 @@ const Studio=(()=>{
   const pending=room.orders.filter(o=>o.asset===selected&&o.status!=='Cerrada').length;
   const chans=room.sensors.filter(s=>s.asset===selected);
   $('opHint').innerHTML='<p>Ficha V'+room.versions.length+' · '+pending+' órdenes pendientes · '+chans.length+' canales</p>'+
-    chans.slice(0,3).map(s=>'<div>'+esc(s.metric+' · '+s.origin+' · '+(s.recent.length?localizedValue(s.recent[0].value)+' '+s.unit+' · '+s.recent[0].quality:'Sin lectura')+' · '+age(s))+'</div>').join('')+
+    chans.slice(0,3).map(s=>'<div>'+esc(s.metric+' · '+s.origin+' · '+(s.recent.length?localizedValue(s.recent[0].value)+' '+s.unit+' · '+s.recent[0].quality:'Sin lectura')+' · '+age(s)+' · '+Trend.status(s))+'</div>').join('')+
     '<button class="btn" id="opJump">Ver mantenimiento y canales</button>';
   $('opJump').onclick=()=>{$('opAsset').value=selected;assetChange();$('opAsset').focus()};
  }
@@ -1650,6 +1660,119 @@ const Studio=(()=>{
   $('opVersion').textContent=last?'V'+last.v+' · '+last.model.name:'';
   assetChange();hint();
  }
+ const Trend=(()=>{
+  let series=[],active=null,seq=0,timer=null;
+  const num=x=>Number.isFinite(x)?localizedValue(x):'—';
+  function compare(s,x){
+   if(!x)return 'Sin lectura';
+   if(x.quality!=='Buena')return 'No evaluable · '+x.quality;
+   const {min,max}=s.limits||{};
+   if(Number.isFinite(max)&&x.value>max)return 'Sobre el máximo';
+   if(Number.isFinite(min)&&x.value<min)return 'Bajo el mínimo';
+   return Number.isFinite(min)||Number.isFinite(max)?'Dentro del intervalo definido':'Sin límites';
+  }
+  function status(s){
+   const x=s.recent[0];if(!x)return 'Sin lectura';
+   const result=compare(s,x);
+   return Date.now()-Date.parse(x.at)>s.seconds*2000?'Dato antiguo · última muestra · '+result:result;
+  }
+  function clear(){
+   seq++;clearInterval(timer);timer=null;active=null;series=[];
+   $('trAuto').value='0';$('trChart').replaceChildren();$('trStatus').textContent='';
+   $('trRule').reset();$('trSensor').replaceChildren();$('trend').hidden=true;$('trConfig').open=false;
+  }
+  function chart(s,rows){
+   const points=[...rows].reverse(),a=Date.parse(points[0].at),z=Date.parse(points.at(-1).at);
+   const values=points.map(x=>x.value),{min,max}=s.limits||{};
+   const all=values.concat([min,max].filter(Number.isFinite));
+   const lo=Math.min(...all),hi=Math.max(...all),span=hi-lo;
+   if(!Number.isFinite(span))return '<p>Rango fuera de escala. Revisa la tabla.</p>';
+   const X=r=>z===a?390:90+(Date.parse(r.at)-a)/(z-a)*610;
+   const Y=v=>span===0?104:179-(v-lo)/span*150;
+   let svg='<svg viewBox="0 0 730 228" role="img" aria-label="Serie en UTC. La tabla contiene los valores y la calidad." font-family="Arial" font-size="12" fill="#365264">';
+   const text=(x,y,t,align='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+esc(t)+'</text>';
+   const axis=x=>Math.abs(x)>1e5||Math.abs(x)>0&&Math.abs(x)<.001?x.toExponential(1):fmt(x,3);
+   for(let j=0;j<(span?5:1);j++){
+    const v=lo+span*(j/4),y=Y(v);
+    svg+='<path d="M90 '+y+'H700" stroke="#d6e3eb"/>'+text(80,y+4,axis(v),'end');
+   }
+   for(const bound of [min,max])if(Number.isFinite(bound))svg+='<path d="M90 '+Y(bound)+'H700" stroke="#b46312" stroke-width="1.6" stroke-dasharray="6 4"/>';
+   let prev=null,path='',dots='';
+   for(const x of points){
+    const u=X(x),v=Y(x.value),good=x.quality==='Buena';
+    const alert=good&&((Number.isFinite(max)&&x.value>max)||(Number.isFinite(min)&&x.value<min));
+    if(good&&prev&&Date.parse(x.at)-Date.parse(prev.at)<=1500*s.seconds)path+='M'+X(prev)+' '+Y(prev.value)+'L'+u+' '+v;
+    const title='<title>'+esc(x.at+' · '+num(x.value)+' '+s.unit+' · '+compare(s,x))+'</title>';
+    dots+=!good?'<path d="M-4 -4L4 4M-4 4L4 -4" transform="translate('+u+' '+v+')" stroke="#855596" stroke-width="2.5">'+title+'</path>':
+     alert?'<rect x="'+(u-3.5)+'" y="'+(v-3.5)+'" width="7" height="7" fill="#bb5215">'+title+'</rect>':
+     '<circle cx="'+u+'" cy="'+v+'" r="'+(rows.length>150?1.6:3.4)+'" fill="#007d78">'+title+'</circle>';
+    prev=good?x:null;
+   }
+   return '<div class="trScroll">'+svg+'<path d="'+path+'" stroke="#007d78" stroke-width="2" fill="none"/>'+dots+
+    text(90,211,points[0].at.replace('T',' ').slice(0,19))+
+    text(395,211,'UTC','middle')+text(700,211,points.at(-1).at.replace('T',' ').slice(0,19),'end')+'</svg></div>';
+  }
+  function draw(){
+   const s=active;if(!s)return;
+   const x=series[0],limits=s.limits||{},secs=+$('trWindow').value;
+   const rows=series.filter(r=>!secs||Date.parse(x.at)-Date.parse(r.at)<=secs*1000);
+   const good=rows.filter(r=>r.quality==='Buena').map(r=>r.value);
+   const alerts=rows.filter(r=>['Sobre el máximo','Bajo el mínimo'].includes(compare(s,r)));
+   const broken=rows.slice(1).filter((r,i)=>Date.parse(rows[i].at)-Date.parse(r.at)>1500*s.seconds).length;
+   const stat=(k,v)=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>';
+   const band='Mínimo '+num(limits.min)+' · Máximo '+num(limits.max)+' '+s.unit;
+   $('trChart').innerHTML='<div class="trStrip">'+stat(s.metric+' · '+s.origin,x?num(x.value)+' '+s.unit:'Sin datos')+
+    stat('Extremos con calidad buena',good.length?num(Math.min(...good))+' / '+num(Math.max(...good)):'—')+
+    stat('Fuera de límites',Number.isFinite(limits.min)||Number.isFinite(limits.max)?alerts.length+' de '+good.length:'Sin criterio')+stat('Calidad dudosa o inválida',rows.length-good.length)+'</div>'+
+    '<p class="trAlert">'+esc(status(s))+(x?' · '+esc(x.at):'')+'</p>'+
+    '<div class="trNote">'+esc(band)+(limits.reason?' · '+esc(limits.reason+' · '+limits.user+' · '+limits.date):'')+'</div>'+
+    (x?chart(s,rows)+'<div class="trRow"><span>● Buena　 ■ Fuera de límites　 × Sin evaluar</span><span>Intervalos largos · '+broken+'　 Muestras · '+rows.length+'</span></div>'+
+    '<details><summary>Tabla de muestras y avisos</summary><div class="trTable"><table><thead><tr><th>Fecha UTC</th><th>'+esc(s.unit)+'</th><th>Origen</th><th>Evaluación</th></tr></thead><tbody>'+
+    rows.map(r=>'<tr><td>'+esc(r.at)+'</td><td>'+num(r.value)+'</td><td>'+esc(r.meta?.protocol||'Archivo')+'</td><td>'+esc(compare(s,r))+'</td></tr>').join('')+'</tbody></table></div></details>':'');
+  }
+  async function refresh(){
+   if(!room||!active||!localReview)return;
+   const n=++seq,session=room,sensor=active.id,target=active.asset;
+   try{
+    const res=await fetch('/review',{method:'POST',redirect:'error',credentials:'same-origin',signal:AbortSignal.timeout(12000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({op:'series',target,payload:{sensor}})});
+    const r=await res.json();if(n!==seq||session!==room)return;
+    if(res.status===401||res.status===403){logout();$('stResponse').textContent='Acceso finalizado.';return}
+    if(!res.ok)throw Error();
+    series=r.rows;
+    const changed=JSON.stringify(active.recent)!==JSON.stringify(series.slice(0,12));
+    active.recent=series.slice(0,12);active.limits=r.sensor.limits;
+    if(changed)signalCards(room.sensors.filter(s=>s.asset===target));
+    draw();hint();$('trStatus').textContent='Consultado '+new Date().toISOString()+' · '+active.source;
+   }catch{if(n===seq&&session===room){$('trStatus').textContent='Sin actualización. Se conserva la última consulta.';draw()}}
+  }
+  function choose(){
+   const s=room.sensors.find(s=>s.id===$('trSensor').value);
+   if(!s)return;
+   active=s;series=s.recent;seq++;
+   const f=$('trRule').elements;
+   f.namedItem('min').value=s.limits?.min??'';f.namedItem('max').value=s.limits?.max??'';f.namedItem('reason').value='';
+   $('trConfig').hidden=room.me.role!=='editor';draw();refresh();
+  }
+  function show(signals){
+   const previous=active?.id,mode=$('trAuto').value;
+   clear();if(!signals.length)return;
+   $('trend').hidden=false;select($('trSensor'),signals.map(s=>[s.id,s.id+' · '+s.metric]));
+   if(signals.some(s=>s.id===previous)){$('trSensor').value=previous;$('trAuto').value=mode;schedule()}
+   choose();
+  }
+  function schedule(){
+   clearInterval(timer);const delay=+$('trAuto').value;
+   if(delay)timer=setInterval(()=>{if(!document.hidden&&$('studio').classList.contains('active')&&!busy)refresh()},delay*1000);
+  }
+  $('trSensor').onchange=choose;$('trWindow').onchange=draw;$('trAuto').onchange=schedule;$('trReload').onclick=refresh;
+  $('trRule').onsubmit=e=>{
+   e.preventDefault();e.stopPropagation();if(!active)return;
+   const data=new FormData(e.target),bound=k=>data.get(k)===''?null:Number(data.get(k));
+   request('limits',{sensor:active.id,unit:active.unit,min:bound('min'),max:bound('max'),reason:data.get('reason')});
+  };
+  return {show,clear,status,clock(){const bar=$('trChart').querySelector('.trAlert');if(bar&&active&&series.length)bar.textContent=status(active)+' · '+series[0].at}};
+ })();
+
  function assetChange(){
   $('opOrder').reset();$('opSensor').reset();$('opMsg').textContent='';
   const key=$('opAsset').value,editor=room.me.role==='editor',reviewer=room.me.role==='revisor';
@@ -1661,6 +1784,10 @@ const Studio=(()=>{
     '<details><summary>Historial</summary>'+o.history.map(h=>'<p>'+esc([h.at,h.user,h.role,h.status,h.note].filter(Boolean).join(' · '))+'</p>').join('')+'</details>'+
     (action?'<form data-order="'+o.id+'" data-step="'+action[0]+'"><label>Evidencia o motivo<input required name="note" maxlength="500"></label><button class="btn">'+action[1]+'</button></form>':'')+'</article>';
   }).join('')||'<p class="stText">Sin órdenes registradas.</p>';
+  Trend.show(signals);signalCards(signals);
+ }
+ function signalCards(signals){
+  const editor=room.me.role==='editor';
   $('opSignals').innerHTML=signals.map(s=>{
    const x=s.recent[0],gaps=s.recent.slice(1).filter((r,i)=>Date.parse(s.recent[i].at)-Date.parse(r.at)>1.5*s.seconds*1000).length;
    return '<article class="opItem"><small>'+esc(s.id+' · '+s.origin+' · '+s.source)+'</small><br><strong>'+esc(s.metric)+'</strong>'+
@@ -1677,7 +1804,7 @@ const Studio=(()=>{
   for(const el of $('opSignals').querySelectorAll('[data-age]')){
    const s=room.sensors.find(x=>x.id===el.dataset.age);if(s){el.textContent=age(s);el.classList.toggle('opAlert',age(s)==='Dato antiguo')}
   }
-  if(!$('opHint').contains(document.activeElement))hint();
+  if(!$('opHint').contains(document.activeElement))hint();Trend.clock();
  },15000);
  $('opAsset').onchange=assetChange;
  $('opPanel').onsubmit=e=>{
@@ -1721,7 +1848,7 @@ const Studio=(()=>{
   busy=true;
   const status=payload?$('opMsg'):$('stResponse');status.textContent='Consultando…';
   try{
-   const res=await fetch('/review',{method:'POST',redirect:'error',credentials:'omit',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({op,model,payload,epoch:room?.epoch,target:payload?$('opAsset').value:$('stTarget').value,note:$('stNote').value.trim(),version:room?.versions.length||0,revision:room?.revision||'',count:room?.versions.at(-1)?.comments.length||0})});
+   const res=await fetch('/review',{method:'POST',redirect:'error',credentials:'same-origin',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({op,model,payload,epoch:room?.epoch,target:payload?$('opAsset').value:$('stTarget').value,note:$('stNote').value.trim(),version:room?.versions.length||0,revision:room?.revision||'',count:room?.versions.at(-1)?.comments.length||0})});
    const result=await res.json();
    if(res.status===401){logout();$('stResponse').textContent='Sesión inválida o revocada.';return}
    if(!res.ok)throw Error(result);

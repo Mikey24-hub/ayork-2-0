@@ -8,6 +8,10 @@ Abre **Modelo y equipo** o usa **Activos** desde el cuadro de cargas. Cada equip
 
 Para sesiones de revisión en un equipo de confianza, ejecuta `node review.cjs` y abre la dirección local indicada. El servidor es opcional. SQLite guarda las revisiones, membresías, órdenes, canales y copias explícitas. Las sesiones de acceso duran una hora. Para mantenimiento, telemetría por archivo, recuperación y límites consulta [Operación](docs/OPERACION.md). Consulta la [guía de trabajo y pruebas](docs/AYORK-INTEGRAL.md) antes de compartir datos. El alojamiento estático conserva las funciones individuales.
 
+## Históricos y pasarela
+
+Consulta [la guía de seguimiento y acceso privado](docs/SEGUIMIENTO.md). Hay una serie ficticia reproducible, avisos por canal, consultas periódicas y adaptadores de lectura MQTT y Modbus a través de un puente de bucle local. El modo de red privada con certificados de cliente y servidor queda desactivado por defecto.
+
 ## Ejecutar en línea
 
 - **App principal (Vercel):** https://ayork.vercel.app/

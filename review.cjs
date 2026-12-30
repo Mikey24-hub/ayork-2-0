@@ -6,7 +6,11 @@ const roles=['editor','revisor','lector'];
 const clean=(s,n=120)=>typeof s==='string'&&s.trim()&&s.length<=n&&!/[\x00-\x1f]/.test(s);
 const uid=s=>typeof s==='string'&&/^[a-z0-9_-]{1,80}$/i.test(s);
 const {operate,check,units}=require('./operations.cjs');
-function service(file=':memory:'){
+function service(file=':memory:',secure=null){
+ if(secure){
+  const {host,cert,key,ca}=secure;
+  if(require('node:net').isIPv4(host)===false||!/^(?:127\.0\.0\.1$|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(host)||!cert||!key||!ca)throw Error('El modo privado requiere IPv4 privada concreta y certificados.');
+ }
  const db=require('./storage.cjs')(file),sessions=new Map(),limits=new Map();
  function invite(team,user,role){
   if(!uid(team)||!uid(user)||!roles.includes(role))throw Error('Usa equipo, nombre y rol válidos.');
@@ -61,9 +65,11 @@ function service(file=':memory:'){
    const sensors=room.sensors.map(s=>({...s,recent:db.recent(team,s,12)}));
    return {...room,sensors,units,copies:role==='editor'?db.copies(team):[],revision:list.at(-1)?.id||'',me:{team,user,role,expires}};
  }
- const server=http.createServer(async(req,res)=>{
+ const server=secure?require('node:https').createServer({key:secure.key,cert:secure.cert,ca:secure.ca,minVersion:'TLSv1.3',requestCert:true,rejectUnauthorized:true}):http.createServer();
+ server.on('request',async(req,res)=>{
   const send=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data))};
-  const host='127.0.0.1:'+server.address().port;
+  const host=(secure?.host||'127.0.0.1')+':'+server.address().port;
+  if(secure&&!req.socket.authorized)return send(403,'Certificado obligatorio.');
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','no-referrer');
@@ -73,13 +79,14 @@ function service(file=':memory:'){
    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('<head>','<head><meta name="ayork-review" content="local">'));
   }
   if(req.method!=='POST'||req.url!=='/review')return send(404,'Ruta no disponible');
-  if(req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json')return send(403,'Origen inválido');
+  if(req.headers.origin!==(secure?'https://':'http://')+host||req.headers['content-type']!=='application/json')return send(403,'Origen inválido');
   const bucket=Math.floor(Date.now()/60000);
   if(!limits.has(bucket)){limits.clear();limits.set(bucket,0)}
   limits.set(bucket,limits.get(bucket)+1);
   if(limits.get(bucket)>180)return send(429,'Espera un minuto.');
   const key=(req.headers.authorization||'').replace(/^Bearer /,'');
   const u=sessions.get(key);
+  if(secure&&u&&req.socket.getPeerCertificate().subject?.CN!==u.user)return send(403,'El certificado no corresponde al usuario.');
   if(!u||u.expires<=Date.now())return send(401,'Sesión inválida o vencida.');
   try{
    let size=0,chunks=[];
@@ -97,21 +104,50 @@ function service(file=':memory:'){
   }
  });
  server.on('close',db.close);
- return {server,invite,revoke,backup:db.backup};
+ return {server,invite,revoke,backup:db.backup,capture:c=>require('./gateway.cjs').capture(db,c)};
 }
 module.exports=service;
 if(require.main===module){
  const dir=path.join(require('node:os').homedir(),'.ayork-local');
  fs.mkdirSync(dir,{recursive:true,mode:0o700});
  const file=path.join(dir,'equipos.sqlite');
- const {server,invite,revoke,backup}=service(file);
- server.listen(0,'127.0.0.1',()=>console.log('http://127.0.0.1:'+server.address().port+'/#studio\nDatos locales en '+file+'\nalta EQUIPO USUARIO editor|revisor|lector · baja EQUIPO USUARIO · respaldo'));
+ const config=process.env.AYORK_PRIVATE_CONFIG;
+ let secure=null,port=0;
+ if(config!==undefined){
+  const c=JSON.parse(fs.readFileSync(config,'utf8'));
+  if(!Number.isInteger(c.port)||c.port<1024||c.port>65535)throw Error('Puerto privado inválido.');
+  port=c.port;
+  secure={host:c.host,cert:fs.readFileSync(c.cert),key:fs.readFileSync(c.key),ca:fs.readFileSync(c.ca)};
+ }
+ const {server,invite,revoke,backup,capture}=service(file,secure);
+ const host=secure?.host||'127.0.0.1';
+ server.listen(port,host,()=>console.log((secure?'https://':'http://')+host+':'+server.address().port+'/#studio\nDatos locales en '+file+'\nalta EQUIPO USUARIO editor|revisor|lector · baja EQUIPO USUARIO · respaldo · leer ARCHIVO · seguir ARCHIVO · parar'));
+ let loop=null,running=false;
+ async function run(c,job){
+  if(running)return;
+  running=true;
+  try{const r=await capture(c);console.log('Lectura guardada',r.channel,r.stamp)}
+  catch{console.log('Lectura rechazada o puente no disponible. Revisa el canal y la trama.')}
+  finally{
+   running=false;
+   if(job&&loop===job)job.timer=setTimeout(()=>run(c,job),c.period*1000);
+  }
+ }
  require('node:readline').createInterface({input:process.stdin}).on('line',line=>{
   const [op,t,n,r]=line.trim().split(/\s+/);
   try{if(op==='alta')console.log('Acceso privado de una hora · '+invite(t,n,r));
    else if(op==='baja'&&t&&n)console.log(revoke(t,n)?'Revocado':'Sin acceso activo');
    else if(op==='respaldo')console.log('Copia comprobada en '+backup());
-   else console.log('Usa alta, baja o respaldo.');
-  }catch(e){console.log(e.message)}
+   else if(op==='parar'){clearTimeout(loop?.timer);loop=null;console.log('Sin nuevos ciclos. La lectura en curso puede finalizar.')}
+   else if(op==='leer'||op==='seguir'){
+    if(loop||running)return console.log('Ya existe una lectura o ciclo activo.');
+    const c=JSON.parse(fs.readFileSync(line.trim().slice(op.length).trim(),'utf8'));
+    if(op==='seguir'){
+     if(!Number.isInteger(c.period)||c.period<5||c.period>86400)return console.log('Define period entre 5 y 86400 segundos.');
+     loop={};
+    }
+    run(c,loop);
+   }else console.log('Usa alta, baja, respaldo, leer, seguir o parar.');
+  }catch(e){console.log(op==='alta'?e.message:'Operación rechazada. Comprueba parámetros, archivo y permisos.')}
  });
 }

@@ -7,6 +7,15 @@ function check(ok,message='Datos inválidos.',code=422){
 const plain=(v,n=120)=>typeof v==='string'&&v.trim().length&&v.length<=n&&!/[\x00-\x1f]/.test(v);
 const day=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 const units=['V','A','kW','kWh','Hz','°C','%','Ω','kVA','W','mA'];
+function ingest(db,team,sensor,p,user,meta={protocol:'json'}){
+ const target=sensor?.asset,now=new Date().toISOString();
+   check(sensor&&p.asset===target&&p.schema===1&&p.origin===sensor.origin&&p.source===sensor.source&&p.unit===sensor.unit&&Array.isArray(p.samples)&&p.samples.length>0&&p.samples.length<=500,'El lote no coincide con el canal, activo, fuente o unidad. Máximo 500 muestras.');
+   for(const x of p.samples){
+    check(typeof x?.at==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(x.at)&&Number.isFinite(Date.parse(x.at))&&new Date(x.at).toISOString()===x.at&&x.at<=now&&x.at.slice(0,10)>=sensor.calibration&&
+      Number.isFinite(x.value)&&['Buena','Dudosa','Inválida'].includes(x.quality),'Verifica la fecha UTC, la calibración, el valor numérico y la calidad.');
+    check(db.sample(team,sensor,{at:x.at,value:x.value,quality:x.quality,received:now,user,meta})===1,'Muestra repetida. Se rechazó el lote completo.',409);
+   }
+}
 function operate(db,u,room,b){
  const {team,user,role}=u,{op,target,payload:p,epoch}=b;
  const last=room.versions.at(-1);
@@ -55,17 +64,19 @@ function operate(db,u,room,b){
    check(!room.sensors.some(s=>s.id.toLowerCase()===p.id.toLowerCase()),'Canal repetido en el equipo.',409);
    room.sensors.push({id:p.id,asset:target,label:asset.label,metric:p.metric,unit:p.unit,origin:p.origin,source:p.source,seconds:p.seconds,calibration:p.calibration,author:user,date:now});
    detail=p.id;
+   }else if(op==='limits'){
+   const s=room.sensors.find(s=>s.asset===target&&s.id===p.sensor);
+   check(s&&p.unit===s.unit&&plain(p.reason,200),'Indica la fuente del criterio y verifica la unidad.');
+   const {min,max}=p;
+   check([min,max].every(x=>x===null||Number.isFinite(x))&&(min===null||max===null||min<max),'Revisa el intervalo de aviso.');
+   s.limits={min,max,user,date:now,reason:p.reason};
+   detail={sensor:s.id,...s.limits};
   }else if(op==='samples'){
    const sensor=room.sensors.find(s=>s.asset===target&&s.id===p.sensor);
-   check(sensor&&p.asset===target&&p.schema===1&&p.origin===sensor.origin&&p.source===sensor.source&&p.unit===sensor.unit&&Array.isArray(p.samples)&&p.samples.length>0&&p.samples.length<=500,'El lote no coincide con el canal, activo, fuente o unidad. Máximo 500 muestras.');
-   for(const x of p.samples){
-    check(typeof x?.at==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(x.at)&&Number.isFinite(Date.parse(x.at))&&new Date(x.at).toISOString()===x.at&&x.at<=now&&x.at.slice(0,10)>=sensor.calibration&&
-      Number.isFinite(x.value)&&['Buena','Dudosa','Inválida'].includes(x.quality),'Verifica la fecha UTC, la calibración, el valor numérico y la calidad.');
-    check(db.sample(team,sensor,{at:x.at,value:x.value,quality:x.quality,received:now,user})===1,'Muestra repetida. Se rechazó el lote completo.',409);
-   }
+   ingest(db,team,sensor,p,user);
    detail=sensor.id+' · '+p.samples.length;
   }else permit(false);
  }
  room.epoch++;db.audit(room,u,op,detail);
 }
-module.exports={check,operate,units};
+module.exports={check,operate,units,ingest};
