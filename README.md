@@ -14,11 +14,27 @@ Aplicación web independiente de prediseño y documentación eléctrica, lista p
 3. Los proyectos se guardan localmente en el navegador usando `localStorage`.
 4. Usa **Respaldo JSON** dentro de la app para exportar e importar tus proyectos en cualquier equipo.
 
+## Verificación antes de entregar
+
+1. Guarda una copia JSON antes de editar. El almacenamiento es local al navegador y al sitio. Si aparece un aviso de guardado, exporta el JSON antes de cerrar.
+2. Confirma el suministro y comprueba que cada conexión corresponde a las fases disponibles. Una carga incompatible conserva su conexión y queda fuera de las sumas. La memoria identifica los resultados parciales.
+3. Completa la longitud, el límite de caída y ambos factores de corrección antes de dimensionar. Revisa qué cargas marcaste como continuas. La estimación usa 1,25 veces la corriente nominal en esos casos. El modelo supone régimen sinusoidal inductivo y cargas trifásicas equilibradas. El cuadro distingue la magnitud de la suma compleja y la suma de VA individuales.
+4. Comprueba la Icc en el punto de instalación y la capacidad de interrupción del dispositivo con documentación del proyecto y fabricante. Confirma los valores por circuito. Versiones anteriores podían rellenar 6 y 10 kA por defecto. Revisa también longitudes y factores de proyectos antiguos.
+5. En **Informes y exportación**, revisa las observaciones por circuito antes de imprimir la memoria preliminar en A4. Valida el resultado con el profesional responsable. Los indicadores de avance miden datos rellenados.
+
+Para importar circuitos usa la cabecera de **Descargar CSV**. Se admiten 23 columnas antiguas o las 27 actuales. Las antiguas no incluyen carga continua, límite de caída, fuente ni fase fija. Revisa esos campos después de importar. El CSV añade filas y requiere reconfirmar cortocircuito. El JSON reemplaza el proyecto.
+
+## Pruebas
+
+- Desde la raíz ejecuta `node tests/ayork_tests.js`.
+- Para las pruebas de interfaz instala Playwright con `npm install --no-save --package-lock=false playwright` en un entorno de desarrollo con Google Chrome. Ejecuta `node tests/browser.cjs`. Se usa un perfil temporal sin acceso a tus proyectos guardados.
+- Las pruebas cubren los HTML principales. Los archivos separados para CodePen son una copia anterior.
+
 ## Novedades implementadas
 
 - **Módulos B a M:**
   - **B. Datos del proyecto y zonas**: selector de departamento/municipio de Colombia (temperatura, altitud, salinidad, operador de red, todo editable), confirmación con factura, transformador (kVA), Icc disponible, cuentas y fecha de inicio de obra.
-  - **C. Cuadro de cargas**: desglose de demanda por tipo de carga con factor y sustento, reserva para ampliaciones (%), duplicar circuito e importación CSV/Excel.
+  - **C. Cuadro de cargas**: desglose de demanda por tipo de carga con factor y sustento, reserva para ampliaciones (%), duplicar circuito e importación de CSV de AYORK en UTF-8.
   - **D. Equilibrio de fases**: rebalanceo automático respetando circuitos fijos, comparativa antes/después, reparto de apartamentos por fase y armónicos en el neutro.
   - **E. Conductores y canalizaciones**: explicación automática de por qué se descarta cada calibre.
   - **F. Protecciones**: matriz orientativa GFCI, AFCI, diferenciales y DPS.
