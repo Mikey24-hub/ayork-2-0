@@ -1,11 +1,12 @@
 {
   "producto": "AYORK",
-  "fecha_revision": "2026-12-25",
-  "alcance": "Prediseño residencial y organización de datos. No es software certificado ni reemplaza diseño firmado.",
+  "fecha_revision": "2026-12-30",
+  "alcance": "Colombia · Revisión parcial de criterios del SPT. Prediseño. Confirmar régimen, alcance y documentación de cada obra.",
   "fuente_principal": {
     "nombre": "RETIE modificado por Resolución 40284 de 23 de junio de 2026",
     "url": "https://minenergia.gov.co/documents/16522/Resolucion-40284-23062026-compilada.pdf",
-    "portal": "https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-instalaciones-el%C3%A9ctricas-retie/"
+    "portal": "https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-instalaciones-el%C3%A9ctricas-retie/",
+    "libro3": "https://www.minenergia.gov.co/documents/15921/Libro-3-Resolucion-40284-23-06-2026.pdf"
   },
   "articulos_integrados": [
     {
@@ -43,12 +44,76 @@
   ],
   "nota_ntc2050": "No se presume obligatoria la totalidad de NTC 2050 por defecto. Aplicar los requisitos incorporados o remitidos expresamente por RETIE y documentar edición y artículo utilizados.",
   "limitaciones_software": [
-    "No incluye un motor normativo de demanda por categorías de carga; el factor global es manual y exige referencia y justificación.",
-    "No contiene tablas de ampacidad ni factores de corrección embebidos: deben ingresarse desde una fuente técnica aplicable y documentarse.",
-    "La comparación ampacidad-protección e Icu-Icc es un cribado preliminar, no coordinación completa.",
-    "La caída de tensión usa R/X ingresados por el usuario y un modelo simplificado.",
-    "La corriente de neutro es fundamental; no incluye armónicos triples ni distorsión.",
-    "La estimación de varilla aislada no constituye diseño del SPT ni verificación de tensiones de paso/contacto.",
-    "No calcula canalizaciones, cortocircuito IEC 60909, arco eléctrico, coordinación/selectividad, iluminación, RETILAP ni planos constructivos."
+    "Los factores de demanda y las tablas de conductores son referencias preliminares. Confirmar categoría y alcance antes de usar.",
+    "La corriente de neutro fundamental se puede complementar con I3 RMS del neutro. No es un estudio de armónicos.",
+    "Pendientes los estudios de cortocircuito, coordinación, riesgo de arco, protección contra rayos, desempeño fotométrico y potenciales de malla.",
+    "Las cantidades de geometría no incluyen empalmes ni equipos. Las fórmulas de otros módulos no quedan validadas por la revisión de puesta a tierra."
+  ],
+  "retilap": {
+    "acto": "Resolución 40286 de 2026",
+    "url": "https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-iluminaci%C3%B3n-y-alumbrado-p%C3%BAblico-retilap/",
+    "estado": "Método de lúmenes indicativo. Evaluación fotométrica pendiente."
+  },
+  "spt_v1": [
+    {
+      "id": "CO-01",
+      "referencia": "Resolución 40284 art. 3",
+      "metodo": "Fecha de inicio y régimen",
+      "limites": "Comprobar soporte y transición. No asigna régimen automáticamente."
+    },
+    {
+      "id": "SPT-01",
+      "referencia": "3.12.4.1 ec. 6",
+      "metodo": "ρa = 2πaR, a y b en m, R en Ω",
+      "limites": "ρa en Ω·m solo con a,R,b positivos y b ≤ a/10. No invierte capas."
+    },
+    {
+      "id": "SPT-02",
+      "referencia": "3.12.2.2 ec. 4 y tabla a",
+      "metodo": "A = I Kf √t / 1,9737",
+      "limites": "A en mm², I del OR en kA RMS, t en s. MT, AT, EAT, tres variantes de cobre a 40 °C. No aplica a PE."
+    },
+    {
+      "id": "SPT-03",
+      "referencia": "3.12.1.g tabla a",
+      "metodo": "Comparación de contacto aplicado en V RMS CA con tiempo registrado en s",
+      "limites": "Solo sin capa superficial. No interpola. Columna ocupacional restringida a MT, AT y EAT con EPP y formación. No resuelve IEEE 80."
+    },
+    {
+      "id": "SPT-04",
+      "referencia": "3.12.3 tabla a",
+      "metodo": "Referencia según propósito, en Ω",
+      "limites": "Sin dictamen de seguridad. No extrapolar la referencia de neutro a todos los sistemas de BT."
+    },
+    {
+      "id": "SPT-05",
+      "referencia": "3.12.2.3.a",
+      "metodo": "PE en BT",
+      "limites": "Pendiente de verificación con tabla 250-122, NTC 2050 segunda actualización."
+    },
+    {
+      "id": "SPT-06",
+      "referencia": "3.12.4.2 y 3.12.4.3",
+      "metodo": "Mediciones",
+      "limites": "Registrar evidencia. Revisión profesional de aplicabilidad, metodología y resultados pendiente."
+    },
+    {
+      "id": "SPT-07",
+      "referencia": "Modelo geométrico propio",
+      "metodo": "L = (ny+1) X + (nx+1) Y en m",
+      "limites": "Malla rectangular con nodos conectados en cada intersección. Anillo con nx=ny=1. No estima Rg."
+    },
+    {
+      "id": "SPT-08",
+      "referencia": "Modelo resistivo simplificado",
+      "metodo": "GPR ≈ Ig Rg en V",
+      "limites": "Ig en A y Rg en Ω del mismo estudio externo. No usar la corriente total de falla como Ig por defecto."
+    },
+    {
+      "id": "SPT-09",
+      "referencia": "Modelo analítico orientativo",
+      "metodo": "R = ρ [ln(8L/d) − 1] / (2πL)",
+      "limites": "Varilla vertical aislada, medio homogéneo, L y d en m. No generalizar a arreglos."
+    }
   ]
 }

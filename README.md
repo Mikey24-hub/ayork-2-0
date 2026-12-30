@@ -33,6 +33,15 @@ En **Informes y exportación**, completa cliente, código del documento y revisi
 - Cada ficha muestra las sustituciones numéricas con redondeo de presentación. Los cálculos internos conservan la precisión original. Los datos ausentes y las comprobaciones pendientes requieren revisión.
 - La vista interactiva es ilustrativa. Las opciones de animación y componentes no modifican los planos de entrega. Las protecciones generales, tierra, neutro, DPS y diferenciales requieren un diseño específico.
 
+## Puesta a tierra y mallas
+
+Abre **Puesta a tierra** y pulsa **Reproducir** para ver una demostración sin incorporar sus medidas al proyecto. El selector de capas, las vistas en planta y oblicua y la inspección de tramos permiten revisar el trazado. La animación explica el montaje y no simula el campo eléctrico.
+
+1. Define aplicación, tensión, geometría y suelo. Registra el esquema en Datos del proyecto. Para una malla indica las dimensiones, la profundidad, la cantidad de celdas por eje y si hay varillas en las esquinas. Si las hay, completa su longitud. Usa **Vaciar geometría** para salir del ejemplo antes de registrar un trazado propio.
+2. Registra la resistividad de diseño, la longitud y diámetro de varilla en metros, la corriente RMS del operador en amperios y el tiempo en segundos. Las lecturas de Wenner van en líneas separadas con formato `a;b;R` en m, m y Ω. Admite coma decimal y archivos de texto UTF-8 sin cabecera. No reemplaza el modelo del terreno.
+3. Revisa cada criterio y conserva las fuentes y los pendientes. Descarga la planta SVG, el CSV de tramos y nodos y el respaldo JSON. Los anexos se imprimen desde **Informes y exportación**.
+4. Consulta [alcance y evidencia](docs/AYORK-SPT.md) y [registro de métodos](registro_normativo.json). El resultado no sustituye estudios especializados ni equivale a certificación.
+
 ## Pruebas
 
 - Desde la raíz ejecuta `node tests/ayork_tests.js`.
@@ -44,13 +53,13 @@ En **Informes y exportación**, completa cliente, código del documento y revisi
 - **Módulos B a M:**
   - **B. Datos del proyecto y zonas**: selector de departamento/municipio de Colombia (temperatura, altitud, salinidad, operador de red, todo editable), confirmación con factura, transformador (kVA), Icc disponible, cuentas y fecha de inicio de obra.
   - **C. Cuadro de cargas**: desglose de demanda por tipo de carga con factor y sustento, reserva para ampliaciones (%), duplicar circuito e importación de CSV de AYORK en UTF-8.
-  - **D. Equilibrio de fases**: rebalanceo automático respetando circuitos fijos, comparativa antes/después, reparto de apartamentos por fase y armónicos en el neutro.
+  - **D. Equilibrio de fases**: rebalanceo automático respetando circuitos fijos, comparativa antes/después, reparto de apartamentos por fase y aporte RMS del tercer armónico del neutro.
   - **E. Conductores y canalizaciones**: explicación automática de por qué se descarta cada calibre.
   - **F. Protecciones**: matriz orientativa GFCI, AFCI, diferenciales y DPS.
-  - **G. Puesta a tierra**: medición Wenner multi-separación con suelo por capas, animación SVG, tensiones de paso/contacto IEEE 80 y comparativa de electrodos.
+  - **G. Puesta a tierra**: Wenner con control de profundidad, geometría animada, contraste parcial de contacto y conductor del electrodo.
   - **H. Unifilar**: exportación a AutoCAD (`.dxf`).
   - **I. Armados BT y MT**: resumen consolidado y referencia a los 13 PDF locales en `docs/normas/`.
-  - **J. Otros cálculos**: iluminación RETILAP, riesgo de rayos y presupuesto preliminar.
+  - **J. Otros cálculos**: flujo medio preliminar, registro de datos de rayos y cantidades de trazado.
   - **K. Informes y Excel**: exportación a Excel (`.xls`).
   - **L. Diseño y uso**: barra de avance global del proyecto, modo claro/oscuro y funcionamiento sin internet.
   - **M. Calidad y seguridad**: pruebas automáticas en `tests/ayork_tests.js` y autodiagnóstico en la app.
