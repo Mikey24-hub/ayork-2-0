@@ -1,0 +1,133 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AYORK · Montaje de una malla</title>
+<style>body{margin:0;background:#f1f6f7;color:#123146;font:16px/1.5 "Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:3vw}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{color:#08776d;letter-spacing:2px;font-weight:700;font-size:13px}h1{font-size:clamp(24px,3vw,36px);margin:16px 0}#scenes{background:#102c3d;border-radius:18px;display:grid;grid-template-columns:1.65fr 1fr;overflow:hidden;align-items:center}svg{width:100%;display:block}#bar{width:100%;accent-color:#008575;margin:22px 0}button,select{font:inherit;font-weight:600;color:inherit;background:white;border:1px solid #c3d4db;padding:9px 16px;border-radius:8px;cursor:pointer}#play{background:#007568;color:white}h2{font-size:20px;margin:12px 0 0}p{margin:4px 0 16px}small{display:block;margin:18px 0;color:#475f70}label{font-size:14px}input{accent-color:#007568}@media(max-width:680px){#scenes{grid-template-columns:1fr}#top svg{max-height:235px}}</style>
+<main><header>AYORK 2.0 <span>SPT · EJEMPLO DIDÁCTICO</span></header>
+<h1>Montaje de una malla de puesta a tierra</h1><p>16 × 12 m &nbsp; / &nbsp; 12 celdas &nbsp; / &nbsp; 124 m horizontales &nbsp; / &nbsp; 4 varillas de 2,4 m</p>
+<div id="scenes"><div id="oblique"></div><div id="top"></div></div>
+<input id="bar" aria-label="Etapa de montaje" type="range" min="0" max="1200">
+<footer><button id="play">Pausar</button><button id="reset">Reiniciar</button><button id="end">Vista final</button><label>Velocidad <select id="speed"><option>0.5</option><option selected>1</option><option>2</option></select> ×</label><label><input id="gTech" type="checkbox" checked>Cotas</label></footer>
+<h2 id="step"></h2><p id="message"></p><footer id="layers"></footer><small>Montaje conceptual con alturas ilustrativas. El ejemplo no representa una simulación eléctrica, instrucciones de trabajo en campo ni una aprobación normativa. Para editar el trazado abre Puesta a tierra en AYORK.</small></main>
+<script>
+const $=id=>document.getElementById(id),fmt=(v,d)=>v.toLocaleString('es-CO',{maximumFractionDigits:d}),docNo=i=>String(i).padStart(2,'0'),escapeHTML=String,selected='',state={project:{gSample:true}};
+function gNum(v){
+ if(!['string','number'].includes(typeof v))return NaN;
+ const s=String(v).trim().replace(',','.');
+ const x=/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)?Number(s):NaN;
+ return Number.isFinite(x)?x:NaN;
+}
+function gPos(v){const x=gNum(v);return x>0?x:NaN}
+function gFmt(x,d=3){return Number.isFinite(x)?(x!==0&&(Math.abs(x)<10**(-d)||Math.abs(x)>=1e7)?x.toExponential(3):fmt(x,d)):'—'}
+
+function groundGeometry(p){
+ const kind=p.gShape,rod=kind==='Varilla aislada',grid=kind==='Malla rectangular';
+ if(!kind||(!rod&&!['Sin varillas','Cuatro esquinas'].includes(p.gRods)))return null;
+ const X=rod?0:gPos(p.gX),Y=rod?0:gPos(p.gY),h=rod?0:gPos(p.gDepth);
+ const nx=grid?gPos(p.gNx):1,ny=grid?gPos(p.gNy):1;
+ if(![X,Y,h,nx,ny].every(Number.isFinite)||![nx,ny].every(v=>Number.isInteger(v)&&v<=20)||!['Malla rectangular','Varilla aislada','Anillo','Cimentación perimetral'].includes(kind))return null;
+ const length=gPos(p.rodL),corners=rod?[[0,0]]:p.gRods==='Cuatro esquinas'?[[0,0],[X,0],[X,Y],[0,Y]]:[];
+ if(corners.length&&!(length>0))return null;
+ const paths=[],nodes=[],rods=[];
+ const add=(id,a,b)=>paths.push({id,a,b,m:Math.hypot(...a.map((v,i)=>v-b[i]))});
+ if(!rod){
+  for(let i=0;i<=nx;i++)add('Y'+docNo(i+1),[X*(i/nx),0,-h],[X*(i/nx),Y,-h]);
+  for(let j=0;j<=ny;j++)add('X'+docNo(j+1),[0,Y*(j/ny),-h],[X,Y*(j/ny),-h]);
+  for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++)nodes.push({id:'J'+(i+1)+'·'+(j+1),a:[X*(i/nx),Y*(j/ny),-h]});
+ }
+ corners.forEach(([x,y],i)=>rods.push({id:'V'+(i+1),a:[x,y,-h],b:[x,y,-h-length],m:length}));
+ const total=paths.reduce((s,l)=>s+l.m,0);
+ if(!Number.isFinite(total)||Math.max(X,Y,h,corners.length?length:0)>1e5||[X,Y,h,corners.length?length:0].some(v=>v>0&&v<.0001))return null;
+ return {kind,X,Y,h,nx,ny,paths,nodes,rods,total,vertical:rods.length?length*rods.length:0};
+}
+
+ const stages=[
+ ['Delimitar el área','Comprueba linderos, servicios enterrados y estructuras cercanas.'],
+ ['Vista de terreno','La cámara baja hasta mostrar el plano del suelo.'],
+ ['Perfil de suelo','El corte muestra profundidad, no estratos inferidos.'],
+ ['Replanteo','Comprueba ejes, separaciones y área disponible en planta.'],
+ ['Excavación','Las trazas siguen el modelo geométrico. La sección de zanja es ilustrativa.'],
+ ['Conductores','Los tramos se identifican por dirección y número.'],
+ ['Electrodos','Las varillas se muestran solo cuando se incluyen en el modelo.'],
+ ['Uniones','Los puntos indican intersecciones previstas, no un procedimiento de soldadura.'],
+ ['Relleno','Se recupera la superficie manteniendo una vista transparente del subsuelo.'],
+ ['Equipos y barra','El enlace a la barra es conceptual y se excluye de las cantidades.'],
+ ['Inspección','Documenta continuidad y pruebas de campo. La animación no verifica conexiones.'],
+ ['Vista final','Usa las capas para comparar la planta con la vista oblicua. El plano es de prediseño.']
+ ];
+
+ const layers=['Terreno','Conductores','Varillas','Uniones','Equipo','Enlace'];
+ $('layers').innerHTML=layers.map((x,i)=>'<label><input type="checkbox" checked id="gl'+i+'">'+x+'</label>').join('');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const at=(t,a)=>clamp(t-a);
+ function svg(m,plan,t,print=false){
+  const {X,Y,h,paths,rods,nodes}=m,show=i=>print||$('gl'+i).checked,technical=print||$('gTech').checked;
+  const W=plan?430:680,H=plan?396:414;
+  const dark=print&&plan?'#12364c':'#e1f3f7',wire=print&&plan?'#925224':'#ffb967',mint=print&&plan?'#007569':'#58e3c6';
+  const f=at(t,1),u=at(t,10),move=reduced.matches||print?0:Math.sin(Math.PI*t/12);
+  const yaw=(.64+.32*move),c=Math.cos(yaw),s=Math.sin(yaw),e=.7-.32*f+.22*u;
+  const pad=Math.max(X,Y,rods[0]?.m||0,1)*.09;
+  const dx=X+pad*2,dy=Y+pad*2;
+  const scale=plan?Math.min(318/dx,248/dy):Math.min(550/(dx*c+dy*s),202/((dx*s+dy*c)*e));
+  const depth=Math.max(.001,h+(rods[0]?.m||0)),zScale=plan?0:Math.min(97/depth,Math.max(scale,50/depth));
+  const P=([x,y,z])=>{x-=X/2;y-=Y/2;return plan?[215+x*scale,188+y*scale]:[340+(x*c-y*s)*scale,164+(x*s+y*c)*e*scale-z*zScale]};
+  const coord=a=>P(a).map(v=>v.toFixed(2)).join(',');
+  let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" font-family="Segoe UI,Arial" role="img" aria-label="'+(plan?'Planta':'Vista oblicua')+' del sistema de tierra"><rect width="100%" height="100%" fill="'+(print&&plan?'white':plan?'#17394a':'#102c3d')+'"/>';
+  function text(x,y,str,size=14,color=dark,anchor='start'){out+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+color+'" font-weight="600">'+escapeHTML(str)+'</text>'}
+  function polygon(a,col,opacity=1){out+='<polygon points="'+a.map(coord).join(' ')+'" fill="'+col+'" opacity="'+opacity+'"/>'}
+  const line=(a,b,color,width,id='',opacity=1,dash='')=>{out+='<path d="M'+coord(a)+' L'+coord(b)+'" fill="none" stroke="'+(id&&id===selected&&!print?'#fff':color)+'" stroke-width="'+width+'" stroke-linecap="round" opacity="'+opacity+'" '+(dash?'stroke-dasharray="'+dash+'" ':'')+(id?'data-piece="'+id+'"':'')+'/>'};
+  const circle=(a,r,fill,id='')=>{const [x,y]=P(a);out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(id&&id===selected&&!print?'white':fill)+'" '+(id?'data-piece="'+id+'"':'')+'/>'};
+  const A=[-pad,-pad,0],B=[X+pad,-pad,0],C=[X+pad,Y+pad,0],D=[-pad,Y+pad,0];
+  const down=v=>[v[0],v[1],-depth*at(t,2)];
+  if(show(0)){
+   if(!plan){polygon([B,C,down(C),down(B)],'#714938',.86);polygon([D,C,down(C),down(D)],'#935c3d',.8)}
+   polygon([A,B,C,D],print&&plan?'#f0f5f6':'#296263',.9);
+   [A,B,C,D].forEach((p,i)=>line(p,[B,C,D,A][i],mint,1.2,'',.65,'6 5'));
+  }
+  const partial=(item,r)=>item.a.map((x,i)=>x+(item.b[i]-x)*r);
+  if(t>=3)paths.forEach((l,i)=>{
+   const flat=a=>[a[0],a[1],0],k=clamp(at(t,5)*paths.length-i);
+   if(t<9&&show(0))line(flat(l.a),flat(partial(l,at(t,3))),'#9ed9cc',1,'',.85,'4 4');
+   if(t>=4&&t<9&&show(0))line(l.a,partial(l,at(t,4)),'#271e20',plan?6:9,'',.75*(1-at(t,8)));
+   if(k>0&&show(1))line(l.a,partial(l,k),wire,plan?3:4,l.id);
+  });
+  if(t>=6&&show(2))rods.forEach(l=>{line(l.a,partial(l,at(t,6)),plan?dark:'#ff9271',6,l.id);circle(l.a,plan?7:5,plan?'#c86235':'#ff9271',l.id)});
+  if(t>=7&&show(3))nodes.slice(0,Math.ceil(nodes.length*at(t,7))).forEach(l=>circle(l.a,Math.max(1.8,4.6-nodes.length/150),mint,l.id));
+  if(t>8&&show(0)&&!plan)polygon([A,B,C,D],'#82b6a3',.14*at(t,8));
+  if(!plan&&t>=9){
+   const start=[0,0,-h],dest=[0,0,0],[x,y]=P(dest);
+   if(show(5)){line(start,dest,mint,4);out+='<path d="M'+x+' '+y+' v-'+(24*at(t,9))+'" stroke="'+mint+'" stroke-width="4"/>'}
+   if(show(4))out+='<g transform="translate('+x+' '+(y-24)+')"><path d="M-30 0v-30l42 0v30Z" fill="#cee2e6"/><path d="M12 0l13 -9v-30l-13 9" fill="#7ea3b0"/><path d="M-30 -30l13 -9h42l-13 9" fill="#f5ffff"/><path d="M-22 -9h24 M-22 -15h24 M-22 -21h24" stroke="#34566b" stroke-width="2"/></g>';
+  }
+  if(t>=10&&t<11&&!plan)circle((nodes.length?nodes:rods)[Math.min(Math.floor(at(t,10)*(nodes.length||rods.length)),(nodes.length||rods.length)-1)].a,8,'white');
+  text(17,26,plan?'02   /   PLANTA  ·  XY':'01   /   VISTA OBLICUA',14,mint);
+  if(technical&&plan){
+   if(X){text(215,53,'X   '+gFmt(X)+' m',15,dark,'middle');out+='<text transform="translate(25 188) rotate(-90)" text-anchor="middle" fill="'+dark+'" font-size="14">Y   '+gFmt(Y)+' m</text>'}
+   text(215,343,X?'Δx '+gFmt(X/m.nx)+' m   ·   Δy '+gFmt(Y/m.ny)+' m':'V1 · '+gFmt(rods[0]?.m)+' m',14,dark,'middle');
+   text(215,371,'Prof. '+gFmt(h)+' m   /   '+rods.length+' varilla(s)',14,dark,'middle');
+  }else if(technical){
+   text(18,383,'TRAZO HORIZONTAL',13,wire);
+   text(207,383,'ELECTRODO',13,'#ff9271');text(337,383,'UNIÓN',13,mint);
+   text(661,383,'h = '+gFmt(h)+' m',15,dark,'end');
+  }
+  if(print)text(W-16,26,state.project.gSample?'EJEMPLO':'PREDISEÑO',11,dark,'end');
+  return out+'</svg>';
+ }
+ const example={gShape:'Malla rectangular',gX:16,gY:12,gDepth:.6,gNx:4,gNy:3,gRods:'Cuatro esquinas',rodL:2.4};
+ function quantities(m,p){
+  const wire=gPos(p.gRate),rod=gPos(p.gRateV);
+  const amount=(m.total?m.total*wire:0)+(m.rods.length?m.rods.length*rod:0);
+  return gFmt(m.total)+' m horizontales · '+m.nodes.length+' nodos · '+m.rods.length+' varillas ('+gFmt(m.vertical)+' m) · '+(amount>0&&Number.isFinite(amount)?gFmt(amount,0)+' COP de material lineal y varillas':'Costo pendiente')+'. Excluye puentes, holguras, uniones y obra.';
+ }
+
+const model=groundGeometry(example);
+let t=reduced.matches?12:0,playing=!reduced.matches,prev=0;
+function draw(){
+ $('oblique').innerHTML=svg(model,false,t);$('top').innerHTML=svg(model,true,t);
+ const i=Math.min(11,Math.floor(t));$('bar').value=Math.round(t*100);$('step').textContent=docNo(i+1)+' / 12 · '+stages[i][0];$('message').textContent=stages[i][1];$('play').textContent=playing?'Pausar':'Reproducir';
+}
+function tick(now){if(playing&&!document.hidden){if(prev)t=Math.min(12,t+Math.min(now-prev,100)*Number($('speed').value)/1650);if(t===12)playing=false;draw()}prev=now;if(playing)requestAnimationFrame(tick)}
+function jump(x){playing=false;t=x;draw()}
+$('bar').oninput=e=>jump(+e.target.value/100);$('end').onclick=()=>jump(12);$('reset').onclick=()=>jump(0);
+$('play').onclick=()=>{if(t>=12)t=0;playing=!playing;prev=0;draw();if(playing)requestAnimationFrame(tick)};
+$('gTech').onchange=$('layers').onchange=draw;draw();if(playing)requestAnimationFrame(tick);
+</script></html>

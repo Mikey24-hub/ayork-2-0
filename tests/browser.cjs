@@ -81,8 +81,59 @@ const assert=require('node:assert/strict');
  if(process.env.AYORK_PREVIEW)await page.pdf({path:'extended.pdf',preferCSSPageSize:true});
  await page.evaluate(()=>{loadState();projectWrite()});
  await page.emulateMedia({media:'screen'});
+ await page.setViewportSize({width:1360,height:980});
+ await page.evaluate(()=>{
+  go('grounding',{instant:true});const p=state.project;
+  Object.assign(p,{gShape:'Malla rectangular',gX:16,gY:12,gDepth:0.6,gNx:4,gNy:3,gRods:'Cuatro esquinas',gSample:true,gUse:'Subestación',gLevel:'MT',gRef:'Subestación MT',gRaw:'2;0,2;10\n2;0,21;10\n1;0,1;25',gSoil:'Homogéneo',gCover:'Sin capa superficial',gAccess:'Público general',gWire:'Cobre · ejemplo',gJoint:'Pendiente'});
+  p.name='Ejemplo didáctico de malla';p.docCode='SPT-DEMO';p.docClient='Caso ilustrativo';p.designer='Sin asignar';p.license='Pendiente';p.earthing='';p.phases='';p.vLN='';p.vLL='';p.earthFault='';p.earthTime='';p.soilRho='';p.address='';p.or='';state.circuits=[];projectWrite();
+  const ok=(v,label)=>{if(!v)throw Error(label)};
+  const m=groundGeometry(p);
+  ok(m.total===124&&m.vertical===9.6&&m.nodes.length===20,'quantity');
+  ok(groundGeometry({...p,gShape:'Anillo'}).total===56,'ring');
+  ok(groundGeometry({...p,gNx:1.2})===null,'fraction');
+  ok(groundGeometry({...p,gShape:'Varilla aislada'}).vertical===2.4,'rod');
+  ok(rodModel({...p,soilRho:100})===null,'grid isolation');
+  const a=calcWennerMulti(p.gRaw);
+  ok(Math.abs(a[0].rho-125.66370614)<1e-7&&a[1].rho===null&&a.length===3,'Wenner boundary');
+  ok(calcWennerMulti('1;0;1')[0].rho===null,'zero probe');
+  const b={...p,earthTime:0.5,gStudy:'Test',gContact:81};
+  ok(calcTouchStep(b).includes('80 V RMS · 81 V supera'),'public');
+  ok(calcTouchStep({...b,gAccess:'Ocupacional con EPP'}).includes('164 V RMS'),'occupational');
+  ok(calcTouchStep({...b,earthTime:0.35}).includes('sin fila'),'no interpolation');
+  ok(calcTouchStep({...b,gCover:'Con capa superficial'}).includes('Pendiente'),'no extrapolation');
+  ok(groundCriteria({...b,gOR:'or',earthFault:10000,earthTime:1,gMetal:'Cu blando',gAmbient:'40 °C confirmados'}).flat().join(' ').includes('35,4664'),'Kf');
+  ok(groundCriteria({...b,gRg:0.2,gIg:500}).flat().join(' ').includes('100 V'),'GPR');
+  ok(readProject(JSON.parse(JSON.stringify(state))).project.gRaw===p.gRaw,'JSON');
+  for(let i=0;i<=12;i++){
+   $('gSeek').value=i*100;$('gSeek').dispatchEvent(new Event('input'));
+   ok(!$('gScenes').innerHTML.includes('NaN'),'scene '+i);
+  }
+  $('gPick').value='X01';$('gPick').dispatchEvent(new Event('change'));
+  ok($('gDetail').textContent.includes('16 m'),'inspection');
+  $('gEnd').click();$('gPlay').click();
+ });
+
+ await page.waitForTimeout(460);
+ await page.evaluate(()=>{if(+$('gSeek').value<=0||+$('gSeek').value>=1200)throw Error('no motion');$('gPlay').click();$('gEnd').click()});
+ if(process.env.AYORK_PREVIEW){
+ await page.locator('#gScenes').screenshot({path:'ground.png'});
+ const svgDownload=page.waitForEvent('download');
+ await page.locator('#gExport').click();
+ await (await svgDownload).saveAs('mesh.svg');
+ const csvDownload=page.waitForEvent('download');
+ await page.locator('#gCsv').click();
+ await (await csvDownload).saveAs('mesh.csv');
+ await page.evaluate(()=>go('reports',{instant:true}));
+ await page.emulateMedia({media:'print'});
+ assert.equal(await page.locator('.folio').count(),4);
+ await page.pdf({path:'ground.pdf',preferCSSPageSize:true});
+ await page.emulateMedia({media:'screen'});
+ }
+ await page.evaluate(()=>{go('grounding',{instant:true});$('gEnd').click()});
  await page.setViewportSize({width:390,height:844});
  await page.waitForTimeout(800);
+ if(process.env.AYORK_PREVIEW)await page.locator('#gScenes').screenshot({path:'mobile-mesh.png'});
+ console.log('Mobile width',await page.evaluate(()=>document.documentElement.scrollWidth));
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.reload();
  await page.waitForTimeout(400);
