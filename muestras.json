@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "asset": "a_9392f5b8-e335-45f7-890e-cbac4822d19e",
+  "sensor": "TEMP_01",
+  "unit": "°C",
+  "origin": "Simulado",
+  "source": "Ensayo de banco",
+  "samples": [
+    {
+      "at": "2025-01-01T12:00:00.000Z",
+      "value": 23.2,
+      "quality": "Buena"
+    },
+    {
+      "at": "2025-01-01T12:03:00.000Z",
+      "value": 25.7,
+      "quality": "Dudosa"
+    }
+  ]
+}

@@ -95,6 +95,60 @@ const {server,invite,revoke}=require('../review.cjs')();
  await act(ed,'submit','Potencia actualizada');
  await rv.click('#stRefresh');await rv.waitForSelector('[data-op=approve]');
  await act(rv,'approve','Visto bueno documental');
+ async function clickAndCheck(page,selector){
+  const w=page.waitForResponse(r=>r.url()===url+'/review');await page.click(selector);
+  const res=await w;await page.waitForTimeout(180);assert.equal(res.status(),200,selector+' '+res.status());
+ }
+ await clickAndCheck(ed,'#stRefresh');
+ await clickAndCheck(ed,'#opSave');
+ const copyWait=ed.waitForEvent('download');await clickAndCheck(ed,'#opGet');
+ const stored=JSON.parse(require('node:fs').readFileSync(await (await copyWait).path(),'utf8'));
+ assert.equal(stored.studio.assets[0].tag,'QF-01');
+ await ed.click('#opCreate summary');
+ await ed.fill('#opOrder [name=task]','Inspección de la documentación');
+ await ed.fill('#opOrder [name=owner]','Equipo de pruebas');
+ await ed.fill('#opOrder [name=due]','2025-12-01');
+ await clickAndCheck(ed,'#opOrder button');
+ await ed.click('#opCreate summary');
+ for(const step of ['startOrder','finishOrder']){
+  await ed.fill('#opOrders [name=note]','Acta de ejemplo');
+  await clickAndCheck(ed,'[data-step='+step+'] button');
+ }
+ await clickAndCheck(rv,'#stRefresh');
+ assert.equal(await rv.locator('#opVault').isVisible(),false);
+ await rv.fill('#opOrders [name=note]','Cierre del caso simulado');
+ await clickAndCheck(rv,'[data-step=closeOrder] button');
+ await clickAndCheck(ed,'#stRefresh');
+ assert.match(await ed.innerText('#opOrders'),/Cerrada/);
+ await ed.click('#opAdd summary');
+ for(const [k,v] of Object.entries({id:'TEMP_01',metric:'Temperatura',source:'Ensayo de banco',seconds:'60',calibration:'2024-01-01'}))await ed.fill('#opSensor [name='+k+']',v);
+ await ed.selectOption('#opUnit','°C');
+ await clickAndCheck(ed,'#opSensor button');await ed.click('#opAdd summary');
+ const temp=ed.waitForEvent('download');await ed.click('[data-template]');
+ const batch=JSON.parse(require('node:fs').readFileSync(await (await temp).path(),'utf8'));
+ batch.samples=[{at:'2025-01-01T12:00:00.000Z',value:23.2,quality:'Buena'},{at:'2025-01-01T12:03:00.000Z',value:25.7,quality:'Dudosa'}];
+ const uploaded=ed.waitForResponse(r=>r.url()===url+'/review');
+ await ed.setInputFiles('[data-import]',{name:'datos.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(batch))});
+ assert.equal((await uploaded).status(),200);await ed.waitForSelector('.opMetric');
+ assert.match(await ed.innerText('#opSignals'),/Dato antiguo/);
+ await ed.selectOption('#stPick',{index:1});
+ assert.match(await ed.innerText('#opHint'),/25[.,]7 °C/);
+ await ed.click('#opJump');
+ const series=ed.waitForEvent('download');await clickAndCheck(ed,'[data-series]');
+ assert.equal(JSON.parse(require('node:fs').readFileSync(await (await series).path(),'utf8')).samples.length,2);
+ if(process.env.AYORK_PREVIEW){
+  await ed.setViewportSize({width:1450,height:1430});
+  await ed.click('#opOrders details summary');
+  await ed.click('#opSignals details summary');
+  await ed.locator('#opPanel').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await ed.waitForTimeout(500);
+  await ed.locator('#opPanel').screenshot({path:'operacion.png'});
+  require('node:fs').writeFileSync('muestras.json',JSON.stringify(batch,null,2));
+  require('node:fs').writeFileSync('proyecto-prueba.json',JSON.stringify(stored,null,2));
+ }
+ await ed.setViewportSize({width:390,height:844});await ed.waitForTimeout(400);
+ assert(await ed.evaluate(()=>document.documentElement.scrollWidth<=390));
+ console.log('OK respaldo completo, orden con revisión, canal, importación, inspector y exportación');
  const last=(await post(read,{op:'read'}))[1];
  assert.equal(last.versions[1].decision.revision,last.revision);assert.equal(last.versions[0].status,'Observada');
  assert.equal(last.versions[1].status,'Aprobada');assert.equal(last.versions[0].comments.length,1);

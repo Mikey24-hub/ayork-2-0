@@ -1,6 +1,6 @@
 # AYORK 2.0 · Modelo y equipo
 
-Primera etapa del paquete integral v7 · 30 de diciembre de 2026 · Colombia
+Etapa de persistencia y operación tras el paquete integral v7 · 30 de diciembre de 2026 · Colombia
 
 ## Del circuito al equipo
 
@@ -15,7 +15,7 @@ Primera etapa del paquete integral v7 · 30 de diciembre de 2026 · Colombia
 
 Se probó en Node 24.22.3. No requiere instalar servidores adicionales. Desde la carpeta extraída ejecuta `node review.cjs`. Usa la dirección 127.0.0.1 que imprime la consola. El proceso abre un puerto local aleatorio. No lo expongas a Internet, a la red industrial ni a otros equipos.
 
-La persona que administra la consola genera accesos temporales de una hora. Utiliza un equipo lógico distinto para cada proyecto y un identificador diferente para cada persona. Se admiten letras ASCII, números, guion y subrayado. Ejemplos de comandos interactivos:
+La persona que administra la consola genera accesos temporales de una hora. SQLite conserva la membresía al reiniciar. Repetir alta con los mismos datos renueva el acceso e invalida la sesión anterior. Utiliza un equipo lógico distinto para cada proyecto y un identificador diferente para cada persona. Se admiten letras ASCII, números, guion y subrayado. Ejemplos de comandos interactivos:
 
 ```text
 alta obra1 disenador editor
@@ -24,13 +24,13 @@ alta obra1 consulta lector
 baja obra1 consulta
 ```
 
-Los códigos son privados. La persona que controla la consola puede verlos y asignar roles. Usa perfiles de navegador separados en una estación de confianza. Evita compartir pantalla, guardar códigos o pegarlos en proyectos. La baja bloquea solicitudes posteriores. No borra copias que el usuario haya descargado o visualizado. Para reiniciar identidades hay que exportar el historial y abrir una nueva sesión del servidor.
+Los códigos son privados. La persona que controla la consola puede verlos y asignar roles. Usa perfiles de navegador separados en una estación de confianza. Evita compartir pantalla, guardar códigos o pegarlos en proyectos. La baja bloquea solicitudes posteriores. No borra copias que el usuario haya descargado o visualizado. La baja persiste al reiniciar y reserva ese identificador. No se ofrece reasignación de roles desde el cliente.
 
 - **Editor**. Abre el JSON en Informes y entra en Modelo y equipo. Introduce su código. Revisa la vista previa antes de enviar. Se comparte el nombre del proyecto y un resumen de circuitos, resultados, etiquetas y parámetros de activos. Excluye el respaldo completo, contactos, URLs de fichas, archivos CAD, mediciones de terreno y contraseñas. No escribas datos sensibles en campos compartidos.
 - **Revisor**. Entra con su propio código y pulsa Actualizar. Comenta una fila o solicita cambios. Aprueba exclusivamente la versión de la ficha que haya revisado. La aprobación documental no autoriza construcción, energización u operación. Si cambia la versión o aparecen comentarios nuevos, vuelve a leerlos antes de decidir.
 - **Lector**. Puede consultar y exportar el historial de su equipo. No puede alterar el registro compartido. Los cambios realizados en su formulario privado nunca se publican con este rol.
 - La primera entrega fija el identificador del proyecto en el equipo. Los editores deben partir del mismo respaldo que incluya studio.id. Cada versión tiene identificador propio. Las diferencias se muestran respecto de la anterior. Los comentarios y decisiones registran autor, rol y fecha del servidor. Se compara el resumen enviado, con la precisión de presentación. Un cambio que no afecte a la ficha puede quedar fuera de la comparación.
-- La sesión se mantiene en memoria. No hay base de datos, sincronización en segundo plano, identidad corporativa ni firma electrónica. **Exporta el historial y el JSON antes de salir.** Cerrar el servidor elimina su memoria. El historial JSON sirve de evidencia de lectura, no permite restaurar sesiones. Límites por equipo de 50 versiones, 300 filas por versión, 150 000 bytes por solicitud y 200 comentarios por versión. El servidor limita el conjunto a 180 solicitudes por minuto.
+- Las sesiones son temporales. Las revisiones, miembros, copias explícitas del proyecto, órdenes y muestras se guardan en SQLite. Consulta [operación y recuperación](OPERACION.md) antes de registrar datos. Límite de 50 versiones de revisión, 300 filas por entrega y 200 comentarios por versión. No hay sincronización automática, identidad corporativa ni firma electrónica.
 
 ## Decisión de arquitectura
 
@@ -38,7 +38,7 @@ Se mantienen las dos entradas HTML autónomas, equivalentes, con el módulo Stud
 
 El objeto opcional studio versión 1 contiene id, parts y assets. La referencia fija se guarda en asset.part y la relación eléctrica en asset.circuit. No se duplican resultados en la biblioteca. Se conservan los proyectos antiguos sin este objeto. Ante referencias huérfanas, duplicados, versión desconocida o URL distinta de HTTPS se rechaza el respaldo. Eliminar un circuito vinculado exige confirmación. El modo individual necesita almacenamiento del navegador o respaldos. El servidor de revisiones desactiva la persistencia automática del proyecto compartido. Los accesos viven en memoria y las operaciones se autorizan por sesión, equipo y rol.
 
-No se añadieron servicios de pago ni dependencias de ejecución. Se descartó un backend obligatorio para preservar el archivo autónomo. El piloto local exige una estación de confianza. Para uso distribuido quedan pendientes autenticación individual administrada, cifrado en tránsito y reposo, aislamiento persistente, respaldo restaurable de versiones, revisión de seguridad y pruebas de concurrencia y capacidad. La siguiente etapa del gemelo deberá definir identificadores de sensores, calidad y antigüedad de lectura, calibración, unidades, permisos y separación entre redes. No se conectó ningún equipo real.
+No se añadieron servicios de pago ni dependencias de ejecución. Se descartó un backend obligatorio para preservar el archivo autónomo. El piloto local exige una estación de confianza. Para uso distribuido quedan pendientes autenticación individual administrada, cifrado en tránsito y reposo, aislamiento entre organizaciones en red, revisión de seguridad y pruebas de concurrencia y capacidad. El gemelo incorpora canales de lectura por archivo, calidad y antigüedad. La conexión con redes industriales requiere una fase separada. No se conectó ningún equipo real.
 
 ## Inventario y límites de la revisión
 
@@ -59,16 +59,16 @@ Base de GitHub del cambio, fb4c778cf1641cd111077ef4082269551c6907c2. Se revisaro
 | Cantidades | renderBudget e inventario CSV | APU y precios de fabricante |
 | Excel e informes | PDF con ACT y copias Excel previas | Sin nueva auditoría de Excel en esta entrega |
 | Proyectos | readProject, persist, exportJSON | Migración descendente de activos |
-| Mantenimiento | Identidad de equipo | Órdenes, criticidad e historial operativo |
-| IoT | Sin adquisición | Sensores y protocolos |
+| Mantenimiento | Órdenes por activo, prioridad, evidencia y cierre | Planes recurrentes y predicción |
+| IoT | Lotes JSON de solo lectura | Conexión a sensores y protocolos |
 | Analítica | renderDashboard | Indicadores de condición |
 | Interfaz | Chrome móvil emulado y escritorio | Lectores de pantalla y otros navegadores |
 | Visualización | Ground y Studio.scene | Levantamiento físico y modelos BIM |
 | Documentación | Fichas y enlaces | Autenticidad y derechos de cada fuente |
 | Seguridad | review.cjs | Auditoría externa y endurecimiento para producción |
-| Colaboración | Versiones, decisiones y comentarios por fila | Coedición remota y cuentas permanentes |
+| Colaboración | Versiones, decisiones y comentarios por fila | Coedición remota y autenticación corporativa |
 | Biblioteca | Ficha por revisión y una magnitud por ficha | Catálogos oficiales y verificación independiente |
-| Gemelo | Geometría conceptual y cálculo de ramal | Modelo operativo y predictivo |
+| Gemelo | Geometría conceptual, cálculo de ramal y muestras importadas | Datos en vivo y predicción |
 
 ## Cálculo y normativa
 
@@ -83,8 +83,9 @@ Desde la raíz con Node y, para los dos últimos comandos, Playwright y Chrome d
 ```text
 node --check review.cjs
 node tests/ayork_tests.js
+node tests/operations.cjs
 node tests/browser.cjs
 node tests/integral.cjs
 ```
 
-La variable AYORK_PREVIEW=1 guarda evidencias ficticias de la prueba integral en el directorio de trabajo. Ejecutar en una copia de pruebas para conservar evidencias anteriores. La suite revisa el enlace entre activos y circuitos, cambio de potencia, respaldo anterior y actual, datos inválidos, descargas, vista de 390 px, impresión, dos equipos, tres roles, decisiones, cambios simultáneos, baja y salida. Para volver a la versión anterior conserva los archivos y JSON originales sin modificar. No se efectuó migración de una base de datos ni despliegue.
+La variable AYORK_PREVIEW=1 guarda evidencias ficticias de la prueba integral en el directorio de trabajo. Ejecutar en una copia de pruebas para conservar evidencias anteriores. La suite revisa el enlace entre activos y circuitos, cambio de potencia, respaldo anterior y actual, datos inválidos, descargas, vista de 390 px, impresión, dos equipos, tres roles, decisiones, cambios simultáneos, baja y salida. Para volver a la versión anterior conserva los archivos y JSON originales sin modificar. La base de datos se crea solo al iniciar el servicio. No se realizó un despliegue.
