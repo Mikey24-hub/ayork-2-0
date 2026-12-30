@@ -246,6 +246,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 
 </style>
 <style>#studio{overflow-wrap:anywhere}#studio .panel{min-width:0;margin-bottom:16px}#studio .stGrid{display:grid;grid-template-columns:1.68fr 1fr;gap:16px}#studio .stBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}#studio .stBar :is(select,input){width:auto;max-width:100%}#studio label{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}#studio .actions{margin:12px 0;flex-wrap:wrap}#studio .stText,#studio details,#stInfo,#stList{font-size:13px;line-height:1.6}#studio .stText{color:#43576b}#studio details,#studio form{padding:14px 0;border-top:1px solid #dce4ea}#studio summary{cursor:pointer;font-weight:650}#studio [hidden]{display:none!important}#stScene svg{width:100%;border-radius:12px}#stScene [data-i]{cursor:pointer}#studio :focus-visible{outline:3px solid #df8a16;outline-offset:2px}#studio .stRow{padding:10px 0;border-bottom:1px solid #dce4ea}#studio .stData{padding:12px;background:#edf6f5;border-radius:9px;margin:12px 0;color:#174855}#studio .stData b{display:block;font-size:18px}#studio a{color:#006956;text-decoration:underline}#studio h3{margin:0 0 12px}#studio [role=status]{font-size:14px;font-weight:bold;color:#814110}#studio select,#studio input{min-width:0;max-width:100%}#stMsg{scroll-margin-top:80px}@media(max-width:1050px){#studio .stGrid{grid-template-columns:1fr}}@media(max-width:580px){#studio .formgrid{grid-template-columns:1fr}#studio .actions .btn{white-space:normal}}#studio :is(select,input:not([type=range])){padding:9px 11px;border:1px solid #bccdd6;border-radius:7px;background:white;color:#15354a;font:inherit;width:100%;box-sizing:border-box}#studio .stBar :is(select,input:not([type=range])){width:auto;font-size:13px}#studio input[type=range]{accent-color:#037765;width:165px}#studio .btn.primary{background:#00715f;color:white}#studio .stBar label{display:flex;align-items:center}#studio .stRow{white-space:normal}#stScene svg{background:#102b40}#studio h1{line-height:1.15}#studio .actions input{flex:1;min-width:160px}</style>
+<style>#opPanel{border-top:2px solid #d5e4ea;padding-top:18px;margin-top:12px}#opPanel .opBox{min-width:0;background:#f7fafc;border:1px solid #dde7ee;padding:16px;border-radius:12px}#opData .stGrid{grid-template-columns:1fr 1fr}#opPanel .formgrid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}#opPanel label{margin:8px 0}#opPanel .opItem{padding:12px;margin:10px 0;background:white;border:1px solid #dce5ed;border-radius:8px;font-size:13px;line-height:1.6}#opPanel .opTag{display:inline-block;padding:2px 7px;margin:3px 0;background:#e3eef5;border-radius:5px;color:#184669;font-weight:600}#opPanel .opAlert{background:#fff0d2;color:#804004}#opPanel .opMetric{font-size:21px;font-weight:650;display:block}#opPanel .opBox summary{color:#006756}#opPanel #opCopies{max-width:330px}#opSummary{font-size:14px}#opPanel #opMsg{position:sticky;bottom:8px;background:#fff9ed}#opPanel #opMsg:not(:empty){padding:9px}#opPanel .btn{white-space:normal}#opHint{font-size:13px;color:#125953}@media(max-width:1040px){#opData .stGrid{grid-template-columns:1fr}}#opPanel,#opAsset,#opOrders,#opSignals{scroll-margin-top:140px}#studio #opPanel .opBox{background:#f5f9fc}#opPanel .opMetric{font-variant-numeric:tabular-nums;color:#123d54}#opPanel .opItem small{font-size:12px;color:#43576b}#opPanel .opItem .opAlert{background:#ffedcb;color:#6e3906}</style>
 </head>
 <body>
 <div class="app">
@@ -322,7 +323,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 <div id="stScene"></div>
 <div class="stBar"><label>Giro <input type="range" id="stYaw" min="-180" max="180" value="-32"></label><button class="btn" id="stSvg">Descargar SVG</button></div>
 <p class="stText">Distribución conceptual por circuito. La posición y el tamaño son ilustrativos. Las líneas indican vínculos de diseño. Sin telemetría.</p>
-</div><div class="panel"><h3>Inspector</h3><label>Elemento del modelo<select id="stPick"></select></label><div id="stInfo"></div>
+</div><div class="panel"><h3>Inspector</h3><label>Elemento del modelo<select id="stPick"></select></label><div id="stInfo"></div><div id="opHint"></div>
 <div class="actions"><button class="btn" id="stLoad">Cuadro de cargas</button><button class="btn" id="stExport">Inventario CSV</button></div></div></div>
 <p role="status" id="stMsg"></p>
 <div class="panel"><div class="stBar"><h3>Biblioteca del proyecto</h3><input type="search" id="stSearch" placeholder="Buscar fabricante o referencia" aria-label="Buscar componente"></div>
@@ -335,11 +336,51 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 <div class="panel"><div class="stBar"><h3>Revisión de equipo</h3><span id="stRole"></span></div>
 <p class="stText" id="stLocal">Para compartir una revisión abre el servidor local incluido en el paquete. Puedes trabajar sin conexión y transferir tu proyecto mediante Respaldo JSON.</p>
 <div id="stRemote" hidden>
-<p class="stText">Sesión temporal en este equipo. Utiliza perfiles de navegador separados. Descarga tu JSON y el historial antes de salir. Compartirás solo la ficha de ingeniería que ves en la vista previa.</p>
+<p class="stText">Sesión de una hora. Los cambios del equipo se guardan en SQLite. Los cambios privados requieren respaldo JSON. Usa perfiles de navegador separados y pulsa Actualizar para consultar otras entregas.</p>
 <div class="actions"><input type="password" autocomplete="off" id="stKey" placeholder="Código de sesión" aria-label="Código de sesión"><button class="btn primary" id="stJoin">Entrar</button></div>
 <div id="stWork" hidden>
 <div class="actions"><button class="btn" id="stRefresh">Actualizar</button><button class="btn" id="stHistory">Exportar historial</button><button class="btn" id="stExit">Salir</button></div>
-<details id="stPreview"><summary>Vista previa del envío local</summary><div id="stDraft"></div></details>
+<section id="opPanel">
+<div id="opVault" hidden><h3>Respaldo del equipo</h3><p class="stText">Las copias completas incluyen datos personales, enlaces y mediciones. Solo los editores de este equipo podrán descargarlas. La publicación del resumen se gestiona por separado.</p>
+<div class="actions"><button class="btn" id="opSave">Guardar copia completa</button><select id="opCopies" aria-label="Versiones del respaldo"></select><button class="btn" id="opGet">Descargar JSON</button></div></div>
+<div class="stBar"><h3>Operación de activos</h3><span id="opVersion"></span></div>
+<p class="stText" id="opEmpty">Envía una ficha con activos a revisión para habilitar el mantenimiento y el registro de canales.</p>
+<div id="opData" hidden>
+<label>Activo en la última ficha compartida<select id="opAsset"></select></label>
+<div id="opSummary" class="stData"></div>
+<div class="stGrid">
+<div class="opBox"><h3>Órdenes de trabajo</h3>
+<details id="opCreate"><summary>Programar intervención</summary>
+<form id="opOrder">
+<div class="formgrid">
+<label>Tipo<select name="type"><option>Preventivo</option><option>Correctivo</option><option>Inspección</option></select></label>
+<label>Prioridad<select name="priority"><option>Media</option><option>Alta</option><option>Baja</option></select></label>
+<label>Vencimiento<input required type="date" name="due"></label>
+</div>
+<label>Tarea<input name="task" required maxlength="240"></label>
+<label>Responsable<input name="owner" required maxlength="80"></label>
+<button class="btn primary">Crear orden</button>
+</form></details>
+<div id="opOrders"></div>
+<p class="stText">El editor registra la ejecución y la evidencia. El revisor decide el cierre documental. Una orden no autoriza trabajos eléctricos.</p>
+</div>
+<div class="opBox"><h3>Canales de telemetría</h3>
+<details id="opAdd"><summary>Registrar canal</summary>
+<form id="opSensor">
+<label>ID de canal<input required name="id" maxlength="60" pattern="[a-zA-Z0-9_\-]+" placeholder="TEMP_01"></label>
+<label>Magnitud<input name="metric" required maxlength="120"></label>
+<label>Unidad<select id="opUnit" name="unit"></select></label>
+<label>Fuente declarada<input required name="source" maxlength="120"></label>
+<label>Origen<select name="origin"><option>Simulado</option><option>Medido</option></select></label>
+<label>Intervalo esperado (s)<input name="seconds" required type="number" min="1" max="86400"></label>
+<label>Calibración o inicio del ensayo<input required type="date" name="calibration"></label>
+<button class="btn primary">Guardar canal</button>
+</form></details>
+<div id="opSignals"></div>
+<p class="stText">Solo archivos JSON. Las lecturas se atribuyen a la fuente declarada. Sin conexión directa, control remoto ni diagnóstico automático.</p></div>
+</div></div>
+<p id="opMsg" role="status"></p>
+</section><details id="stPreview"><summary>Vista previa del envío local</summary><div id="stDraft"></div></details>
 <div id="stVersions"></div>
 <label id="stTargetLabel">Elemento que se comenta<select id="stTarget"></select></label>
 <label id="stNoteLabel">Comentario o motivo de la decisión<input id="stNote" maxlength="500"></label>
@@ -541,7 +582,7 @@ function persist(){
  saved=false;
  proposal=null;
  if($('balanceProposal'))$('balanceProposal').textContent='';
- if(Studio.localReview){saveNotice('Revisión temporal. Descarga un respaldo JSON antes de cerrar.');return false}
+ if(Studio.localReview){saveNotice('Cambios privados en memoria. Descarga un JSON o guarda una copia del equipo.');return false}
  if(saveBlocked)return false;
  try{
   localStorage.setItem('ayork-v2',JSON.stringify(state));
@@ -1482,7 +1523,7 @@ const Studio=(()=>{
   $('stInfo').innerHTML=r?'<div class="stData"><strong>'+esc(r.line)+'</strong><b>'+esc(r.c.connection)+'</b>'+esc(r.calc)+'</div><p>Corriente y caída calculadas para el ramal. Ver plano U-'+docNo(1+Math.floor(r.i/7))+'.</p>'+
     (r.a?'<p><b>'+esc(r.a.tag)+' · '+esc(r.p.kind)+'</b><br>'+esc(label(r.p))+'<br>'+esc(param(r.p))+'</p><p>Dato de catálogo aportado. Verificación pendiente.</p><button class="btn" id="stDetach">Retirar activo</button>':'<p>'+data().assets.filter(a=>a.circuit===r.c.id).length+' activos asociados</p>'):'<p>Agrega un circuito en el cuadro de cargas para visualizarlo y vincular equipos.</p>';
   if($('stDetach'))$('stDetach').onclick=()=>{if(confirm('¿Retirar este activo del diseño?')){selected='c_'+r.c.id;save({...data(),assets:data().assets.filter(a=>a.id!==r.a.id)})}};
-  scene();
+  scene();hint();
  }
  function library(){
   const term=$('stSearch').value.trim().toLowerCase();
@@ -1501,7 +1542,7 @@ const Studio=(()=>{
   select($('stCircuit'),shown.filter(r=>!r.a).map(r=>[r.c.id,r.line]));
   $('stBind').disabled=!d.parts.length||!shown.length;
   $('stExport').disabled=!d.assets.length;
-  inspect();library();preview();
+  inspect();library();preview();if(room)$('opSave').disabled=room.versions.at(-1)?.model.id!==d.id;
  }
  $('stFields').innerHTML=Object.entries(fields).map(([k,v])=>{
   const list=k==='kind'?categories:k==='unit'?units:null;
@@ -1549,13 +1590,15 @@ const Studio=(()=>{
  function logout(){
   clearTimeout(expiry);token='';room=null;
   for(const k of ['stVersions','stRole','stTarget','stCommands','stDraft'])$(k).textContent='';
+  for(const k of ['opAsset','opSignals','opOrders','opCopies','opSummary','opVersion','opMsg','opHint'])$(k).replaceChildren();
+  $('opOrder').reset();$('opSensor').reset();$('opCreate').open=$('opAdd').open=false;
   $('stWork').hidden=true;$('stNote').value='';$('stJoin').hidden=$('stKey').hidden=false;
  }
  function review(){
   const {me,versions}=room,last=versions.at(-1),editor=me.role==='editor',reader=me.role==='lector',open=last&&last.status!=='Aprobada';
   $('stWork').hidden=false;$('stJoin').hidden=$('stKey').hidden=true;
   $('stRole').textContent=me.team+' / '+me.user+' · '+me.role;
-  $('stPreview').hidden=!editor;preview();
+  $('stPreview').hidden=!editor;preview();controls();
   $('stVersions').innerHTML=versions.slice().reverse().map((v,i)=>{
    const before=versions[v.v-2]?.model.rows||[],prior=new Map(before.map(r=>[r.id,r]));
    const removed=before.filter(r=>!v.model.rows.some(x=>x.id===r.id));
@@ -1571,22 +1614,125 @@ const Studio=(()=>{
   const btn=(op,t)=>'<button class="btn" data-op="'+op+'">'+t+'</button>';
   $('stCommands').innerHTML=(editor?btn('submit','Enviar versión a revisión'):'')+(open&&!reader?btn('comment','Comentar'):'')+(me.role==='revisor'&&last?.status==='En revisión'?btn('return','Solicitar cambios')+btn('approve','Aprobar versión'):'');
  }
- async function request(op){
+ const localizedValue=v=>v.toLocaleString('es-CO',{maximumSignificantDigits:12});
+ const saveFile=(o,name)=>download(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}),name+'.json');
+ const age=s=>{
+  const r=s.recent[0];
+  if(!r)return 'Sin lecturas';
+  const ms=Date.now()-Date.parse(r.at);
+  return ms<0?'Revisar reloj':ms>2*s.seconds*1000?'Dato antiguo':'Dentro del intervalo de seguimiento';
+ };
+ function hint(){
+  $('opHint').replaceChildren();
+  if(!room||room.versions.at(-1)?.model.id!==state.studio?.id||!selected.startsWith('a_'))return;
+  const asset=room.versions.at(-1).model.rows.find(r=>r.id===selected);
+  if(!asset)return;
+  const pending=room.orders.filter(o=>o.asset===selected&&o.status!=='Cerrada').length;
+  const chans=room.sensors.filter(s=>s.asset===selected);
+  $('opHint').innerHTML='<p>Ficha V'+room.versions.length+' · '+pending+' órdenes pendientes · '+chans.length+' canales</p>'+
+    chans.slice(0,3).map(s=>'<div>'+esc(s.metric+' · '+s.origin+' · '+(s.recent.length?localizedValue(s.recent[0].value)+' '+s.unit+' · '+s.recent[0].quality:'Sin lectura')+' · '+age(s))+'</div>').join('')+
+    '<button class="btn" id="opJump">Ver mantenimiento y canales</button>';
+  $('opJump').onclick=()=>{$('opAsset').value=selected;assetChange();$('opAsset').focus()};
+ }
+ const localDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Bogota'}).format(new Date());
+ const overdue=o=>o.status!=='Cerrada'&&o.due<localDay();
+ function controls(){
+  const last=room.versions.at(-1),editor=room.me.role==='editor';
+  $('opVault').hidden=!editor||!last;
+  select($('opCopies'),room.copies.map(c=>[String(c.seq),'N.º '+c.seq+' · '+c.author+' · '+c.stamp]));
+  $('opGet').disabled=!room.copies.length;
+  $('opSave').disabled=!last||last.model.id!==state.studio?.id;
+  $('opUnit').innerHTML=opts(room.units);
+  $('opCreate').hidden=$('opAdd').hidden=!editor;
+  const assets=(last?.model.rows||[]).filter(r=>r.id.startsWith('a_'));
+  select($('opAsset'),assets.map(r=>[r.id,r.label]));
+  $('opData').hidden=!assets.length;$('opEmpty').hidden=!!assets.length;
+  $('opVersion').textContent=last?'V'+last.v+' · '+last.model.name:'';
+  assetChange();hint();
+ }
+ function assetChange(){
+  $('opOrder').reset();$('opSensor').reset();$('opMsg').textContent='';
+  const key=$('opAsset').value,editor=room.me.role==='editor',reviewer=room.me.role==='revisor';
+  const orders=room.orders.filter(o=>o.asset===key).reverse(),signals=room.sensors.filter(s=>s.asset===key);
+  $('opSummary').textContent=orders.filter(o=>o.status!=='Cerrada').length+' pendientes · '+orders.filter(overdue).length+' vencidas · '+orders.filter(o=>o.status==='Cerrada').length+' cerradas · '+signals.length+(signals.length===1?' canal':' canales');
+  $('opOrders').innerHTML=orders.map(o=>{
+   const action=o.status==='Abierta'&&editor?['startOrder','Iniciar']:o.status==='En ejecución'&&editor?['finishOrder','Enviar al revisor']:o.status==='Por revisar'&&reviewer?['closeOrder','Cerrar orden']:null;
+   return '<article class="opItem"><small>OT '+esc(o.id.slice(0,8))+' · '+esc(o.type)+' · Prioridad '+esc(o.priority)+'</small><br><strong>'+esc(o.task)+'</strong><br>'+esc(o.owner)+' · '+esc(o.due)+'<br><span class="opTag '+(overdue(o)?'opAlert':'')+'">'+esc(o.status)+(overdue(o)?' · Vencida':'')+'</span>'+
+    '<details><summary>Historial</summary>'+o.history.map(h=>'<p>'+esc([h.at,h.user,h.role,h.status,h.note].filter(Boolean).join(' · '))+'</p>').join('')+'</details>'+
+    (action?'<form data-order="'+o.id+'" data-step="'+action[0]+'"><label>Evidencia o motivo<input required name="note" maxlength="500"></label><button class="btn">'+action[1]+'</button></form>':'')+'</article>';
+  }).join('')||'<p class="stText">Sin órdenes registradas.</p>';
+  $('opSignals').innerHTML=signals.map(s=>{
+   const x=s.recent[0],gaps=s.recent.slice(1).filter((r,i)=>Date.parse(s.recent[i].at)-Date.parse(r.at)>1.5*s.seconds*1000).length;
+   return '<article class="opItem"><small>'+esc(s.id+' · '+s.origin+' · '+s.source)+'</small><br><strong>'+esc(s.metric)+'</strong>'+
+    (x?'<span class="opMetric">'+esc(localizedValue(x.value)+' '+s.unit)+'</span>'+esc(x.at)+'<br><span class="opTag '+(x.quality==='Buena'?'':'opAlert')+'">'+esc(x.quality)+'</span> ':'')+
+    '<span data-age="'+s.id+'" class="opTag '+(age(s)==='Dato antiguo'?'opAlert':'')+'">'+age(s)+'</span><p>Intervalo '+s.seconds+' s · Desde '+s.calibration+'<br>'+gaps+(gaps===1?' intervalo largo en ':' intervalos largos en ')+s.recent.length+' muestras recientes</p>'+
+    '<details><summary>Últimas lecturas</summary>'+s.recent.map(r=>'<p>'+esc(r.at+' · '+r.value+' '+s.unit+' · '+r.quality)+'</p>').join('')+'</details>'+
+    '<div class="actions"><button class="btn" data-series="'+s.id+'">Descargar serie</button>'+
+    (editor?'<button class="btn" data-template="'+s.id+'">Plantilla JSON</button>':'')+'</div>'+
+    (editor?'<label>Importar lote JSON<input type="file" accept=".json,application/json" data-import="'+s.id+'"></label>':'')+'</article>';
+  }).join('')||'<p class="stText">Sin canales registrados.</p>';
+ }
+ if(localReview)setInterval(()=>{
+  if(!room||!$('studio').classList.contains('active'))return;
+  for(const el of $('opSignals').querySelectorAll('[data-age]')){
+   const s=room.sensors.find(x=>x.id===el.dataset.age);if(s){el.textContent=age(s);el.classList.toggle('opAlert',age(s)==='Dato antiguo')}
+  }
+  if(!$('opHint').contains(document.activeElement))hint();
+ },15000);
+ $('opAsset').onchange=assetChange;
+ $('opPanel').onsubmit=e=>{
+  e.preventDefault();
+  const f=e.target,p=Object.fromEntries(new FormData(f));
+  if(f===$('opOrder'))request('order',p);
+  else if(f===$('opSensor'))request('sensor',{...p,seconds:Number(p.seconds)});
+  else if(f.dataset.step)request(f.dataset.step,{id:f.dataset.order,note:p.note});
+ };
+ $('opSave').onclick=()=>{
+  if(!confirm('¿Guardar TODOS los datos del proyecto, incluidos los personales, para los editores de este equipo?'))return;
+  try{readProject(state);request('copySave',{project:state})}catch(e){$('opMsg').textContent=e.message}
+ };
+ $('opGet').onclick=()=>request('copyRead',{seq:Number($('opCopies').value)});
+ const envelope=s=>({schema:1,asset:s.asset,sensor:s.id,unit:s.unit,origin:s.origin,source:s.source});
+ $('opSignals').onclick=e=>{
+  const d=e.target.dataset;
+  if(d.series)request('series',{sensor:d.series});
+  if(d.template){
+   const s=room.sensors.find(x=>x.id===d.template);
+   saveFile({...envelope(s),samples:[{at:'AAAA-MM-DDTHH:mm:ss.sssZ',value:null,quality:'Dudosa'}]},'AYORK-plantilla-'+s.id);
+  }
+ };
+ $('opSignals').onchange=async e=>{
+  const file=e.target.files?.[0],sensor=e.target.dataset.import;
+  if(!file)return;
+  try{
+   if(file.size>145000)throw Error('El archivo supera 145 000 bytes.');
+   const p=JSON.parse(await file.text());
+   if(p?.sensor!==sensor||p.asset!==$('opAsset').value)throw Error('El archivo no corresponde al canal seleccionado.');
+   if(confirm('¿Registrar '+(p.samples?.length||0)+' lecturas de '+sensor+'? Se conservará el origen declarado.'))request('samples',p);
+  }catch(err){$('opMsg').textContent=err instanceof SyntaxError?'JSON inválido. Revisa el formato del lote.':err.message}
+  finally{e.target.value=''}
+ };
+
+ async function request(op,payload){
   if(!localReview||busy)return;
   const model=op==='submit'?snapshot():undefined;
   if(model&&!confirm('¿Compartir la ficha de ingeniería de '+model.name+' con '+room.me.team+'? Revisa la vista previa antes del envío.'))return;
   if(op==='approve'&&!confirm('¿Aprobar la ficha V'+room.versions.length+'? Esta decisión interna no certifica la instalación.'))return;
   busy=true;
-  const status=$('stResponse');status.textContent='Consultando…';
+  const status=payload?$('opMsg'):$('stResponse');status.textContent='Consultando…';
   try{
-   const res=await fetch('/review',{method:'POST',redirect:'error',credentials:'omit',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({op,model,target:$('stTarget').value,note:$('stNote').value.trim(),version:room?.versions.length||0,revision:room?.revision||'',count:room?.versions.at(-1)?.comments.length||0})});
+   const res=await fetch('/review',{method:'POST',redirect:'error',credentials:'omit',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({op,model,payload,epoch:room?.epoch,target:payload?$('opAsset').value:$('stTarget').value,note:$('stNote').value.trim(),version:room?.versions.length||0,revision:room?.revision||'',count:room?.versions.at(-1)?.comments.length||0})});
    const result=await res.json();
-   if(res.status===401)logout();
+   if(res.status===401){logout();$('stResponse').textContent='Sesión inválida o revocada.';return}
    if(!res.ok)throw Error(result);
+   if(op==='copyRead'){readProject(result.body);saveFile(result.body,'AYORK-copia-'+payload.seq);status.textContent='Copia descargada. Puedes abrirla desde Informes.';return}
+   if(op==='series'){saveFile({...envelope(result.sensor),samples:result.rows},'AYORK-serie-'+result.sensor.id);status.textContent='Descargadas las últimas '+result.rows.length+' muestras.';return}
    if(op==='exit'){logout();status.textContent='Sesión finalizada.';return}
    room=result;clearTimeout(expiry);
    expiry=setTimeout(()=>{logout();status.textContent='Sesión vencida.'},Math.max(0,room.me.expires-Date.now()));
-   if(op!=='read')$('stNote').value='';review();status.textContent='Historial actualizado. Las decisiones solo aplican a la ficha publicada.';
+   if(op!=='read'&&!payload)$('stNote').value='';review();
+   if(op==='copySave')$('opCopies').selectedIndex=0;
+   status.textContent=payload?'Registro guardado en el equipo.':'Historial actualizado. Las decisiones solo aplican a la ficha publicada.';
   }catch(e){status.textContent=e.message;if(op==='exit')logout()}
   finally{busy=false}
  }
@@ -1594,7 +1740,7 @@ const Studio=(()=>{
  $('stRefresh').onclick=()=>request('read');
  $('stExit').onclick=()=>request('exit');
  $('stCommands').onclick=e=>{if(e.target.dataset.op)request(e.target.dataset.op)};
- $('stHistory').onclick=()=>download(new Blob([JSON.stringify({versions:room.versions,events:room.events},null,2)],{type:'application/json'}),'AYORK-revisiones.json');
+ $('stHistory').onclick=()=>download(new Blob([JSON.stringify({versions:room.versions,events:room.events,orders:room.orders,sensors:room.sensors},null,2)],{type:'application/json'}),'AYORK-revisiones.json');
  return {render,openCircuit,remove,append,validate,localReview};
 })();
 

@@ -6,7 +6,7 @@ Aplicación web independiente de prediseño y documentación eléctrica, lista p
 
 Abre **Modelo y equipo** o usa **Activos** desde el cuadro de cargas. Cada equipo se vincula a un circuito y a una ficha de catálogo con revisión fija. El inspector, el inventario, el unifilar y los anexos usan esos mismos identificadores.
 
-Para sesiones de revisión en un equipo de confianza, ejecuta `node review.cjs` y abre la dirección local indicada. El servidor es opcional. Los datos de revisión viven solo en memoria. Consulta la [guía de trabajo y pruebas](docs/AYORK-INTEGRAL.md) antes de compartir datos. El alojamiento estático conserva las funciones individuales.
+Para sesiones de revisión en un equipo de confianza, ejecuta `node review.cjs` y abre la dirección local indicada. El servidor es opcional. SQLite guarda las revisiones, membresías, órdenes, canales y copias explícitas. Las sesiones de acceso duran una hora. Para mantenimiento, telemetría por archivo, recuperación y límites consulta [Operación](docs/OPERACION.md). Consulta la [guía de trabajo y pruebas](docs/AYORK-INTEGRAL.md) antes de compartir datos. El alojamiento estático conserva las funciones individuales.
 
 ## Ejecutar en línea
 

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AYORK · Lote de telemetría 1",
+  "type": "object",
+  "required": [
+    "schema",
+    "asset",
+    "sensor",
+    "unit",
+    "origin",
+    "source",
+    "samples"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "asset": {
+      "type": "string",
+      "pattern": "^a_[A-Za-z0-9_-]{1,80}$"
+    },
+    "sensor": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,60}$"
+    },
+    "unit": {
+      "enum": [
+        "V",
+        "A",
+        "kW",
+        "kWh",
+        "Hz",
+        "°C",
+        "%",
+        "Ω",
+        "kVA",
+        "W",
+        "mA"
+      ]
+    },
+    "origin": {
+      "enum": [
+        "Simulado",
+        "Medido"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "value",
+          "quality"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+          },
+          "value": {
+            "type": "number"
+          },
+          "quality": {
+            "enum": [
+              "Buena",
+              "Dudosa",
+              "Inválida"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
