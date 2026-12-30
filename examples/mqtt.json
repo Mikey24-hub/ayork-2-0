@@ -1,0 +1,13 @@
+{
+  "team": "ejemplo",
+  "project": "374e718c-4438-4ce7-9b9a-70eb1399e195",
+  "asset": "a_9392f5b8-e335-45f7-890e-cbac4822d19e",
+  "sensor": "TEMP_01",
+  "origin": "Simulado",
+  "unit": "°C",
+  "source": "Ensayo de banco",
+  "period": 60,
+  "protocol": "mqtt",
+  "port": 1883,
+  "topic": "ayork/ensayo/temperatura"
+}
