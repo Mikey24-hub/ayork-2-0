@@ -46,7 +46,7 @@
   "limitaciones_software": [
     "Los factores de demanda y las tablas de conductores son referencias preliminares. Confirmar categoría y alcance antes de usar.",
     "La corriente de neutro fundamental se puede complementar con I3 RMS del neutro. No es un estudio de armónicos.",
-    "Pendientes los estudios de cortocircuito, coordinación, riesgo de arco, protección contra rayos, desempeño fotométrico y potenciales de malla.",
+    "Pendientes cortocircuito detallado, coordinación, arco, rayos, fotometría y validación de campo. La simulación eléctrica solo admite terreno uniforme y malla rectangular equipotencial.",
     "Las cantidades de geometría no incluyen empalmes ni equipos. Las fórmulas de otros módulos no quedan validadas por la revisión de puesta a tierra."
   ],
   "retilap": {
@@ -114,6 +114,19 @@
       "referencia": "Modelo analítico orientativo",
       "metodo": "R = ρ [ln(8L/d) − 1] / (2πL)",
       "limites": "Varilla vertical aislada, medio homogéneo, L y d en m. No generalizar a arreglos."
+    },
+    {
+      "id": "SPT-10",
+      "referencia": "IEEE Std 80-2013 con Cor 1-2015, ecuaciones 27, 29, 30, 32, 33, 57 y 85–99",
+      "metodo": "Estimación de Rg, Em, Es y límites prospectivos. Contraste a 50 kg. Referencia de 70 kg separada.",
+      "limites": "Ver docs/AYORK-IEEE80.md. La tabla 3.12.1.a del RETIE se aplica a tensión sobre el cuerpo."
+    },
+    {
+      "id": "SPT-11",
+      "referencia": "IEEE 80, secciones 8.2 y 16.8",
+      "metodo": "Modelo numérico propio y transferencia mediante diferencia fasorial local.",
+      "limites": "No modela la red externa. El fasor recibido debe provenir del estudio."
     }
-  ]
+  ],
+  "excel_revision": "Copias de prediseño. Cotejo parcial NTC 2050 segunda actualización, tablas 220.12, 220.42, 220.55, 220.84, 250.122 y 310.15(B)(2)(a), (3)(a), (16). Ver matriz y limitaciones en docs/AYORK-IEEE80.md."
 }

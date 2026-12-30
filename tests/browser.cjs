@@ -130,6 +130,24 @@ const assert=require('node:assert/strict');
  await page.emulateMedia({media:'screen'});
  }
  await page.evaluate(()=>{go('grounding',{instant:true});$('gEnd').click()});
+ await page.evaluate(p=>{
+  window.snapshot8=localStorage.getItem("ayork-v2");Object.assign(state.project,p);projectWrite();$('simRun').click();
+  if(!$('simView').querySelector('svg'))throw Error($('simMsg').textContent);
+  const r=meshSimulation(p),a=r.analytical;
+  if(Math.abs(a.Em-1002.1)>1||Math.abs(a.R-2.78)>.01||Math.abs(r.limits.touch-621)>1||Math.abs(r.gpr-r.ig*r.R)>.001||Math.abs(r.transfer.v+r.transfer.soil-r.gpr)>.001)throw Error('B1');
+  const b=meshAnalytic({...r.m,vertical:150,rods:[{m:7.5}]},400,.01,1908);
+  if(Math.abs(b.Em-747.4)>2||Math.abs(b.Es-548.9)>2)throw Error(JSON.stringify(b));
+  const corners=meshSimulation({...p,gRods:'Cuatro esquinas',rodL:2.4,rodD:.016,simMode:'Ig documentada',gIg:1908,simPath:'Tierra remota hacia la malla',simX:0,simY:0});
+  if(corners.R>=r.R||corners.transfer.v!==corners.transfer.soil||!r.limits.touch70||Math.abs(r.limits.touch70/r.limits.touch-157/116)>1e-6)throw Error('rods/limits');
+  const z=meshSimulation({...p,earthFault:6360,simPath:'Fasor externo del estudio',simAngle:180,simV:100});
+  if(Math.abs(z.step.v-2*r.step.v)>.001||Math.abs(z.transfer.v-z.transfer.soil-100)>.001||z.map[3][2]!==z.map[29][30])throw Error('field');
+  for(const bad of [{simSf:0},{simDf:.8},{soilRho:-1},{simD:0},{freq:40}]){let ok=false;try{meshSimulation({...p,...bad})}catch{ok=true}if(!ok)throw Error('invalid')}
+  go('reports',{instant:true});projectRead();renderReport();
+  if(!$('simView').textContent)throw Error('lost simulation');
+ },{"gShape":"Malla rectangular","gX":70,"gY":70,"gNx":10,"gNy":10,"gDepth":0.5,"gSoil":"Homogéneo","gRods":"Sin varillas","freq":60,"soilRho":400,"simD":10,"gStudy":"Anexo B.1","gOR":"Ejemplo","earthFault":3180,"simSf":0.6,"simDf":1,"simMode":"Falla × Sf × Df","simSurface":2500,"simThickness":0.102,"simShock":0.5,"gCover":"Con capa superficial","simPath":"Malla a punto externo","simX":150,"simY":35,"simAsset":"Servicio de ejemplo"});
+ if(process.env.AYORK_PREVIEW){await page.emulateMedia({media:'print'});assert.equal(await page.locator('.folio').count(),6);await page.pdf({path:'simulation.pdf',preferCSSPageSize:true});await page.emulateMedia({media:'screen'})}
+ await page.evaluate(()=>localStorage.setItem('ayork-v2',window.snapshot8));
+ await page.evaluate(()=>{go('grounding',{instant:true});state.project.simD=11;renderReport();if($('simView').textContent)throw Error('stale');$('simDemo').click()});
  await page.setViewportSize({width:390,height:844});
  await page.waitForTimeout(800);
  if(process.env.AYORK_PREVIEW)await page.locator('#gScenes').screenshot({path:'mobile-mesh.png'});
