@@ -1,0 +1,20 @@
+'use strict';
+
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+if(!process.argv[2])throw Error('Indica un directorio de publicación nuevo.');
+const dest=path.resolve(process.argv[2]);
+const entries=[
+ 'index.html','AYORK.html','AYORK_logo.svg','registro_normativo.json','THIRD-PARTY-R17.txt',
+ 'proyecto-prueba.json','muestras.json','serie-simulada.json',
+ 'docs','excel','ejemplos','examples'
+];
+
+const index=fs.readFileSync(path.join(root,'index.html'),'utf8');
+assert(/^<!DOCTYPE html>/i.test(index),'El documento principal debe comenzar con la declaración HTML.');
+assert.equal(index,fs.readFileSync(path.join(root,'AYORK.html'),'utf8'),'Las entradas HTML deben coincidir.');
+fs.mkdirSync(dest);
+for(const name of entries)fs.cpSync(path.join(root,name),path.join(dest,name),{recursive:true});
+for(const match of index.matchAll(/["']((?:docs\/|excel\/)[^"'#]+\.(?:pdf|html|md|xlsx)|AYORK_logo\.svg)["']/g)){
+ assert(fs.statSync(path.join(dest,match[1])).isFile(),'Recurso estático ausente: '+match[1]);
+}

@@ -3,32 +3,79 @@ name: Deploy AYORK to GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser and test dependencies
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+          npx --no-install playwright install chrome
+          python -m pip install cryptography==50.0.2
+      - name: Build the static site
+        run: node scripts/build-pages.cjs "$RUNNER_TEMP/ayork-site"
+      - name: Run all suites
+        run: |
+          cd "$RUNNER_TEMP"
+          failed=0
+          for suite in "$GITHUB_WORKSPACE"/tests/ayork_tests.js "$GITHUB_WORKSPACE"/tests/*.cjs; do
+            name=$(basename "$suite")
+            echo "::group::$name"
+            result=0
+            if [[ "$suite" == */browser.cjs ]]; then
+              node "$suite" "$RUNNER_TEMP/ayork-site/index.html" || result=$?
+            elif [[ "$suite" == */arc-bench.cjs ]]; then
+              (cd "$GITHUB_WORKSPACE" && node "$suite") || result=$?
+            else
+              node "$suite" || result=$?
+            fi
+            echo "::endgroup::"
+            if [[ "$result" == 0 ]]; then
+              echo "PASS $name"
+            else
+              echo "FAIL $name ($result)"
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Upload tested Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/ayork-site
+
   deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
