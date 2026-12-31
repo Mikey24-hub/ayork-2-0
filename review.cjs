@@ -45,6 +45,10 @@ function service(file=':memory:',secure=null){
        model.rows.some(r=>!(typeof r?.id==="string"&&/^[a-z0-9_-]{1,82}$/i.test(r.id))||!clean(r.label,240)||!clean(r.summary,800))||new Set(model.rows.map(r=>r.id)).size!==model.rows.length||
        (last&&last.model.id!==model.id))return send(422,'Revisa proyecto, identificación, datos y límites del equipo.');
      const snapshot={id:model.id,name:model.name,rows:model.rows.map(({id,label,summary})=>({id,label,summary}))};
+     if(model.source!==undefined){
+      if(typeof model.source!=='string'||!/^[0-9a-f]{64}$/.test(model.source))return send(422,'Huella de versión inválida.');
+      snapshot.source=model.source;
+     }
      if(last&&JSON.stringify(snapshot)===JSON.stringify(last.model))return send(409,'Esta versión ya existe.');
      const retained=new Set(snapshot.rows.map(r=>r.id));
      if(room.orders.some(o=>o.status!=='Cerrada'&&!retained.has(o.asset)))return send(409,'Hay activos con órdenes abiertas. Termina sus revisiones antes de retirarlos.');
