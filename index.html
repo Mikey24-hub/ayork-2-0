@@ -465,10 +465,10 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 <section class="page" id="protections">
  <div class="head"><div><div class="eyebrow">Coordinación y seguridad</div><h1>Protecciones</h1><p>Cribado preliminar de ampacidad e Icu con datos aportados. No se seleccionan curvas ni se declara selectividad.</p></div></div>
  <div class="notice red"><strong>Advertencia</strong>Una protección no se valida solo comparando amperajes. Deben verificarse corriente de diseño, ampacidad corregida, capacidad de interrupción frente a la corriente de cortocircuito disponible, tiempo de despeje, curvas, protección de falla a tierra, coordinación/selectividad y requisitos específicos del uso.</div>
- <div class="panel"><h3>Estudios de protección</h3><div class="actions"><button class="btn" onclick="$('lib16').scrollIntoView({block:'center'})">Curvas</button><button class="btn" onclick="$('energy16').scrollIntoView({block:'center'})">I²t</button><button class="btn" onclick="$('fault16').scrollIntoView({block:'center'})">Cortocircuito</button><button class="btn" onclick="$('arc16').scrollIntoView({block:'center'})">Arco eléctrico</button></div></div><div class="panel box16" id="lib16"></div><div class="panel box16" id="energy16"></div><div class="panel box16" id="fault16"></div><div class="panel box16" id="arc16"></div><div class="panel module15" id="t15box"></div><div class="panel"><h3>Interruptores y PE · Perfil por ramal</h3><div id="wProtection"></div><button class="btn" onclick="go('conductors')">Editar en Conductores</button></div><p class="notice" id="retProtection"></p><div id="protectionResults" class="empty">Completa en cada circuito el interruptor, Icu y corriente de cortocircuito disponible.</div>
+ <div class="panel"><h3>Estudios de protección</h3><div class="actions"><button class="btn" onclick="$('iec16').scrollIntoView({block:'center'})">IEC 60909</button><button class="btn" onclick="$('ieee16').scrollIntoView({block:'center'})">IEEE 1584</button><button class="btn" onclick="$('maker16').scrollIntoView({block:'center'})">Fabricantes</button><button class="btn" onclick="$('lib16').scrollIntoView({block:'center'})">Curvas</button><button class="btn" onclick="$('energy16').scrollIntoView({block:'center'})">I²t</button><button class="btn" onclick="$('fault16').scrollIntoView({block:'center'})">Cortocircuito</button><button class="btn" onclick="$('arc16').scrollIntoView({block:'center'})">Arco eléctrico</button></div></div><div class="panel box16" id="iec16"></div><div class="panel box16" id="ieee16"></div><div class="panel box16" id="maker16"></div><div class="panel box16" id="lib16"></div><div class="panel box16" id="energy16"></div><div class="panel box16" id="fault16"></div><div class="panel box16" id="arc16"></div><div class="panel module15" id="t15box"></div><div class="panel"><h3>Interruptores y PE · Perfil por ramal</h3><div id="wProtection"></div><button class="btn" onclick="go('conductors')">Editar en Conductores</button></div><p class="notice" id="retProtection"></p><div id="protectionResults" class="empty">Completa en cada circuito el interruptor, Icu y corriente de cortocircuito disponible.</div>
  <div class="panel" style="margin-top:16px"><h3>Lista de comprobación documental</h3><div class="checklist" id="protectionChecks"></div></div>
 </section>
-<section class="page" id="lightning"><div class="head"><div><div class="eyebrow">RETIE · Título 13</div><h1>Pararrayos y protección contra rayos</h1></div><div class="actions"><button class="btn" onclick="motion16(this)">Pausar animación</button><button class="btn" onclick="go('grounding')">Puesta a tierra</button></div></div><div class="panel"><button class="btn" id="demoLightning16">Probar cubierta de ejemplo</button><p class="hint">Carga una geometría simulada para explorar el alcance. Solo pasa a la memoria al registrarla.</p></div><div class="panel box16" id="lightning16"></div><div class="panel"><h3>Revisión del sistema externo e interno</h3><p>RETIE 3.13 · Sustenta el riesgo con NTC 4552-2 o método admisible. Para la captación aplica el método de esfera rodante con R de 20, 30, 45 o 60 m. Evalúa captadores no convencionales como bayonetas. Se excluyen elementos radiactivos.</p><p>Verifica materiales, radios de curvatura, rutas fuera de drenajes, mínimo dos bajantes y conexiones inspeccionables al SPT. Revisa separación de las cadenas FV y coordinación de DPS en CC, CA y señales.</p></div></section><section class="page" id="grounding">
+<section class="page" id="lightning"><div class="head"><div><div class="eyebrow">RETIE · Título 13</div><h1>Pararrayos y protección contra rayos</h1></div><div class="actions"><button class="btn" onclick="motion16(this)">Pausar animación</button><button class="btn primary" onclick="$('roof16').scrollIntoView({block:'center'})">Verificación 3D</button><button class="btn" onclick="go('grounding')">Puesta a tierra</button></div></div><div class="panel"><button class="btn" id="demoLightning16">Probar cubierta de ejemplo</button><p class="hint">Carga una geometría simulada para explorar el alcance. Solo pasa a la memoria al registrarla.</p></div><div class="panel box16" id="lightning16"></div><div class="panel box16" id="roof16"></div><div class="panel"><h3>Revisión del sistema externo e interno</h3><p>RETIE 3.13 · Sustenta el riesgo con NTC 4552-2 o método admisible. Para la captación aplica el método de esfera rodante según el estudio. NTC 4552-3 (2008) · radios máximos 35, 40, 50 y 55 m. IEC 62305-3 · 20, 30, 45 y 60 m. Confirma la edición aplicable. Evalúa captadores no convencionales como bayonetas. Se excluyen elementos radiactivos.</p><p>Verifica materiales, radios de curvatura, rutas fuera de drenajes, mínimo dos bajantes y conexiones inspeccionables al SPT. Revisa separación de las cadenas FV y coordinación de DPS en CC, CA y señales.</p></div></section><section class="page" id="grounding">
  <div class="head"><div><div class="eyebrow">Seguridad de la instalación</div><h1>Puesta a tierra</h1><p>Registro de datos de terreno y diseño. La resistencia de una varilla aislada es una aproximación, no un diseño de sistema de puesta a tierra.</p></div></div>
  <div class="notice"><strong>Requisito de diseño</strong>El RETIE exige considerar resistividad, corriente de falla, tiempo de despeje, tensiones de paso y contacto, tensiones transferidas y condiciones particulares. Una medición de resistencia aislada no demuestra por sí sola seguridad.</div>
 <div id="gSetup" class="panel"><div class="eyebrow">Colombia · RETIE 2026 · Libro 3</div>
@@ -522,7 +522,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
  <div class="notice"><strong>Control de versiones</strong>Los armados no se deben copiar entre operadores ni asumir equivalencia por apariencia. Antes de construir, verificar código, tensión, conductor, herrajes, cargas mecánicas, revisión y vigencia del estándar del OR correspondiente.</div>
  <div class="panel"><h3>Referencias del proyecto</h3><div class="tablewrap"><table><thead><tr><th>Operador</th><th>Nivel</th><th>Código / documento</th><th>Revisión</th><th>Enlace oficial</th><th>Acción</th></tr></thead><tbody id="assemblyRows"></tbody></table></div><p class="hint">Las referencias que estaban dentro del ZIP original se mantienen en la carpeta de documentación como fuentes por verificar; no se presentan aquí como vigentes sin confirmar su revisión.</p></div>
 </section>
-<section class="page" id="norms"><div class="panel"><h3>Aplicación al proyecto · RETIE 40284/2026</h3><p>Referencia publicada el 1 de julio de 2026, Diario Oficial 53.539. El diseñador debe confirmar el régimen y el alcance de inspección. La referencia histórica no cambia el motor.</p><h3>Registro de ingeniería · R14</h3><p>NTC 2050 segunda actualización · 110.14(C), 240.4(D), 250.122, 310.15(B), 690.7–9 · RETIE Libro 3, 3.17.19, 3.17.23 y 3.27.3. Contrastes parciales sujetos al alcance y a las excepciones de cada instalación.</p><div class="panel"><h3>Estudios R16</h3><div id="outline16"></div><p>Consulta <a href="https://www.minenergia.gov.co/documents/15921/Libro-3-Resolucion-40284-23-06-2026.pdf#page=38">RETIE Libro 3</a> · <a href="https://productinfo.se.com/micrologic_literature/48049-137-05-micrologic-5.0p-and-6.0p-electronic-trip-units-instruction-bulletin/English/48049-137-05EN.pdf#page=13">Schneider Electric</a> · <a href="https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-catalogs/eaton-bussmann-series-low-voltage-fuses-catalog-ca134002-en-us.pdf#page=23">Eaton Bussmann</a>. Confirma aplicabilidad y edición con el responsable.</p></div><div id="report15" class="module15"></div><div id="n14"></div><div id="retNorm"></div><button class="btn" onclick="go('project');document.getElementById('retService').focus()">Completar soportes</button></div>
+<section class="page" id="norms"><div class="panel"><h3>Aplicación al proyecto · RETIE 40284/2026</h3><p>Referencia publicada el 1 de julio de 2026, Diario Oficial 53.539. El diseñador debe confirmar el régimen y el alcance de inspección. La referencia histórica no cambia el motor.</p><h3>Registro de ingeniería · R14</h3><p>NTC 2050 segunda actualización · 110.14(C), 240.4(D), 250.122, 310.15(B), 690.7–9 · RETIE Libro 3, 3.17.19, 3.17.23 y 3.27.3. Contrastes parciales sujetos al alcance y a las excepciones de cada instalación.</p><div class="panel"><h3>Estudios R17</h3><div id="outline16"></div><p>Consulta <a href="https://www.minenergia.gov.co/documents/15921/Libro-3-Resolucion-40284-23-06-2026.pdf#page=38">RETIE Libro 3</a> · <a href="https://productinfo.se.com/micrologic_literature/48049-137-05-micrologic-5.0p-and-6.0p-electronic-trip-units-instruction-bulletin/English/48049-137-05EN.pdf#page=13">Schneider Electric</a> · <a href="https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-catalogs/eaton-bussmann-series-low-voltage-fuses-catalog-ca134002-en-us.pdf#page=23">Eaton Bussmann</a>. Confirma aplicabilidad y edición con el responsable.</p></div><div id="report15" class="module15"></div><div id="n14"></div><div id="retNorm"></div><button class="btn" onclick="go('project');document.getElementById('retService').focus()">Completar soportes</button></div>
  <div class="head"><div><div class="eyebrow">Base reglamentaria</div><h1>Normativa y criterios</h1><p>Registro de fuentes consultadas y alcance de su uso dentro de AYORK.</p></div></div>
  <div class="notice"><strong>Base normativa consultada</strong>RETIE modificado por Resolución 40284 del 23 de junio de 2026. El alcance de la NTC 2050 debe determinarse por las remisiones expresas del RETIE y el criterio técnico aplicable; no se declara que toda la norma sea obligatoria en bloque.</div>
  <div class="panel links">
@@ -582,6 +582,565 @@ function saveNotice(message){
 }
 // AYORK R15 · coordinación radial y una fuente FV interactiva por tablero
 function motion16(b){const host=b.closest('section');b.textContent=host.classList.toggle('paused16')?'Reanudar animación':'Pausar animación'}
+/* MIT License
+
+Copyright (c) 2022 Li-aung Yip - https://www.penwatch.net
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. */
+// IEEE 1584-2018 BASED ARC FLASH CALCULATOR
+// TESTED WITH 144,000 TEST CASES FROM IEEE 1584-2018 OFFICIAL EXCEL SPREADSHEET
+// Jason Grimard
+// Version 1.0.2
+
+// MIT License
+
+// Copyright (c) [2023] [Jason Grimard]
+
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+
+/**
+ * ArcFlashCalculator class
+    * @class
+    * @param {number} sec_v - Secondary Voltage (V)
+    * @param {number} I_bf - Bolted Fault Current (kA)
+    * @param {string} ec - Electrode Configuration (VCB, VCBB, HCB, VOA, HOA)
+    * @param {number} G - Conductor Gap (mm)
+    * @param {number} D_in - Working Distance (in)
+    * @param {number} width_in - Box Width (in)
+    * @param {number} height_in - Box Height (in)
+    * @param {number} depth_in - Box Depth (in)
+    * @param {number} T - Arc Time (ms)
+    * @throws Will throw an error if any of the inputs are invalid
+    * @example
+    * let arcFlashCalculator = new ArcFlashCalculator(208, 20, "VCB", 25, 18, 18, 18, 18, 45);
+    * console.log(arcFlashCalculator.E_cal); //cal/cm2
+    * console.log(arcFlashCalculator.AFB_ftin); //Arc Flash Boundary in feet and inches
+ */
+class ArcFlashCalculator {
+    constructor(sec_v, I_bf, ec, G, D_in, width_in, height_in, depth_in, T, reduced=false) {
+        this.reduced=reduced;
+        this.sec_v = sec_v;
+        this.I_bf = I_bf;
+        this.ec = ec;
+        this.G = G;
+        this.D_in = D_in;
+        this.width_in = width_in;
+        this.height_in = height_in;
+        this.depth_in = depth_in;
+        this.T = T;
+
+        //parse inputs as numbers
+        this.sec_v = parseFloat(this.sec_v);
+        this.I_bf = parseFloat(this.I_bf);
+        this.G = parseFloat(this.G);
+        this.D_in = parseFloat(this.D_in);
+        this.width_in = parseFloat(this.width_in);
+        this.height_in = parseFloat(this.height_in);
+        this.depth_in = parseFloat(this.depth_in);
+        this.T = parseFloat(this.T);
+
+        // validate inputs
+        if (this.sec_v < 208 || this.sec_v > 15000 || isNaN(this.sec_v)) {
+            throw new Error('sec_v must be >= 208 and <= 15000');
+        }
+        if (this.I_bf <= 0 || (this.sec_v > 600 && this.I_bf > 65) || (this.sec_v <= 600 && this.I_bf > 106)
+            || (this.sec_v <= 600 && this.I_bf < 0.5) || (this.sec_v > 600 && this.I_bf < 0.2) || isNaN(this.I_bf)) {
+            throw new Error('I_bf must be in ranges: 208V-600V: 0.5Ka to 106kA OR 601V-15000V: 0.2kA to 65kA');
+        }
+        if (this.ec !== 'VCB' && this.ec !== 'VCBB' && this.ec !== 'HCB' && this.ec !== 'VOA' && this.ec !== 'HOA') {
+            throw new Error('ec must be one of VCB, VCBB, HCB, VOA, HOA');
+        }
+        if (this.G <= 0 || isNaN(this.G)) {
+            throw new Error('G must be > 0');
+        }
+        if (this.D_in <= 0 || isNaN(this.D_in)) {
+            throw new Error('D_in must be > 0');
+        }
+        if (this.width_in <= 0 || isNaN(this.width_in)) {
+            throw new Error('width_in must be > 0');
+        }
+        if (this.height_in <= 0 || isNaN(this.height_in)) {
+            throw new Error('height_in must be > 0');
+        }
+        if (this.depth_in <= 0 || isNaN(this.depth_in)) {
+            throw new Error('depth_in must be > 0');
+        }
+        if (this.T <= 0 || isNaN(this.T)) {
+            throw new Error('T must be > 0');
+        }
+
+        this.calculate();
+    }
+
+    // convert inputs to mm
+    calculate() {
+        this.D = this.D_in * 25.4;
+        this.width = this.width_in * 25.4;
+        this.height = this.height_in * 25.4;
+        this.depth = this.depth_in * 25.4;
+
+        //Etype can be either Typical or Shallow.  
+        this.Etype;
+        if (this.sec_v < 600 && this.width < 508 && this.height < 508 && this.depth <= 203.2) {
+            this.Etype = "Shallow";
+        } else this.Etype = "Typical";
+
+        //Enclosure Constant A
+        this.A;
+        switch (this.ec) {
+            case "VCB":
+                this.A = 4;
+                break;
+            case "VCBB":
+                this.A = 10;
+                break;
+            case "HCB":
+                this.A = 10;
+                break;
+            default:
+                this.A = 0;
+        }
+
+        //Enclosure Constant B
+        this.B;
+        switch (this.ec) {
+            case "VCB":
+                this.B = 20;
+                break;
+            case "VCBB":
+                this.B = 24;
+                break;
+            case "HCB":
+                this.B = 22;
+                break;
+            default:
+                this.B = 0;
+        }
+
+        //width_capped
+        this.width_capped = this.width;
+        if (this.width_capped > 1244.6) {
+            this.width_capped = 1244.6;
+        }
+
+        //height_capped
+        this.height_capped = this.height;
+        if (this.height_capped > 1244.6) {
+            this.height_capped = 1244.6;
+        }
+
+        //EQ_11
+        this.EQ_11 = (660.4 + (this.width - 660.4) * (this.sec_v / 1000 + this.A) / this.B) * 25.4 ** -1;
+        if (this.ec === "VOA" || this.ec === "HOA") {
+            this.EQ_11 = 0;
+        }
+
+        //EQ_12
+        this.EQ_12 = (660.4 + (this.height - 660.4) * (this.sec_v / 1000 + this.A) / this.B) * 25.4 ** -1;
+        if (this.ec === "VOA" || this.ec === "HOA") {
+            this.EQ_12 = 0;
+        }
+
+        //EQ_11_capped
+        this.EQ_11_capped = (660.4 + (this.width_capped - 660.4) * (this.sec_v / 1000 + this.A) / this.B) * 25.4 ** -1;
+        if (this.ec === "VOA" || this.ec === "HOA") {
+            this.EQ_11_capped = 0;
+        }
+
+        //EQ_12_capped
+        this.EQ_12_capped = (660.4 + (this.height_capped - 660.4) * (this.sec_v / 1000 + this.A) / this.B) * 25.4 ** -1;
+        if (this.ec === "VOA" || this.ec === "HOA") {
+            this.EQ_12_capped = 0;
+        }
+
+        //width_1
+        this.width_1;
+        switch (true) {
+            case this.width < 508:
+                if (this.Etype === "Typical") {
+                    this.width_1 = 20;
+                } else {
+                    this.width_1 = 0.03937 * this.width;
+                }
+                break;
+            case this.width <= 660.4:
+                this.width_1 = 0.03937 * this.width
+                break;
+            case this.width <= 1244.6:
+                this.width_1 = this.EQ_11;
+                break;
+            default:
+                this.width_1 = this.EQ_11_capped;
+        }
+
+        //height_1
+        this.height_1;
+        switch (true) {
+            case this.height < 508:
+                if (this.Etype === "Typical") {
+                    this.height_1 = 20;
+                } else {
+                    this.height_1 = 0.03937 * this.height;
+                }
+                break;
+            case this.height <= 660.4:
+                this.height_1 = 0.03937 * this.height
+                break;
+            case this.height <= 1244.6:
+                if (this.ec === "VCB") {
+                    this.height_1 = 0.03937 * this.height;
+                } else {
+                    this.height_1 = this.EQ_12;
+                }
+                break;
+            default:
+                if (this.ec === "VCB") {
+                    this.height_1 = 49;
+                } else {
+                    this.height_1 = this.EQ_12_capped;
+                }
+        }
+
+        //EES
+        this.EES = (this.height_1 + this.width_1) / 2
+
+        //Eq_14
+        this.Eq_14 = 0;
+        if (this.ec === "VCB" || this.ec === "VCBB" || this.ec === "HCB") {
+            this.table7TypicalValue = ArcFlashCalculator.table7Typical.find(item => item.ec === this.ec)
+            this.Eq_14 = (this.table7TypicalValue.b1 * this.EES ** 2) + (this.table7TypicalValue.b2 * this.EES) +
+                (this.table7TypicalValue.b3)
+        }
+
+        //Eq_15
+        this.Eq_15 = 0;
+        if (this.ec === "VCB" || this.ec === "VCBB" || this.ec === "HCB") {
+            this.table7ShallowValue = ArcFlashCalculator.table7Shallow.find(item => item.ec === this.ec)
+            this.Eq_15 = 1 / ((this.table7ShallowValue.b1 * this.EES ** 2) + (this.table7ShallowValue.b2 * this.EES) +
+                (this.table7ShallowValue.b3))
+        }
+
+        //CF
+        this.CF = 0;
+        if (this.ec === "VOA" || this.ec === "HOA") {
+            this.CF = 1;
+        } else if (this.Etype === "Typical") {
+            this.CF = this.Eq_14;
+        } else {
+            this.CF = this.Eq_15;
+        }
+
+        //I_arc600
+        //kA
+        this.table1Value600 = ArcFlashCalculator.table1.find(item => item.id === "600" + this.ec)
+        this.I_arc600 = 10 ** (this.table1Value600.k1 + this.table1Value600.k2 * Math.log10(this.I_bf) +
+            this.table1Value600.k3 * Math.log10(this.G)) * (this.table1Value600.k4 * this.I_bf ** 6 +
+            this.table1Value600.k5 * this.I_bf ** 5 + this.table1Value600.k6 * this.I_bf ** 4 +
+            this.table1Value600.k7 * this.I_bf ** 3 + this.table1Value600.k8 * this.I_bf ** 2 +
+            this.table1Value600.k9 * this.I_bf + this.table1Value600.k10);
+
+
+        //I_arc2700
+        //kA
+        this.table1Value2700 = ArcFlashCalculator.table1.find(item => item.id === "2700" + this.ec)
+        this.I_arc2700 = 10 ** (this.table1Value2700.k1 + this.table1Value2700.k2 * Math.log10(this.I_bf) +
+            this.table1Value2700.k3 * Math.log10(this.G)) * (this.table1Value2700.k4 * this.I_bf ** 6 +
+            this.table1Value2700.k5 * this.I_bf ** 5 + this.table1Value2700.k6 * this.I_bf ** 4 +
+            this.table1Value2700.k7 *	this.I_bf ** 3 + this.table1Value2700.k8 * this.I_bf ** 2 +
+            this.table1Value2700.k9 * this.I_bf +	this.table1Value2700.k10);
+
+        //I_arc14300
+        //kA
+        this.table1Value14300 = ArcFlashCalculator.table1.find(item => item.id === "14300" + this.ec)
+        this.I_arc14300 = 10 ** (this.table1Value14300.k1 + this.table1Value14300.k2 * Math.log10(this.I_bf) +
+            this.table1Value14300.k3 * Math.log10(this.G)) * (this.table1Value14300.k4 * this.I_bf ** 6 +
+            this.table1Value14300.k5 * this.I_bf ** 5 + this.table1Value14300.k6 * this.I_bf ** 4 +
+            this.table1Value14300.k7 * this.I_bf ** 3 + this.table1Value14300.k8 * this.I_bf ** 2 +
+            this.table1Value14300.k9 * this.I_bf + this.table1Value14300.k10);
+
+        //I_arc_LT600
+        //kA
+        this.I_arc_LT600 = 1 / (Math.sqrt(((0.6 / (this.sec_v / 1000)) ** 2) * ((1 / this.I_arc600 ** 2) -
+            ((0.6 ** 2 - (this.sec_v / 1000) ** 2) / (0.6 ** 2 * this.I_bf ** 2)))))
+
+        // AYORK R17: propagate current variation per EC, following LiaungYip/arcflash (MIT).
+        const variation={"VCB":[0,-0.0000014269,0.000083137,-0.0019382,0.022366,-0.12645,0.30226],"VCBB":[0.000001138,-0.000060287,0.0012758,-0.013778,0.080217,-0.24066,0.33524],"HCB":[0,-0.000003097,0.00016405,-0.0033609,0.033308,-0.16182,0.34627],"VOA":[9.5606e-7,-0.000051543,0.0011161,-0.01242,0.075125,-0.23584,0.33696],"HOA":[0,-0.0000031555,0.0001682,-0.0034607,0.034124,-0.1599,0.34629]}[this.ec].reduce((s,v)=>s*(this.sec_v/1000)+v,0);
+        if(this.reduced){
+          const factor=1-variation/2;
+          if(this.sec_v<=600)this.I_arc_LT600*=factor;
+          else {this.I_arc600*=factor;this.I_arc2700*=factor;this.I_arc14300*=factor}
+        }
+        //I_arc_1
+        //kA
+        this.I_arc_1 = ((this.I_arc2700 - this.I_arc600) / 2.1) * ((this.sec_v / 1000) - 2.7) + this.I_arc2700;
+
+        //I_arc_2
+        //kA
+        this.I_arc_2 = ((this.I_arc14300 - this.I_arc2700) / 11.6) * ((this.sec_v / 1000) - 14.3) + this.I_arc14300;
+
+        //I_arc_3
+        //kA
+        this.I_arc_3 = ((this.I_arc_1 * (2.7 - this.sec_v / 1000)) / 2.1) + ((this.I_arc_2 *
+            (this.sec_v / 1000 - 0.6)) / 2.1);
+
+        //I_arc
+        //kA
+        this.I_arc = 0;
+        if (this.sec_v > 2700) {
+            this.I_arc = this.I_arc_2;
+        } else if (this.sec_v > 600) {
+            this.I_arc = this.I_arc_3;
+        } else {
+            this.I_arc = this.I_arc_LT600;
+        }
+
+        //E_LT600
+        //kA
+        this.table3ValueLT600 = ArcFlashCalculator.table3.find(item => item.ec === this.ec)
+        this.E_LT600 = 12.552 / 50 * this.T * 10 ** (this.table3ValueLT600.k1 + this.table3ValueLT600.k2 *
+            Math.log10(this.G) + this.table3ValueLT600.k3 * this.I_arc600 / (this.table3ValueLT600.k4 *
+            this.I_bf ** 7 + this.table3ValueLT600.k5 * this.I_bf ** 6 + this.table3ValueLT600.k6 *
+            this.I_bf ** 5 + this.table3ValueLT600.k7 * this.I_bf ** 4 + this.table3ValueLT600.k8 *
+            this.I_bf ** 3 + this.table3ValueLT600.k9 * this.I_bf ** 2 + this.table3ValueLT600.k10 * this.I_bf) + 
+            this.table3ValueLT600.k11 * Math.log10(this.I_bf) + this.table3ValueLT600.k12 * Math.log10(this.D) +
+            this.table3ValueLT600.k13 * Math.log10(this.I_arc) + Math.log10(1 / this.CF));
+
+        //E_600
+        //J/cm2
+        this.table3Value = ArcFlashCalculator.table3.find(item => item.ec === this.ec)
+        this.E_600 = 12.552 / 50 * this.T * 10 ** (this.table3Value.k1 + this.table3Value.k2 *
+            Math.log10(this.G) + this.table3Value.k3 * this.I_arc600 / (this.table3Value.k4 *
+            this.I_bf ** 7 + this.table3Value.k5 * this.I_bf ** 6 + this.table3Value.k6 *
+            this.I_bf ** 5 + this.table3Value.k7 * this.I_bf ** 4 + this.table3Value.k8 *
+            this.I_bf ** 3 + this.table3Value.k9 * this.I_bf ** 2 + this.table3Value.k10 * this.I_bf) +
+            this.table3Value.k11 * Math.log10(this.I_bf) + this.table3Value.k12 * Math.log10(this.D) +
+            this.table3Value.k13 * Math.log10(this.I_arc600) + Math.log10(1 / this.CF));
+
+        //E_2700
+        //J/cm2
+        this.table4Value = ArcFlashCalculator.table4.find(item => item.ec === this.ec)
+        this.E_2700 = 12.552 / 50 * this.T * 10 ** (this.table4Value.k1 + this.table4Value.k2 *
+            Math.log10(this.G) + this.table4Value.k3 * this.I_arc2700 / (this.table4Value.k4 * 
+            this.I_bf ** 7 + this.table4Value.k5 * this.I_bf ** 6 + this.table4Value.k6 * 
+            this.I_bf ** 5 + this.table4Value.k7 * this.I_bf ** 4 +	this.table4Value.k8 * 
+            this.I_bf ** 3 + this.table4Value.k9 * this.I_bf ** 2 + this.table4Value.k10 * this.I_bf) + 
+            this.table4Value.k11 * Math.log10(this.I_bf) +	this.table4Value.k12 * Math.log10(this.D) +
+            this.table4Value.k13 * Math.log10(this.I_arc2700) + Math.log10(1 / this.CF));
+
+
+        //E_14300
+        //J/cm2
+        this.table5Value = ArcFlashCalculator.table5.find(item => item.ec === this.ec)
+        this.E_14300 = 12.552 / 50 * this.T * 10 ** (this.table5Value.k1 + this.table5Value.k2 *
+        Math.log10(this.G) + this.table5Value.k3 * this.I_arc14300 / (this.table5Value.k4 * 
+            this.I_bf ** 7 + this.table5Value.k5 * this.I_bf ** 6 + this.table5Value.k6 * 
+            this.I_bf ** 5 + this.table5Value.k7 * this.I_bf ** 4 +	this.table5Value.k8 * 
+            this.I_bf ** 3 + this.table5Value.k9 * this.I_bf ** 2 + this.table5Value.k10 * this.I_bf) + 
+            this.table5Value.k11 * Math.log10(this.I_bf) + this.table5Value.k12 * Math.log10(this.D) +
+            this.table5Value.k13 * Math.log10(this.I_arc14300) + Math.log10(1 / this.CF));
+
+        //E_1
+        //J/cm2
+        this.E_1 = ((this.E_2700 - this.E_600) / 2.1) * ((this.sec_v / 1000) - 2.7) + this.E_2700;
+
+        //E_2
+        //J/cm2
+        this.E_2 = ((this.E_14300 - this.E_2700) / 11.6) * ((this.sec_v / 1000) - 14.3) + this.E_14300;
+
+        //E_3
+        //J/cm2
+        this.E_3 = ((this.E_1 * (2.7 - this.sec_v / 1000)) / 2.1) + ((this.E_2 * (this.sec_v / 1000 - 0.6)) / 2.1);
+
+        //E
+        //J/cm2
+        this.E = 0;
+        if (this.sec_v > 2700) {
+            this.E = this.E_2;
+        } else if (this.sec_v > 600) {
+            this.E = this.E_3;
+        } else {
+            this.E = this.E_LT600;
+        }
+
+        //AFB_LT600
+        //mm
+        this.AFB_LT600 = 10 ** ((this.table3Value.k1 + this.table3Value.k2 * Math.log10(this.G) + 
+            (this.table3Value.k3 * this.I_arc600) / (this.table3Value.k4 * this.I_bf ** 7 + 
+            this.table3Value.k5 * this.I_bf ** 6 + this.table3Value.k6 * this.I_bf ** 5 + 
+            this.table3Value.k7 * this.I_bf ** 4 + this.table3Value.k8 * this.I_bf ** 3 + 
+            this.table3Value.k9 * this.I_bf ** 2 + this.table3Value.k10 * this.I_bf) + 
+            this.table3Value.k11 * Math.log10(this.I_bf) + this.table3Value.k13 *	Math.log10(this.I_arc) + 
+            Math.log10(1 / this.CF) - Math.log10(20 / this.T)) / -(this.table3Value.k12));
+
+
+        //AFB_600
+        //mm
+        this.AFB_600 = 10 ** ((this.table3Value.k1 + this.table3Value.k2 * Math.log10(this.G) + 
+            (this.table3Value.k3 * this.I_arc600) / (this.table3Value.k4 * this.I_bf ** 7 + 
+            this.table3Value.k5 * this.I_bf ** 6 + this.table3Value.k6 * this.I_bf ** 5 + 
+            this.table3Value.k7 * this.I_bf ** 4 + this.table3Value.k8 * this.I_bf ** 3 + 
+            this.table3Value.k9 * this.I_bf ** 2 + this.table3Value.k10 * this.I_bf) + 
+            this.table3Value.k11 * Math.log10(this.I_bf) + this.table3Value.k13 *	Math.log10(this.I_arc600) + 
+            Math.log10(1 / this.CF) - Math.log10(20 / this.T)) / -(this.table3Value.k12));
+
+        //AFB_2700
+        //mm
+        this.AFB_2700 = 10 ** ((this.table4Value.k1 + this.table4Value.k2 * Math.log10(this.G) + 
+            (this.table4Value.k3 * this.I_arc2700) / (this.table4Value.k4 * this.I_bf ** 7 + 
+            this.table4Value.k5 * this.I_bf ** 6 + this.table4Value.k6 * this.I_bf ** 5 + 
+            this.table4Value.k7 * this.I_bf ** 4 + this.table4Value.k8 * this.I_bf ** 3 + 
+            this.table4Value.k9 * this.I_bf ** 2 + this.table4Value.k10 * this.I_bf) + 
+            this.table4Value.k11 * Math.log10(this.I_bf) + this.table4Value.k13 * Math.log10(this.I_arc2700) +
+            Math.log10(1 / this.CF) - Math.log10(20 / this.T)) / -(this.table4Value.k12));
+
+        //AFB_14300
+        //mm
+        this.AFB_14300 = 10 ** ((this.table5Value.k1 + this.table5Value.k2 * Math.log10(this.G) +
+            (this.table5Value.k3 * this.I_arc14300) / (this.table5Value.k4 * this.I_bf ** 7 + 
+            this.table5Value.k5 * this.I_bf ** 6 + this.table5Value.k6 * this.I_bf ** 5 + 
+            this.table5Value.k7 * this.I_bf ** 4 + this.table5Value.k8 * this.I_bf ** 3 + 
+            this.table5Value.k9 * this.I_bf ** 2 + this.table5Value.k10 * this.I_bf) + 
+            this.table5Value.k11 * Math.log10(this.I_bf) + this.table5Value.k13 * Math.log10(this.I_arc14300) + 
+            Math.log10(1 / this.CF) - Math.log10(20 / this.T)) / -(this.table5Value.k12));
+
+        //AFB_1
+        //mm
+        this.AFB_1 = ((this.AFB_2700 - this.AFB_600) / 2.1) * ((this.sec_v / 1000) - 2.7) + this.AFB_2700;
+
+        //AFB_2
+        //mm
+        this.AFB_2 = ((this.AFB_14300 - this.AFB_2700) / 11.6) * ((this.sec_v / 1000) - 14.3) + this.AFB_14300;
+
+        //AFB_3
+        //mm
+        this.AFB_3 = ((this.AFB_1 * (2.7 - this.sec_v / 1000)) / 2.1) + ((this.AFB_2 * (this.sec_v / 1000 - 0.6)) / 2.1);
+
+        //AFB
+        //mm
+        this.AFB = 0;
+        if (this.sec_v > 2700) {
+            this.AFB = this.AFB_2;
+        } else if (this.sec_v > 600) {
+            this.AFB = this.AFB_3;
+        } else {
+            this.AFB = this.AFB_LT600;
+        }
+
+
+        //E_cal
+        //cal/cm2
+        this.E_cal = this.E * 0.2390057356;
+
+        //AFB_in
+        //in
+        this.AFB_in = this.AFB * 0.03937;
+
+        //AFB_ftin
+        //feet and inches
+        this.AFB_feet = Math.floor(this.AFB_in / 12);
+        this.AFB_remainingInches = (this.AFB_in - (this.AFB_feet * 12)).toFixed(0);
+        this.AFB_ftin = `${this.AFB_feet}ft ${this.AFB_remainingInches}in`;
+
+    } //end calculate function
+
+    //Data Tables from IEEE 1584-2018
+    static table1 = [
+        { "id": "600VCB", "k1": -0.04287, "k2": 1.035, "k3": -0.083, "k4": 0, "k5": 0, "k6": -4.783E-09, "k7": 0.000001962, "k8": -0.000229, "k9": 0.003141, "k10": 1.092 },
+        { "id": "2700VCB", "k1": 0.0065, "k2": 1.001, "k3": -0.024, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729 },
+        { "id": "14300VCB", "k1": 0.005795, "k2": 1.015, "k3": -0.011, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729 },
+        { "id": "600VCBB", "k1": -0.017432, "k2": 0.98, "k3": -0.05, "k4": 0, "k5": 0, "k6": -5.767E-09, "k7": 0.000002524, "k8": -0.00034, "k9": 0.01187, "k10": 1.013 },
+        { "id": "2700VCBB", "k1": 0.002823, "k2": 0.995, "k3": -0.0125, "k4": 0, "k5": -9.204E-11, "k6": 2.901E-08, "k7": -0.000003262, "k8": 0.0001569, "k9": -0.004003, "k10": 0.9825 },
+        { "id": "14300VCBB", "k1": 0.014827, "k2": 1.01, "k3": -0.01, "k4": 0, "k5": -9.204E-11, "k6": 2.901E-08, "k7": -0.000003262, "k8": 0.0001569, "k9": -0.004003, "k10": 0.9825 },
+        { "id": "600HCB", "k1": 0.054922, "k2": 0.988, "k3": -0.11, "k4": 0, "k5": 0, "k6": -5.382E-09, "k7": 0.000002316, "k8": -0.000302, "k9": 0.0091, "k10": 0.9725 },
+        { "id": "2700HCB", "k1": 0.001011, "k2": 1.003, "k3": -0.0249, "k4": 0, "k5": 0, "k6": 4.859E-10, "k7": -1.814E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9881 },
+        { "id": "14300HCB", "k1": 0.008693, "k2": 0.999, "k3": -0.02, "k4": 0, "k5": -5.043E-11, "k6": 2.233E-08, "k7": -0.000003046, "k8": 0.000116, "k9": -0.001145, "k10": 0.9839 },
+        { "id": "600VOA", "k1": 0.043785, "k2": 1.04, "k3": -0.18, "k4": 0, "k5": 0, "k6": -4.783E-09, "k7": 0.000001962, "k8": -0.000229, "k9": 0.003141, "k10": 1.092 },
+        { "id": "2700VOA", "k1": -0.02395, "k2": 1.006, "k3": -0.0188, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729 },
+        { "id": "14300VOA", "k1": 0.005371, "k2": 1.0102, "k3": -0.029, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729 },
+        { "id": "600HOA", "k1": 0.111147, "k2": 1.008, "k3": -0.24, "k4": 0, "k5": 0, "k6": -3.895E-09, "k7": 0.000001641, "k8": -0.000197, "k9": 0.002615, "k10": 1.1 },
+        { "id": "2700HOA", "k1": 0.000435, "k2": 1.006, "k3": -0.038, "k4": 0, "k5": 0, "k6": 7.859E-10, "k7": -1.914E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9981 },
+        { "id": "14300HOA", "k1": 0.000904, "k2": 0.999, "k3": -0.02, "k4": 0, "k5": 0, "k6": 7.859E-10, "k7": -1.914E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9981 }
+    ]
+    static table3 = [
+        { "ec": "VCB", "k1": 0.753364, "k2": 0.566, "k3": 1.752636, "k4": 0, "k5": 0, "k6": -4.783E-09, "k7": 0.000001962, "k8": -0.000229, "k9": 0.003141, "k10": 1.092, "k11": 0, "k12": -1.598, "k13": 0.957 },
+        { "ec": "VCBB", "k1": 3.068459, "k2": 0.26, "k3": -0.098107, "k4": 0, "k5": 0, "k6": -5.767E-09, "k7": 0.000002524, "k8": -0.00034, "k9": 0.01187, "k10": 1.013, "k11": -0.06, "k12": -1.809, "k13": 1.19 },
+        { "ec": "HCB", "k1": 4.073745, "k2": 0.344, "k3": -0.370259, "k4": 0, "k5": 0, "k6": -5.382E-09, "k7": 0.000002316, "k8": -0.000302, "k9": 0.0091, "k10": 0.9725, "k11": 0, "k12": -2.03, "k13": 1.036 },
+        { "ec": "VOA", "k1": 0.679294, "k2": 0.746, "k3": 1.222636, "k4": 0, "k5": 0, "k6": -4.783E-09, "k7": 0.000001962, "k8": -0.000229, "k9": 0.003141, "k10": 1.092, "k11": 0, "k12": -1.598, "k13": 0.997 },
+        { "ec": "HOA", "k1": 3.470417, "k2": 0.465, "k3": -0.261863, "k4": 0, "k5": 0, "k6": -3.895E-09, "k7": 0.000001641, "k8": -0.000197, "k9": 0.002615, "k10": 1.1, "k11": 0, "k12": -1.99, "k13": 1.04 }
+    ]
+    static table4 = [
+        { "ec": "VCB", "k1": 2.40021, "k2": 0.165, "k3": 0.354202, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729, "k11": 0, "k12": -1.569, "k13": 0.9778 },
+        { "ec": "VCBB", "k1": 3.870592, "k2": 0.185, "k3": -0.736618, "k4": 0, "k5": -9.204E-11, "k6": 2.901E-08, "k7": -0.000003262, "k8": 0.0001569, "k9": -0.004003, "k10": 0.9825, "k11": 0, "k12": -1.742, "k13": 1.09 },
+        { "ec": "HCB", "k1": 3.486391, "k2": 0.177, "k3": -0.193101, "k4": 0, "k5": 0, "k6": 4.859E-10, "k7": -1.814E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9881, "k11": 0.027, "k12": -1.723, "k13": 1.055 },
+        { "ec": "VOA", "k1": 3.880724, "k2": 0.105, "k3": -1.906033, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729, "k11": 0, "k12": -1.515, "k13": 1.115 },
+        { "ec": "HOA", "k1": 3.616266, "k2": 0.149, "k3": -0.761561, "k4": 0, "k5": 0, "k6": 7.859E-10, "k7": -1.914E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9981, "k11": 0, "k12": -1.639, "k13": 1.078 }
+    ]
+    static table5 = [
+        { "ec": "VCB", "k1": 3.825917, "k2": 0.11, "k3": -0.999749, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729, "k11": 0, "k12": -1.568, "k13": 0.99 },
+        { "ec": "VCBB", "k1": 3.644309, "k2": 0.215, "k3": -0.585522, "k4": 0, "k5": -9.204E-11, "k6": 2.901E-08, "k7": -0.000003262, "k8": 0.0001569, "k9": -0.004003, "k10": 0.9825, "k11": 0, "k12": -1.677, "k13": 1.06 },
+        { "ec": "HCB", "k1": 3.044516, "k2": 0.125, "k3": 0.245106, "k4": 0, "k5": -5.043E-11, "k6": 2.233E-08, "k7": -0.000003046, "k8": 0.000116, "k9": -0.001145, "k10": 0.9839, "k11": 0, "k12": -1.655, "k13": 1.084 },
+        { "ec": "VOA", "k1": 3.405454, "k2": 0.12, "k3": -0.93245, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729, "k11": 0, "k12": -1.534, "k13": 0.979 },
+        { "ec": "HOA", "k1": 2.04049, "k2": 0.177, "k3": 1.005092, "k4": 0, "k5": 0, "k6": 7.859E-10, "k7": -1.914E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9981, "k11": -0.05, "k12": -1.633, "k13": 1.151 }
+    ]
+    static table7Typical = [
+        { ec: "VCB", b1: -0.000302, b2: 0.03441, b3: 0.4325 },
+        { ec: "VCBB", b1: -0.0002976, b2: 0.032, b3: 0.479 },
+        { ec: "HCB", b1: -0.0001923, b2: 0.01935, b3: 0.6899 }
+    ]
+    static table7Shallow = [
+        { ec: "VCB", b1: 0.002222, b2: -0.02556, b3: 0.6222 },
+        { ec: "VCBB", b1: -0.002778, b2: 0.1194, b3: -0.2778 },
+        { ec: "HCB", b1: -0.0005556, b2: 0.03722, b3: 0.4778 }
+    ]
+    static equipmentTable = [
+        { equipmentType: "15 kV Switchgear", 			G: 152, D_in:36, width_in: 45, height_in: 30, depth_in: 30, hideFeeders: false },
+        { equipmentType: "15 kV MCC", 					G: 152, D_in:36, width_in: 36, height_in: 36, depth_in: 36, hideFeeders: false },
+        { equipmentType: "5 kV Switchgear (Large)", 	G: 104, D_in:36, width_in: 36, height_in: 36, depth_in: 36, hideFeeders: false },
+        { equipmentType: "5 kV Switchgear (Small)", 	G: 104, D_in:36, width_in: 45, height_in: 30, depth_in: 30, hideFeeders: false },
+        { equipmentType: "5 kV MCC", 					G: 104, D_in:36, width_in: 26, height_in: 26, depth_in: 26, hideFeeders: false },
+        { equipmentType: "LV Switchgear", 				G: 32, D_in:24, width_in: 20, height_in: 20, depth_in: 20, hideFeeders: false },
+        { equipmentType: "LV Switchboard", 				G: 25, D_in:18, width_in: 14, height_in: 12, depth_in: 8, hideFeeders: true },
+        { equipmentType: "LV MCCs and Panels (Shallow)",G: 25, D_in:18, width_in: 14, height_in: 12, depth_in: 8, hideFeeders: true },
+        { equipmentType: "LV MCCs and Panels (Deep)", 	G: 25, D_in:18, width_in: 14, height_in: 12, depth_in: 9, hideFeeders: true },
+        { equipmentType: "Cable Junction Box (Shallow)",G: 13, D_in:18, width_in: 14, height_in: 12, depth_in: 8, hideFeeders: true },
+        { equipmentType: "Cable Junction Box (Deep)", 	G: 13, D_in:18, width_in: 14, height_in: 12, depth_in: 9, hideFeeders: true }
+    ]
+}//end of ArcFlashCalculator class
+
+
+
 const R16=(()=>{
 const e=escapeHTML,N=v=>typeof v==='string'&&v.trim()!==''&&Number.isFinite(+v)?+v:NaN,F=x=>Number.isFinite(x)?x.toLocaleString('es-CO',{maximumSignificantDigits:6}):'—';
 const curves={2:[50,2,1.38],8:[200,8,5.5],16:[400,16,11]};
@@ -592,7 +1151,7 @@ const form={
  energy:['Selectividad energética · fusibles','Eaton Bussmann ESD gG · catálogo a 415 V. Para otras condiciones aporta los extremos documentados para la misma falla, tensión y régimen limitador. No usar valores de fusible para interruptores.',[['mode','Origen',['Eaton ESD','Límites de fabricante']],['down','ESD aguas abajo (A)',Object.keys(esd)],['up','ESD aguas arriba (A)',Object.keys(esd)],['u','Tensión del estudio (V)'],['total','Despeje máximo aguas abajo (A²s)'],['pre','Prearco mínimo aguas arriba (A²s)'],['ref','Pareja, tensión, rango de falla y ficha','text']]],
  fault:['Cortocircuito · contribuciones','Falla franca trifásica en un punto común. Impedancias de secuencia positiva por fase referidas al punto de falla. Incluye alimentadores. Una línea por fuente. Z expresa nombre, R (mΩ), X (mΩ), factor de tensión y ángulo (°). I expresa nombre, corriente simétrica (kA) y ángulo (°). Usa punto y coma. No dupliques caminos compartidos.',[['where','Punto',['TP-01','QFV']],['data','Fuentes · Z;Red;5;20;1;0 o I;FV;0,1;-80','area'],['ref','Escenario, tiempo y estudio de red','text']]],
  arc:['Arco eléctrico · contraste del estudio','Registra resultados externos a la misma distancia de trabajo para corriente de arco normal y reducida. Se comparan las dos energías y las dos fronteras de manera independiente. Sin inferir EPP ni autorizar intervenciones.',[['equip','Equipo y configuración de electrodos','text'],['v','Tensión (V)'],['dist','Distancia de trabajo (mm)'],['gap','Separación de electrodos (mm)'],['unit','Unidad de ambas energías',['J/cm²','cal/cm²']],...['Normal','Reducida'].flatMap((x,i)=>[['i'+i,x+' · I arco (kA)'],['t'+i,x+' · despeje (ms)'],['en'+i,x+' · energía incidente'],['b'+i,x+' · frontera (mm)']]),['ref','Estudio, método, gabinete y revisión','text']]],
- lightning:['Geometría de captación','Sección de cubierta plana y terminal vertical central. El nivel de protección se toma del análisis de riesgo externo. Compara el radio geométrico a la altura del obstáculo con la esquina más alejada. La sección no evalúa impactos laterales, fachadas ni toda la envolvente 3D.',[['level','NPR del estudio',['I','II','III','IV']],['l','Largo de cubierta (m)'],['w','Ancho de cubierta (m)'],['h','Punta sobre cubierta (m)'],['obs','Altura de equipos o FV (m)'],['n','Bajantes previstas'],['space','Mayor tramo entre bajantes (m)'],['ref','Análisis de riesgo y revisión','text'],['bond','SPT, equipotencialidad, DPS y separación','text']]]
+ lightning:['Geometría de captación','Sección de cubierta plana y terminal vertical central. El nivel de protección se toma del análisis de riesgo externo. Compara el radio geométrico a la altura del obstáculo con la esquina más alejada. La sección no evalúa impactos laterales, fachadas ni toda la envolvente 3D.',[['basis','Referencia de la esfera',['NTC 4552-3','IEC 62305-3']],['building','Altura de la estructura (m)'],['level','NPR del estudio',['I','II','III','IV']],['l','Largo de cubierta (m)'],['w','Ancho de cubierta (m)'],['h','Punta sobre cubierta (m)'],['obs','Altura de equipos o FV (m)'],['n','Bajantes previstas'],['space','Mayor tramo entre bajantes (m)'],['ref','Análisis de riesgo y revisión','text'],['bond','SPT, equipotencialidad, DPS y separación','text']]]
 };
 const start=(title,h=220)=>'<svg role="img" aria-label="'+e(title)+'" viewBox="0 0 700 '+h+'" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;border-radius:14px;background:#0c2339;font:14px Arial;max-height:400px"><title>'+e(title)+'</title>';
 const txt=(x,y,s,c='#eaf6ff',anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+anchor+'">'+e(String(s))+'</text>';
@@ -608,12 +1167,196 @@ function tcc(pts){
  pts.map(([i,t])=>path('M'+x(i)+' 41V185','#25455c',1)+txt(x(i),207,F(i)+' A','#ccdeea','middle')+txt(x(i),y(t)-10,F(t)+' s','#ffd18a','middle')).join('')+
  [1,.8].map(k=>path('M'+pts.map(([i,t,m])=>x(i)+' '+y(t*(k===1?1:m))).join('L'),k===1?'#65efce':'#ffbe60',3)).join('')+'</svg>';
 }
+const catalogue17=[
+ ['ABB','S201-C16 · 2CDS251001R0164',1,16,6,'S200 · verificar tensión y norma de corte'],
+ ['Siemens','5SY4216-7',2,16,10,'400 V · verificar aplicación'],
+ ['Schneider Electric','A9F74116',1,16,6,'iC60N · Icn 60898-1. Revisar Icu por separado']
+],links17=["https://nizke-napeti.cz.abb.com/jistice-1pol-s201-6-ka-charakteristika-c-16995/jistic-s200-1fazovy-2cds251001r0164","https://tableeditor.cicservice.siemens.com/teddatasheet/?caller=documentservice&format=PDF&language=en&mlfbs=5SY4216-7#page=1","https://www.se.com/ae/en/product/A9F74116/miniature-circuit-breaker-mcb-acti9-ic60n-1p-16a-c-curve-6000a-iec-en-608981-10ka-iec-en-609472/"];
+const hz17=['hz','Frecuencia (Hz)',['50','60']],source17=['ref','Referencia de estudio, revisión y responsable','text'];
+Object.assign(form,{
+ iec:['IEC 60909 · Equivalentes de secuencia','Punto de falla único, red radial alejada de generadores. Introduce los equivalentes de Thévenin corregidos en mΩ por fase, referidos a la barra, en ambos escenarios. Cada fila contiene factor c; R1; X1; R2; X2; R0; X0. Incluye el retorno y la puesta a tierra de neutro en Z0. Cortocircuitos francos. Justifica c según el sistema y su tensión máxima admisible. Si procede la tabla 1 IEC, en BT ±6 % usa 1,05 y 0,95, en BT ±10 % usa 1,10 y 0,90. No reintegrar aportes de R16.',[['v','Tensión entre fases (V)'],hz17,['time','Duración térmica (s)'],['max','Máximo · c; R1; X1; R2; X2; R0; X0','text'],['min','Mínimo · c; R1; X1; R2; X2; R0; X0','text'],['cut','Capacidad de corte (kA eficaces)'],['make','Cierre (kA cresta)'],['pickup','Umbral máximo para disparo instantáneo (A)'],source17]],
+ ieee:['IEEE 1584-2018 · Arco trifásico CA','Confirma la geometría y las duraciones para ambas corrientes, incluidos los tiempos de interrupción. VCB vertical, VCBB vertical con barrera, HCB horizontal en gabinete. VOA y HOA al aire. No usar en CC ni en monofásico.',[['v','Tensión de circuito abierto (V)'],hz17,['ec','Electrodos',['VCB','VCBB','HCB','VOA','HOA']],['ib','Icc trifásica franca (kA)'],['g','Separación (mm)'],['d','Distancia de trabajo (mm)'],['w','Ancho interior (mm)'],['h','Alto interior (mm)'],['b','Profundidad (mm)'],['tn','Despeje normal (ms)'],['tr','Despeje con I reducida (ms)'],['curve','Equipo y curvas de despeje utilizadas','text'],source17]],
+ maker:['Fabricantes · cribado de interruptores','Fichas de referencia curva C. Verificar tensión, frecuencia, norma de ensayo, capacidad a la tensión real, certificación y disponibilidad en Colombia. No sustituye la curva de la pareja.',[['part','Modelo',catalogue17.map(x=>x[1])],['circuit','Número de circuito en TP-01'],['link','ID de circuito','hidden'],source17]],
+ roof:['Pararrayos · Verificación 3D','Planta rectangular ideal con captadores verticales a igual altura. Usa coordenadas en metros desde una esquina. Se comprueba la cubierta y una caja opcional de equipos o paneles. Las puntas se separan por saltos de línea.',[['basis','Referencia de la esfera',['NTC 4552-3','IEC 62305-3']],['building','Altura de la estructura (m)'],['level','Nivel del estudio',['I','II','III','IV']],['l','Longitud X (m)'],['w','Ancho Y (m)'],['h','Puntas sobre cubierta (m)'],['rods','Puntas · X;Y por línea','area'],['box','Equipo · X;Y;largo;ancho;altura (m)','text'],source17]]
+});
+const vector17=s=>String(s||'').split(';').map(v=>N(v.replace(',','.')));
+function short17(a){
+ const V=N(a.v),t=N(a.time),freq=N(a.hz);
+ if(!(V>0&&V<550000&&t>0&&t<=100&&[50,60].includes(freq)))throw Error('Comprueba tensión, frecuencia y duración.');
+ const solve=s=>{
+  const q=vector17(s);
+  if(q.length!==7||!q.every(z=>Number.isFinite(z)&&z>=0&&z<=1e9)||!(q[0]>0&&q[0]<2&&q[2]>0&&q[4]>0&&q[6]>0))throw Error('Se requieren c y tres pares R, X con R ≥ 0 y X > 0. No asumas Z0 sin estudio de retorno.');
+  const [c,r,x,r2,x2,r0,x0]=q,A=[r,x],B=[r2,x2],C=[r0,x0];
+  const plus=([u,v],[w,y])=>[u+w,v+y],mul=([u,v],[w,y])=>[u*w-v*y,u*y+v*w],abs=z=>Math.hypot(...z);
+  const div=(z,[u,v])=>mul(z,[u/(u*u+v*v),-v/(u*u+v*v)]);
+  const E=c*V/Math.sqrt(3),k3=E/abs(A),k2=c*V/abs(plus(A,B)),k1=3*E/abs(plus(plus(A,B),C));
+  const bc=plus(B,C),i1=div([E,0],plus(A,div(mul(B,C),bc))),i2=div(mul(i1,C),bc).map(z=>-z),i0=div(mul(i1,B),bc).map(z=>-z);
+  const rot=[-.5,Math.sqrt(3)/2],rev=[-.5,-Math.sqrt(3)/2],phase=(u,v)=>abs(plus(i0,plus(mul(u,i1),mul(v,i2))));
+  const kbc=Math.max(phase(rot,rev),phase(rev,rot)),kg=3*abs(i0),kap=1.02+.98*Math.exp(-3*r/x);
+  const y=2*freq*t*Math.log(kap-1),m=y===0?2:Math.expm1(2*y)/y;
+  const ip=Math.SQRT2*k3*kap,ith=k3*Math.sqrt(1+m),power=Math.sqrt(3)*V*k3/1000;
+  const vals=[k3,k2,k1,kbc,kg,ip,ith,power];
+  if(!vals.every(v=>Number.isFinite(v)&&v>0&&v<1e10))throw Error('Equivalentes fuera del dominio.');
+  return {k3,k2,k1,kbc,kg,kap,ip,ith,power,joule:ith**2*t*1e6,maxPeak:Math.SQRT2*kap*Math.max(k3,k2,k1,kbc),vals:vals.slice(0,4)};
+ };
+ const hi=solve(a.max),lo=solve(a.min);
+ if(N(a.max.split(';')[0].replace(',','.'))<N(a.min.split(';')[0].replace(',','.'))||hi.vals.some((v,i)=>v+1e-9<lo.vals[i]))throw Error('El escenario máximo queda por debajo del mínimo. Revisa las impedancias y los factores.');
+ return {hi,lo};
+}
+function advanced17(id,a,p){
+ const rows=[],add=(k,v)=>rows.push([k,v]),issues=[],pending=[];
+ const x=k=>N(a[k]);let svg='',values={};
+ const fail=msg=>({ready:false,rows:[['Pendiente',msg]],svg:'',values:{}});
+ if(!a.ref?.trim())pending.push('soporte y revisión');
+ if(id==='ieee'){
+  const v=x('v'),g=x('g'),d=x('d'),ib=x('ib'),air=['VOA','HOA'].includes(a.ec),dims=air?[508,508,254]:[x('w'),x('h'),x('b')];
+  if(!(v>=208&&v<=15000&&d>=305&&d<=1e5&&(v<=600?g>=6.35&&g<=76.2&&ib>=.5&&ib<=106:g>=19.05&&g<=254&&ib>=.2&&ib<=65)))return fail('Revisa el dominio. De 208 a 600 V · 0,5–106 kA y 6,35–76,2 mm. Sobre 600 hasta 15 000 V · 0,2–65 kA y 19,05–254 mm. Distancia ≥305 mm.');
+  if(!air&&(!dims.every(z=>z>0&&z<=1e4)||dims[0]<=4*g||Math.max(dims[0],dims[1])>1244.6||dims[0]*dims[1]>1549000))return fail('Revisa las tres dimensiones. Ancho > 4 separaciones, alto y ancho ≤ 1244,6 mm y abertura ≤ 1,549 m².');
+  if(v<=240&&ib<2)pending.push('revisar sostenibilidad del arco en baja tensión');
+  const times=[x('tn'),x('tr')],complete=times.every(t=>t>0&&t<=1e6);
+  const result=times.map((t,i)=>new ArcFlashCalculator(v,ib,a.ec,g,d/25.4,...dims.map(m=>m/25.4),complete?t:1,i===1));
+  if(!result.every(q=>[q.I_arc,q.E,q.AFB,q.CF].every(n=>Number.isFinite(n)&&n>0)))return fail('Resultado físico no válido. Revisar caso.');
+  if(!complete)return fail('Busca los tiempos de despeje en la curva para '+F(result[0].I_arc)+' y '+F(result[1].I_arc)+' kA. Completa ambas duraciones en ms.');
+  if(!a.curve?.trim())pending.push('curvas de despeje');
+  const peak=Math.max(...result.map(q=>q.E)),boundary=Math.max(...result.map(q=>q.AFB));
+  values={peak,boundary,normal:result[0].I_arc,reduced:result[1].I_arc};
+  add('Arco trifásico · '+a.ec,v+' V · '+a.hz+' Hz · Icc '+ib+' kA · separación '+g+' mm · distancia '+d+' mm · '+(air?'aire libre':dims.join(' × ')+' mm'));
+  result.forEach((q,i)=>add(i?'Variación reducida':'Corriente normal',F(q.I_arc)+' kA · '+times[i]+' ms · '+F(q.E)+' J/cm² · '+F(q.E/4.184)+' cal/cm² · '+F(q.AFB)+' mm'));
+  add('Envolvente de ambos casos',F(peak)+' J/cm² · '+F(peak/4.184)+' cal/cm² · frontera máxima '+F(boundary)+' mm');
+  if(peak>=5)issues.push('verificar aviso de arco según alcance RETIE');
+  add('Despeje',a.curve||'Sin evidencia.');add('Límite','No define EPP, autorización de trabajo ni riesgo residual. Verificar los tiempos a cada corriente.');
+  svg=bars([['Normal · J/cm²',result[0].E],['Reducida · J/cm²',result[1].E]]);
+ }else if(id==='iec'){
+  try{values=short17(a)}catch(err){return fail(err.message)}
+  const {hi,lo}=values;
+  const U=x('v'),cmax=vector17(a.max)[0],cmin=vector17(a.min)[0];
+  if(U<100||U>420000)pending.push('justificar factores c fuera de la referencia de tabla 1');
+  else if(!(U<=1000?((cmax===1.05&&cmin===.95)||(cmax===1.10&&cmin===.90)):cmax===1.1&&cmin===1))pending.push('justificar factores c distintos a la referencia IEC de tabla 1');
+  svg=bars(['Trifásica','Bifásica','Fase a tierra','Dos fases a tierra'].map((name,i)=>[name+' · kA',hi.vals[i]]));
+  const cutoff=Math.max(...hi.vals),floor=Math.min(...lo.vals);
+  add('Equivalente · '+a.v+' V · '+a.hz+' Hz','c y secuencias 1, 2, 0 en mΩ · máx. '+a.max+' · mín. '+a.min);
+  for(const [key,q] of [['Máximo',hi],['Mínimo',lo]])add(key+' · I″k (kA eficaces)','3F '+F(q.k3)+' · 2F '+F(q.k2)+' · 1FT '+F(q.k1)+' · 2FT fase mayor '+F(q.kbc)+' · retorno '+F(q.kg));
+  add('Trifásica máxima · red lejana','S″k '+F(hi.power)+' MVA · κ '+F(hi.kap)+' · ip '+F(hi.ip)+' kA cresta · Ib e Ik ≈ '+F(hi.k3)+' kA · Ith '+F(hi.ith)+' kA / '+a.time+' s');
+  if(!['cut','make','pickup'].every(k=>x(k)>0))pending.push('datos del interruptor');
+  if(cutoff>x('cut'))issues.push('corte insuficiente');
+  const ipMax=Math.max(hi.maxPeak,lo.maxPeak);
+  add('Cresta mayor de fase · ambos escenarios',F(ipMax)+' kA · integral térmica 3F del escenario máximo '+F(hi.joule/1e6)+' kA²·s');
+  if(ipMax>x('make'))issues.push('revisar cierre por cresta de fase');
+  if(floor*1000<=x('pickup'))issues.push('disparo instantáneo sin margen');
+  if(hi.kap>1.99)pending.push('revisar componente continua para κ extremo');
+  add('Contraste de fase','Corte '+F(x('cut'))+' kA · cierre '+F(x('make'))+' kA · umbral '+F(x('pickup'))+' A · menor falla '+F(floor*1000)+' A. Verificar tiempos y esfuerzos de cada tipo de falla.');
+ }else if(id==='maker'){
+  const i=catalogue17.findIndex(row=>row[1]===a.part),[make,model,poles,amp,cut,rule]=catalogue17[i],c=state.circuits[x('circuit')-1];
+  if(a.link&&c?.id!==a.link)return fail('El ramal cambió de posición o fue retirado. Selecciona el circuito y registra la ficha de nuevo.');
+  if(!c||!Number.isInteger(x('circuit')))return fail('Selecciona un circuito existente mediante su número.');
+  const v=circuitCalc(c);
+  if(!v.valid||!(+c.isc>0)||!c.scVerified)pending.push('carga o Icc verificadas');
+  if(+c.breaker!==amp||amp<v.I*(c.continuous?1.25:1))issues.push('corriente nominal');
+  if(+c.isc>cut)issues.push('supera el valor publicado');
+  if((c.connection==='ABC'?3:c.connection.includes('N')?1:2)>poles)issues.push('polos insuficientes');
+  pending.push('confirmar placa y certificación local');
+  add(make,model+' · curva C · '+poles+'P · '+amp+' A · '+cut+' kA · '+rule);
+  add('C-'+a.circuit,docShort(c.name,45)+' · '+F(v.V)+' V · Icc '+F(+c.isc)+' kA');
+  svg=bars([['Corte de ficha · kA',cut],['Icc declarada · kA',+c.isc>0&&Number.isFinite(+c.isc)?+c.isc:0]]);
+  values.index=i;
+ }else{
+  try{values=roof17(a);svg=scene17(values,34,28)}catch(err){return fail(err.message)}
+  const q=values;
+  checkRoof17(a,q.box?.[4]||0,issues);
+  add(a.basis,'Altura de estructura '+(a.building||'sin indicar')+' m · revisar riesgo y alcance lateral');
+  if(q.margin<=1e-7)issues.push('cobertura de cubierta sin margen');
+  if(q.box&&q.boxMargin<=1e-7)issues.push('no se acredita la cobertura del equipo');
+  add('Nivel '+a.level+' · R '+q.r+' m',q.l+' × '+q.w+' m · '+q.rods.length+' puntas de '+q.h+' m.');
+  add('Cubierta · margen horizontal',F(q.margin)+' m · punto crítico X '+F(q.worst[0])+' · Y '+F(q.worst[1])+' m');
+  if(q.box)add('Equipo · envolvente conservadora',a.box+' m · margen '+F(q.boxMargin)+' m');
+  add('Alcance','Plano horizontal de apoyo continuo. No verifica fachadas, ataques laterales, materiales ni separación. Revisar aristas y situación real en 3D.');
+ }
+ if(a.ref)add('Registro',a.ref);
+ return {values,svg,ready:!(pending.length+issues.length),rows:[[issues.length?'Revisar':pending.length?'Pendiente':'Contraste preliminar',[...issues,...pending].join(' · ')||'Revisión profesional pendiente.'],...rows]};
+}
+function roof17(a){
+ const l=N(a.l),w=N(a.w),h=N(a.h),r=radius17(a),rods=(a.rods||'').trim().split(/\r?\n/).map(vector17);
+ if(!(l>0&&w>0&&l<=500&&w<=500&&h>0&&h<=r&&rods.length<=24&&rods.every(v=>v.length===2&&v[0]>=0&&v[0]<=l&&v[1]>=0&&v[1]<=w))||new Set(rods.map(String)).size!==rods.length)throw Error('Revisa planta hasta 500 m por lado, altura ≤ R y de 1 a 24 puntas distintas dentro del plano.');
+ const reach=z=>Math.sqrt(z*(2*r-z)),rad=reach(h);
+ // Clip each nearest-site Voronoi cell by the rectangular assessment domain.
+ function solve(x,y,L,W){
+  let dist=-1,at,cells=[];
+  for(const [a,b] of rods){
+   let poly=[[x,y],[x+L,y],[x+L,y+W],[x,y+W]];
+   for(const [c,d] of rods){
+    if(c===a&&d===b)continue;
+    const side=([u,v])=>(u-(a+c)/2)*(c-a)+(v-(b+d)/2)*(d-b);
+    const next=[];
+    poly.forEach((P,i)=>{
+     const Q=poly[(i+1)%poly.length],m=side(P),n=side(Q);
+     if(m<=0)next.push(P);
+     if((m<=0)!==(n<=0))next.push(P.map((v,j)=>v+(Q[j]-v)*m/(m-n)));
+    });poly=next;
+   }
+   cells.push(poly);
+   for(const P of poly){const u=Math.hypot(P[0]-a,P[1]-b);if(u>dist){dist=u;at=P}}
+  }
+  return {dist,at,cells};
+ }
+ const base=solve(0,0,l,w),box=a.box?.trim()?vector17(a.box):null;
+ let boxMargin=null,boxPoint=null;
+ if(box){
+  const [x,y,u,v,z]=box;
+  if(box.length!==5||!(x>=0&&y>=0&&u>0&&v>0&&z>0&&z<h&&x+u<=l&&y+v<=w)||rods.some(([X,Y])=>X>=x&&X<=x+u&&Y>=y&&Y<=y+v))throw Error('Revisa el equipo. Debe caber en planta, no atravesar mástiles y quedar por debajo de las puntas.');
+  const pad=reach(z),q=solve(x-pad,y-pad,u+2*pad,v+2*pad);boxMargin=rad-q.dist;boxPoint=q.at;
+ }
+ return {l,w,h,r,rods,rad,box,boxMargin,boxPoint,margin:rad-base.dist,worst:base.at,cells:base.cells};
+}
+function scene17(q,yaw,tilt){
+ const {l,w,h,rods,rad,box,worst}=q,A=yaw*Math.PI/180,B=tilt*Math.PI/180,ca=Math.cos(A),sa=Math.sin(A),ct=Math.cos(B),st=Math.sin(B);
+ const scale=Math.min(560/Math.hypot(l,w),249/(Math.hypot(l,w)*st+(h+1)*ct));
+ const P=([x,y,z=0])=>[350+scale*((x-l/2)*ca-(y-w/2)*sa),177+scale*(((x-l/2)*sa+(y-w/2)*ca)*st-(z-h/2)*ct)];
+ const poly=(pts,fill,line)=>'<polygon points="'+pts.map(p=>P(p).join(',')).join(' ')+'" fill="'+fill+'" stroke="'+line+'" stroke-width="1"/>';
+ const edge=(p,q,c,w=1)=>path('M'+P(p).join(' ')+'L'+P(q).join(' '),c,w);
+ const rect=(x,y,l,w,z)=>[[x,y,z],[x+l,y,z],[x+l,y+w,z],[x,y+w,z]];
+ const sides=(b,t)=>b.map((p,i)=>[p,b[(i+1)%4],t[(i+1)%4],t[i]]).filter((_,i)=>[-ca,-sa,ca,sa][i]>0).map(face=>poly(face,'#214962','#4b8499')).join('');
+ let s=start('Modelo tridimensional de captación',357)+sky('roofSky')+txt(20,26,'CAPTACIÓN   /   '+rods.length+' puntas   ·   R '+q.r+' m')+txt(679,26,'Margen '+F(q.margin)+' m',q.margin>0?'#70efd1':'#ffac75','end');
+ const deck=rect(0,0,l,w,0);s+=sides(rect(0,0,l,w,-1),deck)+poly(deck,'#183d56','#b6dceb');
+ for(const cell of q.cells)if(cell.length)s+=poly(cell,'none','#4592ae');
+ for(let i=0;i<18;i++)for(let j=0;j<12;j++){
+  const point=[l*(i+.5)/18,w*(j+.5)/12],v=P(point),ok=rods.some(([x,y])=>Math.hypot(point[0]-x,point[1]-y)<rad);
+  s+='<circle cx="'+v[0]+'" cy="'+v[1]+'" r="1.7" fill="'+(ok?'#51d2b7':'#ff8149')+'"/>';
+ }
+ if(box){
+  const [x,y,a,b,z]=box,t=rect(x,y,a,b,z);
+  s+=sides(rect(x,y,a,b,0),t)+poly(t,q.boxMargin>0?'#198989':'#b95336','#fff');
+ }
+ for(const [x,y] of rods){
+  const tip=[x,y,h],p=P(tip);
+  s+=edge([x,y],tip,'#dfedff',2)+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#ffca62"/>';
+ }
+ const [cx,cy]=worst,near=rods.reduce((a,b)=>Math.hypot(a[0]-cx,a[1]-cy)<Math.hypot(b[0]-cx,b[1]-cy)?a:b);
+ const d=Math.hypot(near[0]-cx,near[1]-cy),top=d<rad?h+Math.sqrt(q.r*q.r-d*d):q.r,cap=Math.sqrt(Math.max(0,q.r*q.r-(top-h)**2));
+ const xyz=(t,u)=>[cx+u*Math.cos(t),cy+u*Math.sin(t),top-Math.sqrt(Math.max(0,q.r*q.r-u*u))];
+ for(let j=1;j<=5;j++)s+=path('M'+Array.from({length:65},(_,i)=>P(xyz(Math.PI*i/32,j*cap/5)).join(' ')).join('L'),'#76cbea88',1);
+ for(let j=0;j<10;j++)s+=path('M'+Array.from({length:18},(_,i)=>P(xyz(Math.PI*j/5,i*cap/17)).join(' ')).join('L'),'#89dcff88',1);
+ const hit=P(worst);s+='<circle cx="'+hit[0]+'" cy="'+hit[1]+'" r="6" stroke="#fff" stroke-width="2" fill="'+(q.margin>0?'#148472':'#f5512b')+'"/>';
+ return s+txt(350,338,'Malla azul · esfera en punto crítico     /     Puntos naranja · exposición','#ccdeea','middle')+'</svg>';
+}
+
+
+function radius17(a){
+ return (a.basis==='NTC 4552-3'?{I:35,II:40,III:50,IV:55}:{I:20,II:30,III:45,IV:60})[a.level];
+}
+function checkRoof17(a,z,fail){
+ if(a.basis!=='NTC 4552-3')return;
+ if(!(N(a.building)>0&&N(a.building)<55))fail.push('NTC · requiere altura de estructura mayor que 0 e inferior a 55 m');
+ if(N(a.building)>radius17(a))fail.push('verificar exposición lateral por encima del radio');
+ if(N(a.h)-z<.25)fail.push('NTC · revisar altura libre mínima de 25 cm');
+}
 function calc(id,a,p){
+ if(['lightning','roof'].includes(id)&&a.basis===undefined)a={...a,basis:'IEC 62305-3',building:''};
  const x=k=>N(a[k]),missing=[],rows=[],issue=[],add=(k,v)=>rows.push([k,v]);
  let svg='',values={};
  const fail=s=>({rows:[['Pendiente',s]],ready:false,svg:'',values:{}});
  if(!form[id][2].every(([k,l,t])=>!Array.isArray(t)||id==='energy'&&a.mode==='Límites de fabricante'&&k!=='mode'||t.includes(a[k])))return fail('Selecciona las opciones aplicables.');
  if(!a.ref?.trim())missing.push('referencia técnica');
+ if(['ieee','iec','maker','roof'].includes(id))return advanced17(id,a,p);
  if(id==='lib'){
   if(!(x('ir')>0&&x('ir')<=1e5))return fail('Revisa Ir y el ajuste de la unidad.');
   const alt=a.family==='VIT',pts=(alt?vit:curves)[a.tr].map((t,i)=>[[1.5,6,7.2,10][i]*x('ir'),t,alt&&i===0?.7:.8]);
@@ -670,7 +1413,7 @@ function calc(id,a,p){
   add('RETIE Libro 3 p. 38','Comprobar alcance y excepciones del aviso ≥5 J/cm². No determina energía desde Icc, EPP ni condiciones de trabajo seguro.');
   svg=bars([['Normal · J/cm²',energies[0]],['Reducida · J/cm²',energies[1]]]);
  }else{
-  const [r,d]=({I:[20,10],II:[30,10],III:[45,15],IV:[60,20]})[a.level],l=x('l'),w=x('w'),h=x('h'),b=x('obs'),n=x('n'),s=x('space');
+  const r=radius17(a),d=({I:10,II:10,III:15,IV:20})[a.level],l=x('l'),w=x('w'),h=x('h'),b=x('obs'),n=x('n'),s=x('space');
   if(!(l>0&&w>0&&l<=1e4&&w<=1e4&&h>0&&h<=r&&b>=0&&b<h&&Number.isInteger(n)&&n>=0&&n<=1e4&&s>0))return fail('Revisa dimensiones, cantidad entera, separación y alturas. Se requiere 0 ≤ equipo < punta ≤ radio.');
   const reach=Math.sqrt(h*(2*r-h))-Math.sqrt(b*(2*r-b)),corner=Math.hypot(l,w)/2,per=2*(l+w),rec=Math.max(2,Math.ceil(per/d));
   if(reach<=corner)issue.push('esquina sin margen');
@@ -678,7 +1421,7 @@ function calc(id,a,p){
   if(s>d||n<rec)issue.push('revisar espaciamiento recomendado');
   if(n*s+1e-8<per||s>per)issue.push('tramo máximo incoherente con el perímetro');
   if(!a.bond?.trim())missing.push('SPT y equipotencialidad');
-  values={r,reach,corner,rec};
+  values={r,reach,corner,rec};checkRoof17(a,b,issue);add(a.basis,'Radio '+r+' m · altura de estructura '+(a.building||'sin indicar')+' m');
   add('NPR '+a.level+' · R '+r+' m',l+' × '+w+' m · punta '+h+' m · obstáculo '+b+' m · alcance '+F(reach)+' m / esquina '+F(corner)+' m');
   add('RETIE 3.13.1.3.2 · perímetro '+F(per)+' m',n+' bajantes · tramo máximo '+F(s)+' m · referencia '+d+' m · reparto uniforme orientativo '+rec);
   add('Protección integral',a.bond||'Pendiente. Verificar separación, materiales, DPS, electrodos, cajas, bajantes y anillos.');
@@ -729,15 +1472,21 @@ function view(r){return r.svg+r.rows.map(([k,v])=>'<p><b>'+e(k)+'</b> · '+e(v)+
 function stored(p){return JSON.parse(p.studies16||'{}')}
 function validate(p){
  const all=stored(p);
- if(!all||typeof all!=='object'||Array.isArray(all)||Object.keys(all).some(k=>!Object.hasOwn(form,k)||!all[k]||typeof all[k]!=='object'||Array.isArray(all[k])||form[k][2].some(([field])=>typeof all[k][field]!=='string')||!Object.keys(all[k]).every(j=>form[k][2].some(([key])=>key===j)&&typeof all[k][j]==='string'&&all[k][j].length<=(j==='data'?1600:100))))throw Error('Registro R16 inválido');
+ for(const name of ['lightning','roof']){
+  const rec=all?.[name];
+  if(rec&&typeof rec==='object'&&!Array.isArray(rec)&&!Object.hasOwn(rec,'basis')&&!Object.hasOwn(rec,'building')){
+   rec.basis='IEC 62305-3';rec.building='';p.studies16=JSON.stringify(all);
+  }
+ }
+ if(!all||typeof all!=='object'||Array.isArray(all)||Object.keys(all).some(k=>!Object.hasOwn(form,k)||!all[k]||typeof all[k]!=='object'||Array.isArray(all[k])||form[k][2].some(([field])=>typeof all[k][field]!=='string')||!Object.keys(all[k]).every(j=>form[k][2].some(([key])=>key===j)&&typeof all[k][j]==='string'&&all[k][j].length<=((j==='data'||j==='rods')?1600:100))))throw Error('Registro R16 inválido');
 }
 function items(){
  const p=state.project;
  return Object.entries(stored(p)).map(([id,a])=>[form[id][0],calc(id,a,p)]);
 }
-function flat(){return items().flatMap(([title,r])=>[[title,'R16 · prediseño'],...r.rows])}
+function flat(){return items().flatMap(([title,r])=>[[title,'R17 · prediseño'],...r.rows])}
 function sheets(title,out){
- for(const [name,r] of items())out.push(title('R16   /   Estudio preliminar',name)+'<div class="box16 reportBox16">'+view(r)+'</div><div class="fband">Resultados referidos a los datos declarados. Confirmar estudios, mediciones y revisión profesional antes de emitir.</div>');
+ for(const [name,r] of items())out.push(title('R17   /   Estudio preliminar',name)+'<div class="box16 reportBox16">'+view(r)+'</div><div class="fband">Resultados referidos a los datos declarados. Confirmar estudios, mediciones y revisión profesional antes de emitir.</div>');
 }
 function mount(reset=false){
  const p=state.project;
@@ -745,13 +1494,43 @@ function mount(reset=false){
  const box=$(id+'16');if(!box)continue;
  const key=k=>'r16'+id+k,read=()=>Object.fromEntries(fields.map(([k])=>[k,$(key(k)).value.trim()]));
  if(!$(key('out'))){
-  box.innerHTML='<div class="eyebrow">Ingeniería · R16</div><h3>'+label+'</h3><p>'+help+'</p><div class="formgrid">'+fields.map(([k,l,t])=>{
+  box.innerHTML='<div class="eyebrow">Ingeniería · R17</div><h3>'+label+'</h3><p>'+help+'</p><div class="formgrid">'+fields.map(([k,l,t])=>{
   const attr=' id="'+key(k)+'"';
   return '<label>'+l+(Array.isArray(t)?'<select'+attr+'><option value="">Seleccionar</option>'+t.map(v=>'<option>'+v+'</option>').join('')+'</select>':t==='area'?'<textarea rows="5" maxlength="1600"'+attr+'></textarea>':'<input type="'+(t||'number')+'" step="any" maxlength="100"'+attr+'>')+'</label>';
   }).join('')+'</div><div class="out16" id="'+key('out')+'" aria-live="polite"></div><div class="actions"><button class="btn primary">Registrar en memoria</button><button class="btn">Retirar registro</button></div><small id="'+key('status')+'"></small>';
-  box.oninput=()=>update();
-  box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+  if(id==='roof'){
+   $(key('out')).insertAdjacentHTML('beforebegin','<div class="formgrid"><label>Giro (°)<input id="az17" type="range" min="0" max="360" value="34"></label><label>Elevación (°)<input id="el17" type="range" min="5" max="90" value="28"></label><button type="button" class="btn" id="fillRoof17">Probar cuatro puntas</button></div>');
+   $('fillRoof17').onclick=()=>{if(Object.values(read()).some(Boolean)&&!confirm('¿Sustituir el borrador por geometría de ejemplo?'))return;
+   const sample={basis:'NTC 4552-3',building:'10',level:'III',l:'24',w:'16',h:'6',rods:'0;0\n24;0\n0;16\n24;16',box:'9;6;6;4;1.2',ref:'Geometría de ejemplo · riesgo por verificar'};
+   for(const k in sample)$(key(k)).value=sample[k];update()};
+  }
+  if(id==='maker'){
+   $(key('link')).parentElement.hidden=true;
+   const btn=document.createElement('button');btn.type='button';btn.className='btn';btn.textContent='Preparar ficha en la biblioteca';
+   btn.onclick=()=>{
+    const idx=catalogue17.findIndex(v=>v[1]===read().part);if(idx<0)return alert('Selecciona un modelo.');
+    const editor=$('stPart');if(!editor.hidden&&!confirm('¿Reemplazar los datos de la ficha en edición?'))return;
+    go('studio');$('stNew').click();editor.reset();
+    const [maker,ref,poles,amp,cut,rule]=catalogue17[idx];
+    for(const [k,v] of Object.entries({maker,ref,kind:'Interruptor',source:links17[idx],spec:'In · curva C',value:String(amp),unit:'A',notes:poles+'P · '+cut+' kA · '+rule}))editor.elements[k].value=v;
+    editor.elements.rev.focus();
+   };box.append(btn);
+  }
+  if(id==='ieee'){
+   const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent='Traer Icc del estudio IEC registrado';
+   btn.onclick=()=>{
+    const a=stored(state.project).iec;if(!a)return alert('Registra primero el estudio IEC.');
+    const q=calc('iec',a,state.project);if(!q.values.hi)return alert('Revisa los equivalentes IEC.');
+    if(!confirm('¿Corresponden al mismo punto y escenario? Se copiarán V, Hz e Icc trifásica máxima. Se borrarán los tiempos y la referencia de curva para revisarlos.'))return;
+    for(const [k,v] of Object.entries({v:a.v,hz:a.hz,ib:String(q.values.hi.k3),tn:'',tr:'',curve:'',ref:''}))$(key(k)).value=v;
+    update();
+   };box.append(btn);
+  }
+  box.oninput=event=>{if(id==='maker'&&event.target.id===key('circuit'))$(key('link')).value='';update()};
+  box.querySelectorAll('.actions button').forEach((b,i)=>b.onclick=()=>{
    const p=state.project,all=stored(p);
+   if(id==='maker'&&!i&&read().link&&read().link!==state.circuits[+read().circuit-1]?.id)return alert('Selecciona de nuevo el circuito para confirmar el cambio.');
+   if(id==='maker'&&!i)$(key('link')).value=state.circuits[+$(key('circuit')).value-1]?.id||'';
    if(!i&&!calc(id,read(),p).svg)return alert('Completa primero los datos válidos.');
    if((i||all[id])&&!confirm(i?'¿Retirar el registro?':'¿Actualizar el registro?'))return;
    if(i)delete all[id];else all[id]=read();
@@ -760,16 +1539,18 @@ function mount(reset=false){
  }
  function update(){
   const a=read(),r=calc(id,a,state.project),prior=stored(state.project)[id];
-  $(key('out')).innerHTML=view(r);
+  if(id==='roof'&&r.svg)r.svg=scene17(r.values,+$('az17').value,+$('el17').value);
+  if(id==='ieee')for(const k of ['w','h','b'])$(key(k)).parentElement.hidden=['VOA','HOA'].includes(a.ec);
+  $(key('out')).innerHTML=view(r)+(id==='maker'&&a.part?'<a target="_blank" rel="noopener noreferrer" href="'+links17[catalogue17.findIndex(v=>v[1]===a.part)]+'">Consultar ficha original</a>':'');
   $(key('status')).textContent=!prior?'Borrador sin registrar':JSON.stringify(prior)===JSON.stringify(a)?'Registrado · se recalcula con el proyecto actual':'Cambios sin registrar · la memoria conserva las entradas anteriores';
   if(id==='energy')for(const k of ['down','up','pre','total'])$(key(k)).parentElement.hidden=(k==='pre'||k==='total')===(a.mode==='Eaton ESD');
  }
- if(reset||!box.dataset.init){const saved=stored(p)[id]||{};for(const [k] of fields)$(key(k)).value=saved[k]??'';box.dataset.init='1'}
+ if(reset||!box.dataset.init){const saved=stored(p)[id]||{};for(const [k] of fields)$(key(k)).value=saved[k]??(k==='basis'?(saved.level?'IEC 62305-3':'NTC 4552-3'):'');box.dataset.init='1'}
  update();
  }
  if($('outline16'))$('outline16').innerHTML=items().map(([title,r])=>'<p><b>'+e(title)+'</b> · '+e(r.rows[0].join(' · '))+'</p>').join('');
 }
-return {mount,solar,calc,validate,flat,sheets};
+return {mount,solar,calc,validate,flat,sheets,short17,roof17};
 })();
 
 
@@ -1264,7 +2045,7 @@ function schema14(v){
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 99" style="display:block;width:100%;max-width:760px;margin:10px auto" role="img" aria-label="Distribución propuesta por seguidor"><rect width="670" height="99" rx="8" fill="#102b40"/><g fill="#fff" font-family="Arial" font-size="14" text-anchor="middle"><path stroke="#66d4be" stroke-width="2" d="M158 40H231 M394 40H478"/><g stroke="#66d4be" fill="#163e50"><rect x="16" y="15" width="142" height="50" rx="5"/><rect x="231" y="15" width="163" height="50" rx="5"/><rect x="478" y="15" width="175" height="50" rx="5"/></g><text x="87" y="45">'+v.ns+' en serie</text><text x="312" y="45">'+v.np+' cadena(s) / MPPT</text><text x="565" y="45">'+v.mp+' MPPT · Inversor</text><text x="335" y="86" fill="#a6dfd5" font-size="12">Distribución conceptual CC · Sin detalle de protecciones ni conexión CA</text></g></svg>';
 }
 document.addEventListener('DOMContentLoaded',()=>{$('demoLightning16').onclick=()=>{
- const demo={level:'III',l:'20',w:'12',h:'5',obs:'1',n:'5',space:'14',ref:'Ejemplo ficticio',bond:'Pendiente de estudio en sitio'};
+ const demo={basis:'NTC 4552-3',building:'10',level:'III',l:'20',w:'12',h:'5',obs:'1',n:'5',space:'14',ref:'Ejemplo ficticio',bond:'Pendiente de estudio en sitio'};
  if(Object.keys(demo).some(k=>$('r16lightning'+k).value)&&!confirm('¿Reemplazar el borrador visible por un ejemplo ficticio?'))return;
  for(const k in demo)$('r16lightning'+k).value=demo[k];
  $('r16lightningh').dispatchEvent(new Event('input',{bubbles:true}));
@@ -1448,13 +2229,14 @@ function sheetSVG(rows,index,count){
  svg+=line(0,596,700,596,1,'#a5bac5')+line(0,619,16,619,4,green)+text(26,623,'Barra común',12)+breaker(161,619)+text(187,623,'Interruptor',12)+text(309,623,'QG   General',12)+text(449,623,'—   Sin dato',12)+text(699,623,'ΔV   Caída de tensión',12,400,ink,'end');
  svg+=text(0,649,'RETIE 40284/2026 · ΔV acometida '+gFmt(gNum(p.retService))+' % (≤3 %) · Σ alim. + ramal ≤5 % · '+(p.retChange||'Cambios por documentar'),12,400,gray,'start',695);
  svg+=line(0,666,700,666,1.5,ink)+text(0,688,docShort(p.name||'Proyecto sin nombre',51),14,700,ink,'start',404)+text(700,688,docShort(p.docCode||'AYORK',22)+'   /   Rev. '+docShort(p.docRev||'01',8),13,700,ink,'end',274)+
- text(0,714,docShort(p.designer||'Responsable pendiente',42)+'   ·   Mat. '+docShort(p.license||'Pendiente',24),12,400,gray,'start',492)+text(700,714,new Date().toLocaleDateString('es-CO')+'   ·   PREDISEÑO',12,700,green,'end');
+ text(0,714,docShort(p.designer||'Responsable pendiente',42)+'   ·   Mat. '+docShort(p.license||'Pendiente',24),12,400,gray,'start',492)+text(700,714,issueCode18()+'   ·   PREDISEÑO',12,700,green,'end');
  return svg+'</svg>';
 }
 function downloadPlan(){
+ projectRead();renderReport();
  const i=Number($('planNumber').value);
  const svg=$('reportStatus').querySelectorAll('.diagram')[i];
- if(svg)download(new Blob([svg.outerHTML],{type:'image/svg+xml;charset=utf-8'}),'AYORK-U-'+docNo(i+1)+'.svg');
+ if(svg)download(new Blob([svg.outerHTML],{type:'image/svg+xml;charset=utf-8'}),'AYORK-U-'+docNo(i+1)+'-'+issueCode18()+'.svg');
 }
 function calculationRow({c,r,v,id}){
  const escText=(v,max)=>escapeHTML(docShort(v,max));
@@ -1481,7 +2263,7 @@ function renderReport(){
  const date=new Date().toLocaleDateString('es-CO'),code=esc(p.docCode||'AYORK',22),rev=esc(p.docRev||'01',8);
  const pair=(k,v)=>`<div><div class="kicker">${k}</div><div>${v}</div></div>`;
  const metric=(k,v)=>`<div><div class="kicker">${k}</div><div class="big">${v}</div></div>`;
- const sheets=[];
+ const emission=issueCode18(),sheets=[];
  const perPage=rows.some(({c})=>String(c.name).length>53||String(c.source||'').length>78)?3:4;
  const calcCount=Math.ceil(rows.length/perPage);
  const hasEarth=rodModel(p)!==null;
@@ -1570,7 +2352,7 @@ function renderReport(){
  folios14(title,sheets);R15.sheets(title,sheets);R16.sheets(title,sheets);
  Studio.append(sheets,title);
  const brand='<div class="fbrand"><svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg>AYORK</div>';
- $('reportStatus').innerHTML=sheets.map((body,i)=>`<div class="folio"><div class="between fhead">${brand}<div style="text-align:right"><div class="kicker">${code} · Rev. ${rev}</div><div class="fmuted">${date} · Prediseño</div></div></div>
+ $('reportStatus').innerHTML=sheets.map((body,i)=>`<div class="folio"><div class="between fhead">${brand}<div style="text-align:right"><div class="kicker">${code} · Rev. ${rev}</div><div class="fmuted">${date} · Prediseño · ${emission}</div></div></div>
  ${body}<div class="ffoot"><div class="between"><span>${esc(p.name||'Proyecto sin nombre',58)} · Requiere revisión profesional</span><span class="fpage">${docNo(i+1)} / ${docNo(sheets.length)}</span></div></div></div>`).join('');
  const select=$('planNumber'),old=select.value;
  select.innerHTML=Array.from({length:planCount},(_,i)=>'<option value="'+i+'">Plano U-'+docNo(i+1)+'</option>').join('');
@@ -3879,6 +4661,120 @@ function renderBudget(){
  b.textContent='Recorridos de circuitos: '+(sum>0&&Number.isFinite(sum)?gFmt(sum)+' m':'pendientes')+' · '+cs.length+' circuitos. '+(m?Ground.quantities(m,p):'Sin geometría SPT definida.')+' Presupuesto total pendiente de cotizaciones y cantidades verificadas.';
 }
 
+// Shared revision identifier for the exported calculation and drawing.
+function issueCode18(){
+ const p=state.project;
+ const key=JSON.stringify([p.name,p.docCode,p.docRev,p.phases,p.vLN,p.vLL,p.sequence,
+  p.retService,p.retFeeder,p.retBasis,p.retBoard,p.retBus,p.retMain,p.retBreak,p.iccMax,p.earthing,state.circuits]);
+ return crc18(new TextEncoder().encode(key)).toString(16).toUpperCase().padStart(8,'0');
+}
+function crc18(bytes){
+ let value=0xffffffff;
+ for(const byte of bytes){
+  value^=byte;
+  for(let bit=0;bit<8;bit++)value=(value>>>1)^((value&1)?0xedb88320:0);
+ }
+ return (value^0xffffffff)>>>0;
+}
+function zip18(parts){
+ const encode=new TextEncoder(),files=[],entries=[];
+ let offset=0,centralSize=0;
+ const record=(size,fields)=>{
+  const bytes=new Uint8Array(size),view=new DataView(bytes.buffer);
+  for(const [pos,n,wide] of fields)wide?view.setUint32(pos,n,true):view.setUint16(pos,n,true);
+  return bytes;
+ };
+ for(const [path,content] of Object.entries(parts)){
+  const name=encode.encode(path),data=encode.encode(content),crc=crc18(data);
+  const local=record(30,[[0,0x04034b50,1],[4,20],[12,33],[14,crc,1],[18,data.length,1],[22,data.length,1],[26,name.length]]);
+  const entry=record(46,[[0,0x02014b50,1],[4,20],[6,20],[14,33],[16,crc,1],[20,data.length,1],[24,data.length,1],[28,name.length],[42,offset,1]]);
+  files.push(local,name,data);entries.push(entry,name);
+  offset+=local.length+name.length+data.length;centralSize+=entry.length+name.length;
+ }
+ const count=entries.length/2;
+ const end=record(22,[[0,0x06054b50,1],[8,count],[10,count],[12,centralSize,1],[16,offset,1]]);
+ return new Blob([...files,...entries,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function exportWorkbook18(){
+ projectRead();renderReport();
+ const p=state.project,t=totals(),issue=issueCode18();
+ const finite=x=>Number.isFinite(x)?x:'',val=x=>String(x??'').trim()===''?'':finite(n(x));
+ const ref=(row)=>row.map((_,i)=>column18(i+1));
+ const fc=(f,v)=>({f,v}), svc=routeCheck(p,0), limit=state.circuits.length+1;
+ const hdr=['Circuito','Descripción','Conexión','Cantidad','W por unidad','fp','V','Continua (1/0)','Longitud (m)','R (Ω/km)','X (Ω/km)','In (A)','Iz tabla (A)','Ft','Fg','Tope terminal (A)','Objetivo ramal (%)','Icc (kA)','Icu/Icn (kA)','Calibre Cu','PE base Cu','Lámina','Estado en memoria','Potencia (W)','Potencia (VA)','Corriente (A)','Ib (A)','Iz (A)','ΔV ramal (%)','ΔV alim. + ramal (%)','Control de recorrido','Coincidencia con la emisión'];
+ const circuits=[hdr],issued=[hdr];
+ state.circuits.forEach((c,i)=>{
+  const r=circuitCalc(c),v=conductorCalc(c),profile=check14(c),j=i+2;
+  const inputs=['C-'+docNo(i+1),c.name||'Sin nombre',c.connection,val(c.qty),val(c.w),val(c.pf),val(c.connection?.includes('N')?p.vLN:p.vLL),c.continuous?1:0,val(c.length),val(c.r),val(c.x),val(c.breaker),val(c.ampacity),val(c.tempFactor),val(c.groupFactor),finite(profile?.cap),val(c.vdLimit),val(c.isc),val(c.icu),c.cu14?.awg??'',c.cu14?pe14(+c.breaker)||'':'','U-'+docNo(Math.floor(i/7)+1),v.status];
+  const q=routeCheck(p,v.drop);
+  const route=v.drop===undefined?'PENDIENTE':q.high||v.drop>n(c.vdLimit)?'REVISAR':q.ready?'PARCIAL':'PENDIENTE';
+  const results=[finite(r.P),finite(r.S),finite(r.I),r.valid?finite(r.I*(c.continuous?1.25:1)):'',finite(v.amp),finite(v.drop),finite(q.total),route];
+  issued.push([...inputs,...results,'Referencia']);
+  const guard='AND(ISNUMBER(D#),D#>0,D#=INT(D#),ISNUMBER(E#),E#>0,ISNUMBER(F#),F#>0,F#<=1,ISNUMBER(G#),G#>0,OR(C#="AN",AND(Control!$B$9>=2,OR(C#="BN",C#="AB")),AND(Control!$B$9=3,OR(C#="CN",C#="BC",C#="CA",C#="ABC"))))';
+  const conductor='AND(ISNUMBER(Z#),COUNT(I#:K#,M#:O#,Q#)=7,I#>0,J#>0,K#>=0,M#>0,N#>0,O#>0,O#<=1,Q#>0)';
+  const formulas=[
+   'IF('+guard+',D#*E#,"")',
+   'IF(ISNUMBER(X#),X#/F#,"")',
+   'IF(ISNUMBER(Y#),Y#/(G#*IF(C#="ABC",SQRT(3),1)),"")',
+   'IF(ISNUMBER(Z#),Z#*IF(H#=1,1.25,1),"")',
+   'IF('+conductor+',IF(ISNUMBER(P#),MIN(P#,M#*N#*O#),M#*N#*O#),"")',
+   'IF(ISNUMBER(AB#),IF(C#="ABC",SQRT(3),2)*Z#*I#*(J#*F#+K#*SQRT(MAX(0,1-F#^2)))/(10*G#),"")',
+   'IF(AND(ISNUMBER(AC#),ISNUMBER(Control!$B$7),Control!$B$7>=0),Control!$B$7+AC#,"")',
+   'IF(NOT(ISNUMBER(AC#)),"PENDIENTE",IF(OR(AC#>Q#,AC#>5,Control!$B$6>3,Control!$B$7>5,AND(ISNUMBER(AD#),AD#>5)),"REVISAR",IF(AND(ISNUMBER(Control!$B$6),Control!$B$6>=0,ISNUMBER(AD#),LEN(TRIM(Control!$B$8))>0),"PARCIAL","PENDIENTE")))'
+  ];
+  const sameInputs=ref(inputs).map(col=>col+'#=Emitido!'+col+'#');
+  const sameValues=['X','Y','Z','AA','AB','AC','AD'].map(col=>'IF(AND(ISNUMBER('+col+'#),ISNUMBER(Emitido!'+col+'#)),ABS('+col+'#-Emitido!'+col+'#)<=1E-8*MAX(1,ABS(Emitido!'+col+'#)),AND('+col+'#="",Emitido!'+col+'#=""))');
+  const compare='IF(AND('+[...sameInputs,...sameValues,'AE#=Emitido!AE#'].join(',')+'),"COINCIDE","DIFIERE")';
+  circuits.push([...inputs,...[...formulas,compare].map((f,k)=>fc(f.replaceAll('#',j),k<results.length?results[k]:'COINCIDE'))]);
+ });
+ const totalFormula=(col,value)=>fc(limit>1?'SUM(Circuitos!'+col+'2:'+col+limit+')':'0',value);
+ const control=[
+  ['AYORK · Cotejo de ingeniería','Edición R18 · Prediseño'],
+  ['Proyecto',p.name||'Proyecto sin nombre'],['Código',p.docCode||'AYORK'],['Revisión',p.docRev||'01'],['Identificador de emisión',issue],
+  ['ΔV acometida (%)',finite(svc.service)],['ΔV alimentador (%)',finite(svc.feeder)],['Soporte del recorrido',p.retBasis||''],['Fases disponibles',n(p.phases)],
+  ['Potencia instalada (W)',totalFormula('X',t.P)],['Potencia instalada (VA)',totalFormula('Y',t.S)],['Circuitos con corriente válida',fc(limit>1?'COUNT(Circuitos!Z2:Z'+limit+')':'0',t.valid)],
+  ['Cotejo con plano y memoria',fc(limit>1?'IF(AND(COUNTIF(Circuitos!AF2:AF'+limit+',"COINCIDE")='+state.circuits.length+',B6=B19,B7=B20,B8=B21,B9=B22,B2=B23,B3=B24,B4=B25),"COINCIDE","DIFIERE")':'"SIN CIRCUITOS"',limit>1?'COINCIDE':'SIN CIRCUITOS')],
+  ['Alcance','Cargas conectadas. Las filas inválidas se señalan en Circuitos y se excluyen de la suma. Revisar demanda y cargas especiales por separado.'],
+  ['Fuentes','RETIE 40284/2026 Libro 3 título 26 f. NTC 2050 segunda actualización 210.19, 210.20, 240.4 y 310.15 según el caso.'],
+  ['Uso','Circuitos recalcula. Emitido conserva la referencia del plano y la memoria. Si cambias el diseño en AYORK, vuelve a exportar los tres archivos.'],
+  ['Estado de ingeniería','La coincidencia de cifras no sustituye la revisión profesional. PE base, Icc e Icu/Icn se registran como datos de referencia.'],
+  ['Emisión','Valores de control congelados'],
+  ['ΔV acometida en la emisión',finite(svc.service)],['ΔV alimentador en la emisión',finite(svc.feeder)],['Soporte en la emisión',p.retBasis||''],['Fases en la emisión',n(p.phases)],
+  ['Proyecto en la emisión',p.name||'Proyecto sin nombre'],['Código en la emisión',p.docCode||'AYORK'],['Revisión en la emisión',p.docRev||'01']
+ ];
+ download(workbook18({Control:control,Circuitos:circuits,Emitido:issued}),'AYORK-'+issue+'.xlsx');
+}
+function column18(i){
+ let name='';
+ while(i>0){i--;name=String.fromCharCode(65+i%26)+name;i=Math.floor(i/26)}
+ return name;
+}
+function workbook18(tables){
+ const mains='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rels='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+ const names=Object.keys(tables),xml=s=>escapeHTML(String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''));
+ const files={
+ '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+names.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>',
+ '_rels/.rels':'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rels+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ 'xl/workbook.xml':'<workbook xmlns="'+mains+'" xmlns:r="'+rels+'"><sheets>'+names.map((name,i)=>'<sheet name="'+name+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>',
+ 'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+pkg+'">'+names.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rels+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="styles" Type="'+rels+'/styles" Target="styles.xml"/></Relationships>',
+ 'xl/styles.xml':'<styleSheet xmlns="'+mains+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00###"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14334B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf xfId="0" numFmtId="164" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ };
+ names.forEach((name,s)=>{
+  const rows=tables[name],control=s===0;
+  const cells=rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((c,j)=>{
+   const address=column18(j+1)+(i+1),formula=typeof c==='object'&&c!==null;
+   const value=formula?c.v:c,isNum=typeof value==='number'&&Number.isFinite(value);
+   const start='<c r="'+address+'" s="'+(i===0?1:isNum&&!Number.isInteger(value)?2:0)+'"';
+   if(formula)return start+' t="'+(isNum?'n':'str')+'"><f>'+xml(c.f)+'</f><v>'+xml(value)+'</v></c>';
+   if(isNum)return start+'><v>'+value+'</v></c>';
+   return value===''||value==null?'':start+' t="inlineStr"><is><t xml:space="preserve">'+xml(value)+'</t></is></c>';
+  }).join('')+'</row>').join('');
+  const columns=control?'<col min="1" max="1" width="35" customWidth="1"/><col min="2" max="2" width="105" customWidth="1"/>':'<col min="1" max="1" width="13" customWidth="1"/><col min="2" max="2" width="35" customWidth="1"/><col min="3" max="32" width="22" customWidth="1"/>';
+  files['xl/worksheets/sheet'+(s+1)+'.xml']='<worksheet xmlns="'+mains+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+columns+'</cols><sheetData>'+cells+'</sheetData>'+(!control?'<autoFilter ref="A1:AF'+rows.length+'"/>':'')+'</worksheet>';
+ });
+ return zip18(files);
+}
+
 function exportExcelAYORK(){
  projectRead();
  const p=state.project,t=totals(),dem=calcDemandBreakdown();
@@ -4190,7 +5086,7 @@ window.addEventListener('DOMContentLoaded',()=>{
    <div id="budgetOut"></div>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
-   <button class="btn" onclick="exportExcelAYORK()">Exportar Excel AYORK (.xls)</button>
+   <button class="btn primary" onclick="exportWorkbook18()">Excel del proyecto (.xlsx)</button><button class="btn" onclick="exportExcelAYORK()">Resumen estático (.xls)</button>
    <button class="btn" onclick="runSelfTest()">Ejecutar autodiagnóstico (M)</button>
   </div>
   <div class="notice" style="margin-top:12px"><b>Aviso profesional (M.45):</b> Todo diseño final, plano unifilar y memoria de cálculo debe ser revisado y firmado por un profesional competente conforme al RETIE vigente. Datos almacenados 100% localmente en el navegador.</div>`);
