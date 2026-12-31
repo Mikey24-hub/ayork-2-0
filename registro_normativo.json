@@ -210,5 +210,22 @@
       "Eaton CA134002"
     ],
     "alcance": "Prediseño y contrastes parciales. No acredita conformidad."
+  },
+  "r17": {
+    "version": "17.0",
+    "fichas": [
+      "AF17",
+      "SC17",
+      "LPS17",
+      "CAT17"
+    ],
+    "documento": "docs/INGENIERIA-R17.md",
+    "referencias": [
+      "IEEE 1584-2018",
+      "IEC 60909-0:2026",
+      "NTC 4552-3:2008",
+      "RETIE 3.13"
+    ],
+    "alcance": "Prediseño, verificación parcial por escenarios, pendiente de revisión profesional."
   }
 }
