@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),net=require('node:net'),https=require('node:https'),path=require('node:path');
 const service=require('../review.cjs');
+const reviewLimits=require('../review-limits.cjs');
 const certs=JSON.parse(require('node:child_process').execFileSync(process.env.AYORK_PYTHON||'python',[path.join(__dirname,'fixtures.py')],{windowsHide:true}));
 const host='127.0.0.1';
 const listen=s=>new Promise(r=>s.listen(0,host,()=>r(s.address().port)));
@@ -11,6 +12,21 @@ const sensor={id:'TEMP_01',source:'Banco',metric:'Temperatura',unit:'°C',origin
 const cfg={team:'Test',project:fixture.studio.id,asset,sensor:sensor.id,source:sensor.source,unit:sensor.unit,origin:sensor.origin};
 const mod={...cfg,protocol:'modbus',address:12,device:1,signed:true,scale:0.1,offset:0};
 const mqtt={...cfg,protocol:'mqtt',topic:'test/temperatura'};
+function checkBudgets(){
+ const take=reviewLimits(),time=61000;
+ const editor={team:'Equipo',user:'Editor'},reader={team:'Equipo',user:'Lector'},other={team:'Otro',user:'Editor'};
+ for(let i=0;i<30;i++)assert.equal(take(null,time),0);
+ assert.equal(take(null,time),59);
+ for(let i=0;i<120;i++)assert.equal(take(editor,time),0);
+ assert.equal(take(editor,time),59);
+ for(let i=0;i<60;i++)assert.equal(take(reader,time),0);
+ assert.equal(take(reader,time),59);
+ assert.equal(take(other,time),0);
+ for(let i=181;i<900;i++)assert.equal(take({team:'Grupo'+i,user:'Editor'},time),0);
+ assert.equal(take({team:'GrupoNuevo',user:'Editor'},time),59);
+ assert.equal(take(editor,120000),0);
+ assert.equal(take(null,120000),0);
+}
 async function bridge(app,c,invalid=false){
  const server=net.createServer(sock=>{
   sock.on('error',()=>{});
@@ -40,6 +56,7 @@ async function bridge(app,c,invalid=false){
  try{return await app.capture({...c,port})}finally{await stop(server)}
 }
 (async()=>{
+ checkBudgets();
  assert.throws(()=>service(':memory:',{host:'0.0.0.0',ca:certs.ca,...certs.localhost}));
  const app=service(':memory:',{host,ca:certs.ca,...certs.localhost});
  const port=await listen(app.server),key=app.invite('Test','Autor','editor'),reader=app.invite('Test','Otro','lector');
@@ -69,6 +86,6 @@ async function bridge(app,c,invalid=false){
   assert.equal(data.rows.length,2);assert.equal(data.rows[0].value,-12.3);assert.equal(data.rows[0].quality,'Dudosa');
   assert.equal(data.rows[0].meta.protocol,'modbus');assert.equal(data.rows[1].meta.protocol,'mqtt');assert.equal(data.rows[1].value,24);
   assert.equal(data.sensor.limits.max,22);
-  console.log('PASS TLS mutuo, identidad, permisos, límites, MQTT y Modbus fragmentados, tramas rechazadas y persistencia');
+  console.log('PASS TLS mutuo, identidad, permisos, cuotas por usuario/equipo y global, MQTT y Modbus fragmentados, tramas rechazadas y persistencia');
  }finally{await stop(app.server)}
 })().catch(e=>{console.error(e.message);process.exitCode=1});

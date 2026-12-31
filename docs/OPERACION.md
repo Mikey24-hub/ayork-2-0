@@ -66,7 +66,9 @@ Escribe `respaldo` en la consola del servidor. Se genera otro archivo SQLite con
 
 SQLite y los archivos exportados no están cifrados por la aplicación. Usa una cuenta de sistema protegida, cifrado de disco y una estación de confianza. El operador local y cualquier persona con acceso al archivo pueden leerlo. La auditoría no está firmada. No publiques el modo HTTP local en la LAN ni en Internet. Consulta la guía de seguimiento para la opción de red privada con TLS mutuo. No sustituye un servidor corporativo con autenticación administrada. Los proyectos de la versión anterior que solo estuvieron en memoria no se pueden recuperar si la sesión ya se cerró sin exportarlos.
 
-Por equipo se admiten 50 revisiones de hasta 300 filas, 100 copias completas de hasta 2 MB, 500 órdenes y 100 canales. Cada lote admite 500 muestras y la interfaz limita el archivo a 145 000 bytes. La base de lecturas crece sin borrado automático. El límite global de solicitudes es 180 por minuto. Los tiempos y el tamaño de la base no han sido validados a escala industrial.
+Por equipo se admiten 50 revisiones de hasta 300 filas, 100 copias completas de hasta 2 MB, 500 órdenes y 100 canales. Cada lote admite 500 muestras y la interfaz limita el archivo a 145 000 bytes. Las solicitudes válidas tienen presupuestos de 120 por usuario, 180 por equipo y 900 en total por minuto. Las solicitudes sin una sesión válida tienen un presupuesto compartido de 30 por minuto. Una respuesta 429 indica el tiempo de espera en `Retry-After`.
+
+En el primer inicio con el esquema SQLite 2, el servidor mueve los eventos previos a una tabla de auditoría dentro de una transacción. Guarda una copia del archivo SQLite antes de actualizar. **Exportar historial** conserva el formato JSON y reúne los eventos de ese equipo en páginas de hasta 500, con un corte fijado al iniciar. SQLite y sus respaldos conservan todos los eventos y muestras. Planifica espacio y retención de respaldos según las necesidades del equipo. Los tiempos y el tamaño de la base siguen pendientes de validación a escala industrial.
 
 ## Pruebas reproducibles
 

@@ -11,7 +11,8 @@ function service(file=':memory:',secure=null){
   const {host,cert,key,ca}=secure;
   if(require('node:net').isIPv4(host)===false||!/^(?:127\.0\.0\.1$|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(host)||!cert||!key||!ca)throw Error('El modo privado requiere IPv4 privada concreta y certificados.');
  }
- const db=require('./storage.cjs')(file),sessions=new Map(),limits=new Map();
+ const db=require('./storage.cjs')(file),sessions=new Map();
+ const takeRequest=require('./review-limits.cjs')();
  function invite(team,user,role){
   if(!uid(team)||!uid(user)||!roles.includes(role))throw Error('Usa equipo, nombre y rol válidos.');
   const u=db.grant(team,user,role);
@@ -28,13 +29,21 @@ function service(file=':memory:',secure=null){
    check(m?.enabled&&m.generation===u.generation&&m.role===role&&expires>Date.now(),'Sesión vencida o revocada.',401);
    const {op,version,note,target,model,revision,count}=b;
    check(size<=(op==='copySave'?2100000:150000),'Solicitud demasiado grande.',413);
+   if(op==='history'&&b.payload!==undefined){
+    const {after,through}=b.payload||{};
+    check(Number.isSafeInteger(after)&&Number.isSafeInteger(through)&&after>0&&after<through,'Página de auditoría inválida.');
+    return db.auditPage(team,after,through);
+   }
    const room=db.get(team),list=room.versions,last=list.at(-1),v=list.length;
    const send=(status,message)=>check(false,message,status);
    const fail=()=>check(false,'Acción no autorizada.',403);
-   if(op==='exit'){db.audit(room,u,'Salida');db.put(team,room);return true}
+   const sensors=()=>room.sensors.map(s=>({...s,recent:db.recent(team,s,12)}));
+   if(op==='exit'){db.audit(room,u,'Salida');return true}
+   if(op==='history')return {...db.auditPage(team),versions:list,orders:room.orders,sensors:sensors()};
    if(!['submit','comment','approve','return','read'].includes(op)){
     const response=operate(db,u,room,b);
-    db.put(team,room);if(response)return response;
+    if(response)return response;
+    db.put(team,room);
    }else if(op!=='read'){
     if(u.role==='lector')return fail();
     if(count!==(last?.comments.length||0)||version!==v||revision!==(last?.id||''))return send(409,'La versión cambió. Actualiza antes de continuar.');
@@ -66,8 +75,7 @@ function service(file=':memory:',secure=null){
     }
     db.audit(room,u,op);db.put(team,room);
    }
-   const sensors=room.sensors.map(s=>({...s,recent:db.recent(team,s,12)}));
-   return {...room,sensors,units,copies:role==='editor'?db.copies(team):[],revision:list.at(-1)?.id||'',me:{team,user,role,expires}};
+   return {...room,sensors:sensors(),units,copies:role==='editor'?db.copies(team):[],revision:list.at(-1)?.id||'',me:{team,user,role,expires}};
  }
  const server=secure?require('node:https').createServer({key:secure.key,cert:secure.cert,ca:secure.ca,minVersion:'TLSv1.3',requestCert:true,rejectUnauthorized:true}):http.createServer();
  server.on('request',async(req,res)=>{
@@ -84,13 +92,15 @@ function service(file=':memory:',secure=null){
   }
   if(req.method!=='POST'||req.url!=='/review')return send(404,'Ruta no disponible');
   if(req.headers.origin!==(secure?'https://':'http://')+host||req.headers['content-type']!=='application/json')return send(403,'Origen inválido');
-  const bucket=Math.floor(Date.now()/60000);
-  if(!limits.has(bucket)){limits.clear();limits.set(bucket,0)}
-  limits.set(bucket,limits.get(bucket)+1);
-  if(limits.get(bucket)>180)return send(429,'Espera un minuto.');
   const key=(req.headers.authorization||'').replace(/^Bearer /,'');
   const u=sessions.get(key);
-  if(secure&&u&&req.socket.getPeerCertificate().subject?.CN!==u.user)return send(403,'El certificado no corresponde al usuario.');
+  const certificateMismatch=secure&&u&&req.socket.getPeerCertificate().subject?.CN!==u.user;
+  const retryAfter=takeRequest(u&&u.expires>Date.now()&&!certificateMismatch?u:null);
+  if(retryAfter){
+   res.setHeader('Retry-After',retryAfter);
+   return send(429,'Límite de consultas alcanzado. Reintenta en '+retryAfter+' s.');
+  }
+  if(certificateMismatch)return send(403,'El certificado no corresponde al usuario.');
   if(!u||u.expires<=Date.now())return send(401,'Sesión inválida o vencida.');
   try{
    let size=0,chunks=[];
