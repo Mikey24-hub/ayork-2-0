@@ -1,0 +1,43 @@
+{
+  "issue": "B36AB097",
+  "rows": [
+    {
+      "id": "NORTE",
+      "sets": 2,
+      "ib": 226.94230769230774,
+      "inN": 92.25,
+      "drop": 0.6634978567327144,
+      "ix": 300,
+      "k": null,
+      "label": "F 2 × 1/0 AWG / N 2 × 1/0 AWG"
+    },
+    {
+      "id": "SUR",
+      "sets": 2,
+      "ib": 158.11388300841898,
+      "inN": 135,
+      "drop": 0.4796947994211695,
+      "ix": 272,
+      "k": 0.86,
+      "label": "F 2 × 1/0 AWG / N 2 × 1/0 AWG"
+    }
+  ],
+  "checks": [
+    "Controles de paralelo y JSON",
+    "[[],[]]",
+    "NTC 310.10(H) mínimo",
+    "Suma de Iz de dos juegos",
+    "IEC 2024 k e intensidades RMS",
+    "Misma sección IEC",
+    "Caída fundamental por dos juegos",
+    "Tramo conservador y límite IEC",
+    "Bloqueo de reparto sin soporte",
+    "Agrupamiento de dos juegos en un ducto",
+    "Seis portadores en ducto compartido",
+    "Tercer orden no puede superar RMS 3n",
+    "Bloqueo por base térmica IEC insuficiente",
+    "Dominio IEC paralelo solo ductos separados"
+  ],
+  "count": 25,
+  "packed": 22
+}

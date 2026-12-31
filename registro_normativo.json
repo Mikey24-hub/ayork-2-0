@@ -245,5 +245,15 @@
       "NTC 2050 segunda actualización, 110.14(C), 215.2(A), 220.61, 240.4, 250.122 y 310.15(B)"
     ],
     "ficha": "docs/ALIMENTADORES-R20.md"
+  },
+  "r21": {
+    "version": "21.0",
+    "alcance": "Dos a seis juegos simétricos, Cu, neutro con armónicos en 3F equilibrado, compactación de PDF",
+    "referencias": [
+      "RETIE 40284/2026, Libro 3, 3.27.1 f",
+      "NTC 2050, 310.10(H), 250.122(F) y 310.15(B)",
+      "IEC 60364-5-52:2009+AMD1:2024, 523, 524 y anexo E.52.1"
+    ],
+    "ficha": "docs/PARALELOS-ARMONICOS-R21.md"
   }
 }
