@@ -81,6 +81,7 @@ const {server,invite,revoke}=require('../review.cjs')();
   await x.click('[data-op='+op+']');const response=await wait;assert.equal(response.status(),200,await response.text());await x.waitForTimeout(120);
  }
  await act(ed,'submit','Entrega inicial');
+ assert.equal(await ed.innerText('#projectStatus').then(x=>x.toLowerCase()),'en revisión');
  const rv=await login(review);
  assert.match(await rv.innerText('#stVersions'),/QF-01/);
  const first=(await post(read,{op:'read'}))[1],body={revision:first.revision,version:1,count:0,op:'approve',note:'Prueba'};
@@ -91,6 +92,7 @@ const {server,invite,revoke}=require('../review.cjs')();
  assert.equal((await post(review,body))[0],409);
  await act(rv,'return','Actualizar potencia');
  await ed.click('#stRefresh');await ed.waitForSelector('#stVersions details');
+ await ed.waitForFunction(()=>$('projectStatus').textContent==='Requiere correcciones',null,{timeout:2500});
  await ed.evaluate(()=>{state.circuits[0].w*=2;renderAll()});
  await act(ed,'submit','Potencia actualizada');
  await rv.click('#stRefresh');await rv.waitForSelector('[data-op=approve]');
@@ -100,6 +102,12 @@ const {server,invite,revoke}=require('../review.cjs')();
   const res=await w;await page.waitForTimeout(180);assert.equal(res.status(),200,selector+' '+res.status());
  }
  await clickAndCheck(ed,'#stRefresh');
+ assert.match(await ed.textContent('#progressReview'),/Ficha aprobada por/);
+ await ed.evaluate(()=>{state.project.address+=' cambio';persist()});
+ await ed.waitForFunction(()=>$('projectStatus').textContent==='Cambios sin revisar',null,{timeout:2500});
+ await ed.evaluate(()=>{state.project.address=state.project.address.slice(0,-7);persist()});
+ await ed.waitForFunction(()=>$('projectStatus').textContent==='Ficha aprobada',null,{timeout:2500});
+ console.log('OK revisión, devolución, aprobación de ficha y edición fuera del resumen');
  await clickAndCheck(ed,'#opSave');
  const copyWait=ed.waitForEvent('download');await clickAndCheck(ed,'#opGet');
  const stored=JSON.parse(require('node:fs').readFileSync(await (await copyWait).path(),'utf8'));

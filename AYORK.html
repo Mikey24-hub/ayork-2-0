@@ -244,6 +244,27 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 .w-bar i{display:block;height:100%;border-radius:999px;background:#1d5fbf;transition:width .4s cubic-bezier(.2,.8,.2,1)}
 .w-bar i.ok{background:#16845b}.w-bar i.warn{background:#d99a31}.w-bar i.bad{background:#b93838}
 
+#ayorkProgressBar{background:white;border:1px solid #d6e1eb;border-radius:13px;margin-bottom:14px;color:#17354f;font-size:13px}
+#ayorkProgressBar summary{display:flex;align-items:center;gap:14px;cursor:pointer;padding:12px 15px;font-weight:650;list-style:none}
+#ayorkProgressBar summary::-webkit-details-marker{display:none}
+#ayorkProgressBar .track{background:#e3edf1;height:7px;flex:1;border-radius:8px;overflow:hidden}
+#ayorkProgressFill{display:block;height:100%;background:#008362;transition:width .2s}
+#progressCount{color:#075e79}
+#progressCount:after{content:' ↓'}
+#ayorkProgressBar[open] #progressCount:after{content:' ↑'}
+#progressTasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 18px;padding:0 15px}
+#progressTasks button{background:white;color:inherit;border:0;border-top:1px solid #e6edf2;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 3px}
+#progressTasks button:hover{background:#eef7fa}
+#progressTasks strong{white-space:nowrap;color:#006652}
+#progressTasks b{color:#a43115}
+#ayorkProgressBar p,#progressReview:not(:empty){margin:10px 15px;color:#476078;line-height:1.5}
+#ayorkProgressBar .btn{margin:0 15px 14px}
+#projectStatus{font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:.03em}
+#projectStatus[data-tone=normal]{color:#164e72;background:#eef6fe;border-color:#cee3f3}
+#projectStatus[data-tone=warn]{color:#962f10;background:#fff2ec;border-color:#f5c8b6}
+#projectStatus[data-tone=ok]{color:#00604a;background:#e7faf3;border-color:#bde9d8}
+@media(max-width:490px){#ayorkProgressBar summary{flex-wrap:wrap;gap:9px;justify-content:space-between;font-size:12px}#ayorkProgressBar .track{order:3;flex:0 0 100%}#projectStatus{max-width:48%;font-size:10px}}
+@media print{#ayorkProgressBar{display:none}}
 </style>
 <style>#studio{overflow-wrap:anywhere}#studio .panel{min-width:0;margin-bottom:16px}#studio .stGrid{display:grid;grid-template-columns:1.68fr 1fr;gap:16px}#studio .stBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}#studio .stBar :is(select,input){width:auto;max-width:100%}#studio label{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}#studio .actions{margin:12px 0;flex-wrap:wrap}#studio .stText,#studio details,#stInfo,#stList{font-size:13px;line-height:1.6}#studio .stText{color:#43576b}#studio details,#studio form{padding:14px 0;border-top:1px solid #dce4ea}#studio summary{cursor:pointer;font-weight:650}#studio [hidden]{display:none!important}#stScene svg{width:100%;border-radius:12px}#stScene [data-i]{cursor:pointer}#studio :focus-visible{outline:3px solid #df8a16;outline-offset:2px}#studio .stRow{padding:10px 0;border-bottom:1px solid #dce4ea}#studio .stData{padding:12px;background:#edf6f5;border-radius:9px;margin:12px 0;color:#174855}#studio .stData b{display:block;font-size:18px}#studio a{color:#006956;text-decoration:underline}#studio h3{margin:0 0 12px}#studio [role=status]{font-size:14px;font-weight:bold;color:#814110}#studio select,#studio input{min-width:0;max-width:100%}#stMsg{scroll-margin-top:80px}@media(max-width:1050px){#studio .stGrid{grid-template-columns:1fr}}@media(max-width:580px){#studio .formgrid{grid-template-columns:1fr}#studio .actions .btn{white-space:normal}}#studio :is(select,input:not([type=range])){padding:9px 11px;border:1px solid #bccdd6;border-radius:7px;background:white;color:#15354a;font:inherit;width:100%;box-sizing:border-box}#studio .stBar :is(select,input:not([type=range])){width:auto;font-size:13px}#studio input[type=range]{accent-color:#037765;width:165px}#studio .btn.primary{background:#00715f;color:white}#studio .stBar label{display:flex;align-items:center}#studio .stRow{white-space:normal}#stScene svg{background:#102b40}#studio h1{line-height:1.15}#studio .actions input{flex:1;min-width:160px}</style>
 <style>#opPanel{border-top:2px solid #d5e4ea;padding-top:18px;margin-top:12px}#opPanel .opBox{min-width:0;background:#f7fafc;border:1px solid #dde7ee;padding:16px;border-radius:12px}#opData .stGrid{grid-template-columns:1fr 1fr}#opPanel .formgrid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}#opPanel label{margin:8px 0}#opPanel .opItem{padding:12px;margin:10px 0;background:white;border:1px solid #dce5ed;border-radius:8px;font-size:13px;line-height:1.6}#opPanel .opTag{display:inline-block;padding:2px 7px;margin:3px 0;background:#e3eef5;border-radius:5px;color:#184669;font-weight:600}#opPanel .opAlert{background:#fff0d2;color:#804004}#opPanel .opMetric{font-size:21px;font-weight:650;display:block}#opPanel .opBox summary{color:#006756}#opPanel #opCopies{max-width:330px}#opSummary{font-size:14px}#opPanel #opMsg{position:sticky;bottom:8px;background:#fff9ed}#opPanel #opMsg:not(:empty){padding:9px}#opPanel .btn{white-space:normal}#opHint{font-size:13px;color:#125953}@media(max-width:1040px){#opData .stGrid{grid-template-columns:1fr}}#opPanel,#opAsset,#opOrders,#opSignals{scroll-margin-top:140px}#studio #opPanel .opBox{background:#f5f9fc}#opPanel .opMetric{font-variant-numeric:tabular-nums;color:#123d54}#opPanel .opItem small{font-size:12px;color:#43576b}#opPanel .opItem .opAlert{background:#ffedcb;color:#6e3906}</style>
@@ -269,7 +290,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
  <div class="sidefoot">AYORK<br>Prediseño y memoria técnica asistida<br>Los resultados requieren revisión profesional.</div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="crumb">AYORK / <strong id="crumb">Panel principal</strong></div></div><span class="status">ESTADO: PREDISEÑO</span></header>
+<header class="top"><div><div class="crumb">AYORK / <strong id="crumb">Panel principal</strong></div></div><span id="projectStatus" class="status" role="status">Sin iniciar</span></header>
 <div class="content">
 <div id="saveWarning" role="alert" hidden></div>
 <section class="page active" id="dashboard"><div class="hero-brand"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle class="ring" cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g class="cube"><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon class="f f1" fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon class="f f2" fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon class="f f3" fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path class="rays" stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg><span class="ayname" aria-label="AYORK"><i aria-hidden="true" style="--i:0">A</i><i aria-hidden="true" style="--i:1">Y</i><i aria-hidden="true" style="--i:2">O</i><i aria-hidden="true" style="--i:3">R</i><i aria-hidden="true" style="--i:4">K</i></span></div><svg class="grid-svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M70 115V15M530 115V15M45 30H95M505 30H555" stroke="#9db2c7" stroke-width="6"/><path class="wire" stroke="#e45b5b" d="M70 30Q300 62 530 30"/><path class="wire" stroke="#2ba878" d="M70 48Q300 80 530 48"/><path class="wire" stroke="#428bd6" d="M70 66Q300 98 530 66"/></svg>
@@ -301,7 +322,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
   <div class="field"><label>Capacidad instalable estimada (kVA)</label><input id="pCapacity" type="number" min="0" step=".01" placeholder="No confundir con demanda"></div>
   <div class="field"><label>Tipo de instalación</label><select id="pType"><option value="residencial">Residencial básica</option><option value="multifamiliar">Edificación multifamiliar / agrupación</option><option value="especial">Instalación especial</option><option value="publica">Atención al público / alta concentración</option><option value="urbanizacion">Urbanización / agrupación de edificaciones</option><option value="educacion">Institución de enseñanza</option><option value="grandesuperficies">Gran superficie</option><option value="generacion">Incluye generación FNCER</option></select></div>
   <div class="field"><label>Fecha de inicio de obra</label><input id="pStart" type="date"></div>
-  <div class="field"><label>Estado del proyecto</label><select id="pStage"><option>Prediseño</option><option>Diseño básico</option><option>Diseño detallado</option><option>Construcción</option><option>As-built</option></select></div>
+  <div class="field"><label>Etapa declarada (manual)</label><select id="pStage"><option>Prediseño</option><option>Diseño básico</option><option>Diseño detallado</option><option>Construcción</option><option>As-built</option></select></div>
  </div><div id="scopeResult" class="notice" style="margin-top:16px"></div></div>
  <div class="panel" style="margin-top:16px"><h3>Datos del suministro eléctrico</h3><div class="formgrid">
   <div class="field"><label>Fases disponibles</label><select id="phases"><option value="">Seleccionar sistema</option><option value="1">Monofásico · 1 fase</option><option value="2">Bifásico / split-phase · 2 fases</option><option value="3">Trifásico · 3 fases</option></select></div>
@@ -589,6 +610,7 @@ function loadState(){
  }
 }
 function persist(){
+ if($('ayorkProgressBar'))queueMicrotask(updateProjectProgress);
  saved=false;
  proposal=null;
  if($('balanceProposal'))$('balanceProposal').textContent='';
@@ -1598,7 +1620,7 @@ const Studio=(()=>{
   $('stDraft').innerHTML='<b>'+esc(model.name)+'</b>'+model.rows.map(rowHTML).join('');
  }
  function logout(){Trend.clear();
-  clearTimeout(expiry);token='';room=null;
+  clearTimeout(expiry);token='';room=null;updateProjectProgress();
   for(const k of ['stVersions','stRole','stTarget','stCommands','stDraft'])$(k).textContent='';
   for(const k of ['opAsset','opSignals','opOrders','opCopies','opSummary','opVersion','opMsg','opHint'])$(k).replaceChildren();
   $('opOrder').reset();$('opSensor').reset();$('opCreate').open=$('opAdd').open=false;
@@ -1848,6 +1870,7 @@ const Studio=(()=>{
   busy=true;
   const status=payload?$('opMsg'):$('stResponse');status.textContent='Consultando…';
   try{
+   if(model)model.source=await sourceDigest(progressSource());
    const res=await fetch('/review',{method:'POST',redirect:'error',credentials:'same-origin',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({op,model,payload,epoch:room?.epoch,target:payload?$('opAsset').value:$('stTarget').value,note:$('stNote').value.trim(),version:room?.versions.length||0,revision:room?.revision||'',count:room?.versions.at(-1)?.comments.length||0})});
    const result=await res.json();
    if(res.status===401){logout();$('stResponse').textContent='Sesión inválida o revocada.';return}
@@ -1855,7 +1878,7 @@ const Studio=(()=>{
    if(op==='copyRead'){readProject(result.body);saveFile(result.body,'AYORK-copia-'+payload.seq);status.textContent='Copia descargada. Puedes abrirla desde Informes.';return}
    if(op==='series'){saveFile({...envelope(result.sensor),samples:result.rows},'AYORK-serie-'+result.sensor.id);status.textContent='Descargadas las últimas '+result.rows.length+' muestras.';return}
    if(op==='exit'){logout();status.textContent='Sesión finalizada.';return}
-   room=result;clearTimeout(expiry);
+   room=result;updateProjectProgress();clearTimeout(expiry);
    expiry=setTimeout(()=>{logout();status.textContent='Sesión vencida.'},Math.max(0,room.me.expires-Date.now()));
    if(op!=='read'&&!payload)$('stNote').value='';review();
    if(op==='copySave')$('opCopies').selectedIndex=0;
@@ -1868,7 +1891,10 @@ const Studio=(()=>{
  $('stExit').onclick=()=>request('exit');
  $('stCommands').onclick=e=>{if(e.target.dataset.op)request(e.target.dataset.op)};
  $('stHistory').onclick=()=>download(new Blob([JSON.stringify({versions:room.versions,events:room.events,orders:room.orders,sensors:room.sensors},null,2)],{type:'application/json'}),'AYORK-revisiones.json');
- return {render,openCircuit,remove,append,validate,localReview};
+ return {render,openCircuit,remove,append,validate,localReview,
+  latestReview:()=>room?.versions.at(-1),
+  sameSheet:m=>{const sheet=snapshot();return sheet.name===m.name&&JSON.stringify(sheet.rows)===JSON.stringify(m.rows)}
+ };
 })();
 
 loadState();projectWrite();checklist('protectionChecks',protectionList);renderAll();
@@ -3044,22 +3070,77 @@ function exportExcelAYORK(){
  download(new Blob(['\ufeff'+xls],{type:'application/vnd.ms-excel;charset=utf-8'}),'AYORK_diseno_electrico.xls');
 }
 
+// La huella vincula la ficha con los datos que la originaron. No es una firma.
+function progressSource(){
+ return JSON.stringify(readProject(state),(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+  ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+}
+async function sourceDigest(input){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input));
+ return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+}
+function projectChecklist(){
+ const p=state.project,cs=state.circuits,has=cs.length>0;
+ const filled=x=>typeof x==='string'&&!!x.trim();
+ const pos=x=>Number.isFinite(n(x))&&n(x)>0;
+ const supply=[1,2,3].includes(n(p.phases))&&pos(p.vLN)&&(n(p.phases)===1||pos(p.vLL))&&pos(p.freq);
+ const valid=has&&cs.every(c=>circuitCalc(c).valid);
+ const checks=cs.map(conductorCalc);
+ const badLoads=cs.some(c=>(['qty','w','pf'].some(k=>String(c[k]??'').trim()&&!pos(c[k])))||n(c.pf)>1||
+  (supply&&c.connection&&pos(c.qty)&&pos(c.w)&&pos(c.pf)&&!circuitCalc(c).valid));
+ const badWire=checks.some((v,i)=>v.vdOk===false||(v.ampOk===false&&pos(cs[i].breaker)));
+ const badSC=cs.some(c=>pos(c.icu)&&pos(c.isc)&&n(c.icu)<n(c.isc));
+ const rows=[
+  ['Nombre del proyecto',5,'project',filled(p.name),'pName'],
+  ['Municipio y dirección',5,'project',filled(p.city)&&filled(p.address),'pCity'],
+  ['Diseñador y matrícula',5,'project',filled(p.designer)&&filled(p.license)&&!/por registrar|ejemplo|reemplazar/i.test(p.designer+' '+p.license),'pDesigner'],
+  ['Fases, tensiones y frecuencia',10,'project',supply,'phases'],
+  ['Confirmar suministro con la factura',5,'project',supply&&p.billConfirmed===true,'zBill'],
+  ['Cargas y conexiones válidas en todos los circuitos',15,'loads',valid,'',badLoads],
+  ['Longitudes de todos los circuitos',5,'loads',has&&cs.every(c=>pos(c.length))],
+  ['Factor de demanda y referencia',5,'project',pos(p.demandFactor)&&n(p.demandFactor)<=1&&filled(p.demandRef),'demandFactor',n(p.demandFactor)>1||n(p.demandFactor)<0],
+  ['Ampacidad, interruptores y caída de tensión',15,'conductors',has&&checks.every(v=>v.ampOk&&v.vdOk),'',badWire],
+  ['Icc verificada y capacidad de corte suficiente',10,'protections',has&&checks.every(v=>v.scReady&&v.scOk),'',badSC],
+  ['Esquema de tierra y resistividad',5,'grounding',filled(p.earthing)&&pos(p.soilRho),'soilRho'],
+  ['Falla y tiempo de despeje',5,'grounding',pos(p.earthFault)&&pos(p.earthTime),'earthFault'],
+  ['Revisión documental de puesta a tierra',5,'grounding',Ground.checks.every((_,i)=>p['gCheck'+i]===true),'gChecks'],
+  ['Código y revisión del documento',5,'reports',filled(p.docCode)&&filled(p.docRev),'docCode']
+ ];
+ const pending=rows.filter(r=>!r[3]).sort((a,b)=>Number(!!b[5])-Number(!!a[5]));
+ const score=rows.reduce((s,r)=>s+(r[3]?r[1]:0),0);
+ const started=score||has||state.studio?.assets.length||Object.keys(p).some(k=>blankProject[k]===''&&String(p[k]??'').trim());
+ const phase=pending.some(r=>r[5])?'Requiere correcciones':valid?'Prediseño':started?'En elaboración':'Sin iniciar';
+ return {score,pending,phase};
+}
+let progressRun=0;
 function updateProjectProgress(){
- const p=state.project;
- let score=0,total=8;
- if(p.name)score++;
- if(p.designer&&p.license)score++;
- if(p.billConfirmed)score++;
- if(state.circuits.length>0)score++;
- if(state.circuits.some(c=>n(c.length)>0))score++;
- if(n(p.soilRho)>0)score++;
- if(state.assemblies.length>0)score++;
- if(totals().valid===state.circuits.length&&state.circuits.length>0)score++;
- const pct=Math.round((score/total)*100);
- const bar=document.getElementById('ayorkProgressFill');
- const txt=document.getElementById('ayorkProgressText');
- if(bar)bar.style.width=pct+'%';
- if(txt)txt.textContent=`Avance del proyecto: ${pct}% (${score}/${total} hitos)`;
+ const panel=$('ayorkProgressBar');
+ if(!panel)return;
+ const run=++progressRun,{score,pending,phase}=projectChecklist();
+ $('ayorkProgressFill').style.width=score+'%';
+ $('ayorkProgressText').textContent='Avance técnico · '+score+' %';
+ $('progressCount').textContent=pending.length?pending.length+(pending.length===1?' pendiente':' pendientes'):'Lista completa';
+ $('progressTasks').innerHTML=pending.map(([title,weight,page,ok,field,issue])=>
+  '<button type="button" data-dest="'+page+'" data-field="'+(field||'')+'"><span>'+(issue?'<b>Corregir · </b>':'')+title+'</span><strong>'+weight+' % →</strong></button>').join('');
+ const last=Studio.latestReview();
+ const paint=(title,detail='')=>{
+  $('projectStatus').textContent=title;
+  $('projectStatus').dataset.tone=title==='Requiere correcciones'?'warn':title==='Ficha aprobada'?'ok':'normal';
+  $('progressReview').textContent=detail;
+ };
+ paint(phase);
+ if(!last||last.model.id!==state.studio?.id)return;
+ const changed=()=>paint(phase==='Requiere correcciones'?phase:'Cambios sin revisar','La ficha V'+last.v+' corresponde a otros datos. Envía una nueva versión.');
+ if(!last.model.source){paint(phase,'Ficha anterior sin vínculo verificable. Envía una nueva versión.');return}
+ let input;
+ try{input=progressSource()}catch{return changed()}
+ sourceDigest(input).then(hash=>{
+  if(run!==progressRun)return;
+  if(hash!==last.model.source||!Studio.sameSheet(last.model))return changed();
+  const d=last.decision,approved=last.status==='Aprobada'&&d?.role==='revisor'&&d.user&&d.user!==last.author&&d.revision===last.id;
+  const label=last.status==='Observada'?'Requiere correcciones':last.status==='En revisión'?'En revisión':approved?'Ficha aprobada':phase;
+  paint(phase==='Requiere correcciones'?phase:label,'Ficha V'+last.v+' · '+label+(approved?' por '+d.user:'')+' · Última consulta del equipo. La decisión solo cubre la ficha.');
+ }).catch(()=>{if(run===progressRun)paint(phase,'No se pudo verificar la versión.')});
 }
 
 function runSelfTest(){
@@ -3126,7 +3207,25 @@ window.addEventListener('DOMContentLoaded',()=>{
  // Barra de avance global (dentro de .content para no desplazar la barra superior)
  const main=document.querySelector('.content')||document.querySelector('main')||document.body;
  if(!document.getElementById('ayorkProgressBar')){
-  main.insertAdjacentHTML('afterbegin',`<div id="ayorkProgressBar" style="margin:0 0 14px;padding:8px 12px;border-radius:10px;background:rgba(29,30,140,.08);display:flex;align-items:center;gap:12px"><div style="flex:1;height:8px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden"><div id="ayorkProgressFill" style="height:100%;width:0%;background:#009457;transition:width .3s"></div></div><small id="ayorkProgressText" style="font-weight:600;white-space:nowrap">Avance: 0%</small></div>`);
+  main.insertAdjacentHTML('afterbegin',`<details id="ayorkProgressBar">
+ <summary><span id="ayorkProgressText"></span><span class="track"><span id="ayorkProgressFill"></span></span><span id="progressCount"></span></summary>
+ <div id="progressReview" aria-live="polite"></div>
+ <div id="progressTasks"></div>
+ <p>El porcentaje mide los datos y controles registrados. Incluso al 100 %, la aprobación profesional y la emisión requieren una revisión independiente.</p>
+ <button type="button" class="btn" data-dest="studio">Ver revisiones del equipo →</button>
+</details>`);
+  $('ayorkProgressBar').addEventListener('click',e=>{
+   const btn=e.target.closest('button[data-dest]');
+   if(!btn)return;
+   $('ayorkProgressBar').open=false;
+   go(btn.dataset.dest,{instant:true});
+   const el=$(btn.dataset.field);
+   if(el){
+    for(let parent=el.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+    el.focus({preventScroll:true});el.scrollIntoView({block:'center'});
+   }
+  });
+  updateProjectProgress();
  }
  // B: Zonas, factura y transformador en #project
  const projSec=document.getElementById('project');
