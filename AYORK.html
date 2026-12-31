@@ -2229,13 +2229,14 @@ function sheetSVG(rows,index,count){
  svg+=line(0,596,700,596,1,'#a5bac5')+line(0,619,16,619,4,green)+text(26,623,'Barra común',12)+breaker(161,619)+text(187,623,'Interruptor',12)+text(309,623,'QG   General',12)+text(449,623,'—   Sin dato',12)+text(699,623,'ΔV   Caída de tensión',12,400,ink,'end');
  svg+=text(0,649,'RETIE 40284/2026 · ΔV acometida '+gFmt(gNum(p.retService))+' % (≤3 %) · Σ alim. + ramal ≤5 % · '+(p.retChange||'Cambios por documentar'),12,400,gray,'start',695);
  svg+=line(0,666,700,666,1.5,ink)+text(0,688,docShort(p.name||'Proyecto sin nombre',51),14,700,ink,'start',404)+text(700,688,docShort(p.docCode||'AYORK',22)+'   /   Rev. '+docShort(p.docRev||'01',8),13,700,ink,'end',274)+
- text(0,714,docShort(p.designer||'Responsable pendiente',42)+'   ·   Mat. '+docShort(p.license||'Pendiente',24),12,400,gray,'start',492)+text(700,714,new Date().toLocaleDateString('es-CO')+'   ·   PREDISEÑO',12,700,green,'end');
+ text(0,714,docShort(p.designer||'Responsable pendiente',42)+'   ·   Mat. '+docShort(p.license||'Pendiente',24),12,400,gray,'start',492)+text(700,714,issueCode18()+'   ·   PREDISEÑO',12,700,green,'end');
  return svg+'</svg>';
 }
 function downloadPlan(){
+ projectRead();renderReport();
  const i=Number($('planNumber').value);
  const svg=$('reportStatus').querySelectorAll('.diagram')[i];
- if(svg)download(new Blob([svg.outerHTML],{type:'image/svg+xml;charset=utf-8'}),'AYORK-U-'+docNo(i+1)+'.svg');
+ if(svg)download(new Blob([svg.outerHTML],{type:'image/svg+xml;charset=utf-8'}),'AYORK-U-'+docNo(i+1)+'-'+issueCode18()+'.svg');
 }
 function calculationRow({c,r,v,id}){
  const escText=(v,max)=>escapeHTML(docShort(v,max));
@@ -2262,7 +2263,7 @@ function renderReport(){
  const date=new Date().toLocaleDateString('es-CO'),code=esc(p.docCode||'AYORK',22),rev=esc(p.docRev||'01',8);
  const pair=(k,v)=>`<div><div class="kicker">${k}</div><div>${v}</div></div>`;
  const metric=(k,v)=>`<div><div class="kicker">${k}</div><div class="big">${v}</div></div>`;
- const sheets=[];
+ const emission=issueCode18(),sheets=[];
  const perPage=rows.some(({c})=>String(c.name).length>53||String(c.source||'').length>78)?3:4;
  const calcCount=Math.ceil(rows.length/perPage);
  const hasEarth=rodModel(p)!==null;
@@ -2351,7 +2352,7 @@ function renderReport(){
  folios14(title,sheets);R15.sheets(title,sheets);R16.sheets(title,sheets);
  Studio.append(sheets,title);
  const brand='<div class="fbrand"><svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg>AYORK</div>';
- $('reportStatus').innerHTML=sheets.map((body,i)=>`<div class="folio"><div class="between fhead">${brand}<div style="text-align:right"><div class="kicker">${code} · Rev. ${rev}</div><div class="fmuted">${date} · Prediseño</div></div></div>
+ $('reportStatus').innerHTML=sheets.map((body,i)=>`<div class="folio"><div class="between fhead">${brand}<div style="text-align:right"><div class="kicker">${code} · Rev. ${rev}</div><div class="fmuted">${date} · Prediseño · ${emission}</div></div></div>
  ${body}<div class="ffoot"><div class="between"><span>${esc(p.name||'Proyecto sin nombre',58)} · Requiere revisión profesional</span><span class="fpage">${docNo(i+1)} / ${docNo(sheets.length)}</span></div></div></div>`).join('');
  const select=$('planNumber'),old=select.value;
  select.innerHTML=Array.from({length:planCount},(_,i)=>'<option value="'+i+'">Plano U-'+docNo(i+1)+'</option>').join('');
@@ -4660,6 +4661,120 @@ function renderBudget(){
  b.textContent='Recorridos de circuitos: '+(sum>0&&Number.isFinite(sum)?gFmt(sum)+' m':'pendientes')+' · '+cs.length+' circuitos. '+(m?Ground.quantities(m,p):'Sin geometría SPT definida.')+' Presupuesto total pendiente de cotizaciones y cantidades verificadas.';
 }
 
+// Shared revision identifier for the exported calculation and drawing.
+function issueCode18(){
+ const p=state.project;
+ const key=JSON.stringify([p.name,p.docCode,p.docRev,p.phases,p.vLN,p.vLL,p.sequence,
+  p.retService,p.retFeeder,p.retBasis,p.retBoard,p.retBus,p.retMain,p.retBreak,p.iccMax,p.earthing,state.circuits]);
+ return crc18(new TextEncoder().encode(key)).toString(16).toUpperCase().padStart(8,'0');
+}
+function crc18(bytes){
+ let value=0xffffffff;
+ for(const byte of bytes){
+  value^=byte;
+  for(let bit=0;bit<8;bit++)value=(value>>>1)^((value&1)?0xedb88320:0);
+ }
+ return (value^0xffffffff)>>>0;
+}
+function zip18(parts){
+ const encode=new TextEncoder(),files=[],entries=[];
+ let offset=0,centralSize=0;
+ const record=(size,fields)=>{
+  const bytes=new Uint8Array(size),view=new DataView(bytes.buffer);
+  for(const [pos,n,wide] of fields)wide?view.setUint32(pos,n,true):view.setUint16(pos,n,true);
+  return bytes;
+ };
+ for(const [path,content] of Object.entries(parts)){
+  const name=encode.encode(path),data=encode.encode(content),crc=crc18(data);
+  const local=record(30,[[0,0x04034b50,1],[4,20],[12,33],[14,crc,1],[18,data.length,1],[22,data.length,1],[26,name.length]]);
+  const entry=record(46,[[0,0x02014b50,1],[4,20],[6,20],[14,33],[16,crc,1],[20,data.length,1],[24,data.length,1],[28,name.length],[42,offset,1]]);
+  files.push(local,name,data);entries.push(entry,name);
+  offset+=local.length+name.length+data.length;centralSize+=entry.length+name.length;
+ }
+ const count=entries.length/2;
+ const end=record(22,[[0,0x06054b50,1],[8,count],[10,count],[12,centralSize,1],[16,offset,1]]);
+ return new Blob([...files,...entries,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function exportWorkbook18(){
+ projectRead();renderReport();
+ const p=state.project,t=totals(),issue=issueCode18();
+ const finite=x=>Number.isFinite(x)?x:'',val=x=>String(x??'').trim()===''?'':finite(n(x));
+ const ref=(row)=>row.map((_,i)=>column18(i+1));
+ const fc=(f,v)=>({f,v}), svc=routeCheck(p,0), limit=state.circuits.length+1;
+ const hdr=['Circuito','Descripción','Conexión','Cantidad','W por unidad','fp','V','Continua (1/0)','Longitud (m)','R (Ω/km)','X (Ω/km)','In (A)','Iz tabla (A)','Ft','Fg','Tope terminal (A)','Objetivo ramal (%)','Icc (kA)','Icu/Icn (kA)','Calibre Cu','PE base Cu','Lámina','Estado en memoria','Potencia (W)','Potencia (VA)','Corriente (A)','Ib (A)','Iz (A)','ΔV ramal (%)','ΔV alim. + ramal (%)','Control de recorrido','Coincidencia con la emisión'];
+ const circuits=[hdr],issued=[hdr];
+ state.circuits.forEach((c,i)=>{
+  const r=circuitCalc(c),v=conductorCalc(c),profile=check14(c),j=i+2;
+  const inputs=['C-'+docNo(i+1),c.name||'Sin nombre',c.connection,val(c.qty),val(c.w),val(c.pf),val(c.connection?.includes('N')?p.vLN:p.vLL),c.continuous?1:0,val(c.length),val(c.r),val(c.x),val(c.breaker),val(c.ampacity),val(c.tempFactor),val(c.groupFactor),finite(profile?.cap),val(c.vdLimit),val(c.isc),val(c.icu),c.cu14?.awg??'',c.cu14?pe14(+c.breaker)||'':'','U-'+docNo(Math.floor(i/7)+1),v.status];
+  const q=routeCheck(p,v.drop);
+  const route=v.drop===undefined?'PENDIENTE':q.high||v.drop>n(c.vdLimit)?'REVISAR':q.ready?'PARCIAL':'PENDIENTE';
+  const results=[finite(r.P),finite(r.S),finite(r.I),r.valid?finite(r.I*(c.continuous?1.25:1)):'',finite(v.amp),finite(v.drop),finite(q.total),route];
+  issued.push([...inputs,...results,'Referencia']);
+  const guard='AND(ISNUMBER(D#),D#>0,D#=INT(D#),ISNUMBER(E#),E#>0,ISNUMBER(F#),F#>0,F#<=1,ISNUMBER(G#),G#>0,OR(C#="AN",AND(Control!$B$9>=2,OR(C#="BN",C#="AB")),AND(Control!$B$9=3,OR(C#="CN",C#="BC",C#="CA",C#="ABC"))))';
+  const conductor='AND(ISNUMBER(Z#),COUNT(I#:K#,M#:O#,Q#)=7,I#>0,J#>0,K#>=0,M#>0,N#>0,O#>0,O#<=1,Q#>0)';
+  const formulas=[
+   'IF('+guard+',D#*E#,"")',
+   'IF(ISNUMBER(X#),X#/F#,"")',
+   'IF(ISNUMBER(Y#),Y#/(G#*IF(C#="ABC",SQRT(3),1)),"")',
+   'IF(ISNUMBER(Z#),Z#*IF(H#=1,1.25,1),"")',
+   'IF('+conductor+',IF(ISNUMBER(P#),MIN(P#,M#*N#*O#),M#*N#*O#),"")',
+   'IF(ISNUMBER(AB#),IF(C#="ABC",SQRT(3),2)*Z#*I#*(J#*F#+K#*SQRT(MAX(0,1-F#^2)))/(10*G#),"")',
+   'IF(AND(ISNUMBER(AC#),ISNUMBER(Control!$B$7),Control!$B$7>=0),Control!$B$7+AC#,"")',
+   'IF(NOT(ISNUMBER(AC#)),"PENDIENTE",IF(OR(AC#>Q#,AC#>5,Control!$B$6>3,Control!$B$7>5,AND(ISNUMBER(AD#),AD#>5)),"REVISAR",IF(AND(ISNUMBER(Control!$B$6),Control!$B$6>=0,ISNUMBER(AD#),LEN(TRIM(Control!$B$8))>0),"PARCIAL","PENDIENTE")))'
+  ];
+  const sameInputs=ref(inputs).map(col=>col+'#=Emitido!'+col+'#');
+  const sameValues=['X','Y','Z','AA','AB','AC','AD'].map(col=>'IF(AND(ISNUMBER('+col+'#),ISNUMBER(Emitido!'+col+'#)),ABS('+col+'#-Emitido!'+col+'#)<=1E-8*MAX(1,ABS(Emitido!'+col+'#)),AND('+col+'#="",Emitido!'+col+'#=""))');
+  const compare='IF(AND('+[...sameInputs,...sameValues,'AE#=Emitido!AE#'].join(',')+'),"COINCIDE","DIFIERE")';
+  circuits.push([...inputs,...[...formulas,compare].map((f,k)=>fc(f.replaceAll('#',j),k<results.length?results[k]:'COINCIDE'))]);
+ });
+ const totalFormula=(col,value)=>fc(limit>1?'SUM(Circuitos!'+col+'2:'+col+limit+')':'0',value);
+ const control=[
+  ['AYORK · Cotejo de ingeniería','Edición R18 · Prediseño'],
+  ['Proyecto',p.name||'Proyecto sin nombre'],['Código',p.docCode||'AYORK'],['Revisión',p.docRev||'01'],['Identificador de emisión',issue],
+  ['ΔV acometida (%)',finite(svc.service)],['ΔV alimentador (%)',finite(svc.feeder)],['Soporte del recorrido',p.retBasis||''],['Fases disponibles',n(p.phases)],
+  ['Potencia instalada (W)',totalFormula('X',t.P)],['Potencia instalada (VA)',totalFormula('Y',t.S)],['Circuitos con corriente válida',fc(limit>1?'COUNT(Circuitos!Z2:Z'+limit+')':'0',t.valid)],
+  ['Cotejo con plano y memoria',fc(limit>1?'IF(AND(COUNTIF(Circuitos!AF2:AF'+limit+',"COINCIDE")='+state.circuits.length+',B6=B19,B7=B20,B8=B21,B9=B22,B2=B23,B3=B24,B4=B25),"COINCIDE","DIFIERE")':'"SIN CIRCUITOS"',limit>1?'COINCIDE':'SIN CIRCUITOS')],
+  ['Alcance','Cargas conectadas. Las filas inválidas se señalan en Circuitos y se excluyen de la suma. Revisar demanda y cargas especiales por separado.'],
+  ['Fuentes','RETIE 40284/2026 Libro 3 título 26 f. NTC 2050 segunda actualización 210.19, 210.20, 240.4 y 310.15 según el caso.'],
+  ['Uso','Circuitos recalcula. Emitido conserva la referencia del plano y la memoria. Si cambias el diseño en AYORK, vuelve a exportar los tres archivos.'],
+  ['Estado de ingeniería','La coincidencia de cifras no sustituye la revisión profesional. PE base, Icc e Icu/Icn se registran como datos de referencia.'],
+  ['Emisión','Valores de control congelados'],
+  ['ΔV acometida en la emisión',finite(svc.service)],['ΔV alimentador en la emisión',finite(svc.feeder)],['Soporte en la emisión',p.retBasis||''],['Fases en la emisión',n(p.phases)],
+  ['Proyecto en la emisión',p.name||'Proyecto sin nombre'],['Código en la emisión',p.docCode||'AYORK'],['Revisión en la emisión',p.docRev||'01']
+ ];
+ download(workbook18({Control:control,Circuitos:circuits,Emitido:issued}),'AYORK-'+issue+'.xlsx');
+}
+function column18(i){
+ let name='';
+ while(i>0){i--;name=String.fromCharCode(65+i%26)+name;i=Math.floor(i/26)}
+ return name;
+}
+function workbook18(tables){
+ const mains='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rels='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+ const names=Object.keys(tables),xml=s=>escapeHTML(String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''));
+ const files={
+ '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+names.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>',
+ '_rels/.rels':'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rels+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ 'xl/workbook.xml':'<workbook xmlns="'+mains+'" xmlns:r="'+rels+'"><sheets>'+names.map((name,i)=>'<sheet name="'+name+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>',
+ 'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+pkg+'">'+names.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rels+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="styles" Type="'+rels+'/styles" Target="styles.xml"/></Relationships>',
+ 'xl/styles.xml':'<styleSheet xmlns="'+mains+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00###"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14334B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf xfId="0" numFmtId="164" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ };
+ names.forEach((name,s)=>{
+  const rows=tables[name],control=s===0;
+  const cells=rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((c,j)=>{
+   const address=column18(j+1)+(i+1),formula=typeof c==='object'&&c!==null;
+   const value=formula?c.v:c,isNum=typeof value==='number'&&Number.isFinite(value);
+   const start='<c r="'+address+'" s="'+(i===0?1:isNum&&!Number.isInteger(value)?2:0)+'"';
+   if(formula)return start+' t="'+(isNum?'n':'str')+'"><f>'+xml(c.f)+'</f><v>'+xml(value)+'</v></c>';
+   if(isNum)return start+'><v>'+value+'</v></c>';
+   return value===''||value==null?'':start+' t="inlineStr"><is><t xml:space="preserve">'+xml(value)+'</t></is></c>';
+  }).join('')+'</row>').join('');
+  const columns=control?'<col min="1" max="1" width="35" customWidth="1"/><col min="2" max="2" width="105" customWidth="1"/>':'<col min="1" max="1" width="13" customWidth="1"/><col min="2" max="2" width="35" customWidth="1"/><col min="3" max="32" width="22" customWidth="1"/>';
+  files['xl/worksheets/sheet'+(s+1)+'.xml']='<worksheet xmlns="'+mains+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+columns+'</cols><sheetData>'+cells+'</sheetData>'+(!control?'<autoFilter ref="A1:AF'+rows.length+'"/>':'')+'</worksheet>';
+ });
+ return zip18(files);
+}
+
 function exportExcelAYORK(){
  projectRead();
  const p=state.project,t=totals(),dem=calcDemandBreakdown();
@@ -4971,7 +5086,7 @@ window.addEventListener('DOMContentLoaded',()=>{
    <div id="budgetOut"></div>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
-   <button class="btn" onclick="exportExcelAYORK()">Exportar Excel AYORK (.xls)</button>
+   <button class="btn primary" onclick="exportWorkbook18()">Excel del proyecto (.xlsx)</button><button class="btn" onclick="exportExcelAYORK()">Resumen estático (.xls)</button>
    <button class="btn" onclick="runSelfTest()">Ejecutar autodiagnóstico (M)</button>
   </div>
   <div class="notice" style="margin-top:12px"><b>Aviso profesional (M.45):</b> Todo diseño final, plano unifilar y memoria de cálculo debe ser revisado y firmado por un profesional competente conforme al RETIE vigente. Datos almacenados 100% localmente en el navegador.</div>`);
