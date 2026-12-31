@@ -344,7 +344,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 <div class="stBar"><h3>Gemelo de ingeniería</h3><select aria-label="Vista del modelo" id="stView"><option value="0.58">Isométrica</option><option value="1.57079632679">Planta</option><option value="0.16">Perfil</option></select></div>
 <div id="stScene"></div>
 <div class="stBar"><label>Giro <input type="range" id="stYaw" min="-180" max="180" value="-32"></label><button class="btn" id="stSvg">Descargar SVG</button></div>
-<p class="stText">Distribución conceptual por circuito. La posición y el tamaño son ilustrativos. Las líneas indican vínculos de diseño. Sin telemetría.</p>
+<p class="stText">Distribución conceptual por circuito. La posición y el tamaño son ilustrativos. Las líneas indican vínculos de diseño. SIM · simulación. MED · origen declarado como medido. Gris · sin lectura útil. Coral · fuera de límites. Ámbar · cruce posible. Se muestra el canal consultado o el primero de cada activo.</p>
 </div><div class="panel"><h3>Inspector</h3><label>Elemento del modelo<select id="stPick"></select></label><div id="stInfo"></div><div id="opHint"></div>
 <div class="actions"><button class="btn" id="stLoad">Cuadro de cargas</button><button class="btn" id="stExport">Inventario CSV</button></div></div></div>
 <p role="status" id="stMsg"></p>
@@ -372,7 +372,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 <div id="opSummary" class="stData"></div><section id="trend" hidden>
 <div class="stBar"><h3>Histórico y condición</h3><button id="trReload" class="btn">Consultar serie</button></div>
 <div class="formgrid"><label>Canal<select id="trSensor"></select></label><label>Ventana hasta la última muestra<select id="trWindow"><option value="0">Últimas 1.000</option><option value="3600">1 hora</option><option value="86400">24 horas</option><option value="604800">7 días</option></select></label><label>Seguimiento<select id="trAuto"><option value="0">Manual</option><option value="15">Cada 15 segundos</option><option value="60">Cada minuto</option></select></label></div>
-<div id="trStatus" role="status"></div><div id="trChart"></div>
+<div id="trStatus" role="status"></div><div id="condition" style="margin:16px 0;padding:16px;background:#ecf6f6;border-left:4px solid #007e79;border-radius:8px"></div><div id="trChart"></div>
 <details id="trConfig"><summary>Configurar límites de aviso</summary>
 <form id="trRule"><div class="formgrid"><label>Mínimo<input name="min" type="number" step="any"></label><label>Máximo<input name="max" type="number" step="any"></label><label>Fuente o justificación<input name="reason" required maxlength="200"></label></div>
 <p>Usa la unidad del canal. Deja ambos límites en blanco para desactivar los avisos por valor. Guarda el criterio con su fuente.</p>
@@ -1497,6 +1497,20 @@ const Studio=(()=>{
   if(!confirm('Este circuito contiene activos. ¿Retirar el circuito y sus activos? Se conservan las fichas.'))return false;
   d.assets=left;return true;
  }
+ function telemetry(r){
+  const v=room?.versions.at(-1);
+  if(!r.a||!v||v.model.id!==state.studio?.id||!v.model.rows.some(q=>q.id===r.id&&q.label===r.label))return null;
+  const sensors=room.sensors.filter(s=>s.asset===r.id);
+  const s=sensors.find(s=>s.id===$('trSensor').value)||sensors[0];
+  if(!s)return null;
+  const x=s.recent[0],sim=s.origin==='Simulado';
+  const reliable=x&&x.quality==='Buena'&&age(s)==='Dentro del intervalo de seguimiento';
+  const alert=reliable&&conditionForecast(s,[x]).flag;
+  const predicted=Trend.warning(s);
+  const color=!reliable?'#bdcbd5':alert?'#ff9771':predicted?'#ffce70':sim?'#cebbff':'#78e9d8';
+  const text=!x?'Sin lectura':!reliable?(x.quality!=='Buena'?x.quality:age(s)):localizedValue(x.value)+' '+s.unit;
+  return {color,text,caption:(sim?'SIM':'MED')+' · '+text,detail:[s.id,s.metric,s.origin,Trend.status(s),x?.at,predicted?'Posible cruce':''].filter(Boolean).join(' · ')};
+ }
  function scene(){
   const a=Number($('stYaw').value)*Math.PI/180,b=Number($('stView').value),cs=Math.cos(a),sn=Math.sin(a);
   const project=([x,y,z])=>[360+cs*x-sn*y,232+Math.sin(b)*(sn*x+cs*y)-Math.cos(b)*z,Math.cos(b)*(sn*x+cs*y)+Math.sin(b)*z];
@@ -1525,7 +1539,8 @@ const Studio=(()=>{
   batch.forEach((r,k)=>{
    const i=k+offset,focus=r.id===selected;
    const x=10+Math.floor(k/3)*144,y=((k%3)-1)*106;
-   const rgb=focus?gold:r.a?aqua:steel,wire=focus?'#ffc264':'#57a6b6';
+   const signal=telemetry(r);
+   const rgb=signal?[signal.color,signal.color,dark[1]]:focus?gold:r.a?aqua:steel,wire=focus?'#ffc264':'#57a6b6';
    body+=line(origin,[-78,0,1],wire,2)+line([-78,0,1],[-78,y,1],wire,2)+line([-78,y,1],[x,y,1],wire,2);
    const type=r.p?.kind;
    box(x,y,0,70,54,6,dark,i);
@@ -1543,6 +1558,9 @@ const Studio=(()=>{
    }
    const [u,v]=project([x,y,67]),tag=r.a?r.a.tag:code(r.i);
    labels.push('<g data-i="'+i+'" transform="translate('+u+','+v+')"><rect x="-44" y="-17" rx="5" width="88" height="23" fill="'+(focus?'#ffc264':'#193f55')+'"/><text text-anchor="middle" fill="'+(focus?'#102b40':'#f2fbff')+'">'+esc(docShort(tag,10))+'</text></g>');
+   if(signal){
+    labels.push('<g data-i="'+i+'" data-live="1" transform="translate('+u+','+v+')"><title>'+escapeHTML(signal.detail)+'</title><rect x="-57" y="-38" width="114" height="19" rx="5" fill="'+signal.color+'"/><text y="-25" text-anchor="middle" font-size="11" fill="#0c263b">'+esc(signal.caption,18)+'</text></g>');
+   }
   });
   const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 458" role="img" aria-label="Distribución conceptual de circuitos y activos" font-family="Arial,sans-serif" font-size="14" font-weight="bold">'+body+faces.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')+labels.join('')+
    '<text x="19" y="28" fill="#85e8d6">AYORK   /   MODELO CONCEPTUAL</text><text x="698" y="28" fill="#fff" text-anchor="end">'+(batch.length?(offset+1)+'–'+(offset+batch.length)+' DE '+shown.length:'SIN CIRCUITOS')+'</text><text x="19" y="438" fill="#bdd5e0">Tablero  /  Ramales y activos · Sin escala</text><text x="697" y="438" text-anchor="end" fill="#ffc264">Selección</text></svg>';
@@ -1601,7 +1619,7 @@ const Studio=(()=>{
  $('stList').onclick=e=>{if(e.target.dataset.ref){$('stRef').value=e.target.dataset.ref;$('stTag').focus()}};
  $('stSearch').oninput=library;
  $('stPick').onchange=e=>{selected=e.target.value;inspect()};
- $('stScene').onclick=e=>{const r=shown[e.target.closest('[data-i]')?.dataset.i];if(r){selected=r.id;inspect()}};
+ $('stScene').onclick=e=>{const r=shown[e.target.closest('[data-i]')?.dataset.i];if(r){selected=r.id;inspect();if(telemetry(r)&&$('opAsset').value!==selected&&!$('opOrder').elements.task.value&&!$('opCreate').open&&!$('opAdd').open&&!$('trConfig').open){$('opAsset').value=selected;assetChange()}}};
  $('stYaw').oninput=$('stView').onchange=scene;
  $('stLoad').onclick=()=>{go('loads');const r=shown.find(x=>x.id===selected);if(r)document.querySelector('[data-id="'+r.c.id+'"]')?.scrollIntoView({block:'center'})};
  $('stReport').onclick=()=>go('reports');
@@ -1620,7 +1638,7 @@ const Studio=(()=>{
   $('stDraft').innerHTML='<b>'+esc(model.name)+'</b>'+model.rows.map(rowHTML).join('');
  }
  function logout(){Trend.clear();
-  clearTimeout(expiry);token='';room=null;updateProjectProgress();
+  clearTimeout(expiry);token='';room=null;updateProjectProgress();scene();
   for(const k of ['stVersions','stRole','stTarget','stCommands','stDraft'])$(k).textContent='';
   for(const k of ['opAsset','opSignals','opOrders','opCopies','opSummary','opVersion','opMsg','opHint'])$(k).replaceChildren();
   $('opOrder').reset();$('opSensor').reset();$('opCreate').open=$('opAdd').open=false;
@@ -1661,10 +1679,11 @@ const Studio=(()=>{
   if(!asset)return;
   const pending=room.orders.filter(o=>o.asset===selected&&o.status!=='Cerrada').length;
   const chans=room.sensors.filter(s=>s.asset===selected);
-  $('opHint').innerHTML='<p>Ficha V'+room.versions.length+' · '+pending+' órdenes pendientes · '+chans.length+' canales</p>'+
+  $('opHint').innerHTML='<p>Ficha V'+room.versions.length+' · '+pending+' órdenes pendientes · '+chans.length+(chans.length===1?' canal':' canales')+'</p>'+
     chans.slice(0,3).map(s=>'<div>'+esc(s.metric+' · '+s.origin+' · '+(s.recent.length?localizedValue(s.recent[0].value)+' '+s.unit+' · '+s.recent[0].quality:'Sin lectura')+' · '+age(s)+' · '+Trend.status(s))+'</div>').join('')+
+    (chans.some(s=>Trend.warning(s))?'<p><b>Posible cruce del límite · Ver tendencia</b></p>':'')+
     '<button class="btn" id="opJump">Ver mantenimiento y canales</button>';
-  $('opJump').onclick=()=>{$('opAsset').value=selected;assetChange();$('opAsset').focus()};
+  $('opJump').onclick=()=>{$('opAsset').value=selected;assetChange();$('opAsset').focus();$('opAsset').scrollIntoView({block:'center'})};
  }
  const localDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Bogota'}).format(new Date());
  const overdue=o=>o.status!=='Cerrada'&&o.due<localDay();
@@ -1699,7 +1718,7 @@ const Studio=(()=>{
    return Date.now()-Date.parse(x.at)>s.seconds*2000?'Dato antiguo · última muestra · '+result:result;
   }
   function clear(){
-   seq++;clearInterval(timer);timer=null;active=null;series=[];
+   seq++;clearInterval(timer);timer=null;active=null;series=[];fetched=false;currentReport=warningId='';$('condition').replaceChildren();
    $('trAuto').value='0';$('trChart').replaceChildren();$('trStatus').textContent='';
    $('trRule').reset();$('trSensor').replaceChildren();$('trend').hidden=true;$('trConfig').open=false;
   }
@@ -1734,6 +1753,56 @@ const Studio=(()=>{
     text(90,211,points[0].at.replace('T',' ').slice(0,19))+
     text(395,211,'UTC','middle')+text(700,211,points.at(-1).at.replace('T',' ').slice(0,19),'end')+'</svg></div>';
   }
+  let fetched=false,warningId='';
+  function condition(s,rows,good,alerts,broken,band){
+   const v=room.versions.at(-1),asset=v.model.rows.find(a=>a.id===s.asset);
+   const host=$('condition');
+   warningId='';
+   if(!asset||!fetched){host.textContent='Informe en espera de una consulta completa del canal.';return}
+   const x=rows[0],sim=s.origin==='Simulado',f=conditionForecast(s,rows);
+   if(f.at)warningId=s.id;
+   const orders=room.orders.filter(o=>o.asset===s.asset&&o.status!=='Cerrada');
+   const summary=orders.length+' pendientes · '+orders.filter(overdue).length+' vencidas';
+   const fit=f.count?'Ajuste lineal · '+f.count+' puntos · R² '+fmt(f.r2,3)+' · '+num(f.slope)+' '+s.unit+' por intervalo de '+s.seconds+' s · Horizonte '+fmt(f.horizon,1)+' intervalos.':'Sin proyección de cruce.';
+   const mode=sim?'Simulación · Sin uso operativo':'Origen declarado como medido';
+   const E=t=>escapeHTML(String(t));
+   const description=(sim?'Escenario simulado. ':'')+f.detail;
+   const draft=!sim&&f.flag&&room.me.role==='editor'&&!orders.length;
+   host.innerHTML='<div class="stBar"><div><small>'+mode+'</small><h3>'+E(f.title)+'</h3></div>'+
+    '<button class="btn primary" id="coFile">Descargar informe</button></div><p>'+E(description)+'</p><p>'+E(fit)+'</p>'+
+    '<small>Órdenes · '+summary+' · El informe se actualiza con cada consulta. Para PDF, abre la descarga y selecciona Imprimir.</small>'+
+    (draft?'<p><button class="btn" id="coDraft">Preparar orden de inspección</button></p>':'');
+   if(draft)$('coDraft').onclick=()=>{
+    if(!conditionForecast(s,rows).flag||s.asset!==$('opAsset').value||busy)return draw();
+    const form=$('opOrder').elements;
+    if(form.task.value&&!confirm('¿Reemplazar la tarea en borrador?'))return;
+    $('opCreate').open=true;form.type.value='Inspección';
+    form.task.value='Revisar '+s.id+' · '+f.title+' · '+x.at+' · '+x.value+' '+s.unit;
+    form.task.focus();
+   };
+   const date=t=>t.slice(0,19).replace('T',' ')+' UTC';
+   const valid=x?.quality==='Buena',hasLimits=[s.limits?.min,s.limits?.max].some(Number.isFinite);
+   const card=(label,value)=>'<div><small>'+label+'</small><strong>'+E(value)+'</strong></div>';
+   const doc='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>AYORK · Condición eléctrica</title><style>'+
+    '@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:auto;max-width:740px;color:#15344a;font:14px/1.45 Arial,sans-serif;overflow-wrap:anywhere}header,footer{display:flex;justify-content:space-between;gap:8px;align-items:center}header{border-top:6px solid #00847e;padding:14px 0;color:#006a65}header b{letter-spacing:3px;font-size:20px}h1{font-size:30px;line-height:1.1;margin:10px 0}h2{font-size:17px;margin:0 0 6px}p{margin:7px 0}section,article{break-inside:avoid}section{display:grid;grid-template-columns:repeat(3,1fr);background:#102d43;color:white;padding:16px;gap:14px;border-radius:8px;margin:18px 0}small{display:block}strong{font-size:19px}article{border-left:4px solid #07847b;background:#eef6f6;padding:14px 18px;margin:16px 0}svg{width:100%;display:block}footer{margin-top:20px;padding:12px 0;border-top:1px solid #aac0cc;font-size:12px}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}@media screen{body{padding:20px}}@media screen and (max-width:540px){section{grid-template-columns:1fr}}'+
+    '</style><header><b>AYORK</b><span>SEGUIMIENTO &nbsp; / &nbsp; V'+v.v+' · '+date(new Date().toISOString())+'</span></header>'+
+    '<small>'+E(mode.toUpperCase())+' · BORRADOR PARA REVISIÓN</small><h1>Condición eléctrica</h1><h2>'+E(v.model.name)+'</h2><p>'+E(asset.label+'　/　'+s.metric+' · '+s.id+' · '+s.unit)+'</p>'+
+    '<small>'+E(x?date(rows.at(-1).at)+' — '+date(x.at):'Sin periodo disponible')+'</small>'+
+    '<section>'+card('Última lectura',valid?num(x.value)+' '+s.unit:'Sin evaluar')+card('Muestras válidas',good.length+' de '+rows.length)+card('Fuera de límites',hasLimits&&good.length?alerts.length:'Sin evaluar')+'</section>'+
+    '<article><h2>'+E(f.title)+'</h2><p>'+E(description)+'</p><small>'+E(fit)+'</small></article>'+
+    '<h2>Serie observada · '+E(s.unit)+'</h2>'+ (x?chart(s,rows):'<p>Canal sin muestras.</p>')+
+    '<small>● Buena　 ■ Fuera de límites　 × Sin evaluar　 ·　 Intervalos largos '+broken+'</small>'+
+    '<p>'+E(band)+' · Criterio configurado en AYORK</p><p>'+E(status(s))+'</p>'+
+    '<h2>Seguimiento del activo</h2><p>Órdenes de trabajo · '+summary+'</p>'+
+    '<small>Evaluación del canal seleccionado. Los límites son configurables. Una tendencia no determina la fecha de falla ni acredita la condición de toda la instalación.</small>'+
+    '<footer><b>AYORK　 /　 Ingeniería eléctrica</b><span>Revisión profesional pendiente</span></footer></html>';
+   $('coFile').onclick=()=>{
+    draw();
+    if(fetched&&active===s)download(new Blob([currentReport],{type:'text/html;charset=utf-8'}),'AYORK-Condicion-'+s.id+'.html');
+   };
+   currentReport=doc;
+  }
+  let currentReport='';
   function draw(){
    const s=active;if(!s)return;
    const x=series[0],limits=s.limits||{},secs=+$('trWindow').value;
@@ -1743,6 +1812,7 @@ const Studio=(()=>{
    const broken=rows.slice(1).filter((r,i)=>Date.parse(rows[i].at)-Date.parse(r.at)>1500*s.seconds).length;
    const stat=(k,v)=>'<div><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>';
    const band='Mínimo '+num(limits.min)+' · Máximo '+num(limits.max)+' '+s.unit;
+   condition(s,rows,good,alerts,broken,band);scene();
    $('trChart').innerHTML='<div class="trStrip">'+stat(s.metric+' · '+s.origin,x?num(x.value)+' '+s.unit:'Sin datos')+
     stat('Extremos con calidad buena',good.length?num(Math.min(...good))+' / '+num(Math.max(...good)):'—')+
     stat('Fuera de límites',Number.isFinite(limits.min)||Number.isFinite(limits.max)?alerts.length+' de '+good.length:'Sin criterio')+stat('Calidad dudosa o inválida',rows.length-good.length)+'</div>'+
@@ -1760,17 +1830,17 @@ const Studio=(()=>{
     const r=await res.json();if(n!==seq||session!==room)return;
     if(res.status===401||res.status===403){logout();$('stResponse').textContent='Acceso finalizado.';return}
     if(!res.ok)throw Error();
-    series=r.rows;
-    const changed=JSON.stringify(active.recent)!==JSON.stringify(series.slice(0,12));
+    fetched=true;series=r.rows;
+    const changed=JSON.stringify(active.recent)!==JSON.stringify(series.slice(0,12))||JSON.stringify(active.limits)!==JSON.stringify(r.sensor.limits);
     active.recent=series.slice(0,12);active.limits=r.sensor.limits;
     if(changed)signalCards(room.sensors.filter(s=>s.asset===target));
     draw();hint();$('trStatus').textContent='Consultado '+new Date().toISOString()+' · '+active.source;
-   }catch{if(n===seq&&session===room){$('trStatus').textContent='Sin actualización. Se conserva la última consulta.';draw()}}
+   }catch{if(n===seq&&session===room){fetched=false;$('trStatus').textContent='Sin actualización. Se conserva la última consulta.';draw()}}
   }
   function choose(){
    const s=room.sensors.find(s=>s.id===$('trSensor').value);
    if(!s)return;
-   active=s;series=s.recent;seq++;
+   active=s;fetched=false;series=s.recent;seq++;
    const f=$('trRule').elements;
    f.namedItem('min').value=s.limits?.min??'';f.namedItem('max').value=s.limits?.max??'';f.namedItem('reason').value='';
    $('trConfig').hidden=room.me.role!=='editor';draw();refresh();
@@ -1792,7 +1862,7 @@ const Studio=(()=>{
    const data=new FormData(e.target),bound=k=>data.get(k)===''?null:Number(data.get(k));
    request('limits',{sensor:active.id,unit:active.unit,min:bound('min'),max:bound('max'),reason:data.get('reason')});
   };
-  return {show,clear,status,clock(){const bar=$('trChart').querySelector('.trAlert');if(bar&&active&&series.length)bar.textContent=status(active)+' · '+series[0].at}};
+  return {show,clear,status,warning:s=>warningId===s.id,clock(){if(active)draw();else scene();const bar=$('trChart').querySelector('.trAlert');if(bar&&active&&series.length)bar.textContent=status(active)+' · '+series[0].at}};
  })();
 
  function assetChange(){
@@ -1806,7 +1876,7 @@ const Studio=(()=>{
     '<details><summary>Historial</summary>'+o.history.map(h=>'<p>'+esc([h.at,h.user,h.role,h.status,h.note].filter(Boolean).join(' · '))+'</p>').join('')+'</details>'+
     (action?'<form data-order="'+o.id+'" data-step="'+action[0]+'"><label>Evidencia o motivo<input required name="note" maxlength="500"></label><button class="btn">'+action[1]+'</button></form>':'')+'</article>';
   }).join('')||'<p class="stText">Sin órdenes registradas.</p>';
-  Trend.show(signals);signalCards(signals);
+  Trend.show(signals);signalCards(signals);if(state.studio?.id===room.versions.at(-1)?.model.id&&shown.some(r=>r.id===key)){selected=key;inspect()}else scene();
  }
  function signalCards(signals){
   const editor=room.me.role==='editor';
@@ -3071,6 +3141,45 @@ function exportExcelAYORK(){
 }
 
 // La huella vincula la ficha con los datos que la originaron. No es una firma.
+// Filas en orden descendente. Se ensaya el ajuste con tres puntos reservados.
+function conditionForecast(s,rows,now=Date.now()){
+ const x=rows[0],step=s.seconds*1000,{min,max}=s.limits||{};
+ const result=(title,detail,flag=false,extra={})=>({title,detail,flag,...extra});
+ if(!x)return result('Sin lecturas','Registra lecturas para analizar este canal.');
+ if(x.quality!=='Buena')return result('Calidad insuficiente','Verifica la fuente y la calidad de la última lectura.');
+ const age=now-Date.parse(x.at);
+ if(!(age>=0&&age<=2*step))return result('Sin dato actual','Comprueba el reloj y la continuidad del canal.');
+ if(![min,max].some(Number.isFinite))return result('Sin criterio de aviso','Documenta al menos un límite para este canal.');
+ if((Number.isFinite(min)&&x.value<min)||(Number.isFinite(max)&&x.value>max))
+  return result('Lectura fuera de límites','Contrasta la medición y el criterio con el responsable técnico.',true);
+ const tail=[];
+ for(const r of rows.slice(0,24)){
+  const t=(Date.parse(r.at)-Date.parse(x.at))/step;
+  if(r.quality!=='Buena'||!Number.isFinite(t)||!Number.isFinite(r.value)||
+    (tail.length&&(tail.at(-1).t-t>1.5||tail.at(-1).t<=t)))break;
+  tail.push({t,y:r.value});
+ }
+ if(tail.length<10||-tail.at(-1).t<8)return result('Historial insuficiente','Se requieren 10 lecturas buenas consecutivas que abarquen al menos 8 intervalos.');
+ function fit(list){
+  const mean=f=>list.reduce((a,p)=>a+f(p),0)/list.length;
+  const t=mean(p=>p.t),y=mean(p=>p.y);
+  const slope=mean(p=>(p.t-t)*(p.y-y))/mean(p=>(p.t-t)**2);
+  const at=u=>y+slope*(u-t),variance=mean(p=>(p.y-y)**2);
+  const r2=variance?1-mean(p=>(p.y-at(p.t))**2)/variance:0;
+  return {slope,at,r2};
+ }
+ const train=fit(tail.slice(3)),full=fit(tail);
+ const span=-tail.at(-1).t,change=Math.abs(full.slope)*span;
+ const error=Math.max(...tail.slice(0,3).map(p=>Math.abs(p.y-train.at(p.t))));
+ if(!(change>0&&Number.isFinite(change)&&train.r2>=.85&&full.r2>=.85&&error<=.2*change&&train.slope*full.slope>0))
+  return result('Sin tendencia concluyente','La serie es estable o no sostiene una proyección lineal en las tres lecturas de control.');
+ const upper=full.slope>0,bound=upper?max:min,steps=(bound-full.at(0))/full.slope;
+ const horizon=Math.min(6,span/2),eta=steps*step-age;
+ const info={count:tail.length,r2:full.r2,slope:full.slope,horizon};
+ if(!Number.isFinite(bound)||!(eta>0&&steps<=horizon))return result(upper?'Tendencia ascendente':'Tendencia descendente','Sin cruce proyectable dentro del horizonte corto. Mantén el seguimiento.',false,info);
+ const at=new Date(Date.parse(x.at)+steps*step).toISOString();
+ return result('Posible cruce del '+(upper?'máximo':'mínimo'),'Si la tendencia continúa, podría alcanzar '+bound+' '+s.unit+' hacia '+at.slice(11,19)+' UTC del '+at.slice(0,10)+'. Solicita una revisión de los datos.',true,{...info,at});
+}
 function progressSource(){
  return JSON.stringify(readProject(state),(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
   ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
