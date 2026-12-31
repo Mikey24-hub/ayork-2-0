@@ -1,7 +1,7 @@
 {
   "producto": "AYORK",
   "fecha_revision": "2026-12-30",
-  "alcance": "Colombia · Revisión parcial de criterios del SPT. Prediseño. Confirmar régimen, alcance y documentación de cada obra.",
+  "alcance": "Colombia · Prediseño, revisión parcial de diseño, regulación, tablero, conductores, SPT, protecciones y FV. Ver docs/RETIE-2026.md.",
   "fuente_principal": {
     "nombre": "RETIE modificado por Resolución 40284 de 23 de junio de 2026",
     "url": "https://minenergia.gov.co/documents/16522/Resolucion-40284-23062026-compilada.pdf",
@@ -40,6 +40,34 @@
     {
       "ref": "Libro 3, Art. 3.2.3",
       "tema": "Responsabilidad del diseñador y datos de identificación, matrícula, firma y responsabilidad."
+    },
+    {
+      "ref": "Resolución 40284 art. 3",
+      "tema": "Transición según inicio de obra y evidencia documental"
+    },
+    {
+      "ref": "Libro 3 título 26 f",
+      "tema": "Plena carga de diseño. Acometida 3 %, alimentador y ramal 5 % en conjunto."
+    },
+    {
+      "ref": "Libro 3, 3.27.1 f",
+      "tema": "Neutro en instalaciones trifásicas con cargas no lineales. Validación externa del método IEC."
+    },
+    {
+      "ref": "Libro 3, 3.12.2.2 y 3.12.2.3",
+      "tema": "Distinguir conductor al electrodo y PE en baja tensión."
+    },
+    {
+      "ref": "Libro 3, 3.17.8",
+      "tema": "Identificación del tablero y unifilar actualizado."
+    },
+    {
+      "ref": "Libro 3, 3.27.2 y 3.27.3",
+      "tema": "Revisión de protección diferencial y contra sobrecorrientes."
+    },
+    {
+      "ref": "Libro 3, 3.17.23 y 3.3.1 j",
+      "tema": "Sistemas FV y condición de diseño de FNCER en kVA."
     }
   ],
   "nota_ntc2050": "No se presume obligatoria la totalidad de NTC 2050 por defecto. Aplicar los requisitos incorporados o remitidos expresamente por RETIE y documentar edición y artículo utilizados.",
@@ -128,5 +156,5 @@
       "limites": "No modela la red externa. El fasor recibido debe provenir del estudio."
     }
   ],
-  "excel_revision": "Copias de prediseño. Cotejo parcial NTC 2050 segunda actualización, tablas 220.12, 220.42, 220.55, 220.84, 250.122 y 310.15(B)(2)(a), (3)(a), (16). Ver matriz y limitaciones en docs/AYORK-IEEE80.md."
+  "excel_revision": "Copias de prediseño. Cotejo parcial NTC 2050 segunda actualización, tablas 220.12, 220.42, 220.55, 220.84, 250.122 y 310.15(B)(2)(a), (3)(a), (16). Ver matriz y limitaciones en docs/AYORK-IEEE80.md. Inventario y cotejos en docs/Auditoria-AYORK.html."
 }

@@ -25,7 +25,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  assert.equal(await p.locator('[data-dest=loads]').count(),1);
  await p.evaluate(()=>{
   state.circuits=state.circuits.slice(0,1);
-  Object.assign(state.project,{license:'PRUEBA-42',designer:'Profesional ficticio',billConfirmed:true,docCode:'P01',docRev:'01',stage:'Aprobado'});
+  Object.assign(state.project,{license:'PRUEBA-42',designer:'Profesional ficticio',billConfirmed:true,docCode:'P01',docRev:'01',stage:'Aprobado',retService:1,retFeeder:1,retBasis:'Ensayo'});
   Ground.checks.forEach((_,i)=>state.project['gCheck'+i]=true);
   Object.assign(state.circuits[0],{ampacity:30,breaker:20,icu:10,isc:5,scVerified:true,r:1,x:0.1,vdLimit:5});
   renderAll();
