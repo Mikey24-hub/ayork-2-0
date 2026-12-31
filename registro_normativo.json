@@ -68,6 +68,14 @@
     {
       "ref": "Libro 3, 3.17.23 y 3.3.1 j",
       "tema": "Sistemas FV y condición de diseño de FNCER en kVA."
+    },
+    {
+      "ref": "Libro 3, 3.17.19 y 3.27.3",
+      "tema": "Perfil Cu y control parcial de tensión de empleo, polos, corriente y capacidad de corte. Curvas y selectividad pendientes."
+    },
+    {
+      "ref": "Libro 3, 3.17.23 m–u",
+      "tema": "Cadenas iguales por MPPT. Revisar corrientes inversas, arco, falla a tierra y protección CC."
     }
   ],
   "nota_ntc2050": "No se presume obligatoria la totalidad de NTC 2050 por defecto. Aplicar los requisitos incorporados o remitidos expresamente por RETIE y documentar edición y artículo utilizados.",
@@ -156,5 +164,18 @@
       "limites": "No modela la red externa. El fasor recibido debe provenir del estudio."
     }
   ],
-  "excel_revision": "Copias de prediseño. Cotejo parcial NTC 2050 segunda actualización, tablas 220.12, 220.42, 220.55, 220.84, 250.122 y 310.15(B)(2)(a), (3)(a), (16). Ver matriz y limitaciones en docs/AYORK-IEEE80.md. Inventario y cotejos en docs/Auditoria-AYORK.html."
+  "excel_revision": "Copias de prediseño. Cotejo parcial NTC 2050 segunda actualización, tablas 220.12, 220.42, 220.55, 220.84, 250.122 y 310.15(B)(2)(a), (3)(a), (16). Ver matriz y limitaciones en docs/AYORK-IEEE80.md. Inventario y cotejos en docs/Auditoria-AYORK.html.",
+  "r14": {
+    "version": "14.0",
+    "fuente": "NTC 2050 segunda actualización · copia aportada",
+    "secciones": [
+      "110.14(C)",
+      "240.4(D)",
+      "250.122",
+      "310.15(B)(2)(a), (3)(a), (16)",
+      "690.7–9"
+    ],
+    "alcance": "Contrastes parciales. Ver docs/INGENIERIA-R14.md",
+    "aprobacion": "Pendiente del profesional responsable"
+  }
 }

@@ -1,0 +1,100 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url'),path=require('node:path');
+(async()=>{
+ const b=await chromium.launch({channel:'chrome'}),errors=[];
+ try{
+ const p=await b.newPage({viewport:{width:1270,height:910}});
+ p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+ p.on('dialog',d=>d.accept());await p.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+ await p.evaluate(()=>$('splash')?.click());await p.waitForTimeout(700);
+ const cases=await p.evaluate(()=>{
+ const checks=[],ok=(v,label)=>{if(!v)throw Error(label);checks.push(label)};
+ loadResidentialExample();
+ const a=state.project,route={retService:'3',retFeeder:'2',retBasis:'Anexo'};
+ ok(!routeCheck(route,3).high&&routeCheck(route,3).ready,'3 y 5 límites inclusivos');
+ ok(routeCheck({...route,retService:'3.0001'},1).high,'acometida superior');
+ ok(routeCheck(route,3.0001).high,'suma superior');
+ ok(!routeCheck({...route,retFeeder:''},3).ready&&!routeCheck({...route,retService:'-1'},3).ready,'ausentes y negativos');
+ ok(!routeCheck({...route,retBasis:''},3).ready,'sin sustento');
+ const neutral={phases:3,retNL:'Sí',retI:100,retIz:172.99,retNRule:'IEEE 519'};
+ ok(neutralStudy(neutral).high&&neutralStudy(neutral).required===173,'neutro 173 %');
+ ok(!neutralStudy({...neutral,retIz:173}).high,'umbral neutro');
+ ok(!neutralStudy({...neutral,retNRule:'IEC 60364-5-52'}).required,'IEC externo');
+ const pv={modules:10,voc:50,beta:-0.3,tmin:-5,max:545,panels:21};
+ const y=pvString(pv);ok(Math.abs(y.voltage-545)<1e-8&&y.rem===1&&y.high,'Voc frío');
+ ok(!pvString({...pv,beta:0})&&!pvString({...pv,modules:22}),'rechazo FV');
+ Object.assign(a,route,{retMain:60,retBus:80,retBreak:10,iccMax:12,start:'2025-12-31',retGen:10});
+ projectWrite();ok(retieReview().over&&$('scopeResult').textContent.includes('FNCER'),'capacidad de corte y FNCER');
+ ok($('retNorm').textContent.includes('anterior a 2026'),'transición');
+ $('pStart').value='2026-01-01';$('retBreak').value='15';$('retExcept').value='q · Ensayo <sin área clasificada>';projectRead();
+ ok($('retNorm').textContent.includes('No procede')&&!retieReview().over,'inicio 2026');
+ ok($('reportStatus').textContent.includes('Ensayo <sin área clasificada>')&&!$('reportStatus').querySelector('sin'),'exclusiones en memoria');
+ ok(Math.abs(calcDemandBreakdown().totalDem-totals().S*.75)<1e-6,'demanda sustentada');
+ a.demandRef='';ok(totals().demandVA===null&&calcDemandBreakdown().totalDem===totals().S,'sin diversidad inventada');
+ const c=state.circuits[0];a.retFeeder=4.99;ok(!conductorCalc(c).vdOk,'presupuesto de ramal');
+ a.retFeeder=1.25;
+ Object.assign(a,{docCode:'EL-024',docRev:'03',docClient:'Ensayo ilustrativo',retExcept:'q · Caso simulado sin áreas clasificadas. Verificar el uso en sitio.',retAct:'Banco de prueba',retBoard:'Tablero de ejemplo',retChange:'R03 · Prueba de cálculo',retRisk:'Análisis pendiente de desarrollo',retAssume:'Cargas ficticias. Revisar placa y factores de demanda.',retNL:'Sí',retI:'30',retIz:'50',retNRule:'IEEE 519'});
+ projectWrite();
+ for(const [k,v] of Object.entries({solKwh:1200,solHsp:4,solPr:.8,solPanelW:500,solVmp:40,solVoc:50,pvNs:10,pvBeta:-.3,pvTemp:-5,pvMax:545}))$(k).value=v;
+ calcSolar();ok($('pvReview').textContent.includes('545'),'FV visible');
+ recordSolarCase();ok(pvNote(a).includes('Revisar límite')&&$('reportStatus').textContent.includes('Caso FV registrado'),'memoria FV');
+ const copy=readProject(JSON.parse(JSON.stringify(state)));
+ ok(copy.project.retSolar===a.retSolar&&copy.project.retFeeder===1.25,'JSON');
+ renderUnifilarSVG();ok($('unifilarBox').textContent.includes('N blanco')&&$('unifilarBox').textContent.includes('C-01'),'unifilar interactivo');
+ ok($('reportStatus').querySelector('.diagram').textContent.includes('R03')&&$('reportStatus').querySelector('.diagram').textContent.includes('60 A'),'plano');
+ const config={site:'600',grid:'si',mp:'2',np:'2',isc:'13',imp:'12.5',vm:'-0.4',hot:'75',lo:'320',hi:'450',imax:'25',iscmax:'26',raw:'41',der:'33',fuse:'25',rating:'25',ref:'M-500 / INV-20 · Ejemplo de banco',ambient:'si'};
+ const raw=['1920','4','0.8','500','40','50','10','-0.3','-5','600'];
+ const run=override=>solar14(raw,{...config,...override}),v=run({});
+ ok(!v.bad&&v.base===40.625&&v.current===32.5&&v.arc,'690.8 A y B');
+ ok(v.warm===320&&Math.abs(v.cold-448)<1e-8,'ventana térmica');
+ for(const [key,val] of Object.entries({np:1.5,mp:1,iscmax:25,imax:24,lo:321,hi:447,der:32,raw:40,fuse:20,rating:24,ambient:'',grid:'',ref:'',imp:'Infinity',hot:300}))ok(run({[key]:String(val)}).bad,'rechazo '+key);
+ ok(!run({grid:'no'}).arc,'aislado');
+ ok(solar14(raw,null).bad,'proyecto legado');
+ const cable=REF_WIRES.find(x=>x.awg==='12');
+ ok(cu14(cable,30,3,60).amp===20&&cu14(cable,30,3,75).amp===25,'terminal');
+ ok(Math.abs(cu14(cable,35.5,4,75).amp-21.84)<1e-8,'corrección térmica y grupo');
+ ok(!cu14(cable,86,4,75)&&!cu14(cable,40,2.5,75),'fuera de dominio');
+ ok(pe14(20)==='12'&&pe14(21)==='10'&&!pe14(801),'PE escalones');
+ Object.assign(c,{breaker:20,scVerified:true,icu:10,isc:5});
+ $('wCircuit').value=c.id;loadWire14();
+ for(const [k,v] of Object.entries({awg:12,t:40,q:4,term:75,ue:240,poles:1,ref:'Ficha CU · Banco'}))$('w'+k).value=v;
+ apply14();ok(!c.scVerified&&Math.abs(conductorCalc(c).amp-21.84)<1e-8,'aplicar y revocar confirmación');
+ ok(!conductorCalc({...c,breaker:25}).ampOk&&check14({...c,breaker:25}).issues.includes('240.4'),'límite Cu');
+ ok(check14({...c,cu14:{...c.cu14,ue:10}}).bad&&check14({...c,connection:'AB'}).bad,'Ue y polos');
+ ok(!autoSizeCircuit(c).ok&&check14({...c,r:9}).bad,'preservar perfil');
+ $('solKwh').value=1920;$('pvMax').value=600;
+ for(const [k,v] of Object.entries(config))$('pv14'+k).value=v;
+ calcSolar();recordSolarCase();
+ ok(!saved14(a).bad&&$('n14').textContent.includes('40,625'),'normativa');
+ ok($('wProtection').textContent.includes('21,84'),'protecciones');
+ const imported=readProject(JSON.parse(JSON.stringify(state)));
+ ok(imported.circuits[0].cu14.awg==='12'&&!saved14(imported.project).bad,'JSON y ficha');
+ $('pv14mp').value=7;projectWrite();renderAll();
+ ok($('pv14mp').value==='2','restaurar memoria');
+ ok($('reportStatus').querySelector('.diagram').textContent.includes('Cu 12 / PE 12'),'unifilar Cu');
+ ok($('reportStatus').textContent.includes('Generación solar')&&$('reportStatus').textContent.includes('Ficha CU'),'anexos');
+ renderUnifilarSVG();ok($('unifilarBox').textContent.includes('PE base 12'),'unifilar dinámico');
+ const prior=a.pv14,score=projectChecklist().score;a.pv14=JSON.stringify({...config,lo:'330'});
+ ok(projectChecklist().pending.some(row=>row[2]==='solar')&&projectChecklist().score===score-5,'avance independiente');
+ a.pv14=prior;ok($('pv14live').querySelector('svg')&&$('series14').textContent.includes('10'),'esquema CC');
+ go('reports',{instant:true});return checks;
+ });
+ console.log(cases.length,cases);
+ await p.emulateMedia({media:'print'});
+ const sizes=await p.locator('.folio').evaluateAll(nodes=>nodes.map(el=>[el.scrollHeight,el.scrollWidth]));console.log(sizes);
+ assert(sizes.every(([h,w])=>h<1027&&w<=704));
+ await p.pdf({path:'ingenieria.pdf',preferCSSPageSize:true});
+ const fs=require('node:fs');fs.writeFileSync('ingenieria.svg',await p.locator('.diagram').first().evaluate(e=>e.outerHTML));
+ for(const [fn,str] of [['exportUnifilarDXF','RETIE 40284'],['exportExcelAYORK','40,625']]){
+  const ev=p.waitForEvent('download',{timeout:6000});await p.evaluate(f=>window[f](),fn);
+  assert(fs.readFileSync(await (await ev).path(),'utf8').includes(str));
+ }
+ await p.emulateMedia({media:'screen'});await p.setViewportSize({width:390,height:840});
+ for(const name of ['project','norms','conductors','protections','solar']){
+  await p.evaluate(k=>go(k,{instant:true}),name);await p.waitForTimeout(120);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=390),name);
+ }
+ assert.deepEqual(errors,[]);console.log('PASS PDF, SVG, DXF, XLS y móvil');
+ }finally{await b.close()}
+})()
