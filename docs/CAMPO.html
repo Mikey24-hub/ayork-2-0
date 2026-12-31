@@ -1,0 +1,85 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>AYORK | Piloto de instrumentación</title>
+<style>
+@page{size:A4;margin:13mm 15mm}*{box-sizing:border-box}body{margin:0;font:13px/1.35 "Segoe UI",Arial;color:#16344a;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section{break-after:page;display:flex;flex-direction:column;min-height:260mm}section:last-child{break-after:auto}
+header,footer,.route{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-top:5px solid #00877b;padding:14px 0;color:#00675f}header strong{font-size:18px;letter-spacing:3px}footer{margin-top:auto;padding:12px 0 0;border-top:1px solid #bad1d6;color:#405d70}
+header,footer,small{font-size:12px}h1{font-size:29px;line-height:1.15;margin:10px 0 8px}h2{font-size:17px;margin:12px 0 4px}p{margin:5px 0}ol{margin:4px 0;padding-left:22px}li{margin:5px 0}a{color:#006a6c}table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}th,td{text-align:left;vertical-align:top;padding:6px;border-bottom:1px solid #c9d9df}th{background:#e8f2f4}td:first-child{font-weight:650}article,pre,.route{border-radius:8px;padding:11px 14px;margin:8px 0}article{background:#fff3de;border-left:4px solid #bc650e;color:#733c00}pre,.route{color:white;background:#102e45}pre{font:12px/1.4 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}code{font:13px Consolas;color:#005a60}.route span{color:#61e0c7}aside{font-size:12px;line-height:1.6;margin:12px 0;color:#415c70}b{font-weight:650}
+@media screen{body{background:#e9f0f3}section{background:white;max-width:805px;margin:20px auto;padding:35px}}
+</style>
+<section><header><strong>AYORK</strong> GUÍA DE CAMPO　/　PILOTO 01</header>
+<h1>Comienza con una sonda de mesa</h1>
+<p>Objetivo del primer ensayo · Consultar la temperatura ambiente en AYORK sin abrir un tablero. La prueba permite comprobar el recorrido completo de una lectura antes de adquirir el medidor.</p>
+<div class="route">DS18B20 <span>→</span> Plus Uni <span>→</span> Wi-Fi privado <span>→</span> PC con AYORK</div>
+<h2>01　Material mínimo</h2>
+<table><tr><th>Cantidad</th><th>Equipo</th><th>Comprueba antes de comprar</th></tr>
+<tr><td>1</td><td>Shelly Plus Uni</td><td>Modelo SNSN-0043X. Distinguirlo de Shelly Uni.</td></tr>
+<tr><td>1</td><td>Sonda digital DS18B20</td><td>Tres hilos identificados por el proveedor y ficha de la sonda.</td></tr>
+<tr><td>1</td><td>Fuente aislada y regulada</td><td>Salida de 5 V CC, mínimo 0,5 A. Borneras aisladas y caja de ensayo.</td></tr>
+<tr><td>1 juego</td><td>Red privada y computador</td><td>Wi-Fi 2,4 GHz, Windows, Node.js 24 y Chrome o Edge. Termómetro de referencia para el contraste.</td></tr></table>
+<h2>02　Conexión con la fuente desconectada</h2>
+<p>Confirma la serigrafía y la guía de tu revisión. Usa los nombres de los conductores de la sonda. Sus colores pueden variar.</p>
+<table><tr><th>Desde</th><th>Hasta el Plus Uni</th><th>Función</th></tr>
+<tr><td>Fuente +5 V</td><td>+5 VDC</td><td>Alimentación del módulo</td></tr>
+<tr><td>Fuente 0 V</td><td>GND</td><td>Retorno de la fuente</td></tr>
+<tr><td>Sonda VDD</td><td>SENSOR VCC</td><td>Alimentación de la sonda</td></tr>
+<tr><td>Sonda DQ</td><td>DATA</td><td>Datos 1-Wire</td></tr>
+<tr><td>Sonda GND</td><td>GND</td><td>Retorno común con la fuente</td></tr></table>
+<article><b>Solo para banco aislado.</b> Mantén los cables libres aislados. No mezcles las entradas de alimentación ni conectes la sonda a la red, barras, bornes o conductores del tablero. Medir el aire no equivale a medir la temperatura interna de un interruptor.</article>
+<p>Revisa polaridad y aislamiento. Alimenta el módulo y registra la sonda DS18B20 en su interfaz local. Anota el identificador externo, por ejemplo <code>temperature:100</code>. Confirma la asignación real.</p>
+<aside>Fabricante · <a href="https://kb.shelly.cloud/knowledge-base/shelly-plus-uni">Plus Uni y terminales</a>　 /　<a href="https://kb.shelly.cloud/__attachments/176816159/Shelly%20Plus%20UNI%20multilingual%20printed%20user%20and%20safety%20guide.pdf">Guía de seguridad y esquema</a>　 /　<a href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Temperature/">Datos de temperatura</a></aside>
+<footer>AYORK 2.0　 /　 Uso técnico supervisado <b>01　/　04</b></footer></section>
+<section><header><strong>AYORK</strong> GUÍA DE CAMPO　/　MEDICIÓN DE TABLERO</header>
+<h1>Selecciona el medidor con el instalador</h1>
+<p>El segundo piloto usa el <b>Shelly Pro 3EM, modelo SPEM-003CEBEU</b>, en perfil <code>triphase</code> con componente <code>em:0</code>. Verifica el modelo exacto. Esta integración cubre magnitudes instantáneas.</p>
+<div class="route">Medidor trifásico <span>→</span> Ethernet o Wi-Fi privado <span>→</span> AYORK</div>
+<article><b>Antes de comprar o intervenir.</b> El montaje de red corresponde a personal técnica y legalmente competente en Colombia. Requiere el esquema del fabricante, aislamiento de todas las fuentes y verificación de ausencia de tensión. El fabricante exige mantener el medidor sin alimentación al conectar o desconectar el cable LAN.</article>
+<h2>03　Lista para tomar la decisión de compra</h2>
+<ol><li>Registra tensión entre fases y entre fase y neutro, frecuencia, número de fases, disponibilidad del neutro, corriente prevista por conductor, espacio y diámetro disponible para cada TC.</li>
+<li>El fabricante indica 100–260 V CA en la medición de cada fase, 50/60 Hz y TC de 120 A para esta referencia. Verifica la compatibilidad de toda la instalación. Para otra topología, corriente o versión, detén la selección hasta revisar una alternativa.</li>
+<li>Solicita el medidor y tres transformadores de corriente compatibles de 120 A. Comprueba si ya vienen incluidos. El instalador dimensiona protecciones, conductores, envolvente, desconexión y condiciones de montaje.</li>
+<li>Valida documentación de conformidad, aplicabilidad del RETIE, condiciones del operador de red y autorización del titular. No se ha comprobado la certificación colombiana de una unidad comercial concreta. No intervengas el medidor de facturación ni sus sellos.</li></ol>
+<h2>04　Entrega que debes pedir al instalador</h2>
+<p>Solicita un registro de identificación por fase, relación y orientación de TC, correspondencia de tensión y corriente, secuencia, signos de potencia y contraste con un instrumento adecuado. El software no puede comprobar por sí solo el montaje.</p>
+<table><tr><th>Canal sugerido</th><th>Unidad</th><th>Opción de AYORK</th></tr>
+<tr><td>V_A / I_A</td><td>V / A</td><td>Tensión o corriente de fase A. Repetir para B y C.</td></tr>
+<tr><td>P_A / F_A</td><td>W / Hz</td><td>Potencia activa o frecuencia por fase.</td></tr>
+<tr><td>P_TOTAL</td><td>W</td><td>Potencia activa trifásica con signo. No son kWh.</td></tr></table>
+<aside>Fuentes · <a href="https://kb.shelly.cloud/knowledge-base/shelly-pro-3em">Pro 3EM y manual de instalación</a>　 /　<a href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM/">API EM</a>　 /　<a href="https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-instalaciones-el%C3%A9ctricas-retie/">RETIE del Ministerio de Minas y Energía</a>. El portal oficial publica la Resolución 40284 de 2026. Confirma las disposiciones y transiciones aplicables a cada proyecto.</aside>
+<footer>AYORK 2.0　 /　 Selección pendiente de validación en sitio <b>02　/　04</b></footer></section>
+<section><header><strong>AYORK</strong> GUÍA DE CAMPO　/　RED Y ACCESO</header>
+<h1>Configura el PC y el proyecto</h1>
+<h2>05　Identifica cada instrumento</h2>
+<ol><li>En su interfaz local usa una red de instrumentación aislada, sin acceso desde Internet, con hora sincronizada. Reserva su IPv4 privada mediante el router. Permite únicamente al PC autorizado consultar el instrumento por TCP 80. No abras puertos externos.</li>
+<li>Confirma que la autenticación del equipo está activa. Desde el PC consulta <code>http://IP_DEL_EQUIPO/rpc/Shelly.GetDeviceInfo</code> sustituyendo la IP. Anota <code>model</code>, la MAC base <code>mac</code>, <code>auth_en</code> y el perfil del medidor. Consulta <code>/rpc/Shelly.GetStatus</code> en el mismo equipo para verificar el componente y su valor.</li>
+<li>El cliente usa Digest SHA-256. HTTP deja visibles las mediciones y no proporciona autenticación fuerte del servidor. La MAC solo comprueba correspondencia. Si la red no es de confianza o la política exige cifrado de extremo a extremo, no utilices este enlace directo.</li></ol>
+<h2>06　Inicia AYORK desde PowerShell</h2>
+<p>Extrae el ZIP en una carpeta privada. En esa carpeta abre una sesión nueva de PowerShell. Comprueba <code>node --version</code> y utiliza Node 24. Este ejemplo solicita la contraseña ya configurada del instrumento en una ventana local. Cambia la MAC por la tuya, en mayúsculas sin separadores.</p>
+<pre>$env:AYORK_SHELLY_AABBCC112233 = (Get-Credential -UserName admin -Message 'Acceso al instrumento').GetNetworkCredential().Password</pre>
+<p>Repite la línea para cada instrumento, con su propia MAC. La variable permanece en memoria del proceso y sus hijos. No uses una terminal compartida, no escribas la clave en un JSON ni la envíes por chat. Inicia el servicio en esa misma ventana.</p>
+<pre>node review.cjs</pre>
+<p>Abre en el navegador la dirección local que imprime AYORK. No abras el HTML personal para esta prueba. En la consola de AYORK, con nombres de ejemplo para un banco nuevo, introduce</p>
+<pre>alta Banco Ana editor</pre>
+<p>Copia el código temporal en <b>Modelo y equipo → Entrar</b>. Para una instalación existente utiliza el equipo y usuario autorizados. Evita regenerar un acceso en uso.</p>
+<h2>07　Asocia la lectura al activo correcto</h2>
+<p>Abre el proyecto desde Informes o crea un diseño con circuitos. En Modelo y equipo registra el componente, vincúlalo al circuito y envía una ficha con motivo a revisión. En Operación de activos elige el sensor o medidor publicado. Las pruebas de banco deben quedar separadas de los proyectos de clientes.</p>
+<aside>Referencia · <a href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Shelly/">Identificación y estado</a>　 /　<a href="https://shelly-api-docs.shelly.cloud/gen2/General/Authentication/">Autenticación del fabricante</a></aside>
+<footer>AYORK 2.0　 /　 Mantén las credenciales fuera del proyecto <b>03　/　04</b></footer></section>
+<section><header><strong>AYORK</strong> GUÍA DE CAMPO　/　PRUEBAS DE ACEPTACIÓN</header>
+<h1>Comprueba la primera lectura</h1>
+<h2>08　Crea un canal por magnitud</h2>
+<p>En <b>Registrar canal</b> usa un ID único, por ejemplo <code>TEMP_01</code>. Escribe la magnitud, la unidad exacta, la fuente identificada, el origen <b>Medido</b>, un intervalo inicial de 60 segundos y la fecha documentada de calibración o inicio del ensayo. Guarda el canal.</p>
+<p>Despliega <b>Conectar instrumento Shelly</b>. Introduce IPv4 privada, MAC base y el componente externo de temperatura o la fase del medidor. Deja el contraste sin marcar. Descarga el archivo en la carpeta del servidor. Si el navegador duplica el nombre, usa el nombre exacto del último archivo.</p>
+<h2>09　Ensaya sin guardar</h2>
+<p>Escribe estos comandos en la consola abierta de AYORK, uno por vez. La barra vertical se utiliza dentro de AYORK, nunca directamente en PowerShell.</p>
+<pre>probar AYORK-TEMP_01.json</pre>
+<p>Debe aparecer el canal, la hora UTC, el valor, la unidad y la calidad <b>Dudosa</b>. Compara con la pantalla del equipo y con una referencia adecuada. Registra fecha, equipo, número de serie, patrón, incertidumbre, valores, error, criterio de aceptación y responsable. Si el contraste es satisfactorio, marca la confirmación, agrega el código de acta y descarga de nuevo. El programa registra tu declaración sin verificar el certificado.</p>
+<h2>10　Guarda, supervisa y detén</h2>
+<pre>leer AYORK-TEMP_01.json
+seguir AYORK-TEMP_01.json
+parar</pre>
+<p>Para varios canales del mismo equipo de trabajo, proyecto y periodo, inicia una ronda después de parar la anterior. Solo incluye archivos ya configurados.</p>
+<pre>seguir AYORK-TEMP_01.json | AYORK-I_A.json | AYORK-V_A.json</pre>
+<p>En Histórico activa el seguimiento cada 15 o 60 segundos. Comprueba que cambian fecha y valor. La consola captura y el navegador consulta. El estado usa la hora de recepción del PC. La hora del equipo se muestra por separado y no acredita cuándo se convirtió cada magnitud.</p>
+<article><b>Si falla</b> revisa primero red, contraseña, MAC, modelo, perfil, ID externo, unidad y reloj. Se rechaza un desfase mayor que el menor entre el periodo y 30 segundos. Revisa también las banderas del fabricante antes de emitir informes. Una lectura dudosa interrumpe la proyección.</article>
+<p>Al finalizar usa <code>parar</code>, espera el fin de la consulta en curso, cierra la sesión web y detén el servidor con Ctrl+C. Cierra PowerShell. El piloto no permite maniobras eléctricas. Prueba de software sin instrumentos físicos mediante <code>node tests/field.cjs</code> en PowerShell.</p>
+<footer>AYORK 2.0　 /　 Validación física pendiente <b>04　/　04</b></footer></section></html>

@@ -108,7 +108,7 @@ function service(file=':memory:',secure=null){
   }
  });
  server.on('close',db.close);
- return {server,invite,revoke,backup:db.backup,capture:c=>require('./gateway.cjs').capture(db,c)};
+ return {server,invite,revoke,backup:db.backup,capture:(c,opts)=>require('./gateway.cjs').capture(db,c,opts)};
 }
 module.exports=service;
 if(require.main===module){
@@ -125,16 +125,25 @@ if(require.main===module){
  }
  const {server,invite,revoke,backup,capture}=service(file,secure);
  const host=secure?.host||'127.0.0.1';
- server.listen(port,host,()=>console.log((secure?'https://':'http://')+host+':'+server.address().port+'/#studio\nDatos locales en '+file+'\nalta EQUIPO USUARIO editor|revisor|lector · baja EQUIPO USUARIO · respaldo · leer ARCHIVO · seguir ARCHIVO · parar'));
+ server.listen(port,host,()=>console.log((secure?'https://':'http://')+host+':'+server.address().port+'/#studio\nDatos locales en '+file+'\nalta EQUIPO USUARIO editor|revisor|lector · baja EQUIPO USUARIO · respaldo · probar ARCHIVO · leer ARCHIVO · seguir ARCHIVO · parar'));
  let loop=null,running=false;
- async function run(c,job){
+ async function run(list,job,preview=false){
   if(running)return;
   running=true;
-  try{const r=await capture(c);console.log('Lectura guardada',r.channel,r.stamp)}
-  catch{console.log('Lectura rechazada o puente no disponible. Revisa el canal y la trama.')}
-  finally{
+  const start=Date.now(),cache=new Map();
+  try{
+   for(const c of list){
+    if(job&&loop!==job)break;
+    try{
+     const r=await capture(c,{preview,cache});
+     console.log(preview?'Prueba sin guardar':'Lectura guardada',r.channel,r.stamp,r.value,r.unit,r.quality,r.flags?.join(', ')||'');
+    }catch(e){
+     console.log('Lectura rechazada',c?.sensor||'—',e.status===422?e.message:'Comprueba red, permisos, reloj y respuesta del equipo.');
+    }
+   }
+  }finally{
    running=false;
-   if(job&&loop===job)job.timer=setTimeout(()=>run(c,job),c.period*1000);
+   if(job&&loop===job)job.timer=setTimeout(()=>run(list,job),Math.max(1000,list[0].period*1000-(Date.now()-start)));
   }
  }
  require('node:readline').createInterface({input:process.stdin}).on('line',line=>{
@@ -143,15 +152,19 @@ if(require.main===module){
    else if(op==='baja'&&t&&n)console.log(revoke(t,n)?'Revocado':'Sin acceso activo');
    else if(op==='respaldo')console.log('Copia comprobada en '+backup());
    else if(op==='parar'){clearTimeout(loop?.timer);loop=null;console.log('Sin nuevos ciclos. La lectura en curso puede finalizar.')}
-   else if(op==='leer'||op==='seguir'){
+   else if(op==='probar'||op==='leer'||op==='seguir'){
     if(loop||running)return console.log('Ya existe una lectura o ciclo activo.');
-    const c=JSON.parse(fs.readFileSync(line.trim().slice(op.length).trim(),'utf8'));
+    const files=line.trim().slice(op.length).split('|');
+    if(files.length>24)throw Error();
+    const list=files.map(f=>JSON.parse(fs.readFileSync(f.trim(),'utf8').replace(/^\uFEFF/,'')));
+    const c=list[0];
+    if(list.length>1&&(list.some(x=>x.protocol!=='shelly'||x.period!==c.period||x.team!==c.team||x.project!==c.project)||new Set(list.map(x=>x.sensor)).size!==list.length))return console.log('Agrupa canales Shelly distintos del mismo equipo, proyecto y periodo.');
     if(op==='seguir'){
      if(!Number.isInteger(c.period)||c.period<5||c.period>86400)return console.log('Define period entre 5 y 86400 segundos.');
      loop={};
     }
-    run(c,loop);
-   }else console.log('Usa alta, baja, respaldo, leer, seguir o parar.');
+    run(list,loop,op==='probar');
+   }else console.log('Usa alta, baja, respaldo, probar, leer, seguir o parar.');
   }catch(e){console.log(op==='alta'?e.message:'Operación rechazada. Comprueba parámetros, archivo y permisos.')}
  });
 }

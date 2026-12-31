@@ -2,6 +2,14 @@
 
 Aplicación web independiente de prediseño y documentación eléctrica, lista para ejecutarse desde cualquier navegador mediante **GitHub Pages** o de forma local sin instalación ni servidor.
 
+## Piloto con instrumentos de campo
+
+Abre [la guía de campo](docs/CAMPO.html) en el navegador. Para probar dos instrumentos simulados sobre la interfaz local ejecuta `node tests/field.cjs` con Node 24. La prueba crea un directorio temporal y utiliza credenciales sintéticas de proceso. No requiere acceso al tablero.
+
+El cliente opcional de solo lectura permite consultar el Shelly Plus Uni SNSN-0043X con DS18B20 externo y el Pro 3EM SPEM-003CEBEU en perfil trifásico. La consulta se inicia en consola. El dispositivo de campo requiere IPv4 privada, puerto 80, autenticación Digest SHA-256 y red aislada de confianza. HTTP no cifra las mediciones. No uses contraseñas en archivos de configuración. Las lecturas nacen con calidad dudosa hasta que se declara y documenta su contraste. El sistema no verifica el acta de forma independiente. El soporte físico y el firmware de las unidades reales quedan pendientes de ensayo.
+
+Desde el servidor, el editor genera el JSON en **Operación de activos → Canales de telemetría → Conectar instrumento Shelly**. Usa `probar ARCHIVO` sin persistir, `leer ARCHIVO` para una captura, `seguir ARCHIVO1 | ARCHIVO2` para una ronda y `parar` para finalizar. Máximo 24 canales distintos del mismo equipo, proyecto y periodo. Se reutiliza una consulta por instrumento en cada ronda. Cada canal se guarda por separado y un error en uno no bloquea el siguiente. Revisa la salida de consola. Los intervalos son objetivos de sondeo y pueden alargarse por problemas de red. Consulta [condición y mantenimiento](docs/CONDICION.md) y [avance y revisión](docs/AVANCE.md).
+
 ## Modelo y equipo
 
 Abre **Modelo y equipo** o usa **Activos** desde el cuadro de cargas. Cada equipo se vincula a un circuito y a una ficha de catálogo con revisión fija. El inspector, el inventario, el unifilar y los anexos usan esos mismos identificadores.

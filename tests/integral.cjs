@@ -213,6 +213,22 @@ const {server,invite,revoke}=require('../review.cjs')();
  await clickAndCheck(ed,'#trRule button');
  await upload({...batch,source:'Banco ficticio',origin:'Medido',sensor:'BANCO',samples:ramp},'BANCO');
  await ed.waitForSelector('#coDraft',{timeout:5000});
+ await ed.locator('.fieldSetup summary').click();
+ const form=ed.locator('[data-device=BANCO]');
+ await form.locator('[name=host]').fill('192.168.30.14');await form.locator('[name=mac]').fill('AA:BB:CC:11:22:33');
+ await form.locator('[name=component]').fill('temperature:100');
+ async function config(){
+  const event=ed.waitForEvent('download',{timeout:5000});await form.locator('button').click();
+  const c=JSON.parse(require('node:fs').readFileSync(await (await event).path(),'utf8'));
+  assert.equal(c.mac,'AABBCC112233');assert.equal(c.project,stored.studio.id);assert.equal(c.sensor,'BANCO');
+  assert.equal(c.component,'temperature:100');assert.equal(c.unit,'°C');assert.equal(c.port,80);assert.equal(c.origin,'Medido');
+  return c;
+ }
+ assert.equal((await config()).verified,false);
+ await form.locator('[name=verified]').check();await form.locator('[name=checkRef]').fill('ACTA-12');
+ assert.equal((await config()).checkRef,'ACTA-12');
+ await ed.locator('.fieldSetup summary').click();
+ console.log('OK archivo de conexión Shelly sin credenciales, contraste y vínculo del canal');
  await ed.click('#coDraft');assert.match(await ed.inputValue('#opOrder [name=task]'),/BANCO/);
  assert.equal((await post(read,{op:'read'}))[1].orders.length,1);
  await ed.click('#opCreate summary');

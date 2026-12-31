@@ -1,5 +1,6 @@
 'use strict';
 // Los conectores solo se inician desde la consola y se limitan a un puente local.
+const shelly=require('./shelly.cjs');
 const net=require('node:net');
 const {randomBytes}=require('node:crypto');
 const {check,ingest}=require('./operations.cjs');
@@ -12,9 +13,10 @@ function packet(type,...chunks){
  return Buffer.concat([Buffer.from([type,...length]),body]);
 }
 function validate(c){
- check(c&&['mqtt','modbus'].includes(c.protocol)&&valid(c.port,1024,65535)&&
+ check(c&&['mqtt','modbus','shelly'].includes(c.protocol)&&(c.protocol==='shelly'||valid(c.port,1024,65535))&&
   ['team','project','asset','sensor'].every(k=>typeof c[k]==='string'&&/^[a-z0-9_-]{1,82}$/i.test(c[k]))&&
   typeof c.source==='string'&&typeof c.unit==='string'&&['Simulado','Medido'].includes(c.origin),'Configuración incompleta.');
+ if(c.protocol==='shelly')return shelly.validate(c);
  if(c.protocol==='mqtt'){
   check(typeof c.topic==='string'&&/^[A-Za-z0-9_.:/-]{1,180}$/.test(c.topic),'Se necesita un tema MQTT exacto.');
  }else{
@@ -24,6 +26,7 @@ function validate(c){
 }
 function receive(c){
  validate(c);
+ if(c.protocol==='shelly')return shelly.poll(c).then(data=>shelly.decode(c,data));
  return new Promise((resolve,reject)=>{
   const sock=net.createConnection({host:'127.0.0.1',port:c.port});
   const tx=randomBytes(2),timer=setTimeout(()=>finish(Error('Tiempo agotado.')),20000);
@@ -86,13 +89,30 @@ function bind(db,c){
  check(model?.id===c.project&&model.rows.some(r=>r.id===c.asset)&&s&&s.unit===c.unit&&s.source===c.source&&s.origin===c.origin,'El canal no coincide con el proyecto o el activo.');
  return s;
 }
-async function capture(db,c){
- const s=bind(db,c),sample=await receive(c);
+async function capture(db,c,options={}){
+ const s=bind(db,c);
+ const native=c.protocol==='shelly';
+ let sample;
+ if(native){
+  check(s.seconds===c.period,'El periodo no coincide con el del canal.');
+  const cache=options.cache||new Map(),id=JSON.stringify([c.host,c.port,c.mac,c.model]);
+  if(!cache.has(id))cache.set(id,shelly.poll(c));
+  sample=shelly.decode(c,await cache.get(id));
+ }else sample=await receive(c);
  return db.tx(()=>{
   const current=bind(db,c);check(current.date===s.date);
-  const meta=c.protocol==='modbus'?{protocol:c.protocol,device:c.device,address:c.address,scale:c.scale,offset:c.offset,signed:c.signed,raw:sample.raw}:{protocol:c.protocol,topic:c.topic};
+  if(native){
+   const prev=db.recent(c.team,current,1)[0]?.meta;
+   if(prev?.protocol==='shelly'){
+    check(['mac','model','field','component'].every(k=>prev[k]===sample.meta[k]),'El instrumento o la magnitud cambió. Crea un canal nuevo.');
+    if(!options.preview)check(prev.deviceTime<sample.meta.deviceTime,'Hora de instrumento repetida o anterior.');
+   }
+  }
+  const result={channel:c.sensor,stamp:sample.at,value:sample.value,unit:c.unit,quality:sample.quality,flags:sample.meta?.flags};
+  if(options.preview)return result;
+  const meta=native?sample.meta:c.protocol==='modbus'?{protocol:c.protocol,device:c.device,address:c.address,scale:c.scale,offset:c.offset,signed:c.signed,raw:sample.raw}:{protocol:c.protocol,topic:c.topic};
   ingest(db,c.team,current,{schema:1,asset:c.asset,source:c.source,origin:c.origin,unit:c.unit,samples:[sample]},'Pasarela',meta);
-  return {channel:c.sensor,stamp:sample.at};
+  return result;
  });
 }
 module.exports={capture,receive,bind};
