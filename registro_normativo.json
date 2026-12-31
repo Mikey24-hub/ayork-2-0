@@ -190,5 +190,25 @@
     ],
     "alcance": "Prediseño por parejas y fuente interactiva única. Ver docs/COORDINACION-R15.md",
     "aprobacion": "Pendiente de soportes, estudio profesional y operador de red"
+  },
+  "r16": {
+    "version": "16.0",
+    "fichas": [
+      "TCC16",
+      "I2T16",
+      "CC16",
+      "ARC16",
+      "RAY16",
+      "FV16"
+    ],
+    "documento": "docs/ESTUDIOS-R16.md",
+    "referencias": [
+      "RETIE 3.13 y Libro 3 p. 38",
+      "NTC 4552",
+      "NTC 2050 705.16",
+      "Schneider 48049-137-05EN",
+      "Eaton CA134002"
+    ],
+    "alcance": "Prediseño y contrastes parciales. No acredita conformidad."
   }
 }
