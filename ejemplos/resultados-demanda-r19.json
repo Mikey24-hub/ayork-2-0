@@ -1,0 +1,40 @@
+{
+  "issue": "F4C417EE",
+  "scopes": [
+    {
+      "id": "GENERAL",
+      "demand": 72670.09940784596,
+      "printed": "72.670,1 VA"
+    },
+    {
+      "id": "NORTE",
+      "demand": 31783.5,
+      "printed": "31.783,5 VA"
+    },
+    {
+      "id": "SUR",
+      "demand": 52376.999259807446,
+      "printed": "52.377 VA"
+    }
+  ],
+  "checks": [
+    "D5(a) carga general",
+    "D4(a) carga general",
+    "D5(a) equivalente trifásico",
+    "D5(a) subtotal combinado",
+    "220.55 n.1",
+    "220.55 n.2",
+    "220.55 umbral",
+    "Secadoras 4",
+    "Secadoras 5 con placas distintas",
+    "Secadoras 3F",
+    "Secadoras 14 sin extrapolar",
+    "Secadoras 24",
+    "430.24 mayor por amperios y único incremento",
+    "220.53 cuatro artefactos",
+    "220.52 mínimo por circuito",
+    "Carga continua 125 %",
+    "Estufas general desde circuitos",
+    "Secadoras general desde circuitos"
+  ]
+}
