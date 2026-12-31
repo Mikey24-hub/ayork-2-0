@@ -75,7 +75,7 @@ const assert=require('node:assert/strict');
  });
  assert.equal(await page.locator('.diagram').count(),3);
  assert.equal(await page.locator('.fcalc').count(),19);
- assert.equal(await page.locator('.folio').count(),12);
+ assert.equal(await page.locator('.folio').count(),13);
  console.log('extended',await sizes());
  assert((await sizes()).every(([h,w])=>h<1027&&w<=704));
  if(process.env.AYORK_PREVIEW)await page.pdf({path:'extended.pdf',preferCSSPageSize:true});
@@ -168,3 +168,5 @@ const assert=require('node:assert/strict');
  console.log('PASS');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+
