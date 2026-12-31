@@ -227,5 +227,14 @@
       "RETIE 3.13"
     ],
     "alcance": "Prediseño, verificación parcial por escenarios, pendiente de revisión profesional."
+  },
+  "r19": {
+    "version": "19.0",
+    "alcance": "Demanda residencial por tableros en paralelo, método estándar de prediseño",
+    "referencias": [
+      "RETIE 40284 de 2026, Libro 3",
+      "NTC 2050 segunda actualización, 220.12, 220.42, 220.50, 220.52 a 220.55, 430.6(A), 430.24 y Anexo D5(a)"
+    ],
+    "ficha": "docs/DEMANDA-R19.md"
   }
 }
