@@ -1,6 +1,6 @@
 {
   "producto": "AYORK",
-  "fecha_revision": "2026-12-30",
+  "fecha_revision": "2026-12-31",
   "alcance": "Colombia · Prediseño, revisión parcial de diseño, regulación, tablero, conductores, SPT, protecciones y FV. Ver docs/RETIE-2026.md.",
   "fuente_principal": {
     "nombre": "RETIE modificado por Resolución 40284 de 23 de junio de 2026",
@@ -177,5 +177,18 @@
     ],
     "alcance": "Contrastes parciales. Ver docs/INGENIERIA-R14.md",
     "aprobacion": "Pendiente del profesional responsable"
+  },
+  "r15": {
+    "version": "15.0",
+    "articulos": [
+      "RETIE 3.8.1, 3.3.1.1 m, 3.18.2 y 3.18.3",
+      "NTC 2050 segunda actualización, 705.12, 705.14, 705.16, 705.40, 705.42, 705.60 y 705.65"
+    ],
+    "metodos": [
+      "TCC-15",
+      "CA-15"
+    ],
+    "alcance": "Prediseño por parejas y fuente interactiva única. Ver docs/COORDINACION-R15.md",
+    "aprobacion": "Pendiente de soportes, estudio profesional y operador de red"
   }
 }
