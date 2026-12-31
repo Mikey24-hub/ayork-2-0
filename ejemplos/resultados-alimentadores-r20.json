@@ -1,0 +1,51 @@
+{
+  "issue": "81AF0925",
+  "rows": [
+    {
+      "id": "NORTE",
+      "phase": 226.94230769230774,
+      "neutral": 92.25,
+      "drop": 1.2641068927885533,
+      "ph": "250",
+      "nn": "3",
+      "label": "F 250 kcmil / N 3 AWG",
+      "printed": [
+        "Ib 226,94 A",
+        "IN 92,25 A",
+        "ΔV 1,26 %"
+      ]
+    },
+    {
+      "id": "SUR",
+      "phase": 270,
+      "neutral": 93.16666666666667,
+      "drop": 1.353059232758676,
+      "ph": "500",
+      "nn": "2",
+      "label": "F 500 kcmil / N 2 AWG",
+      "printed": [
+        "Ib 270 A",
+        "IN 93,17 A",
+        "ΔV 1,35 %"
+      ]
+    }
+  ],
+  "checks": [
+    "Armados removido",
+    "Referencias anteriores conservadas",
+    "Marcador antiguo dirige a Conductores",
+    "Registro por interfaz",
+    "Dos propuestas válidas",
+    "Márgenes NORTE",
+    "Neutro mínimo y caída NORTE",
+    "Márgenes SUR",
+    "Neutro mínimo y caída SUR",
+    "Retie 173 % y catálogo insuficiente",
+    "Neutro cuenta en agrupamiento",
+    "In inferior a Ib",
+    "Caída impide selección",
+    "Corte insuficiente",
+    "Sin soporte de placa se usa cota superior",
+    "IEC externo no habilita resultado automático"
+  ]
+}

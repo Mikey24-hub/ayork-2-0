@@ -236,5 +236,14 @@
       "NTC 2050 segunda actualización, 220.12, 220.42, 220.50, 220.52 a 220.55, 430.6(A), 430.24 y Anexo D5(a)"
     ],
     "ficha": "docs/DEMANDA-R19.md"
+  },
+  "r20": {
+    "version": "20.0",
+    "alcance": "Selección preliminar Cu 90 °C de fase y neutro en alimentadores residenciales por tablero",
+    "referencias": [
+      "RETIE 40284/2026, Libro 3, título 26 f y numeral 3.27.1 f",
+      "NTC 2050 segunda actualización, 110.14(C), 215.2(A), 220.61, 240.4, 250.122 y 310.15(B)"
+    ],
+    "ficha": "docs/ALIMENTADORES-R20.md"
   }
 }
