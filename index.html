@@ -455,6 +455,33 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
   <div id="grantRows24" class="checklist"></div>
  </details>
 </section>
+<details id="documentReview25" class="panel" hidden>
+ <summary><b>Revisión de planos y cálculos</b></summary>
+ <p class="hint">Cada revisión conserva el Excel, la memoria PDF y las láminas SVG. Planos y cálculos se deciden por separado. La aprobación es interna al proyecto.</p>
+ <div class="actions"><button type="button" class="btn" id="reloadDocs25">Actualizar revisiones</button></div>
+ <form id="submitDocs25" hidden>
+  <div class="formgrid">
+   <label class="field">Memoria PDF de la emisión actual<input name="pdf" type="file" accept=".pdf,application/pdf" required></label>
+   <label class="field">Qué cambió<textarea name="note" maxlength="500" rows="3" required></textarea></label>
+   <label class="field"><span><input name="confirmed" type="checkbox" required> Confirmé que el PDF muestra el código <b id="issueDocs25"></b></span></label>
+  </div>
+  <button type="submit" class="btn primary">Presentar revisión</button>
+ </form>
+ <div id="docList25" class="checklist"></div>
+ <div id="docDetail25"></div>
+ <form id="decideDocs25" hidden>
+  <div class="formgrid">
+   <label class="field">Grupo<select name="category"><option value="planos">Planos</option><option value="calculos">Cálculos</option></select></label>
+   <label class="field">Motivo u observación<textarea name="note" maxlength="500" rows="3" required></textarea></label>
+  </div>
+  <div class="actions">
+   <button class="btn" type="submit" value="comment">Comentar</button>
+   <button class="btn" type="submit" value="observe">Observar grupo</button>
+   <button class="btn primary" type="submit" value="approve">Aprobar grupo</button>
+  </div>
+ </form>
+ <p id="docStatus25" role="status"></p>
+</details>
 <details class="panel" id="manage23" hidden>
   <summary><b>Usuarios y roles del equipo</b></summary>
   <p class="hint">El rol determina las acciones de ingeniería. La autorización para gestionar usuarios se asigna por separado desde la consola.</p>
@@ -4328,6 +4355,7 @@ const Studio=(()=>{
   return {versions:[],sensors:[],orders:[],copies:[],units:[],epoch:0,revision:'',me:{...presence24,role:'lector',project:null}};
  }
  function resetProjects24(){
+  clearDocs25();
   project24='';presence24=null;nextAccess24=null;accessUser24='';accessSequence24++;
   for(const key of ['accessRows24','grantRows24','pickProject24','projectStatus24'])$(key).replaceChildren();
   $('projectHistory24').open=$('projectAdmin24').open=false;
@@ -4351,6 +4379,7 @@ const Studio=(()=>{
   $('stHistory').disabled=!active;
   $('projectAdmin24').hidden=room?.me.manager!==true;
   $('otherUser24').hidden=room?.me.manager!==true;
+  renderDocs25();
  }
  function clearScope24(){
   Trend.clear();$('opOrder').reset();$('opSensor').reset();$('stNote').value='';
@@ -4459,6 +4488,138 @@ const Studio=(()=>{
   changeProject24({op:'grant',project:data.project,user:data.user.trim(),role:data.role||null});
  };
  $('showGrants24').onclick=()=>roster24().catch(e=>$('projectStatus24').textContent=e.message);
+
+ let docsProject25='',docsLatest25=null,docsSelected25=null,docsBusy25=false,docsEpoch25=0;
+ const labelGroups25={planos:'Planos',calculos:'Cálculos'};
+ function clearDocs25(){
+  docsEpoch25++;docsProject25='';docsLatest25=null;docsSelected25=null;
+  $('documentReview25').open=false;$('documentReview25').hidden=true;
+  $('docList25').replaceChildren();$('docDetail25').replaceChildren();$('docStatus25').textContent='';
+  $('submitDocs25').reset();$('decideDocs25').reset();$('decideDocs25').hidden=true;
+ }
+ function renderDocs25(){
+  const active=room?.me.project??'';
+  if(docsProject25!==active)clearDocs25();
+  if(!active)return;
+  docsProject25=active;$('documentReview25').hidden=false;
+  $('submitDocs25').hidden=room.me.role!=='editor';
+  $('issueDocs25').textContent=issueCode18();
+ }
+ function actionDocs25(label,onclick){
+  const button=document.createElement('button');button.type='button';button.className='btn';
+  button.textContent=label;button.onclick=onclick;return button;
+ }
+ function textDocs25(parent,tag,value,className){
+  const node=document.createElement(tag);node.textContent=value;
+  if(className)node.className=className;
+  parent.append(node);return node;
+ }
+ async function callDocs25(body,session=token,key=project24,epoch=docsEpoch25){
+  const r=await fetch('/document-review',{method:'POST',redirect:'error',credentials:'same-origin',headers:{
+   'Content-Type':'application/json',Authorization:'Bearer '+session
+  },body:JSON.stringify({...body,project:key})});
+  const result=await r.json();
+  if(session!==token||key!==project24||epoch!==docsEpoch25)throw Error('El proyecto o la sesión cambió.');
+  if(r.status===401){logout();throw Error('Inicia sesión de nuevo.')}
+  if(!r.ok)throw Error(typeof result==='string'?result:'No se pudo consultar el expediente.');
+  return result;
+ }
+ function listDocs25(values){
+  const box=$('docList25');box.replaceChildren();
+  docsLatest25=values[0]?.id??null;
+  if(!values.length)textDocs25(box,'p','Sin expedientes presentados.');
+  for(const item of values)box.append(actionDocs25('Rev. '+item.sequence+' · '+item.issue+' · '+item.status,()=>taskDocs25(()=>showDocs25(item.id))));
+ }
+ async function reloadDocs25(){
+  const list=await callDocs25({op:'list'});
+  listDocs25(list.revisions);
+ }
+ async function showDocs25(id){
+  const result=await callDocs25({op:'detail',id});
+  docsSelected25=result;
+  const box=$('docDetail25');box.replaceChildren();
+  textDocs25(box,'h4','Revisión '+result.sequence+' · '+result.issue+' · '+result.status);
+  textDocs25(box,'p','Presentada por '+result.author+' · '+result.stamp+' · '+result.note);
+  for(const [key,label] of Object.entries(labelGroups25))textDocs25(box,'p',label+' · '+(result.decisions[key]?.action||'Sin decisión'));
+  const files=textDocs25(box,'div','','actions');
+  for(const f of result.files){
+   const button=actionDocs25('Descargar '+f.name,()=>taskDocs25(async()=>{
+    const data=await callDocs25({op:'file',id,name:f.name});
+    const bytes=Uint8Array.from(atob(data.content),c=>c.charCodeAt(0));
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+    if(digest!==f.digest||docsSelected25?.id!==id)throw Error('No se pudo cotejar este archivo con la revisión.');
+    download(new Blob([bytes],{type:'application/octet-stream'}),data.name);
+   }));
+   button.title='SHA-256 '+f.digest;
+   files.append(button);
+  }
+  textDocs25(box,'p','Cambios de archivos respecto a la revisión anterior');
+  const changes=textDocs25(box,'ul','');
+  for(const change of result.changes)textDocs25(changes,'li',change.change+' · '+change.name);
+  const list=textDocs25(box,'ul','');
+  for(const e of result.events)textDocs25(list,'li',e.action+(e.category?' · '+labelGroups25[e.category]:'')+' · '+e.author+' · '+e.stamp+' · '+e.note);
+  const allowed=result.id===docsLatest25&&room?.me.role!=='lector'&&!['Aprobada','Sustituida'].includes(result.status);
+  $('decideDocs25').hidden=!allowed;
+  for(const button of $('decideDocs25').querySelectorAll('button[value=observe],button[value=approve]'))
+   button.hidden=room?.me.role!=='revisor'||result.author.toLowerCase()===room.me.user.toLowerCase();
+ }
+ async function taskDocs25(job){
+  if(docsBusy25||!docsProject25)return;
+  docsBusy25=true;
+  const scope=docsEpoch25,status=$('docStatus25');
+  status.textContent='Consultando…';
+  try{await job();if(scope===docsEpoch25)status.textContent='Expediente actualizado.'}
+  catch(e){if(scope===docsEpoch25)status.textContent=e.message}
+  finally{docsBusy25=false}
+ }
+ const encodeDoc25=blob=>new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(String(reader.result).split(',',2)[1]);
+  reader.onerror=()=>reject(Error('No se pudo leer el archivo.'));
+  reader.readAsDataURL(blob);
+ });
+ $('documentReview25').ontoggle=()=>{
+  if($('documentReview25').open){$('issueDocs25').textContent=issueCode18();taskDocs25(reloadDocs25)}
+ };
+ $('reloadDocs25').onclick=()=>taskDocs25(reloadDocs25);
+ $('submitDocs25').onsubmit=e=>{
+  e.preventDefault();
+  if(!e.target.elements.confirmed.checked)return;
+  const form=e.target,expected=$('issueDocs25').textContent,file=form.elements.pdf.files[0],note=form.elements.note.value.trim();
+  taskDocs25(async()=>{
+   const session=token,key=project24,epoch=docsEpoch25;
+   if(!file||file.size>4*1024*1024)throw Error('Selecciona un PDF de máximo 4 MB.');
+   const {blob,issue}=exportWorkbook18(true);
+   if(issue!==expected){$('issueDocs25').textContent=issue;form.elements.confirmed.checked=false;throw Error('La emisión cambió. Genera la memoria actual y confirma el nuevo código.')}
+   const design=snapshot().id;
+   const count=$('planNumber').options.length;
+   if(count<1||count>12)throw Error('Esta revisión admite de una a doce láminas unifilares.');
+   const drawings=[...$('reportStatus').querySelectorAll('.diagram')].slice(0,count);
+   if(drawings.length!==count)throw Error('No se pudieron identificar todas las láminas.');
+   const files=[
+    {kind:'excel',name:'calculos.xlsx',content:await encodeDoc25(blob)},
+    {kind:'memoria',name:'memoria.pdf',content:await encodeDoc25(file)}
+   ];
+   for(const [i,drawing] of drawings.entries())files.push({kind:'unifilar',name:'u-'+docNo(i+1)+'.svg',content:await encodeDoc25(new Blob([drawing.outerHTML],{type:'image/svg+xml'}))});
+   if(session!==token||key!==project24||epoch!==docsEpoch25||issueCode18()!==issue||snapshot().id!==design)throw Error('El proyecto cambió antes del envío.');
+   const result=await callDocs25({op:'submit',issue,design,previous:docsLatest25,pdfConfirmed:true,note,files},session,key,epoch);
+   form.reset();
+   await reloadDocs25();
+   await showDocs25(result.id);
+  });
+ };
+ $('decideDocs25').onsubmit=e=>{
+  e.preventDefault();
+  const current=docsSelected25,button=e.submitter?.value;
+  if(!current||!button)return;
+  const category=e.target.elements.category.value,note=e.target.elements.note.value.trim();
+  if(button==='approve'&&!confirm('¿Aprobar '+labelGroups25[category].toLowerCase()+' de la revisión '+current.sequence+'?'))return;
+  taskDocs25(async()=>{
+   await callDocs25({op:button==='comment'?'comment':'decide',category,note,id:current.id,manifest:current.manifest,...(button==='comment'?{}:{approved:button==='approve'})});
+   $('decideDocs25').reset();
+   await reloadDocs25();await showDocs25(current.id);
+  });
+ };
 
  $('stJoin').onclick=()=>{if(!busy){token=$('stKey').value.trim();$('stKey').value='';workspace24()}};
  $('stRefresh').onclick=()=>request('read');
@@ -5707,7 +5868,7 @@ function zip18(parts){
  const end=record(22,[[0,0x06054b50,1],[8,count],[10,count],[12,centralSize,1],[16,offset,1]]);
  return new Blob([...files,...entries,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
-function exportWorkbook18(){
+function exportWorkbook18(capture=false){
  projectRead();renderReport();
  const p=state.project,t=totals(),issue=issueCode18();
  const finite=x=>Number.isFinite(x)?x:'',val=x=>String(x??'').trim()===''?'':finite(n(x));
@@ -5756,7 +5917,9 @@ function exportWorkbook18(){
  ];
  const demandSheets19=Demand19.workbook(fc);
  if(demandSheets19.Demanda){const r=demandSheets19.Demanda[1];control.push(['Demanda residencial general (VA)',fc('IF(ISNUMBER(Demanda!Z2),Demanda!Z2,"")',r[25].v)],['Cotejo de demanda',fc('IF(COUNTIF(Demanda!AB2:AB'+demandSheets19.Demanda.length+',"DIFIERE")>0,"DIFIERE",IF(COUNTIF(Demanda!AB2:AB'+demandSheets19.Demanda.length+',"PENDIENTE")>0,"PENDIENTE","COINCIDE"))',r[27].v)]);}
- download(workbook18({Control:control,Circuitos:circuits,Emitido:issued,...demandSheets19,...Feed20.workbook(fc)}),'AYORK-'+issue+'.xlsx');
+ const blob=workbook18({Control:control,Circuitos:circuits,Emitido:issued,...demandSheets19,...Feed20.workbook(fc)});
+ if(capture===true)return {blob,issue};
+ download(blob,'AYORK-'+issue+'.xlsx');
 }
 function column18(i){
  let name='';

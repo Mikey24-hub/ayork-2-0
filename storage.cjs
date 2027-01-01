@@ -1,6 +1,7 @@
 'use strict';
 const {DatabaseSync}=require('node:sqlite');
 const projectStore=require('./project-store24.cjs');
+const documentStore=require('./review-docs25.cjs');
 const {randomUUID}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
 module.exports=function storage(file=':memory:'){
@@ -14,7 +15,7 @@ module.exports=function storage(file=':memory:'){
  try{
   tx(()=>{
    const schema=db.prepare('PRAGMA user_version').get().user_version;
-   if(![0,1,2,3,4,5].includes(schema))throw Error('Versión de almacenamiento incompatible.');
+   if(![0,1,2,3,4,5,6].includes(schema))throw Error('Versión de almacenamiento incompatible.');
    if(!schema)db.exec(`
     CREATE TABLE teams (team TEXT PRIMARY KEY, payload TEXT NOT NULL);
     CREATE TABLE members (team TEXT REFERENCES teams, name TEXT COLLATE NOCASE, role TEXT NOT NULL, enabled INTEGER NOT NULL, generation TEXT NOT NULL, PRIMARY KEY(team,name));
@@ -45,6 +46,7 @@ module.exports=function storage(file=':memory:'){
     PRAGMA user_version=4;
    `);
    if(schema<5)projectStore.migrate(db);
+   if(schema<6)documentStore.migrate(db);
   });
  }catch(e){db.close();throw e}
  const get=team=>JSON.parse(db.prepare('SELECT payload FROM teams WHERE team=?').get(team).payload);
@@ -114,5 +116,5 @@ module.exports=function storage(file=':memory:'){
     LEFT JOIN team_managers g ON g.team=m.team AND g.name=m.name
     WHERE m.team=? AND m.name>? COLLATE NOCASE ORDER BY m.name COLLATE NOCASE LIMIT 101`);
  const listMembers=(t,after)=>memberRows.all(t,after);
- return {projects:projectStore.connect(db),tx,get,put,member,account,addAccount,resetAccount,updateMember,isManager,setManager,listMembers,audit,auditPage,grant,revoke,backup,copies,read,save,sample,recent,close:()=>db.close()};
+ return {projects:projectStore.connect(db),documents:documentStore.repository(db),tx,get,put,member,account,addAccount,resetAccount,updateMember,isManager,setManager,listMembers,audit,auditPage,grant,revoke,backup,copies,read,save,sample,recent,close:()=>db.close()};
 };

@@ -20,6 +20,7 @@ function service(file=':memory:',secure=null){
  const accounts=require('./accounts22.cjs')(db,u=>({token:issueSession({...u,passwordAuth:true})}),invalidate);
  const users=require('./users23.cjs')(db,accounts,invalidate);
  const projects=require('./projects24.cjs')(db);
+ const documents=require('./review-docs25.cjs').handler(db,db.documents);
  function invalidate(team,user){
   for(const [key,x] of sessions)if(x.team===team&&x.user.toLowerCase()===user.toLowerCase())sessions.delete(key);
  }
@@ -99,8 +100,8 @@ function service(file=':memory:',secure=null){
    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('<head>','<head><meta name="ayork-review" content="local">'));
   }
   const accountAction=req.url==='/account/login'?'login':req.url==='/account/register'?'register':req.url==='/account/reset'?'reset':'';
-  const manageRequest=req.url==='/account/manage',projectRequest=req.url==='/project';
-  if(req.method!=='POST'||req.url!=='/review'&&!accountAction&&!manageRequest&&!projectRequest)return send(404,'Ruta no disponible');
+  const manageRequest=req.url==='/account/manage',projectRequest=req.url==='/project',docsRequest=req.url==='/document-review';
+  if(req.method!=='POST'||req.url!=='/review'&&!accountAction&&!manageRequest&&!projectRequest&&!docsRequest)return send(404,'Ruta no disponible');
   if(req.headers.origin!==(secure?'https://':'http://')+host||req.headers['content-type']!=='application/json')return send(403,'Origen inválido');
   if(accountAction){
    const retryAfter=takeRequest(null);
@@ -125,7 +126,7 @@ function service(file=':memory:',secure=null){
   if(!u||u.expires<=Date.now())return send(401,'Sesión inválida o vencida.');
   try{
    let size=0,chunks=[];
-   for await(const chunk of req){size+=chunk.length;if(size>(manageRequest||projectRequest?4096:2100000))return send(413,'Solicitud demasiado grande.');chunks.push(chunk)}
+   for await(const chunk of req){size+=chunk.length;if(size>(docsRequest?10100000:manageRequest||projectRequest?4096:2100000))return send(413,'Solicitud demasiado grande.');chunks.push(chunk)}
    if(sessions.get(key)!==u||u.expires<=Date.now())return send(401,'Acceso finalizado.');
    const body=JSON.parse(Buffer.concat(chunks).toString());
    const me=projects.current(u);
@@ -135,6 +136,10 @@ function service(file=':memory:',secure=null){
    }
    if(manageRequest)return send(200,users.manage(u,body));
    if(projectRequest)return send(200,projects.handle(u,body));
+   if(docsRequest){
+    const selected=projects.authorize(me,body?.project);
+    return send(200,db.tx(()=>documents(me,selected,body)));
+   }
    if(body.op==='exit'){
     db.tx(()=>{projects.event(me,null,'Salida');db.audit(db.get(me.team),me,'Salida')});
     sessions.delete(key);

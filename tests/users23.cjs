@@ -114,7 +114,7 @@ const service=require('../review.cjs');
    const log=db.prepare('SELECT payload FROM audit_events').all().map(x=>x.payload).join('\\n');
    for(const action of ['Cambio de rol','Usuario suspendido','Usuario reactivado','Recuperación emitida','Contraseña restablecida'])assert(log.includes(action));
    for(const secret of [oldPassword,newPassword,recovery,uiCode])assert(!log.includes(secret)&&!fs.readFileSync(file).includes(Buffer.from(secret)));
-   assert.equal(db.prepare('PRAGMA user_version').get().user_version,5);
+   assert.equal(db.prepare('PRAGMA user_version').get().user_version,6);
   }finally{db.close()}
   console.log('PASS roles, gestión por equipo, vigencia y uso único, revocación, interfaz móvil y auditoría');
  }finally{
