@@ -51,9 +51,12 @@ const root=path.resolve(__dirname,'..');
    await page.evaluate(id=>go(id,{instant:true}),id);
    assert(await page.locator('#'+id).isVisible(),id);
   }
+  assert(await page.getByRole('heading',{name:'Qué incluye esta versión'}).isVisible());
+  assert(await page.getByRole('heading',{name:'Cómo se usa AYORK'}).isVisible());
   assert((await values()).every(Boolean));
   await page.evaluate(()=>{go('reports',{instant:true});projectRead({save:false});renderReport()});
   const issue=await page.evaluate(()=>issueCode18());
+  assert.match(await page.locator('.summary35').textContent(),/Avance técnico100 %/);
   const waiting=page.waitForEvent('download');
   await page.getByRole('button',{name:'Excel del proyecto (.xlsx)',exact:true}).click();
   const workbook=await waiting;
@@ -61,6 +64,7 @@ const root=path.resolve(__dirname,'..');
   assert(fs.readFileSync(await workbook.path()).includes(Buffer.from(issue)));
   const drawing=await page.locator('.folio .diagram').first().evaluate(el=>el.outerHTML);
   assert(drawing.includes(issue));
+  assert(drawing.includes('7 ramales')&&drawing.includes('#edf5f6'));
   assert((await page.locator('.folio').allTextContents()).join(' ').includes('1920 kWh/mes'));
   if(process.env.AYORK_EXAMPLE_OUTPUT){
    await workbook.saveAs('Vivienda-integral.xlsx');

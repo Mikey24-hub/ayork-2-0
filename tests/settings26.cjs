@@ -47,10 +47,18 @@ const {pathToFileURL}=require('node:url');
   assert.equal(await page.locator('#settingsMode26').textContent(),'Espacio de trabajo del navegador');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
   await page.getByRole('checkbox',{name:'Activar animaciones'}).check();
+  await page.getByRole('checkbox',{name:'Contraste reforzado'}).check();
+  await page.getByRole('checkbox',{name:'Vista previa compacta de informes'}).check();
+  await page.getByRole('checkbox',{name:'Mostrar el detalle del avance al iniciar'}).check();
   assert(!(await page.evaluate(()=>document.body.classList.contains('calm'))));
   await page.reload();
   await page.evaluate(()=>$('splash')?.click());
   assert(await page.getByRole('checkbox',{name:'Activar animaciones'}).isChecked());
+  assert(await page.getByRole('checkbox',{name:'Contraste reforzado'}).isChecked());
+  assert(await page.getByRole('checkbox',{name:'Vista previa compacta de informes'}).isChecked());
+  assert(await page.getByRole('checkbox',{name:'Mostrar el detalle del avance al iniciar'}).isChecked());
+  assert(await page.evaluate(()=>document.body.classList.contains('contrast35')&&
+   document.body.classList.contains('compactReports35')&&$('ayorkProgressBar').open));
   const saving=page.waitForEvent('download');
   await page.getByRole('button',{name:'Exportar respaldo JSON'}).click();
   const file=await saving;

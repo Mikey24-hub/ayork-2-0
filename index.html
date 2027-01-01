@@ -333,6 +333,19 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 }
 @media(max-width:360px){#nav{grid-template-columns:1fr}.topPath28{gap:5px}.top strong{font-size:12px}}
 </style>
+<style>
+#settings .preferenceList35{display:grid;gap:10px;margin:14px 0}
+body.contrast35{--ink:#071d2a;--muted:#283f50;--line:#839eae}
+body.contrast35 .hint,body.contrast35 .muted{color:#233f50}
+body.contrast35 :focus-visible{outline:3px solid #995315;outline-offset:2px}
+@media screen{body.compactReports35 #reportSheet{max-height:70vh}}
+:is(#reportSheet,#reportMeasure21) .folio .summary35{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+:is(#reportSheet,#reportMeasure21) .folio .summary35>div{background:#edf5f6;border:1px solid #bed3d9;border-top:3px solid #08776d;padding:8px 10px;border-radius:5px}
+:is(#reportSheet,#reportMeasure21) .folio .summary35 .big{font-size:19px}
+.aboutFlow35{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.aboutFlow35>div{border-left:3px solid var(--teal);padding-left:12px}
+.aboutFlow35 p{margin:.4rem 0 0}
+</style>
 </head>
 <body>
 <div class="app">
@@ -3039,7 +3052,10 @@ function sheetSVG(rows,index,count){
  const breaker=(x,y)=>line(x-14,y,x+12,y-11,2)+dot(x-14,y,2.6)+dot(x+14,y,2.6);
  const sheet='U-'+docNo(index+1),d19=Demand19.decode(p),assigned19=new Map(d19.loads.map(a=>[a.id,a.board]));
  let svg='<svg class="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 730" role="img" aria-label="Diagrama unifilar '+sheet+'" font-family="Arial, sans-serif"><rect width="700" height="730" fill="white"/>';
- svg+=text(0,17,(d19.boards.length?'Inventario · ver unifilar de tableros · ':'TP-01 · ')+(p.retBoard||'Marca pendiente')+' · '+docValue(p.retBus,' A')+' · '+(p.phases||'—')+'F',12,700,green,'start',450)+text(700,17,sheet+'   ·   '+(index+1)+' de '+count+'   ·   Sin escala',12,600,gray,'end');
+ svg+='<rect width="700" height="25" rx="5" fill="#14334b"/>'+
+ text(10,17,(d19.boards.length?'Inventario · ver unifilar de tableros · ':'TP-01 · ')+(p.retBoard||'Marca pendiente')+' · '+docValue(p.retBus,' A')+' · '+(p.phases||'—')+'F',12,700,'#ffffff','start',430)+
+ text(480,17,rows.length+' ramales',11,700,'#b8ebe4','end')+text(690,17,sheet+'   ·   '+(index+1)+' de '+count+'   ·   Sin escala',12,600,'#ffffff','end');
+ svg+='<rect x="104" y="107" width="596" height="23" rx="4" fill="#edf5f6"/>';
  svg+=line(0,29,700,29,1,'#b4c7d1');
  svg+=text(0,54,'Red',13,700)+line(34,49,64,49)+
  '<circle cx="83" cy="49" r="18" stroke="'+ink+'" fill="white" stroke-width="1.6"/>'+text(83,53,'kWh',11,700,ink,'middle')+
@@ -3065,7 +3081,7 @@ function sheetSVG(rows,index,count){
  });
  svg+=line(0,596,700,596,1,'#a5bac5')+line(0,619,16,619,4,green)+text(26,623,'Barra común',12)+breaker(161,619)+text(187,623,'Interruptor',12)+text(309,623,'QG   General',12)+text(449,623,'—   Sin dato',12)+text(699,623,'ΔV   Caída de tensión',12,400,ink,'end');
  svg+=text(0,649,'RETIE 40284/2026 · ΔV acometida '+gFmt(gNum(p.retService))+' % (≤3 %) · Σ alim. + ramal ≤5 % · '+(p.retChange||'Cambios por documentar'),12,400,gray,'start',695);
- svg+=line(0,666,700,666,1.5,ink)+text(0,688,docShort(p.name||'Proyecto sin nombre',51),14,700,ink,'start',404)+text(700,688,docShort(p.docCode||'AYORK',22)+'   /   Rev. '+docShort(p.docRev||'01',8),13,700,ink,'end',274)+
+ svg+='<rect x="0" y="669" width="700" height="56" rx="5" fill="#edf5f6"/>'+line(0,666,700,666,1.5,ink)+text(8,688,docShort(p.name||'Proyecto sin nombre',51),14,700,ink,'start',404)+text(700,688,docShort(p.docCode||'AYORK',22)+'   /   Rev. '+docShort(p.docRev||'01',8),13,700,ink,'end',274)+
  text(0,714,docShort(p.designer||'Responsable pendiente',42)+'   ·   Mat. '+docShort(p.license||'Pendiente',24),12,400,gray,'start',492)+text(700,714,issueCode18()+'   ·   PREDISEÑO',12,700,green,'end');
  return svg+'</svg>';
 }
@@ -3115,7 +3131,7 @@ function renderReport(){
  <div class="fgrid">${pair('Cliente',esc(p.docClient||'Sin registrar'))}${pair('Responsable',esc(p.designer)+' · Mat. '+esc(p.license,36))}
  ${pair('Suministro',esc(p.phases,10)+' fase(s) · '+docValue(p.vLN,' V L-N')+' · '+docValue(p.vLL,' V L-L')+' · '+docValue(p.freq,' Hz'))}
  ${pair('Operador de red',esc(p.or||p.operator)+' · '+(p.billConfirmed?'Factura confirmada':'Verificar factura'))}</div>
- <div class="fmetrics">${metric('Potencia activa',t.valid?fmt(t.P/1000,3)+' kW':'—')}${metric('Suma de cargas',t.valid?fmt(t.S/1000,3)+' kVA':'—')}${metric('Circuitos válidos',t.valid+' / '+rows.length)}</div>
+ <div class="fmetrics summary35">${metric('Potencia activa',t.valid?fmt(t.P/1000,3)+' kW':'—')}${metric('Suma de cargas',t.valid?fmt(t.S/1000,3)+' kVA':'—')}${metric('Circuitos válidos',t.valid+' / '+rows.length)}${metric('Avance técnico',projectChecklist().score+' %')}</div>
  ${!t.valid||t.valid!==rows.length?'<div class="fband">Resultados parciales. Los circuitos con datos de carga inválidos se excluyen de las sumas.</div>':''}
  <div class="fsub">Distribución de corriente</div>${bars}
  <div class="fmuted">${t.valid&&t.names.length>1?'Desbalance de corriente: '+fmt(t.unbalance,2)+' %. ':''}Suma fasorial a frecuencia fundamental. El neutro estimado excluye armónicos.</div>
@@ -5280,29 +5296,39 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 /* === Sección de Ajustes + Widgets Avanzados === */
 function loadSettings(){
+ const fallback={calm:matchMedia('(prefers-reduced-motion: reduce)').matches,contrast:false,compactReports:false,expandedProgress:false};
  try{
   const saved=JSON.parse(localStorage.getItem('ayork-settings'));
-  return {calm:typeof saved?.calm==='boolean'?saved.calm:matchMedia('(prefers-reduced-motion: reduce)').matches};
- }catch{return {calm:matchMedia('(prefers-reduced-motion: reduce)').matches}}
+  for(const key of Object.keys(fallback))if(typeof saved?.[key]==='boolean')fallback[key]=saved[key];
+ }catch{}
+ return fallback;
 }
-function applySettings(){
- document.body.classList.toggle('calm',loadSettings().calm);
+function applySettings(s=loadSettings()){
+ document.body.classList.toggle('calm',s.calm);
+ document.body.classList.toggle('contrast35',s.contrast);
+ document.body.classList.toggle('compactReports35',s.compactReports);
+ if($('ayorkProgressBar'))$('ayorkProgressBar').open=s.expandedProgress;
 }
 function renderSettingsPage(){
  const toggle=$('setCalm');if(!toggle)return;
- toggle.checked=!loadSettings().calm;
+ const s=loadSettings();
+ toggle.checked=!s.calm;
+ $('setContrast35').checked=s.contrast;
+ $('setCompact35').checked=s.compactReports;
+ $('setProgress35').checked=s.expandedProgress;
  $('settingsMode26').textContent=Studio.localReview?'Servicio colaborativo':'Espacio de trabajo del navegador';
  $('resetBrowser26').hidden=Studio.localReview;
 }
 function updateSettingFromUI(){
- const calm=!$('setCalm').checked;
+ const s={calm:!$('setCalm').checked,contrast:$('setContrast35').checked,
+  compactReports:$('setCompact35').checked,expandedProgress:$('setProgress35').checked};
  const status=$('settingsSaved26');
  try{
-  localStorage.setItem('ayork-settings',JSON.stringify({calm}));
-  localStorage.setItem('ayork-calm',calm?'1':'0');
-  status.textContent='Preferencia guardada en este navegador.';
- }catch{status.textContent='Preferencia aplicada en esta pestaña.'}
- document.body.classList.toggle('calm',calm);
+  localStorage.setItem('ayork-settings',JSON.stringify(s));
+  localStorage.setItem('ayork-calm',s.calm?'1':'0');
+  status.textContent='Preferencias guardadas en este navegador.';
+ }catch{status.textContent='Preferencias aplicadas en esta pestaña.'}
+ applySettings(s);
 }
 function openTeamAccount26(){
  go('account',{noScroll:true});
@@ -5451,6 +5477,11 @@ document.addEventListener('DOMContentLoaded',()=>{
       <h3>Interfaz y animaciones</h3>
       <label class="motionChoice"><input id="setCalm" type="checkbox" onchange="updateSettingFromUI()"> Activar animaciones</label>
       <p class="hint">Se respeta la preferencia de movimiento del sistema hasta que guardes un ajuste aquí.</p>
+      <div class="preferenceList35">
+       <label class="motionChoice"><input id="setContrast35" type="checkbox" onchange="updateSettingFromUI()"> Contraste reforzado</label>
+       <label class="motionChoice"><input id="setCompact35" type="checkbox" onchange="updateSettingFromUI()"> Vista previa compacta de informes</label>
+       <label class="motionChoice"><input id="setProgress35" type="checkbox" onchange="updateSettingFromUI()"> Mostrar el detalle del avance al iniciar</label>
+      </div>
       <p id="settingsSaved26" class="hint" role="status"></p>
      </div>
      <div class="panel">
@@ -6109,6 +6140,16 @@ function exportWorkbook18(capture=false){
  ];
  const demandSheets19=Demand19.workbook(fc);
  if(demandSheets19.Demanda){const r=demandSheets19.Demanda[1];control.push(['Demanda residencial general (VA)',fc('IF(ISNUMBER(Demanda!Z2),Demanda!Z2,"")',r[25].v)],['Cotejo de demanda',fc('IF(COUNTIF(Demanda!AB2:AB'+demandSheets19.Demanda.length+',"DIFIERE")>0,"DIFIERE",IF(COUNTIF(Demanda!AB2:AB'+demandSheets19.Demanda.length+',"PENDIENTE")>0,"PENDIENTE","COINCIDE"))',r[27].v)]);}
+ const summary35=[
+  ['AYORK · RESUMEN','Emisión '+issue],
+  ['Potencia instalada (kW)',fc('B10/1000',t.P/1000)],
+  ['Carga aparente (kVA)',fc('B11/1000',t.S/1000)],
+  ['Circuitos válidos',fc('B12',t.valid)],
+  ['Cotejo documental',fc('B13',limit>1?'COINCIDE':'SIN CIRCUITOS')],
+  ['Avance al emitir (%)',projectChecklist().score],
+  ['Estado al emitir','Prediseño'],
+ ];
+ summary35.forEach(([label,value],i)=>{control[i][3]=label;control[i][4]=value});
  const blob=workbook18({Control:control,Circuitos:circuits,Emitido:issued,...demandSheets19,...Feed20.workbook(fc)});
  if(capture===true)return {blob,issue};
  download(blob,'AYORK-'+issue+'.xlsx');
@@ -6126,20 +6167,20 @@ function workbook18(tables){
  '_rels/.rels':'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rels+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
  'xl/workbook.xml':'<workbook xmlns="'+mains+'" xmlns:r="'+rels+'"><sheets>'+names.map((name,i)=>'<sheet name="'+name+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>',
  'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+pkg+'">'+names.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rels+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="styles" Type="'+rels+'/styles" Target="styles.xml"/></Relationships>',
- 'xl/styles.xml':'<styleSheet xmlns="'+mains+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00###"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14334B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf xfId="0" numFmtId="164" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ 'xl/styles.xml':'<styleSheet xmlns="'+mains+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00###"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14334B"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF08776D"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7F2F4"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf xfId="0" numFmtId="164" applyNumberFormat="1"/><xf xfId="0" fontId="1" fillId="3" applyFont="1" applyFill="1"/><xf xfId="0" fillId="4" numFmtId="164" applyFill="1" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
  };
  names.forEach((name,s)=>{
   const rows=tables[name],control=s===0;
   const cells=rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((c,j)=>{
    const address=column18(j+1)+(i+1),formula=typeof c==='object'&&c!==null;
    const value=formula?c.v:c,isNum=typeof value==='number'&&Number.isFinite(value);
-   const start='<c r="'+address+'" s="'+(i===0?1:isNum&&!Number.isInteger(value)?2:0)+'"';
+   const start='<c r="'+address+'" s="'+(control&&j>=3?(i===0?3:4):i===0?1:isNum&&!Number.isInteger(value)?2:0)+'"';
    if(formula)return start+' t="'+(isNum?'n':'str')+'"><f>'+xml(c.f)+'</f><v>'+xml(value)+'</v></c>';
    if(isNum)return start+'><v>'+value+'</v></c>';
    return value===''||value==null?'':start+' t="inlineStr"><is><t xml:space="preserve">'+xml(value)+'</t></is></c>';
   }).join('')+'</row>').join('');
-  const columns=control?'<col min="1" max="1" width="35" customWidth="1"/><col min="2" max="2" width="105" customWidth="1"/>':'<col min="1" max="1" width="13" customWidth="1"/><col min="2" max="2" width="35" customWidth="1"/><col min="3" max="'+rows[0].length+'" width="22" customWidth="1"/>';
-  files['xl/worksheets/sheet'+(s+1)+'.xml']='<worksheet xmlns="'+mains+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+columns+'</cols><sheetData>'+cells+'</sheetData>'+(!control?'<autoFilter ref="A1:'+column18(rows[0].length)+rows.length+'"/>':'')+'</worksheet>';
+  const columns=control?'<col min="1" max="1" width="35" customWidth="1"/><col min="2" max="2" width="105" customWidth="1"/><col min="3" max="3" width="4" customWidth="1"/><col min="4" max="4" width="29" customWidth="1"/><col min="5" max="5" width="24" customWidth="1"/>':'<col min="1" max="1" width="13" customWidth="1"/><col min="2" max="2" width="35" customWidth="1"/><col min="3" max="'+rows[0].length+'" width="22" customWidth="1"/>';
+  files['xl/worksheets/sheet'+(s+1)+'.xml']='<worksheet xmlns="'+mains+'"><sheetViews><sheetView workbookViewId="0" showGridLines="'+(control?'0':'1')+'"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+columns+'</cols><sheetData>'+cells+'</sheetData>'+(!control?'<autoFilter ref="A1:'+column18(rows[0].length)+rows.length+'"/>':'')+'</worksheet>';
  });
  return zip18(files);
 }
@@ -6348,7 +6389,7 @@ window.addEventListener('DOMContentLoaded',()=>{
  // Barra de avance global (dentro de .content para no desplazar la barra superior)
  const main=document.querySelector('.content')||document.querySelector('main')||document.body;
  if(!document.getElementById('ayorkProgressBar')){
-  main.insertAdjacentHTML('afterbegin',`<details id="ayorkProgressBar">
+  main.insertAdjacentHTML('afterbegin',`<details id="ayorkProgressBar"${loadSettings().expandedProgress?' open':''}>
  <summary><span id="ayorkProgressText"></span><span class="track"><span id="ayorkProgressFill"></span></span><span id="progressCount"></span></summary>
  <div id="progressReview" aria-live="polite"></div>
  <div id="progressTasks"></div>
@@ -6896,7 +6937,15 @@ window.addEventListener('DOMContentLoaded',()=>{
      <p>Demanda residencial, alimentadores y neutro por tablero, coordinación y estudios eléctricos. Exporta el Excel, la memoria y el unifilar de una misma emisión desde Informes.</p>
      <div class="actions"><button class="btn" onclick="go('norms')">Consultar normativa</button><button class="btn" onclick="go('reports')">Abrir informes</button><a class="btn" href="https://github.com/Mikey24-hub/ayork-2-0" rel="noopener" target="_blank">Historial del proyecto</a></div>
      <p class="hint">Los resultados se emiten como prediseño. La aprobación corresponde al profesional responsable.</p>
-    </div><div class="ayork-acronym-grid">
+    </div><section class="panel" style="margin-top:16px" aria-labelledby="aboutUse35">
+     <h3 id="aboutUse35">Cómo se usa AYORK</h3>
+     <div class="aboutFlow35">
+      <div><strong>Del dato al cálculo</strong><p>Registra el suministro y las cargas, dimensiona ramales y tableros y documenta los estudios de protección, tierra y Solar FV.</p></div>
+      <div><strong>De la revisión a la entrega</strong><p>Exporta Excel, memoria y unifilar con la misma emisión. Cuenta y equipo permite presentar y revisar los archivos por proyecto.</p></div>
+      <div><strong>Del diseño a la operación</strong><p>Vincula equipos al modelo de instalación, registra mantenimiento y consulta las lecturas de telemetría del equipo.</p></div>
+     </div>
+     <p><a href="docs/EJEMPLO-COMPLETO-AYORK.html" target="_blank" rel="noopener">Recorrer el ejemplo integral</a></p>
+    </section><div class="ayork-acronym-grid">
      <div class="ayork-letter-card" style="--c:#1d1e8c;--i:0"><div class="big">A</div><b>Advanced · Avanzado</b><small>Uso de metodologías modernas, automatización y herramientas digitales orientadas a la ingeniería aplicada.</small></div>
      <div class="ayork-letter-card" style="--c:#009457;--i:1"><div class="big">Y</div><b>Yield · Rendimiento</b><small>Búsqueda constante de eficiencia energética, desempeño técnico y mejor aprovechamiento de los recursos.</small></div>
      <div class="ayork-letter-card" style="--c:#fca400;--i:2"><div class="big">O</div><b>Optimization · Optimización</b><small>Cálculos, comparativas y criterios claros que permiten tomar mejores decisiones de diseño desde el inicio.</small></div>
