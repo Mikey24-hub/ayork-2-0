@@ -16,8 +16,11 @@ function buildDemo(source){
   "fetched=true;series=active.recent;draw();hint();$('trStatus').textContent='Simulación en memoria · '+active.id;return;",'histórico simulado');
  replace(/function postReview\(body\)\{[^]*?(?=\n \}\n async function exportHistory)/,
   "function postReview(){throw Error('Demostración sin conexión.');",'transporte sin red');
+ replace("$('opJump').onclick=()=>{go('account',{noScroll:true});",
+  "$('opJump').onclick=()=>{",'navegación interna de la demostración');
  replace('return {render,openCircuit,remove,append,validate,localReview,',
-  init+'\n return {render,openCircuit,remove,append,validate,localReview,','arranque de la simulación');
+  init.replace("  loadResidentialExample();","  $('studio').append($('teamAccount26'));\n  loadResidentialExample();")+
+   '\n return {render,openCircuit,remove,append,validate,localReview,','arranque de la simulación');
  replace('<script>','<script>\nconst demoStorage={getItem(){return null},setItem(){}};\n','almacenamiento en memoria');
  return html.replaceAll('localStorage.','demoStorage.');
 }
