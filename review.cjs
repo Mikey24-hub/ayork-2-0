@@ -19,34 +19,35 @@ function service(file=':memory:',secure=null){
  }
  const accounts=require('./accounts22.cjs')(db,u=>({token:issueSession({...u,passwordAuth:true})}),invalidate);
  const users=require('./users23.cjs')(db,accounts,invalidate);
+ const projects=require('./projects24.cjs')(db);
  function invalidate(team,user){
   for(const [key,x] of sessions)if(x.team===team&&x.user.toLowerCase()===user.toLowerCase())sessions.delete(key);
  }
  function issueSession(u){
   for(const [key,x] of sessions)if(x.expires<=Date.now()||x.team===u.team&&x.user.toLowerCase()===u.user.toLowerCase())sessions.delete(key);
-  const key=randomBytes(32).toString('base64url');sessions.set(key,{...u,expires:Date.now()+3600000});return key;
+  const key=randomBytes(32).toString('base64url');
+  if(u.passwordAuth)projects.event(u,null,'Inicio con contraseña');
+  sessions.set(key,{...u,expires:Date.now()+3600000});return key;
  }
  function revoke(team,user){
   const ok=db.revoke(team,user);
   invalidate(team,user);
   return ok;
  }
- function handle(u,b,size){
-   const {team,user,expires,role}=u,m=db.member(team,user);
-   check(m?.enabled&&m.generation===u.generation&&m.role===role&&expires>Date.now(),'Sesión vencida o revocada.',401);
+ function handle(me,selected,b,size){
+   const {item,role}=selected,team=item.room,user=me.user,u={...me,team,role};
    const {op,version,note,target,model,revision,count}=b;
    check(size<=(op==='copySave'?2100000:150000),'Solicitud demasiado grande.',413);
    if(op==='history'&&b.payload!==undefined){
     const {after,through}=b.payload||{};
     check(Number.isSafeInteger(after)&&Number.isSafeInteger(through)&&after>0&&after<through,'Página de auditoría inválida.');
-    return db.auditPage(team,after,through);
+    return db.auditPage(team,after,through,item.id==='general'&&!item.legacy);
    }
    const room=db.get(team),list=room.versions,last=list.at(-1),v=list.length;
    const send=(status,message)=>check(false,message,status);
    const fail=()=>check(false,'Acción no autorizada.',403);
    const sensors=()=>room.sensors.map(s=>({...s,recent:db.recent(team,s,12)}));
-   if(op==='exit'){db.audit(room,u,'Salida');return true}
-   if(op==='history')return {...db.auditPage(team),versions:list,orders:room.orders,sensors:sensors()};
+   if(op==='history')return {...db.auditPage(team,undefined,undefined,item.id==='general'&&!item.legacy),versions:list,orders:room.orders,sensors:sensors()};
    if(!['submit','comment','approve','return','read'].includes(op)){
     const response=operate(db,u,room,b);
     if(response)return response;
@@ -82,7 +83,7 @@ function service(file=':memory:',secure=null){
     }
     db.audit(room,u,op);db.put(team,room);
    }
-   return {...room,sensors:sensors(),units,copies:role==='editor'?db.copies(team):[],revision:list.at(-1)?.id||'',me:{team,user,role,expires,manager:u.passwordAuth===true&&db.isManager(team,user)}};
+   return {...room,sensors:sensors(),units,copies:role==='editor'?db.copies(team):[],revision:list.at(-1)?.id||'',me:{...me,role,project:item.id,projectName:item.label}};
  }
  const server=secure?require('node:https').createServer({key:secure.key,cert:secure.cert,ca:secure.ca,minVersion:'TLSv1.3',requestCert:true,rejectUnauthorized:true}):http.createServer();
  server.on('request',async(req,res)=>{
@@ -98,8 +99,8 @@ function service(file=':memory:',secure=null){
    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('<head>','<head><meta name="ayork-review" content="local">'));
   }
   const accountAction=req.url==='/account/login'?'login':req.url==='/account/register'?'register':req.url==='/account/reset'?'reset':'';
-  const manageRequest=req.url==='/account/manage';
-  if(req.method!=='POST'||req.url!=='/review'&&!accountAction&&!manageRequest)return send(404,'Ruta no disponible');
+  const manageRequest=req.url==='/account/manage',projectRequest=req.url==='/project';
+  if(req.method!=='POST'||req.url!=='/review'&&!accountAction&&!manageRequest&&!projectRequest)return send(404,'Ruta no disponible');
   if(req.headers.origin!==(secure?'https://':'http://')+host||req.headers['content-type']!=='application/json')return send(403,'Origen inválido');
   if(accountAction){
    const retryAfter=takeRequest(null);
@@ -124,12 +125,27 @@ function service(file=':memory:',secure=null){
   if(!u||u.expires<=Date.now())return send(401,'Sesión inválida o vencida.');
   try{
    let size=0,chunks=[];
-   for await(const chunk of req){size+=chunk.length;if(size>(manageRequest?4096:2100000))return send(413,'Solicitud demasiado grande.');chunks.push(chunk)}
+   for await(const chunk of req){size+=chunk.length;if(size>(manageRequest||projectRequest?4096:2100000))return send(413,'Solicitud demasiado grande.');chunks.push(chunk)}
    if(sessions.get(key)!==u||u.expires<=Date.now())return send(401,'Acceso finalizado.');
    const body=JSON.parse(Buffer.concat(chunks).toString());
+   const me=projects.current(u);
+   if(!u.passwordAuth&&!u.accessLogged){
+    projects.event(me,null,'Inicio con código temporal');
+    u.accessLogged=true;
+   }
    if(manageRequest)return send(200,users.manage(u,body));
-   const answer=db.tx(()=>handle(u,body,size));
-   if(body.op==='exit')sessions.delete(key);
+   if(projectRequest)return send(200,projects.handle(u,body));
+   if(body.op==='exit'){
+    db.tx(()=>{projects.event(me,null,'Salida');db.audit(db.get(me.team),me,'Salida')});
+    sessions.delete(key);
+    return send(200,true);
+   }
+   const selected=projects.authorize(me,Object.hasOwn(body,'project')?body.project:'general');
+   const answer=db.tx(()=>{
+    if(body.op==='read'&&u.lastReadProject!==selected.item.id)projects.event(me,selected.item.id,'Apertura de proyecto');
+    return handle(me,selected,body,size);
+   });
+   if(body.op==='read')u.lastReadProject=selected.item.id;
    send(200,answer);
   }catch(e){
    if(e.status===401)sessions.delete(key);
@@ -139,7 +155,7 @@ function service(file=':memory:',secure=null){
   }
  });
  server.on('close',db.close);
- return {server,invite,revoke,registerInvite:accounts.invite,setManager:users.setManager,reactivate:users.reactivate,issueRecovery:users.issueRecovery,backup:db.backup,capture:(c,opts)=>require('./gateway.cjs').capture(db,c,opts)};
+ return {server,invite,revoke,registerInvite:accounts.invite,setManager:users.setManager,reactivate:users.reactivate,issueRecovery:users.issueRecovery,backup:db.backup,capture:(c,opts)=>require('./gateway.cjs').capture(projects.gateway(c),c,opts)};
 }
 module.exports=service;
 if(require.main===module){
@@ -193,7 +209,7 @@ if(require.main===module){
     if(files.length>24)throw Error();
     const list=files.map(f=>JSON.parse(fs.readFileSync(f.trim(),'utf8').replace(/^\uFEFF/,'')));
     const c=list[0];
-    if(list.length>1&&(list.some(x=>x.protocol!=='shelly'||x.period!==c.period||x.team!==c.team||x.project!==c.project)||new Set(list.map(x=>x.sensor)).size!==list.length))return console.log('Agrupa canales Shelly distintos del mismo equipo, proyecto y periodo.');
+    if(list.length>1&&(list.some(x=>x.protocol!=='shelly'||x.period!==c.period||x.team!==c.team||x.project!==c.project||(x.workspace||'general')!==(c.workspace||'general'))||new Set(list.map(x=>x.sensor)).size!==list.length))return console.log('Agrupa canales Shelly distintos del mismo equipo, proyecto y periodo.');
     if(op==='seguir'){
      if(!Number.isInteger(c.period)||c.period<5||c.period>86400)return console.log('Define period entre 5 y 86400 segundos.');
      loop={};

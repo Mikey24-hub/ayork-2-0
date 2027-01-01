@@ -424,6 +424,37 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
 <div class="actions"><input type="password" autocomplete="off" id="stKey" placeholder="Código de sesión" aria-label="Código de sesión"><button class="btn primary" id="stJoin">Entrar</button></div>
 <div id="stWork" hidden>
 <div class="actions"><button class="btn" id="stRefresh">Actualizar</button><button class="btn" id="stHistory">Exportar historial</button><button class="btn" id="stExit">Salir</button></div>
+<section class="panel" aria-label="Proyectos compartidos">
+ <div class="actions">
+  <label class="field">Proyecto compartido<select id="pickProject24"></select></label>
+  <button type="button" class="btn" id="reloadProjects24">Actualizar proyectos</button>
+ </div>
+ <p id="projectStatus24" role="status" class="hint"></p>
+ <details id="projectHistory24">
+  <summary><b>Historial de accesos</b></summary>
+  <form id="access24" class="actions">
+   <label class="field" id="otherUser24" hidden>Usuario del equipo<input name="user" maxlength="80" autocomplete="off"></label>
+   <button type="submit" class="btn">Consultar accesos</button>
+   <button type="button" class="btn" id="olderAccess24" hidden>Accesos anteriores</button>
+  </form>
+  <div id="accessRows24" class="checklist"></div>
+ </details>
+ <details id="projectAdmin24" hidden>
+  <summary><b>Gestionar permisos por proyecto</b></summary>
+  <form id="addProject24" class="formgrid">
+   <label class="field">Código del proyecto<input name="project" maxlength="40" required placeholder="torre-a"></label>
+   <label class="field">Nombre del proyecto<input name="label" maxlength="100" required></label>
+   <div class="actions"><button type="submit" class="btn">Crear proyecto</button><button type="button" class="btn" id="restrict24">Restringir el proyecto existente</button></div>
+  </form>
+  <form id="grant24" class="formgrid">
+   <label class="field">Proyecto a administrar<select name="project" required></select></label>
+   <label class="field">Usuario<input name="user" maxlength="80" required autocomplete="off"></label>
+   <label class="field">Permiso<select name="role"><option value="lector">Lector</option><option value="editor">Editor</option><option value="revisor">Revisor</option><option value="">Retirar acceso</option></select></label>
+   <div class="actions"><button type="submit" class="btn">Guardar permiso</button><button type="button" id="showGrants24" class="btn">Ver permisos</button></div>
+  </form>
+  <div id="grantRows24" class="checklist"></div>
+ </details>
+</section>
 <details class="panel" id="manage23" hidden>
   <summary><b>Usuarios y roles del equipo</b></summary>
   <p class="hint">El rol determina las acciones de ingeniería. La autorización para gestionar usuarios se asigna por separado desde la consola.</p>
@@ -1159,1364 +1190,7 @@ class ArcFlashCalculator {
         { "id": "600VOA", "k1": 0.043785, "k2": 1.04, "k3": -0.18, "k4": 0, "k5": 0, "k6": -4.783E-09, "k7": 0.000001962, "k8": -0.000229, "k9": 0.003141, "k10": 1.092 },
         { "id": "2700VOA", "k1": -0.02395, "k2": 1.006, "k3": -0.0188, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729 },
         { "id": "14300VOA", "k1": 0.005371, "k2": 1.0102, "k3": -0.029, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729 },
-        { "id": "600HOA", "k1": 0.111147, "k2": 1.008, "k3": -0.24, "k4": 0, "k5": 0, "k6": -3.895E-09, "k7": 0.000001641, "k8": -0.000197, "k9": 0.002615, "k10": 1.1 },
-        { "id": "2700HOA", "k1": 0.000435, "k2": 1.006, "k3": -0.038, "k4": 0, "k5": 0, "k6": 7.859E-10, "k7": -1.914E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9981 },
-        { "id": "14300HOA", "k1": 0.000904, "k2": 0.999, "k3": -0.02, "k4": 0, "k5": 0, "k6": 7.859E-10, "k7": -1.914E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9981 }
-    ]
-    static table3 = [
-        { "ec": "VCB", "k1": 0.753364, "k2": 0.566, "k3": 1.752636, "k4": 0, "k5": 0, "k6": -4.783E-09, "k7": 0.000001962, "k8": -0.000229, "k9": 0.003141, "k10": 1.092, "k11": 0, "k12": -1.598, "k13": 0.957 },
-        { "ec": "VCBB", "k1": 3.068459, "k2": 0.26, "k3": -0.098107, "k4": 0, "k5": 0, "k6": -5.767E-09, "k7": 0.000002524, "k8": -0.00034, "k9": 0.01187, "k10": 1.013, "k11": -0.06, "k12": -1.809, "k13": 1.19 },
-        { "ec": "HCB", "k1": 4.073745, "k2": 0.344, "k3": -0.370259, "k4": 0, "k5": 0, "k6": -5.382E-09, "k7": 0.000002316, "k8": -0.000302, "k9": 0.0091, "k10": 0.9725, "k11": 0, "k12": -2.03, "k13": 1.036 },
-        { "ec": "VOA", "k1": 0.679294, "k2": 0.746, "k3": 1.222636, "k4": 0, "k5": 0, "k6": -4.783E-09, "k7": 0.000001962, "k8": -0.000229, "k9": 0.003141, "k10": 1.092, "k11": 0, "k12": -1.598, "k13": 0.997 },
-        { "ec": "HOA", "k1": 3.470417, "k2": 0.465, "k3": -0.261863, "k4": 0, "k5": 0, "k6": -3.895E-09, "k7": 0.000001641, "k8": -0.000197, "k9": 0.002615, "k10": 1.1, "k11": 0, "k12": -1.99, "k13": 1.04 }
-    ]
-    static table4 = [
-        { "ec": "VCB", "k1": 2.40021, "k2": 0.165, "k3": 0.354202, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729, "k11": 0, "k12": -1.569, "k13": 0.9778 },
-        { "ec": "VCBB", "k1": 3.870592, "k2": 0.185, "k3": -0.736618, "k4": 0, "k5": -9.204E-11, "k6": 2.901E-08, "k7": -0.000003262, "k8": 0.0001569, "k9": -0.004003, "k10": 0.9825, "k11": 0, "k12": -1.742, "k13": 1.09 },
-        { "ec": "HCB", "k1": 3.486391, "k2": 0.177, "k3": -0.193101, "k4": 0, "k5": 0, "k6": 4.859E-10, "k7": -1.814E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9881, "k11": 0.027, "k12": -1.723, "k13": 1.055 },
-        { "ec": "VOA", "k1": 3.880724, "k2": 0.105, "k3": -1.906033, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729, "k11": 0, "k12": -1.515, "k13": 1.115 },
-        { "ec": "HOA", "k1": 3.616266, "k2": 0.149, "k3": -0.761561, "k4": 0, "k5": 0, "k6": 7.859E-10, "k7": -1.914E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9981, "k11": 0, "k12": -1.639, "k13": 1.078 }
-    ]
-    static table5 = [
-        { "ec": "VCB", "k1": 3.825917, "k2": 0.11, "k3": -0.999749, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729, "k11": 0, "k12": -1.568, "k13": 0.99 },
-        { "ec": "VCBB", "k1": 3.644309, "k2": 0.215, "k3": -0.585522, "k4": 0, "k5": -9.204E-11, "k6": 2.901E-08, "k7": -0.000003262, "k8": 0.0001569, "k9": -0.004003, "k10": 0.9825, "k11": 0, "k12": -1.677, "k13": 1.06 },
-        { "ec": "HCB", "k1": 3.044516, "k2": 0.125, "k3": 0.245106, "k4": 0, "k5": -5.043E-11, "k6": 2.233E-08, "k7": -0.000003046, "k8": 0.000116, "k9": -0.001145, "k10": 0.9839, "k11": 0, "k12": -1.655, "k13": 1.084 },
-        { "ec": "VOA", "k1": 3.405454, "k2": 0.12, "k3": -0.93245, "k4": -1.557E-12, "k5": 4.556E-10, "k6": -4.186E-08, "k7": 8.346E-07, "k8": 0.00005482, "k9": -0.003191, "k10": 0.9729, "k11": 0, "k12": -1.534, "k13": 0.979 },
-        { "ec": "HOA", "k1": 2.04049, "k2": 0.177, "k3": 1.005092, "k4": 0, "k5": 0, "k6": 7.859E-10, "k7": -1.914E-07, "k8": -0.000009128, "k9": -0.0007, "k10": 0.9981, "k11": -0.05, "k12": -1.633, "k13": 1.151 }
-    ]
-    static table7Typical = [
-        { ec: "VCB", b1: -0.000302, b2: 0.03441, b3: 0.4325 },
-        { ec: "VCBB", b1: -0.0002976, b2: 0.032, b3: 0.479 },
-        { ec: "HCB", b1: -0.0001923, b2: 0.01935, b3: 0.6899 }
-    ]
-    static table7Shallow = [
-        { ec: "VCB", b1: 0.002222, b2: -0.02556, b3: 0.6222 },
-        { ec: "VCBB", b1: -0.002778, b2: 0.1194, b3: -0.2778 },
-        { ec: "HCB", b1: -0.0005556, b2: 0.03722, b3: 0.4778 }
-    ]
-    static equipmentTable = [
-        { equipmentType: "15 kV Switchgear", 			G: 152, D_in:36, width_in: 45, height_in: 30, depth_in: 30, hideFeeders: false },
-        { equipmentType: "15 kV MCC", 					G: 152, D_in:36, width_in: 36, height_in: 36, depth_in: 36, hideFeeders: false },
-        { equipmentType: "5 kV Switchgear (Large)", 	G: 104, D_in:36, width_in: 36, height_in: 36, depth_in: 36, hideFeeders: false },
-        { equipmentType: "5 kV Switchgear (Small)", 	G: 104, D_in:36, width_in: 45, height_in: 30, depth_in: 30, hideFeeders: false },
-        { equipmentType: "5 kV MCC", 					G: 104, D_in:36, width_in: 26, height_in: 26, depth_in: 26, hideFeeders: false },
-        { equipmentType: "LV Switchgear", 				G: 32, D_in:24, width_in: 20, height_in: 20, depth_in: 20, hideFeeders: false },
-        { equipmentType: "LV Switchboard", 				G: 25, D_in:18, width_in: 14, height_in: 12, depth_in: 8, hideFeeders: true },
-        { equipmentType: "LV MCCs and Panels (Shallow)",G: 25, D_in:18, width_in: 14, height_in: 12, depth_in: 8, hideFeeders: true },
-        { equipmentType: "LV MCCs and Panels (Deep)", 	G: 25, D_in:18, width_in: 14, height_in: 12, depth_in: 9, hideFeeders: true },
-        { equipmentType: "Cable Junction Box (Shallow)",G: 13, D_in:18, width_in: 14, height_in: 12, depth_in: 8, hideFeeders: true },
-        { equipmentType: "Cable Junction Box (Deep)", 	G: 13, D_in:18, width_in: 14, height_in: 12, depth_in: 9, hideFeeders: true }
-    ]
-}//end of ArcFlashCalculator class
-
-
-
-const R16=(()=>{
-const e=escapeHTML,N=v=>typeof v==='string'&&v.trim()!==''&&Number.isFinite(+v)?+v:NaN,F=x=>Number.isFinite(x)?x.toLocaleString('es-CO',{maximumSignificantDigits:6}):'—';
-const curves={2:[50,2,1.38],8:[200,8,5.5],16:[400,16,11]};
-const vit={2:[14.4,2,1.63,1.14],8:[57.7,8,6.52,4.57],16:[115.4,16,13.1,9.13]};
-const esd={10:[120,400],25:[560,2300],32:[710,3000],50:[2700,8700],63:[5000,13300]};
-const form={
- lib:['Biblioteca · Schneider Electric','MicroLogic 5.0P / 6.0P · larga duración I²t o IDMTL VIT. Selecciona tr a 6 Ir. Puntos de placa con tolerancia de tiempo de −20 % a 0 % (VIT a 1,5 Ir admite −30 %). La línea entre puntos es ilustrativa. No usar como curva completa de despeje.',[['family','Familia',['I²t','VIT']],['ir','Ir ajustado (A)'],['tr','tr (s)',Object.keys(curves)],['ref','Equipo, revisión y placa','text']]],
- energy:['Selectividad energética · fusibles','Eaton Bussmann ESD gG · catálogo a 415 V. Para otras condiciones aporta los extremos documentados para la misma falla, tensión y régimen limitador. No usar valores de fusible para interruptores.',[['mode','Origen',['Eaton ESD','Límites de fabricante']],['down','ESD aguas abajo (A)',Object.keys(esd)],['up','ESD aguas arriba (A)',Object.keys(esd)],['u','Tensión del estudio (V)'],['total','Despeje máximo aguas abajo (A²s)'],['pre','Prearco mínimo aguas arriba (A²s)'],['ref','Pareja, tensión, rango de falla y ficha','text']]],
- fault:['Cortocircuito · contribuciones','Falla franca trifásica en un punto común. Impedancias de secuencia positiva por fase referidas al punto de falla. Incluye alimentadores. Una línea por fuente. Z expresa nombre, R (mΩ), X (mΩ), factor de tensión y ángulo (°). I expresa nombre, corriente simétrica (kA) y ángulo (°). Usa punto y coma. No dupliques caminos compartidos.',[['where','Punto',['TP-01','QFV']],['data','Fuentes · Z;Red;5;20;1;0 o I;FV;0,1;-80','area'],['ref','Escenario, tiempo y estudio de red','text']]],
- arc:['Arco eléctrico · contraste del estudio','Registra resultados externos a la misma distancia de trabajo para corriente de arco normal y reducida. Se comparan las dos energías y las dos fronteras de manera independiente. Sin inferir EPP ni autorizar intervenciones.',[['equip','Equipo y configuración de electrodos','text'],['v','Tensión (V)'],['dist','Distancia de trabajo (mm)'],['gap','Separación de electrodos (mm)'],['unit','Unidad de ambas energías',['J/cm²','cal/cm²']],...['Normal','Reducida'].flatMap((x,i)=>[['i'+i,x+' · I arco (kA)'],['t'+i,x+' · despeje (ms)'],['en'+i,x+' · energía incidente'],['b'+i,x+' · frontera (mm)']]),['ref','Estudio, método, gabinete y revisión','text']]],
- lightning:['Geometría de captación','Sección de cubierta plana y terminal vertical central. El nivel de protección se toma del análisis de riesgo externo. Compara el radio geométrico a la altura del obstáculo con la esquina más alejada. La sección no evalúa impactos laterales, fachadas ni toda la envolvente 3D.',[['basis','Referencia de la esfera',['NTC 4552-3','IEC 62305-3']],['building','Altura de la estructura (m)'],['level','NPR del estudio',['I','II','III','IV']],['l','Largo de cubierta (m)'],['w','Ancho de cubierta (m)'],['h','Punta sobre cubierta (m)'],['obs','Altura de equipos o FV (m)'],['n','Bajantes previstas'],['space','Mayor tramo entre bajantes (m)'],['ref','Análisis de riesgo y revisión','text'],['bond','SPT, equipotencialidad, DPS y separación','text']]]
-};
-const start=(title,h=220)=>'<svg role="img" aria-label="'+e(title)+'" viewBox="0 0 700 '+h+'" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;border-radius:14px;background:#0c2339;font:14px Arial;max-height:400px"><title>'+e(title)+'</title>';
-const txt=(x,y,s,c='#eaf6ff',anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+anchor+'">'+e(String(s))+'</text>';
-const path=(d,c='#4994a6',w=2,cl='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" class="'+cl+'" stroke-linecap="round" stroke-linejoin="round"/>';
-const flow=d=>path(d,'#224c61',6)+path(d,'#6df3d0',3,'move16');
-function bars(data){
- const max=Math.max(...data.map(r=>r[1]));
- return start('Comparación',data.length*44+20)+data.map(([s,v],i)=>txt(15,32+44*i,s)+path('M245 '+(28+44*i)+'h'+(300*v/max),i?'#66dcc5':'#ffbf60',12)+txt(680,32+44*i,F(v),'#fff','end')).join('')+'</svg>';
-}
-function tcc(pts){
- const x=v=>85+540*Math.log(v/pts[0][0])/Math.log(pts.at(-1)[0]/pts[0][0]),y=v=>52+107*Math.log(pts[0][1]/v)/Math.log(pts[0][1]/pts.at(-1)[1]);
- return start('Retardo I²t de larga duración')+txt(24,26,'MicroLogic 5.0P / 6.0P    •    segundos / amperios    •    log–log')+
- pts.map(([i,t])=>path('M'+x(i)+' 41V185','#25455c',1)+txt(x(i),207,F(i)+' A','#ccdeea','middle')+txt(x(i),y(t)-10,F(t)+' s','#ffd18a','middle')).join('')+
- [1,.8].map(k=>path('M'+pts.map(([i,t,m])=>x(i)+' '+y(t*(k===1?1:m))).join('L'),k===1?'#65efce':'#ffbe60',3)).join('')+'</svg>';
-}
-const catalogue17=[
- ['ABB','S201-C16 · 2CDS251001R0164',1,16,6,'S200 · verificar tensión y norma de corte'],
- ['Siemens','5SY4216-7',2,16,10,'400 V · verificar aplicación'],
- ['Schneider Electric','A9F74116',1,16,6,'iC60N · Icn 60898-1. Revisar Icu por separado']
-],links17=["https://nizke-napeti.cz.abb.com/jistice-1pol-s201-6-ka-charakteristika-c-16995/jistic-s200-1fazovy-2cds251001r0164","https://tableeditor.cicservice.siemens.com/teddatasheet/?caller=documentservice&format=PDF&language=en&mlfbs=5SY4216-7#page=1","https://www.se.com/ae/en/product/A9F74116/miniature-circuit-breaker-mcb-acti9-ic60n-1p-16a-c-curve-6000a-iec-en-608981-10ka-iec-en-609472/"];
-const hz17=['hz','Frecuencia (Hz)',['50','60']],source17=['ref','Referencia de estudio, revisión y responsable','text'];
-Object.assign(form,{
- iec:['IEC 60909 · Equivalentes de secuencia','Punto de falla único, red radial alejada de generadores. Introduce los equivalentes de Thévenin corregidos en mΩ por fase, referidos a la barra, en ambos escenarios. Cada fila contiene factor c; R1; X1; R2; X2; R0; X0. Incluye el retorno y la puesta a tierra de neutro en Z0. Cortocircuitos francos. Justifica c según el sistema y su tensión máxima admisible. Si procede la tabla 1 IEC, en BT ±6 % usa 1,05 y 0,95, en BT ±10 % usa 1,10 y 0,90. No reintegrar aportes de R16.',[['v','Tensión entre fases (V)'],hz17,['time','Duración térmica (s)'],['max','Máximo · c; R1; X1; R2; X2; R0; X0','text'],['min','Mínimo · c; R1; X1; R2; X2; R0; X0','text'],['cut','Capacidad de corte (kA eficaces)'],['make','Cierre (kA cresta)'],['pickup','Umbral máximo para disparo instantáneo (A)'],source17]],
- ieee:['IEEE 1584-2018 · Arco trifásico CA','Confirma la geometría y las duraciones para ambas corrientes, incluidos los tiempos de interrupción. VCB vertical, VCBB vertical con barrera, HCB horizontal en gabinete. VOA y HOA al aire. No usar en CC ni en monofásico.',[['v','Tensión de circuito abierto (V)'],hz17,['ec','Electrodos',['VCB','VCBB','HCB','VOA','HOA']],['ib','Icc trifásica franca (kA)'],['g','Separación (mm)'],['d','Distancia de trabajo (mm)'],['w','Ancho interior (mm)'],['h','Alto interior (mm)'],['b','Profundidad (mm)'],['tn','Despeje normal (ms)'],['tr','Despeje con I reducida (ms)'],['curve','Equipo y curvas de despeje utilizadas','text'],source17]],
- maker:['Fabricantes · cribado de interruptores','Fichas de referencia curva C. Verificar tensión, frecuencia, norma de ensayo, capacidad a la tensión real, certificación y disponibilidad en Colombia. No sustituye la curva de la pareja.',[['part','Modelo',catalogue17.map(x=>x[1])],['circuit','Número de circuito en TP-01'],['link','ID de circuito','hidden'],source17]],
- roof:['Pararrayos · Verificación 3D','Planta rectangular ideal con captadores verticales a igual altura. Usa coordenadas en metros desde una esquina. Se comprueba la cubierta y una caja opcional de equipos o paneles. Las puntas se separan por saltos de línea.',[['basis','Referencia de la esfera',['NTC 4552-3','IEC 62305-3']],['building','Altura de la estructura (m)'],['level','Nivel del estudio',['I','II','III','IV']],['l','Longitud X (m)'],['w','Ancho Y (m)'],['h','Puntas sobre cubierta (m)'],['rods','Puntas · X;Y por línea','area'],['box','Equipo · X;Y;largo;ancho;altura (m)','text'],source17]]
-});
-const vector17=s=>String(s||'').split(';').map(v=>N(v.replace(',','.')));
-function short17(a){
- const V=N(a.v),t=N(a.time),freq=N(a.hz);
- if(!(V>0&&V<550000&&t>0&&t<=100&&[50,60].includes(freq)))throw Error('Comprueba tensión, frecuencia y duración.');
- const solve=s=>{
-  const q=vector17(s);
-  if(q.length!==7||!q.every(z=>Number.isFinite(z)&&z>=0&&z<=1e9)||!(q[0]>0&&q[0]<2&&q[2]>0&&q[4]>0&&q[6]>0))throw Error('Se requieren c y tres pares R, X con R ≥ 0 y X > 0. No asumas Z0 sin estudio de retorno.');
-  const [c,r,x,r2,x2,r0,x0]=q,A=[r,x],B=[r2,x2],C=[r0,x0];
-  const plus=([u,v],[w,y])=>[u+w,v+y],mul=([u,v],[w,y])=>[u*w-v*y,u*y+v*w],abs=z=>Math.hypot(...z);
-  const div=(z,[u,v])=>mul(z,[u/(u*u+v*v),-v/(u*u+v*v)]);
-  const E=c*V/Math.sqrt(3),k3=E/abs(A),k2=c*V/abs(plus(A,B)),k1=3*E/abs(plus(plus(A,B),C));
-  const bc=plus(B,C),i1=div([E,0],plus(A,div(mul(B,C),bc))),i2=div(mul(i1,C),bc).map(z=>-z),i0=div(mul(i1,B),bc).map(z=>-z);
-  const rot=[-.5,Math.sqrt(3)/2],rev=[-.5,-Math.sqrt(3)/2],phase=(u,v)=>abs(plus(i0,plus(mul(u,i1),mul(v,i2))));
-  const kbc=Math.max(phase(rot,rev),phase(rev,rot)),kg=3*abs(i0),kap=1.02+.98*Math.exp(-3*r/x);
-  const y=2*freq*t*Math.log(kap-1),m=y===0?2:Math.expm1(2*y)/y;
-  const ip=Math.SQRT2*k3*kap,ith=k3*Math.sqrt(1+m),power=Math.sqrt(3)*V*k3/1000;
-  const vals=[k3,k2,k1,kbc,kg,ip,ith,power];
-  if(!vals.every(v=>Number.isFinite(v)&&v>0&&v<1e10))throw Error('Equivalentes fuera del dominio.');
-  return {k3,k2,k1,kbc,kg,kap,ip,ith,power,joule:ith**2*t*1e6,maxPeak:Math.SQRT2*kap*Math.max(k3,k2,k1,kbc),vals:vals.slice(0,4)};
- };
- const hi=solve(a.max),lo=solve(a.min);
- if(N(a.max.split(';')[0].replace(',','.'))<N(a.min.split(';')[0].replace(',','.'))||hi.vals.some((v,i)=>v+1e-9<lo.vals[i]))throw Error('El escenario máximo queda por debajo del mínimo. Revisa las impedancias y los factores.');
- return {hi,lo};
-}
-function advanced17(id,a,p){
- const rows=[],add=(k,v)=>rows.push([k,v]),issues=[],pending=[];
- const x=k=>N(a[k]);let svg='',values={};
- const fail=msg=>({ready:false,rows:[['Pendiente',msg]],svg:'',values:{}});
- if(!a.ref?.trim())pending.push('soporte y revisión');
- if(id==='ieee'){
-  const v=x('v'),g=x('g'),d=x('d'),ib=x('ib'),air=['VOA','HOA'].includes(a.ec),dims=air?[508,508,254]:[x('w'),x('h'),x('b')];
-  if(!(v>=208&&v<=15000&&d>=305&&d<=1e5&&(v<=600?g>=6.35&&g<=76.2&&ib>=.5&&ib<=106:g>=19.05&&g<=254&&ib>=.2&&ib<=65)))return fail('Revisa el dominio. De 208 a 600 V · 0,5–106 kA y 6,35–76,2 mm. Sobre 600 hasta 15 000 V · 0,2–65 kA y 19,05–254 mm. Distancia ≥305 mm.');
-  if(!air&&(!dims.every(z=>z>0&&z<=1e4)||dims[0]<=4*g||Math.max(dims[0],dims[1])>1244.6||dims[0]*dims[1]>1549000))return fail('Revisa las tres dimensiones. Ancho > 4 separaciones, alto y ancho ≤ 1244,6 mm y abertura ≤ 1,549 m².');
-  if(v<=240&&ib<2)pending.push('revisar sostenibilidad del arco en baja tensión');
-  const times=[x('tn'),x('tr')],complete=times.every(t=>t>0&&t<=1e6);
-  const result=times.map((t,i)=>new ArcFlashCalculator(v,ib,a.ec,g,d/25.4,...dims.map(m=>m/25.4),complete?t:1,i===1));
-  if(!result.every(q=>[q.I_arc,q.E,q.AFB,q.CF].every(n=>Number.isFinite(n)&&n>0)))return fail('Resultado físico no válido. Revisar caso.');
-  if(!complete)return fail('Busca los tiempos de despeje en la curva para '+F(result[0].I_arc)+' y '+F(result[1].I_arc)+' kA. Completa ambas duraciones en ms.');
-  if(!a.curve?.trim())pending.push('curvas de despeje');
-  const peak=Math.max(...result.map(q=>q.E)),boundary=Math.max(...result.map(q=>q.AFB));
-  values={peak,boundary,normal:result[0].I_arc,reduced:result[1].I_arc};
-  add('Arco trifásico · '+a.ec,v+' V · '+a.hz+' Hz · Icc '+ib+' kA · separación '+g+' mm · distancia '+d+' mm · '+(air?'aire libre':dims.join(' × ')+' mm'));
-  result.forEach((q,i)=>add(i?'Variación reducida':'Corriente normal',F(q.I_arc)+' kA · '+times[i]+' ms · '+F(q.E)+' J/cm² · '+F(q.E/4.184)+' cal/cm² · '+F(q.AFB)+' mm'));
-  add('Envolvente de ambos casos',F(peak)+' J/cm² · '+F(peak/4.184)+' cal/cm² · frontera máxima '+F(boundary)+' mm');
-  if(peak>=5)issues.push('verificar aviso de arco según alcance RETIE');
-  add('Despeje',a.curve||'Sin evidencia.');add('Límite','No define EPP, autorización de trabajo ni riesgo residual. Verificar los tiempos a cada corriente.');
-  svg=bars([['Normal · J/cm²',result[0].E],['Reducida · J/cm²',result[1].E]]);
- }else if(id==='iec'){
-  try{values=short17(a)}catch(err){return fail(err.message)}
-  const {hi,lo}=values;
-  const U=x('v'),cmax=vector17(a.max)[0],cmin=vector17(a.min)[0];
-  if(U<100||U>420000)pending.push('justificar factores c fuera de la referencia de tabla 1');
-  else if(!(U<=1000?((cmax===1.05&&cmin===.95)||(cmax===1.10&&cmin===.90)):cmax===1.1&&cmin===1))pending.push('justificar factores c distintos a la referencia IEC de tabla 1');
-  svg=bars(['Trifásica','Bifásica','Fase a tierra','Dos fases a tierra'].map((name,i)=>[name+' · kA',hi.vals[i]]));
-  const cutoff=Math.max(...hi.vals),floor=Math.min(...lo.vals);
-  add('Equivalente · '+a.v+' V · '+a.hz+' Hz','c y secuencias 1, 2, 0 en mΩ · máx. '+a.max+' · mín. '+a.min);
-  for(const [key,q] of [['Máximo',hi],['Mínimo',lo]])add(key+' · I″k (kA eficaces)','3F '+F(q.k3)+' · 2F '+F(q.k2)+' · 1FT '+F(q.k1)+' · 2FT fase mayor '+F(q.kbc)+' · retorno '+F(q.kg));
-  add('Trifásica máxima · red lejana','S″k '+F(hi.power)+' MVA · κ '+F(hi.kap)+' · ip '+F(hi.ip)+' kA cresta · Ib e Ik ≈ '+F(hi.k3)+' kA · Ith '+F(hi.ith)+' kA / '+a.time+' s');
-  if(!['cut','make','pickup'].every(k=>x(k)>0))pending.push('datos del interruptor');
-  if(cutoff>x('cut'))issues.push('corte insuficiente');
-  const ipMax=Math.max(hi.maxPeak,lo.maxPeak);
-  add('Cresta mayor de fase · ambos escenarios',F(ipMax)+' kA · integral térmica 3F del escenario máximo '+F(hi.joule/1e6)+' kA²·s');
-  if(ipMax>x('make'))issues.push('revisar cierre por cresta de fase');
-  if(floor*1000<=x('pickup'))issues.push('disparo instantáneo sin margen');
-  if(hi.kap>1.99)pending.push('revisar componente continua para κ extremo');
-  add('Contraste de fase','Corte '+F(x('cut'))+' kA · cierre '+F(x('make'))+' kA · umbral '+F(x('pickup'))+' A · menor falla '+F(floor*1000)+' A. Verificar tiempos y esfuerzos de cada tipo de falla.');
- }else if(id==='maker'){
-  const i=catalogue17.findIndex(row=>row[1]===a.part),[make,model,poles,amp,cut,rule]=catalogue17[i],c=state.circuits[x('circuit')-1];
-  if(a.link&&c?.id!==a.link)return fail('El ramal cambió de posición o fue retirado. Selecciona el circuito y registra la ficha de nuevo.');
-  if(!c||!Number.isInteger(x('circuit')))return fail('Selecciona un circuito existente mediante su número.');
-  const v=circuitCalc(c);
-  if(!v.valid||!(+c.isc>0)||!c.scVerified)pending.push('carga o Icc verificadas');
-  if(+c.breaker!==amp||amp<v.I*(c.continuous?1.25:1))issues.push('corriente nominal');
-  if(+c.isc>cut)issues.push('supera el valor publicado');
-  if((c.connection==='ABC'?3:c.connection.includes('N')?1:2)>poles)issues.push('polos insuficientes');
-  pending.push('confirmar placa y certificación local');
-  add(make,model+' · curva C · '+poles+'P · '+amp+' A · '+cut+' kA · '+rule);
-  add('C-'+a.circuit,docShort(c.name,45)+' · '+F(v.V)+' V · Icc '+F(+c.isc)+' kA');
-  svg=bars([['Corte de ficha · kA',cut],['Icc declarada · kA',+c.isc>0&&Number.isFinite(+c.isc)?+c.isc:0]]);
-  values.index=i;
- }else{
-  try{values=roof17(a);svg=scene17(values,34,28)}catch(err){return fail(err.message)}
-  const q=values;
-  checkRoof17(a,q.box?.[4]||0,issues);
-  add(a.basis,'Altura de estructura '+(a.building||'sin indicar')+' m · revisar riesgo y alcance lateral');
-  if(q.margin<=1e-7)issues.push('cobertura de cubierta sin margen');
-  if(q.box&&q.boxMargin<=1e-7)issues.push('no se acredita la cobertura del equipo');
-  add('Nivel '+a.level+' · R '+q.r+' m',q.l+' × '+q.w+' m · '+q.rods.length+' puntas de '+q.h+' m.');
-  add('Cubierta · margen horizontal',F(q.margin)+' m · punto crítico X '+F(q.worst[0])+' · Y '+F(q.worst[1])+' m');
-  if(q.box)add('Equipo · envolvente conservadora',a.box+' m · margen '+F(q.boxMargin)+' m');
-  add('Alcance','Plano horizontal de apoyo continuo. No verifica fachadas, ataques laterales, materiales ni separación. Revisar aristas y situación real en 3D.');
- }
- if(a.ref)add('Registro',a.ref);
- return {values,svg,ready:!(pending.length+issues.length),rows:[[issues.length?'Revisar':pending.length?'Pendiente':'Contraste preliminar',[...issues,...pending].join(' · ')||'Revisión profesional pendiente.'],...rows]};
-}
-function roof17(a){
- const l=N(a.l),w=N(a.w),h=N(a.h),r=radius17(a),rods=(a.rods||'').trim().split(/\r?\n/).map(vector17);
- if(!(l>0&&w>0&&l<=500&&w<=500&&h>0&&h<=r&&rods.length<=24&&rods.every(v=>v.length===2&&v[0]>=0&&v[0]<=l&&v[1]>=0&&v[1]<=w))||new Set(rods.map(String)).size!==rods.length)throw Error('Revisa planta hasta 500 m por lado, altura ≤ R y de 1 a 24 puntas distintas dentro del plano.');
- const reach=z=>Math.sqrt(z*(2*r-z)),rad=reach(h);
- // Clip each nearest-site Voronoi cell by the rectangular assessment domain.
- function solve(x,y,L,W){
-  let dist=-1,at,cells=[];
-  for(const [a,b] of rods){
-   let poly=[[x,y],[x+L,y],[x+L,y+W],[x,y+W]];
-   for(const [c,d] of rods){
-    if(c===a&&d===b)continue;
-    const side=([u,v])=>(u-(a+c)/2)*(c-a)+(v-(b+d)/2)*(d-b);
-    const next=[];
-    poly.forEach((P,i)=>{
-     const Q=poly[(i+1)%poly.length],m=side(P),n=side(Q);
-     if(m<=0)next.push(P);
-     if((m<=0)!==(n<=0))next.push(P.map((v,j)=>v+(Q[j]-v)*m/(m-n)));
-    });poly=next;
-   }
-   cells.push(poly);
-   for(const P of poly){const u=Math.hypot(P[0]-a,P[1]-b);if(u>dist){dist=u;at=P}}
-  }
-  return {dist,at,cells};
- }
- const base=solve(0,0,l,w),box=a.box?.trim()?vector17(a.box):null;
- let boxMargin=null,boxPoint=null;
- if(box){
-  const [x,y,u,v,z]=box;
-  if(box.length!==5||!(x>=0&&y>=0&&u>0&&v>0&&z>0&&z<h&&x+u<=l&&y+v<=w)||rods.some(([X,Y])=>X>=x&&X<=x+u&&Y>=y&&Y<=y+v))throw Error('Revisa el equipo. Debe caber en planta, no atravesar mástiles y quedar por debajo de las puntas.');
-  const pad=reach(z),q=solve(x-pad,y-pad,u+2*pad,v+2*pad);boxMargin=rad-q.dist;boxPoint=q.at;
- }
- return {l,w,h,r,rods,rad,box,boxMargin,boxPoint,margin:rad-base.dist,worst:base.at,cells:base.cells};
-}
-function scene17(q,yaw,tilt){
- const {l,w,h,rods,rad,box,worst}=q,A=yaw*Math.PI/180,B=tilt*Math.PI/180,ca=Math.cos(A),sa=Math.sin(A),ct=Math.cos(B),st=Math.sin(B);
- const scale=Math.min(560/Math.hypot(l,w),249/(Math.hypot(l,w)*st+(h+1)*ct));
- const P=([x,y,z=0])=>[350+scale*((x-l/2)*ca-(y-w/2)*sa),177+scale*(((x-l/2)*sa+(y-w/2)*ca)*st-(z-h/2)*ct)];
- const poly=(pts,fill,line)=>'<polygon points="'+pts.map(p=>P(p).join(',')).join(' ')+'" fill="'+fill+'" stroke="'+line+'" stroke-width="1"/>';
- const edge=(p,q,c,w=1)=>path('M'+P(p).join(' ')+'L'+P(q).join(' '),c,w);
- const rect=(x,y,l,w,z)=>[[x,y,z],[x+l,y,z],[x+l,y+w,z],[x,y+w,z]];
- const sides=(b,t)=>b.map((p,i)=>[p,b[(i+1)%4],t[(i+1)%4],t[i]]).filter((_,i)=>[-ca,-sa,ca,sa][i]>0).map(face=>poly(face,'#214962','#4b8499')).join('');
- let s=start('Modelo tridimensional de captación',357)+sky('roofSky')+txt(20,26,'CAPTACIÓN   /   '+rods.length+' puntas   ·   R '+q.r+' m')+txt(679,26,'Margen '+F(q.margin)+' m',q.margin>0?'#70efd1':'#ffac75','end');
- const deck=rect(0,0,l,w,0);s+=sides(rect(0,0,l,w,-1),deck)+poly(deck,'#183d56','#b6dceb');
- for(const cell of q.cells)if(cell.length)s+=poly(cell,'none','#4592ae');
- for(let i=0;i<18;i++)for(let j=0;j<12;j++){
-  const point=[l*(i+.5)/18,w*(j+.5)/12],v=P(point),ok=rods.some(([x,y])=>Math.hypot(point[0]-x,point[1]-y)<rad);
-  s+='<circle cx="'+v[0]+'" cy="'+v[1]+'" r="1.7" fill="'+(ok?'#51d2b7':'#ff8149')+'"/>';
- }
- if(box){
-  const [x,y,a,b,z]=box,t=rect(x,y,a,b,z);
-  s+=sides(rect(x,y,a,b,0),t)+poly(t,q.boxMargin>0?'#198989':'#b95336','#fff');
- }
- for(const [x,y] of rods){
-  const tip=[x,y,h],p=P(tip);
-  s+=edge([x,y],tip,'#dfedff',2)+'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#ffca62"/>';
- }
- const [cx,cy]=worst,near=rods.reduce((a,b)=>Math.hypot(a[0]-cx,a[1]-cy)<Math.hypot(b[0]-cx,b[1]-cy)?a:b);
- const d=Math.hypot(near[0]-cx,near[1]-cy),top=d<rad?h+Math.sqrt(q.r*q.r-d*d):q.r,cap=Math.sqrt(Math.max(0,q.r*q.r-(top-h)**2));
- const xyz=(t,u)=>[cx+u*Math.cos(t),cy+u*Math.sin(t),top-Math.sqrt(Math.max(0,q.r*q.r-u*u))];
- for(let j=1;j<=5;j++)s+=path('M'+Array.from({length:65},(_,i)=>P(xyz(Math.PI*i/32,j*cap/5)).join(' ')).join('L'),'#76cbea88',1);
- for(let j=0;j<10;j++)s+=path('M'+Array.from({length:18},(_,i)=>P(xyz(Math.PI*j/5,i*cap/17)).join(' ')).join('L'),'#89dcff88',1);
- const hit=P(worst);s+='<circle cx="'+hit[0]+'" cy="'+hit[1]+'" r="6" stroke="#fff" stroke-width="2" fill="'+(q.margin>0?'#148472':'#f5512b')+'"/>';
- return s+txt(350,338,'Malla azul · esfera en punto crítico     /     Puntos naranja · exposición','#ccdeea','middle')+'</svg>';
-}
-
-
-function radius17(a){
- return (a.basis==='NTC 4552-3'?{I:35,II:40,III:50,IV:55}:{I:20,II:30,III:45,IV:60})[a.level];
-}
-function checkRoof17(a,z,fail){
- if(a.basis!=='NTC 4552-3')return;
- if(!(N(a.building)>0&&N(a.building)<55))fail.push('NTC · requiere altura de estructura mayor que 0 e inferior a 55 m');
- if(N(a.building)>radius17(a))fail.push('verificar exposición lateral por encima del radio');
- if(N(a.h)-z<.25)fail.push('NTC · revisar altura libre mínima de 25 cm');
-}
-function calc(id,a,p){
- if(['lightning','roof'].includes(id)&&a.basis===undefined)a={...a,basis:'IEC 62305-3',building:''};
- const x=k=>N(a[k]),missing=[],rows=[],issue=[],add=(k,v)=>rows.push([k,v]);
- let svg='',values={};
- const fail=s=>({rows:[['Pendiente',s]],ready:false,svg:'',values:{}});
- if(!form[id][2].every(([k,l,t])=>!Array.isArray(t)||id==='energy'&&a.mode==='Límites de fabricante'&&k!=='mode'||t.includes(a[k])))return fail('Selecciona las opciones aplicables.');
- if(!a.ref?.trim())missing.push('referencia técnica');
- if(['ieee','iec','maker','roof'].includes(id))return advanced17(id,a,p);
- if(id==='lib'){
-  if(!(x('ir')>0&&x('ir')<=1e5))return fail('Revisa Ir y el ajuste de la unidad.');
-  const alt=a.family==='VIT',pts=(alt?vit:curves)[a.tr].map((t,i)=>[[1.5,6,7.2,10][i]*x('ir'),t,alt&&i===0?.7:.8]);
-  values.pts=pts;svg=tcc(pts);
-  add('Schneider · 48049-137-05EN, tablas 1–2 · '+a.family,'MicroLogic 5.0P / 6.0P · Ir '+F(x('ir'))+' A · tr '+a.tr+' s');
-  pts.forEach(([i,t,m])=>add(F(i)+' A',F(t*m)+' a '+F(t)+' s'));
-  add('Alcance','Solo larga duración. Revisar funciones de corto retardo e instantánea, tolerancias y memoria térmica.');
- }else if(id==='energy'){
-  const cat=a.mode==='Eaton ESD',total=cat?esd[a.down][1]:x('total'),pre=cat?esd[a.up][0]:x('pre');
-  if(!(total>0&&pre>0&&x('u')>0)||cat&&(x('u')!==415||x('down')>=x('up')))return fail('Verifica energías positivas. ESD requiere 415 V y calibre superior aguas arriba.');
-  if(total>=pre)issue.push('sin separación energética');
-  values.reserve=pre-total;
-  add('Par · '+a.u+' V',cat?'ESD '+a.down+' A / '+a.up+' A · valores de catálogo, confirmar extremos reales.':'Límites aportados para el par de fusibles.');
-  add('Comparación I²t','Despeje '+F(total)+' A²s · prearco '+F(pre)+' A²s · diferencia '+F(pre-total)+' A²s');
-  if(cat)missing.push('límites garantizados para la condición real');
-  svg=bars([['Despeje · A²s',total],['Prearco · A²s',pre]]);
- }else if(id==='fault'){
-  const u=+p.vLL,lines=(a.data||'').trim().split(/\r?\n/);
-  if(+p.phases!==3||!(u>0&&u<=1e6)||lines.length>12)return fail('Se requiere red trifásica con tensión L-L y de 1 a 12 fuentes.');
-  let re=0,im=0;const names=new Set(),parts=[];
-  for(const l of lines){
-   const [kind,name,...raw]=l.split(';').map(v=>v.trim()),v=raw.map(q=>N(q.replace(',','.'))),angle=v.at(-1);
-   if(!name||name.length>32||names.has(name.toLowerCase())||!v.every(Number.isFinite)||!(Math.abs(angle)<=180))return fail('Revisa nombres únicos, ángulos entre −180 y 180 y datos de cada fuente.');
-   names.add(name.toLowerCase());
-   let mag,phi=angle*Math.PI/180;
-   if(kind==='Z'&&v.length===4&&v[0]>=0&&v[1]>=0&&v[2]>0){
-    mag=u*v[2]/Math.sqrt(3)/Math.hypot(v[0],v[1]);phi-=Math.atan2(v[1],v[0]);
-   }else if(kind==='I'&&v.length===2)mag=v[0];
-   if(!(mag>0&&mag<1e6))return fail('Verifica Z, factor, tipo y magnitud de la fuente. No se admite impedancia nula.');
-   re+=mag*Math.cos(phi);im+=mag*Math.sin(phi);
-   parts.push([name,mag,phi]);
-  }
-  const total=Math.hypot(re,im),tp=a.where==='TP-01',g=JSON.parse(p.grid15||'null')?.a,cut=N(String(tp?p.retBreak:g?.cut)),rated=N(String(tp?p.iccMax:g?.fault));
-  if(!tp&&(!g||!R15.study(p)?.ready))missing.push('estudio CA vigente');
-  if(!(total>1e-8))return fail('Aportes cancelados. Revisar modelo y referencia angular.');
-  values.total=total;
-  if(!(cut>0&&rated>0))missing.push('corte e Icc del punto');
-  if(total>cut)issue.push('supera capacidad de corte');
-  if(total>rated)issue.push('supera Icc declarada');
-  add(a.where+' · '+F(u)+' V','Icc simétrica '+F(total)+' kA · '+F(Math.sqrt(3)*u*total/1000)+' MVA · Icc declarada '+F(rated)+' kA · corte '+F(cut)+' kA');
-  add('Aportes en kA',parts.map(([k,m])=>k+' '+F(m)).join(' · '));
-  add('Modelo','Σ fasorial en un instante. Sin componente continua, pico, secuencias cero/negativa ni impedancias comunes. No reemplaza los datos del OR.');
-  const scale=86/Math.max(total,...parts.map(p=>p[1]));
-  svg=start('Fasores de cortocircuito')+path('M40 110H280 M160 12V208','#37586c',1)+parts.map(([,m,t])=>path('M160 110l'+m*Math.cos(t)*scale+' '+(-m*Math.sin(t)*scale),'#5cdecb',5)).join('')+path('M160 110l'+re*scale+' '+(-im*scale),'#ffc66f',2)+txt(315,80,parts.length+' fuentes   /   '+a.where)+txt(315,114,'Σ   '+F(total)+' kA','#ffc66f')+txt(315,148,'Aportes individuales en verde','#5cdecb')+'</svg>';
- }else if(id==='arc'){
-  if(!['v','dist','gap','i0','i1','en0','en1','b0','b1','t0','t1'].every(k=>x(k)>0&&x(k)<1e9)||x('i1')>=x('i0'))return fail('Completa los dos escenarios positivos. I reducida debe ser inferior a I normal.');
-  const m=a.unit==='J/cm²'?1:4.184,energies=[x('en0')*m,x('en1')*m],peak=Math.max(...energies),boundary=Math.max(x('b0'),x('b1'));
-  values={peak,boundary};
-  if(!a.equip?.trim())missing.push('equipo y electrodos');
-  if(peak>=5)issue.push('revisar aviso de riesgo de arco según alcance RETIE');
-  add(a.equip||'Equipo',a.v+' V · trabajo '+a.dist+' mm · separación '+a.gap+' mm');
-  energies.forEach((j,i)=>add(i?'Reducida':'Normal',a['i'+i]+' kA · '+a['t'+i]+' ms · '+F(j)+' J/cm² · '+a['b'+i]+' mm'));
-  add('Máximos independientes',F(peak)+' J/cm² · '+F(peak/4.184)+' cal/cm² · frontera '+F(boundary)+' mm');
-  add('RETIE Libro 3 p. 38','Comprobar alcance y excepciones del aviso ≥5 J/cm². No determina energía desde Icc, EPP ni condiciones de trabajo seguro.');
-  svg=bars([['Normal · J/cm²',energies[0]],['Reducida · J/cm²',energies[1]]]);
- }else{
-  const r=radius17(a),d=({I:10,II:10,III:15,IV:20})[a.level],l=x('l'),w=x('w'),h=x('h'),b=x('obs'),n=x('n'),s=x('space');
-  if(!(l>0&&w>0&&l<=1e4&&w<=1e4&&h>0&&h<=r&&b>=0&&b<h&&Number.isInteger(n)&&n>=0&&n<=1e4&&s>0))return fail('Revisa dimensiones, cantidad entera, separación y alturas. Se requiere 0 ≤ equipo < punta ≤ radio.');
-  const reach=Math.sqrt(h*(2*r-h))-Math.sqrt(b*(2*r-b)),corner=Math.hypot(l,w)/2,per=2*(l+w),rec=Math.max(2,Math.ceil(per/d));
-  if(reach<=corner)issue.push('esquina sin margen');
-  if(n<2)issue.push('menos de dos bajantes');
-  if(s>d||n<rec)issue.push('revisar espaciamiento recomendado');
-  if(n*s+1e-8<per||s>per)issue.push('tramo máximo incoherente con el perímetro');
-  if(!a.bond?.trim())missing.push('SPT y equipotencialidad');
-  values={r,reach,corner,rec};checkRoof17(a,b,issue);add(a.basis,'Radio '+r+' m · altura de estructura '+(a.building||'sin indicar')+' m');
-  add('NPR '+a.level+' · R '+r+' m',l+' × '+w+' m · punta '+h+' m · obstáculo '+b+' m · alcance '+F(reach)+' m / esquina '+F(corner)+' m');
-  add('RETIE 3.13.1.3.2 · perímetro '+F(per)+' m',n+' bajantes · tramo máximo '+F(s)+' m · referencia '+d+' m · reparto uniforme orientativo '+rec);
-  add('Protección integral',a.bond||'Pendiente. Verificar separación, materiales, DPS, electrodos, cajas, bajantes y anillos.');
-  add('Limitación','Una punta central, cubierta plana idealizada. Verificar volumen completo y riesgo según NTC 4552. Sin radio adicional por cebado.');
-  svg=storm(r,h,b,corner,reach,n);
- }
- if(a.ref) add('Soporte declarado',a.ref);
- return {rows:[[issue.length?'Revisar':missing.length?'Pendiente':'Contraste preliminar',[...issue,...missing].join(' · ')||'Revisión profesional requerida.'],...rows],svg,values,ready:!issue.length&&!missing.length};
-}
-function storm(r,h,b,c,a,n){
- const z=Math.sqrt(h*(2*r-h)),k=Math.min(140/h,294/Math.max(z,c)),t=200-h*k,m=200-b*k,L=350-c*k,R=350+c*k,rr=r*k;
- let s=start('Sección diagonal · esfera rodante',306)+sky('thunder')+txt(22,28,'SECCIÓN DIAGONAL   /   R '+r+' m')+txt(678,28,'Alcance '+F(a)+' m','#75efda','end');
- for(let j=0;j<40;j++)s+=path('M'+(j*19)+' 54l-30 134','#427899',1,'rain16');
- s+='<rect x="'+L+'" y="200" width="'+(R-L)+'" height="69" fill="#254561"/>'+path('M14 270H685','#476e87')+path('M'+L+' 200H'+R,'#bed3dc',3);
- for(const sign of [-1,1]){
-  const x=350+sign*z*k,v=350+sign*a*k,edge=350+sign*c*k;
-  s+=path('M350 '+t+' A'+rr+' '+rr+' 0 0 '+(sign===1?0:1)+' '+x+' 200','#69d8f9',2,'sphere16');
-  s+=path('M350 '+m+' H'+v,'#56d9b4',3)+path('M'+edge+' 200V'+m,'#f1be71',4)+'<circle cx="'+edge+'" cy="'+m+'" r="5" fill="'+(a>c?'#60e4c2':'#ff895a')+'"/>';
-  if(n>0&&(sign<0||n>=2))s+=path('M350 '+t+'V200H'+edge+'V269h'+sign*19,'#ffd074',2,'strike16');
- }
- return s+path('M350 200V'+t,'#efefff',3)+path('M409 38L384 45 395 48 350 '+t,'#e6faff',3,'bolt16')+txt(350,246,'Cubierta · '+F(2*c)+' m de diagonal','#fff','middle')+txt(350,291,'Esfera en azul   /   Alcance en verde   /   Recorrido ilustrativo de descarga','#bbd7e5','middle')+'</svg>';
-}
-function sky(id){
- return '<defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="#091a35"/><stop offset="1" stop-color="#164661"/></linearGradient></defs><rect width="700" height="310" fill="url(#'+id+')"/>';
-}
-function solar(){
- if(!$('sun16')||!$('pv14grid'))return;
- const G=+$('irr16').value,T=+$('temp16').value,coef=N($('coef16').value),base=['solKwh','solHsp','solPr','solPanelW','solVmp','solVoc','pvNs','pvBeta','pvTemp','pvMax'].map(k=>$(k).value),raw=take14(),v=solar14(base,raw);
- const dc=v.mp?v.mp*v.np*v.ns*N(base[3])/1000:NaN,kw=coef<0&&coef>=-2?dc*G/1000*(1+coef*(T-25)/100):NaN;
- const grid=raw.grid==='si',sun=G/1200;
- let s=start('Producción fotovoltaica · escenario instantáneo',294)+sky('sunny')+txt(20,28,'SOLAR   /   '+G+' W/m²   ·   '+T+' °C')+txt(680,28,'CC '+F(kw)+' kW','#ffcf73','end');
- s+='<circle cx="91" cy="89" r="48" fill="#f6ba41" opacity="'+(.16*sun)+'"/><circle cx="91" cy="89" r="27" fill="#ffce63" opacity="'+sun+'"/>';
- for(let i=0;i<8;i++)s+=path('M'+(53+i*10)+' 125l'+(36+i*6)+' 36','#f8ca70',1.8,'ray16');
- s+=path('M122 215v23M199 215v23M90 238h140','#578394',4);
- for(let i=0;i<6;i++)for(let j=0;j<4;j++)s+='<path d="M'+(96+26*i-9*j)+' '+(158+14*j)+'h24l-8 12h-24Z" fill="'+((i+j)%2?'#2674b6':'#1c5a97')+'" stroke="#8acea9" stroke-width=".7"/>';
- s+=flow('M239 186H331')+flow('M427 186H511V122H565');
- if(grid)s+=flow('M511 186V220H565');
- s+='<rect x="331" y="137" width="96" height="97" fill="#f0f8fc" rx="12"/>'+path('M346 208L413 152','#135278')+txt(342,165,'=','#12344d')+txt(396,211,'∿','#12344d');
- s+=path('M565 122l43-37 43 37M578 113v40h60v-40','#d4efef',3)+txt(609,177,'Cargas','#fff','middle');
- if(grid)s+=path('M570 220H650 M592 243L610 190 628 243 M587 207H633 M600 218L620 234 M620 218L600 234','#9ddbc9',2);
- s+=txt(609,267,grid?'Red · enlace CA':raw.grid==='no'?'Aislado':'Red por definir','#d8edf4','middle')+txt(155,267,v.mp?v.mp+' MPPT · '+v.np+' × '+v.ns+' por MPPT':'Completar cadenas','#d8edf4','middle')+txt(378,267,'Inversor','#d8edf4','middle');
- const earlier=$('solEnhancedBox')?.querySelector('.panel');
- if(earlier)earlier.hidden=!grid||!(kw>0)||v.bad;
- const host=$('sun16');host.classList.toggle('stop16',!(kw>0)||v.bad);
- host.innerHTML=s+'</svg><p>'+(!v.mp?'Completa las cadenas CC. ':v.bad?'Revisa los avisos CC. ':'')+(!Number.isFinite(kw)?'Ingresa γPmax de la ficha, entre −2 y 0 %/°C, sin incluir cero. ':'')+'Potencia CC idealizada. El flujo es ilustrativo, sin cálculo de excedentes ni autorización de conexión.</p>';
-}
-function view(r){return r.svg+r.rows.map(([k,v])=>'<p><b>'+e(k)+'</b> · '+e(v)+'</p>').join('')}
-function stored(p){return JSON.parse(p.studies16||'{}')}
-function validate(p){
- const all=stored(p);
- for(const name of ['lightning','roof']){
-  const rec=all?.[name];
-  if(rec&&typeof rec==='object'&&!Array.isArray(rec)&&!Object.hasOwn(rec,'basis')&&!Object.hasOwn(rec,'building')){
-   rec.basis='IEC 62305-3';rec.building='';p.studies16=JSON.stringify(all);
-  }
- }
- if(!all||typeof all!=='object'||Array.isArray(all)||Object.keys(all).some(k=>!Object.hasOwn(form,k)||!all[k]||typeof all[k]!=='object'||Array.isArray(all[k])||form[k][2].some(([field])=>typeof all[k][field]!=='string')||!Object.keys(all[k]).every(j=>form[k][2].some(([key])=>key===j)&&typeof all[k][j]==='string'&&all[k][j].length<=((j==='data'||j==='rods')?1600:100))))throw Error('Registro R16 inválido');
-}
-function items(){
- const p=state.project;
- return Object.entries(stored(p)).map(([id,a])=>[form[id][0],calc(id,a,p)]);
-}
-function flat(){return items().flatMap(([title,r])=>[[title,'R17 · prediseño'],...r.rows])}
-function sheets(title,out){
- for(const [name,r] of items())out.push(title('R17   /   Estudio preliminar',name)+'<div class="box16 reportBox16">'+view(r)+'</div><div class="fband">Resultados referidos a los datos declarados. Confirmar estudios, mediciones y revisión profesional antes de emitir.</div>');
-}
-function mount(reset=false){
- const p=state.project;
- for(const [id,[label,help,fields]] of Object.entries(form)){
- const box=$(id+'16');if(!box)continue;
- const key=k=>'r16'+id+k,read=()=>Object.fromEntries(fields.map(([k])=>[k,$(key(k)).value.trim()]));
- if(!$(key('out'))){
-  box.innerHTML='<div class="eyebrow">Ingeniería · R17</div><h3>'+label+'</h3><p>'+help+'</p><div class="formgrid">'+fields.map(([k,l,t])=>{
-  const attr=' id="'+key(k)+'"';
-  return '<label>'+l+(Array.isArray(t)?'<select'+attr+'><option value="">Seleccionar</option>'+t.map(v=>'<option>'+v+'</option>').join('')+'</select>':t==='area'?'<textarea rows="5" maxlength="1600"'+attr+'></textarea>':'<input type="'+(t||'number')+'" step="any" maxlength="100"'+attr+'>')+'</label>';
-  }).join('')+'</div><div class="out16" id="'+key('out')+'" aria-live="polite"></div><div class="actions"><button class="btn primary">Registrar en memoria</button><button class="btn">Retirar registro</button></div><small id="'+key('status')+'"></small>';
-  if(id==='roof'){
-   $(key('out')).insertAdjacentHTML('beforebegin','<div class="formgrid"><label>Giro (°)<input id="az17" type="range" min="0" max="360" value="34"></label><label>Elevación (°)<input id="el17" type="range" min="5" max="90" value="28"></label><button type="button" class="btn" id="fillRoof17">Probar cuatro puntas</button></div>');
-   $('fillRoof17').onclick=()=>{if(Object.values(read()).some(Boolean)&&!confirm('¿Sustituir el borrador por geometría de ejemplo?'))return;
-   const sample={basis:'NTC 4552-3',building:'10',level:'III',l:'24',w:'16',h:'6',rods:'0;0\n24;0\n0;16\n24;16',box:'9;6;6;4;1.2',ref:'Geometría de ejemplo · riesgo por verificar'};
-   for(const k in sample)$(key(k)).value=sample[k];update()};
-  }
-  if(id==='maker'){
-   $(key('link')).parentElement.hidden=true;
-   const btn=document.createElement('button');btn.type='button';btn.className='btn';btn.textContent='Preparar ficha en la biblioteca';
-   btn.onclick=()=>{
-    const idx=catalogue17.findIndex(v=>v[1]===read().part);if(idx<0)return alert('Selecciona un modelo.');
-    const editor=$('stPart');if(!editor.hidden&&!confirm('¿Reemplazar los datos de la ficha en edición?'))return;
-    go('studio');$('stNew').click();editor.reset();
-    const [maker,ref,poles,amp,cut,rule]=catalogue17[idx];
-    for(const [k,v] of Object.entries({maker,ref,kind:'Interruptor',source:links17[idx],spec:'In · curva C',value:String(amp),unit:'A',notes:poles+'P · '+cut+' kA · '+rule}))editor.elements[k].value=v;
-    editor.elements.rev.focus();
-   };box.append(btn);
-  }
-  if(id==='ieee'){
-   const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent='Traer Icc del estudio IEC registrado';
-   btn.onclick=()=>{
-    const a=stored(state.project).iec;if(!a)return alert('Registra primero el estudio IEC.');
-    const q=calc('iec',a,state.project);if(!q.values.hi)return alert('Revisa los equivalentes IEC.');
-    if(!confirm('¿Corresponden al mismo punto y escenario? Se copiarán V, Hz e Icc trifásica máxima. Se borrarán los tiempos y la referencia de curva para revisarlos.'))return;
-    for(const [k,v] of Object.entries({v:a.v,hz:a.hz,ib:String(q.values.hi.k3),tn:'',tr:'',curve:'',ref:''}))$(key(k)).value=v;
-    update();
-   };box.append(btn);
-  }
-  box.oninput=event=>{if(id==='maker'&&event.target.id===key('circuit'))$(key('link')).value='';update()};
-  box.querySelectorAll('.actions button').forEach((b,i)=>b.onclick=()=>{
-   const p=state.project,all=stored(p);
-   if(id==='maker'&&!i&&read().link&&read().link!==state.circuits[+read().circuit-1]?.id)return alert('Selecciona de nuevo el circuito para confirmar el cambio.');
-   if(id==='maker'&&!i)$(key('link')).value=state.circuits[+$(key('circuit')).value-1]?.id||'';
-   if(!i&&!calc(id,read(),p).svg)return alert('Completa primero los datos válidos.');
-   if((i||all[id])&&!confirm(i?'¿Retirar el registro?':'¿Actualizar el registro?'))return;
-   if(i)delete all[id];else all[id]=read();
-   p.studies16=JSON.stringify(all);persist();renderAll();
-  });
- }
- function update(){
-  const a=read(),r=calc(id,a,state.project),prior=stored(state.project)[id];
-  if(id==='roof'&&r.svg)r.svg=scene17(r.values,+$('az17').value,+$('el17').value);
-  if(id==='ieee')for(const k of ['w','h','b'])$(key(k)).parentElement.hidden=['VOA','HOA'].includes(a.ec);
-  $(key('out')).innerHTML=view(r)+(id==='maker'&&a.part?'<a target="_blank" rel="noopener noreferrer" href="'+links17[catalogue17.findIndex(v=>v[1]===a.part)]+'">Consultar ficha original</a>':'');
-  $(key('status')).textContent=!prior?'Borrador sin registrar':JSON.stringify(prior)===JSON.stringify(a)?'Registrado · se recalcula con el proyecto actual':'Cambios sin registrar · la memoria conserva las entradas anteriores';
-  if(id==='energy')for(const k of ['down','up','pre','total'])$(key(k)).parentElement.hidden=(k==='pre'||k==='total')===(a.mode==='Eaton ESD');
- }
- if(reset||!box.dataset.init){const saved=stored(p)[id]||{};for(const [k] of fields)$(key(k)).value=saved[k]??(k==='basis'?(saved.level?'IEC 62305-3':'NTC 4552-3'):'');box.dataset.init='1'}
- update();
- }
- if($('outline16'))$('outline16').innerHTML=items().map(([title,r])=>'<p><b>'+e(title)+'</b> · '+e(r.rows[0].join(' · '))+'</p>').join('');
-}
-return {mount,solar,calc,validate,flat,sheets,short17,roof17};
-})();
-
-
-const R15=(()=>{
-const esc=escapeHTML, num=x=>['number','string'].includes(typeof x)&&String(x).trim()&&/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(String(x).trim())&&Number.isFinite(+x)?+x:NaN;
-const pos=x=>num(x)>0, f=x=>Number.isFinite(x)?Number(x.toPrecision(6)).toLocaleString('es-CO',{maximumSignificantDigits:6}):'—';
-const gridFields=[
- ['side','Punto de conexión',[['B','Carga · barra general'],['E','Carga · extremos opuestos'],['A','Alimentación · antes de QG']]],
- ['phase','Salida del inversor',[['LN','Monofásica L-N'],['LL','Monofásica L-L'],['3','Trifásica equilibrada']]],
- ['u','Tensión nominal CA (V)'],['hz','Frecuencia nominal (Hz)'],['i','I permanente de placa (A)'],['kw','Potencia nominal CA (kW)'],['iz','Iz CA corregida, con terminales (A)'],['in','QFV dedicado (A)'],['max','Protección máxima de placa (A)'],['cut','Corte QFV a tensión de uso (kA)'],['fault','Icc total en QFV (kA)'],['sccr','Soportabilidad del tablero (kA eficaces)'],['service','Acometida para opción A (A)'],['limit','Máxima entrega prevista (kW)'],['or','Entrega aprobada por el OR (kW)'],
- ['testMs','Pérdida de red · peor tiempo ensayado (ms)'],['maxMs','Tiempo máximo aplicable documentado (ms)'],['feed','QFV dedicado, apto para realimentación y rotulado · ficha','text'],['approval','Punto, OR y referencia de aprobación','text'],['control','Control de exportación y ensayo si limita','text'],['layout','Extremos · soporte de dos fuentes, cargas art. 220 y rótulo','text'],['network','Estudio de aportes de todas las fuentes y calidad de onda','text'],['island','Ensayo de antiisla, reconexión y pérdida de fase si aplica','text'],['trip','Ajustes, tiempos, sobretensión y sobrecorriente desde ambas fuentes','text'],['bond','Desconexión, directorio, puesta a tierra y medida','text']];
-const pairFields=[['lo','Falla mínima del ramal (kA)'],['asym','Máxima asimétrica en QG · OR (kA)'],['mva','Potencia de cortocircuito máxima · OR (MVA)'],['margin','Margen exigido por el estudio (ms)'],['is','Límite selectivo de la pareja (kA)'],['or','OR · referencia del estudio de falla','text'],['ref','QG y derivado · modelos, ajustes, tensión y tabla del fabricante','text'],['manual','Registro en manual de operación y revisión','text'],['mode','Escenario de corriente',[['radial','Radial · igual corriente en ambos equipos'],['multi','Aportes diferentes o bidireccionales']]],['scope','Escenario con FV · referencia al estudio de aportes por dispositivo','text'],['curve','Curvas de la pareja · A, s, s','curve']];
-function parse(s){try{return JSON.parse(s)}catch{return null}}
-function online(p){return !!p.retSolar&&parse(p.pv14)?.grid==='si'}
-function validate(a,fields){
- return a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).every(k=>fields.some(([id])=>id===k)&&typeof a[k]==='string'&&a[k].length<=(k==='curve'?6000:100));
-}
-function checkImport(p,cs){
- if(p.grid15!=null&&(!validate(parse(p.grid15)?.a,gridFields)||typeof parse(p.grid15)?.stamp!=='string'||p.grid15.length>40000))throw Error('Registro CA no válido.');
- for(const c of cs)if(c.pair15!=null&&(!validate(c.pair15.a,pairFields)||typeof c.pair15.stamp!=='string'||c.pair15.stamp.length>40000))throw Error('Estudio de coordinación no válido.');
-}
-function stamp(p,c){
- return JSON.stringify([p.phases,p.vLN,p.vLL,p.freq,p.sequence,p.or,p.retBoard,p.docRev,p.retSolar,p.pv14,p.iccMax,p.retMain,p.retBus,p.retBreak,p.retGen,p.earthing,c?JSON.stringify([p.grid15,c.id,c.breaker,c.connection,c.isc,c.icu,c.scVerified,c.length,c.r,c.x,c.ampacity,c.cu14,c.tempFactor,c.groupFactor,c.w,c.qty,c.pf,c.continuous]):null].map(x=>x==null?'':String(x)));
-}
-function readCurve(s){
- const lines=String(s||'').trim().split(/\r?\n/);
- if(lines.length<2||lines.length>120)return null;
- const pts=lines.map(l=>(l.includes(';')?l.split(';'):l.trim().split(/\s+/)).map(x=>num(x.replace(',','.'))));
- return pts.every((v,i)=>v.length===3&&v.every(x=>x>=1e-8&&x<=1e10)&&(!i||v[0]>pts[i-1][0]))?pts:null;
-}
-// Exponentes locales de dos segmentos log-log. El mínimo puede estar dentro del tramo.
-function envelope(z,lo,hi){
- if(!z||!(hi>lo&&lo>=z[0][0]&&hi<=z.at(-1)[0]))return null;
- let gap=Infinity,at=0,first=null;
- for(let j=1;j<z.length;j++){
-  const [x,y,w]=z[j-1],[end,v,u]=z[j],left=Math.max(x,lo),right=Math.min(end,hi);
-  if(right<left)continue;
-  const h=Math.log(end/x),a=Math.log(v/y)/h,b=Math.log(u/w)/h;
-  const points=[left,right];
-  if(a*b>0&&a!==b){
-   const critical=x*Math.exp(Math.log(a*y/(b*w))/(b-a));
-   if(critical>left&&critical<right)points.push(critical);
-  }
-  const d=i=>w*Math.pow(i/x,b)-y*Math.pow(i/x,a);
-  for(const i of points)if(d(i)<gap){gap=d(i);at=i}
-  if(first===null&&d(left)<=0)first=left;
-  if(first===null&&d(right)<=0)first=x*Math.exp(Math.log(y/w)/(b-a));
- }
- return Number.isFinite(gap)?{gap:gap*1000,at,first}:null;
-}
-function pair(p,c,a,old=false){
- const z=readCurve(a.curve),lo=num(a.lo)*1000,hi=num(c.isc)*1000,ms=num(a.margin),lim=num(a.is);
- const e=a.mode==='radial'?envelope(z,lo,hi):null;
- const measured=a.mode==='multi'&&z?z.filter(([i])=>i>=lo&&i<=hi):[];
- const worst=measured.reduce((x,v)=>!x||v[2]-v[1]<x[2]-x[1]?v:x,null);
- const bad=[],todo=[];
- if(old)todo.push('Cambió la base. Renovar estudio');
- if(!pos(a.asym)||!pos(a.mva)||!a.or?.trim())todo.push('Datos de falla del OR');
- if(!a.ref?.trim()||!pos(lim))todo.push('Tabla de la pareja');
- if(!a.manual?.trim())todo.push('Registro en manual');
- if(!c.scVerified||![p.iccMax,p.retBreak,p.retMain,c.icu,c.breaker,c.isc].every(pos))todo.push('Confirmar Icc y equipos');
- if(+c.icu<+c.isc||+p.retBreak<+p.iccMax)bad.push('Corte insuficiente');
- if(!pos(ms))todo.push('Margen positivo sustentado');
- if(online(p)&&!a.scope?.trim())todo.push('Falta escenario de aportes FV por equipo');
- if(a.mode==='multi'){
-  todo.push('Aportes diferentes. Solo se contrastan puntos del estudio externo, sin inferir continuidad ni Is');
-  if(!worst||measured[0][0]!==lo||measured.at(-1)[0]!==hi)todo.push('Incluir ambos extremos');
-  if(worst&&((worst[2]-worst[1])*1000+1e-8<ms||worst[2]<=worst[1]))bad.push('Margen insuficiente en punto simulado');
- }else if(a.mode!=='radial')todo.push('Seleccione escenario');
- else if(!e)todo.push('Faltan curvas válidas que cubran I mínima y máxima');
- if(e&&(e.gap<=1e-8||e.gap+1e-8<ms))bad.push(e.gap<=1e-8?'Solape o contacto':'Margen insuficiente');
- if(a.mode==='radial'&&pos(lim)&&lim*1000<hi)bad.push('Tabla parcial hasta '+f(lim)+' kA');
- const rows=[
- ['Falla y corte','Ramal '+f(lo/1000)+'–'+f(hi/1000)+' kA · Corte '+f(num(c.icu))+' kA · QG '+f(num(p.retMain))+' A / '+f(num(p.retBreak))+' kA · Icc '+f(num(p.iccMax))+' kA'],
- ['RETIE 3.8.1 · Operador',f(num(a.asym))+' kA asimétrica · '+f(num(a.mva))+' MVA · '+(a.or||'Soporte pendiente')],
- ['Fabricante · Is '+f(lim)+' kA',a.ref||'Faltan modelos, tensión, ajustes y tabla de selectividad'],
- ['Topología', (a.mode==='radial'?'Igual corriente en ambos equipos. ':'Estudio externo por dispositivo. ')+(a.scope||'Verificar escenarios adicionales')],
- ['Separación mínima',worst?f((worst[2]-worst[1])*1000)+' ms a '+f(worst[0])+' A de falla · '+measured.length+' puntos discretos · Objetivo '+f(ms)+' ms':e?f(e.gap)+' ms a '+f(e.at)+' A · Objetivo '+f(ms)+' ms'+(e.first!==null?' · Primer contacto o solape desde '+f(e.first)+' A':''):'Sin evaluación. No se extrapolan curvas.'],
- ['Manual de operación',a.manual||'Pendiente de registro']];
- return result(bad,todo,rows,{e,z});
-}
-function result(bad,todo,rows,info={}){
- const status=bad.length?'Revisar':todo.length?'Pendiente':'Contraste parcial favorable';
- return {...info,bad:!!bad.length,ready:!(bad.length+todo.length),status,rows:[[status,[...bad,...todo].join(' · ')||'Requiere validación profesional y de soportes.'],...rows]};
-}
-function ac(p,a,old=false){
- const bad=[],todo=[],side=a.side,ph=a.phase,U=num(ph==='LN'?p.vLN:p.vLL),I=num(a.i),D=I*1.25;
- const kva=(ph==='3'?Math.sqrt(3):1)*num(a.u)*I/1000;
- const main=num(p.retMain),bus=num(p.retBus),sum=main+D,cap=bus*(side==='E'?1.2:1);
- if(old)todo.push('Datos modificados. Actualizar el estudio');
- if(!pos(a.testMs)||!pos(a.maxMs))todo.push('Tiempos de antiisla');
- else if(+a.testMs>+a.maxMs)bad.push('Desconexión tardía');
- if(!a.feed?.trim())todo.push('Aptitud de realimentación');
- if(!online(p)||saved14(p).bad)todo.push('Registrar y revisar el escenario FV interactivo');
- if(!['A','B','E'].includes(side)||!['LN','LL','3'].includes(ph))todo.push('Topología');
- if(!['u','hz','i','kw','iz','in','max','cut','fault','sccr'].every(k=>pos(a[k]))||![U,p.freq,p.phases,p.iccMax,main,p.retBreak,bus].every(pos)||![D,kva,sum,cap].every(Number.isFinite))todo.push('Valores de placa, red y tablero');
- if(ph==='3'&&+p.phases!==3||ph==='LL'&&+p.phases<2||pos(U)&&pos(a.u)&&+a.u!==U||pos(p.freq)&&pos(a.hz)&&+a.hz!==+p.freq)bad.push('Incompatibilidad de red');
- if(+a.kw>kva+1e-8)bad.push('kW superiores a kVA de salida');
- if(!pos(p.retGen)||+p.retGen+1e-8<+a.kw)todo.push('Revisar capacidad FNCER declarada');
- if(+a.in<D||+a.iz<D||+a.in>+a.iz||+a.in>+a.max)bad.push('Revisar QFV e Iz');
- if(+a.cut<+a.fault||+a.sccr<+p.iccMax||+p.retBreak<+p.iccMax)bad.push('Corte o soportabilidad insuficiente');
- if(!(num(a.limit)>=0&&num(a.or)>=0))todo.push('Potencia de entrega y aprobación');
- if(num(a.limit)>num(a.or)||num(a.limit)>num(a.kw))bad.push('Revisar potencia de entrega');
- if(num(a.limit)<num(a.kw)&&!a.control?.trim())todo.push('Ensayo del limitador');
- if(side==='A'){
-  if(!pos(a.service))todo.push('Valor de acometida');
-  else if(+a.in>+a.service)bad.push('QFV excede acometida');
- }else if(side==='B'||side==='E'){
-  if(main>bus||sum>cap)bad.push('Barraje insuficiente');
-  if(side==='E'&&!a.layout?.trim())todo.push('Justificar extremos opuestos, art. 220 y rotulado');
- }
- for(const [k,msg] of [['approval','OR'],['network','Aportes y calidad'],['island','Antiisla'],['trip','Protecciones'],['bond','Desconexión y tierra']])if(!a[k]?.trim())todo.push(msg);
- const rows=[
- ['705.14 y 705.60 · Placa CA',(ph||'—')+' · '+f(num(a.u))+' V · '+f(num(a.hz))+' Hz · '+f(I)+' A · '+f(kva)+' kVA a corriente nominal · '+f(num(a.kw))+' kW'],
- ['Circuito dedicado · 125 %',f(D)+' A de diseño · QFV '+f(num(a.in))+' A · Máx. placa '+f(num(a.max))+' A · Iz '+f(num(a.iz))+' A'],
- ['705.12 · Punto de conexión',side==='A'?'Alimentación · QFV '+f(num(a.in))+' A / acometida '+f(num(a.service))+' A · Revisar 230.82(6)':side==='B'||side==='E'?'QG '+f(main)+' + '+f(D)+' = '+f(sum)+' A / '+f(cap)+' A ('+(side==='E'?'120 % condicionado':'100 %')+' de '+f(bus)+' A) · '+(side==='E'?a.layout||'Sin soporte':'Método general'):'Seleccionar método'],
- ['705.16 · Falla total','QFV '+f(num(a.fault))+' kA / corte '+f(num(a.cut))+' kA · TP-01 '+f(num(p.iccMax))+' kA / SCCR '+f(num(a.sccr))+' kA · '+(a.network||'Sin estudio')],
- ['RETIE 3.18.2 · Entrega prevista / aprobada',f(num(a.limit))+' / '+f(num(a.or))+' kW · '+(a.approval||'OR pendiente')+' · '+(a.control||'Sin referencia de control')],
- ['705.40 y 705.42 · Pérdida de red',f(num(a.testMs))+' ms / máximo '+f(num(a.maxMs))+' ms · '+(a.island||'Pendiente')],
- ['705.12 · Desconexión dedicada',a.feed||'Revisar realimentación, rotulado y sujeción'],
- ['RETIE 3.18.3 · Protecciones y desconexión',(a.trip||'Ajustes pendientes')+' · '+(a.bond||'Directorio y tierra pendientes')]];
- return result(bad,todo,rows,{D,kva,sum,cap});
-}
-function chart(r){
- if(!r.e)return '';
- const z=r.z,x0=Math.log(z[0][0]),x1=Math.log(z.at(-1)[0]),ys=z.flatMap(v=>v.slice(1)).map(Math.log),y0=Math.min(...ys)-.25,y1=Math.max(...ys)+.25;
- const X=x=>60+555*(Math.log(x)-x0)/(x1-x0),Y=y=>21+146*(y1-Math.log(y))/(y1-y0);
- let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 224" role="img" aria-label="Comparación de tiempos en escala logarítmica" style="width:100%;display:block;max-width:750px"><rect width="670" height="224" fill="#f1f6fa" rx="9"/><g fill="#193852" font-size="11" font-family="Arial">';
- for(let j=0;j<=3;j++){
-  const y=21+j*146/3,x=60+j*185;
-  s+='<path stroke="#cedce6" d="M60 '+y+'H615 M'+x+' 21V167"/><text text-anchor="end" x="54" y="'+(y+4)+'">'+Number(Math.exp(y1-j*(y1-y0)/3).toPrecision(3))+'</text><text text-anchor="middle" x="'+x+'" y="184">'+Number(Math.exp(x0+j*(x1-x0)/3).toPrecision(3))+'</text>';
- }
- for(const k of [1,2])s+='<polyline points="'+z.map(v=>X(v[0])+','+Y(v[k])).join(' ')+'" fill="none" stroke="'+(k===1?'#00796e':'#aa4c08')+'" stroke-width="2.8" '+(k===2?'stroke-dasharray="7 3"':'')+'/>';
- return s+'<path d="M'+X(r.e.at)+' 15V170" stroke="#6538a5" stroke-dasharray="3 3"/><text x="15" y="14">s</text><text x="644" y="184">A</text><text x="60" y="208" fill="#00796e">Despeje máximo del ramal</text><text x="262" y="208" fill="#aa4c08">Actuación mínima QG</text><text x="461" y="208" fill="#6538a5">Menor margen</text></g></svg>';
-}
-function diagram(a){
- if(!a||!['A','B','E'].includes(a.side))return '';
- const tap=a.side==='A'?103:a.side==='B'?346:545;
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 122" style="width:100%;max-width:750px;display:block" role="img" aria-label="Esquema funcional de enlace CA"><rect width="670" height="122" rx="8" fill="#102e44"/><path d="M66 35H586M278 35V55 M'+tap+' 35V87H'+(tap>340?tap-34:tap+34)+'" stroke="#78decb" stroke-width="3" fill="none"/><circle cx="'+tap+'" cy="35" r="5" fill="#ffc558"/><rect x="143" y="21" width="90" height="28" fill="#215873" rx="4"/><g fill="white" font-size="13" font-family="Arial"><text x="20" y="40">Red</text><text x="188" y="40" text-anchor="middle">QG</text><text x="251" y="70">Cargas</text><text x="367" y="23">TP-01</text><text x="586" y="40">Barra</text><text x="'+(tap>340?tap-42:tap+42)+'" text-anchor="'+(tap>340?'end':'start')+'" y="91">QFV '+f(num(a.in))+' A · Inversor CA</text><text x="15" y="114" font-size="10" fill="#bbe1e1">Punto propuesto · Esquema funcional sin detalle de maniobra ni medida</text></g></svg>';
-}
-function input(id,fields){
- return '<div class="formgrid">'+fields.map(([k,title,type])=>{
- const attr=' id="'+id+k+'"';
- return '<label>'+title+(Array.isArray(type)?'<select'+attr+'><option value="">Seleccionar</option>'+type.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('')+'</select>':type==='curve'?'<textarea'+attr+' maxlength="6000" rows="6" placeholder="Corriente A ; despeje máx. ramal s ; actuación mín. QG s"></textarea>':'<input'+attr+(type?' type="text" maxlength="100"':' type="number" step="any"')+'>')+'</label>';
- }).join('')+'</div>';
-}
-function chosen(){return state.circuits.find(c=>c.id===$('sel15').value)}
-function config(id){return id==='g15'?gridFields:pairFields}
-function read(id){return Object.fromEntries(config(id).map(([k])=>[k,$(id+k).value.trim()]))}
-function fill(id,a={}){for(const [k] of config(id))$(id+k).value=a[k]||''}
-function blocks(r){return r.rows.map(([k,v])=>'<p><b>'+esc(k)+'</b> <span>'+esc(v)+'</span></p>').join('')}
-function preview(id){
- const a=read(id),p=state.project,c=chosen(),host=$(id+'out');
- if(id==='t15'&&!c){host.textContent='Agrega un ramal al cuadro de cargas.';return}
- const r=id==='g15'?ac(p,a):pair(p,c,a);
- host.innerHTML=(id==='g15'?diagram(a):chart(r))+blocks(r);
- host.style.borderLeft='4px solid '+(r.ready?'#00796e':'#b45309');
-}
-function study(p,c){
- const d=c?c.pair15:parse(p.grid15);
- if(!d)return null;
- return c?pair(p,c,d.a,d.stamp!==stamp(p,c)):ac(p,d.a,d.stamp!==stamp(p));
-}
-function saved(id){
- const c=id==='t15'?chosen():null;
- const r=(c||id==='g15')&&study(state.project,c);
- $(id+'state').textContent=(r?'Registro · '+r.status+' · '+r.rows[0][1]:'Sin registro')+' · La vista previa solo pasa a la memoria al guardar.';
-}
-function restore(id){
- const c=chosen(),d=id==='g15'?parse(state.project.grid15):c?.pair15;
- fill(id,d?.a);preview(id);saved(id);
-}
-function commit(id,remove=false){
- const p=state.project,c=chosen(),a=read(id);
- if(id==='t15'&&!c)return;
- if(!remove&&!validate(a,config(id)))return alert('Revisa la extensión de los campos.');
- if(!remove&&JSON.stringify({a,stamp:stamp(p,id==='g15'?null:c)}).length>39000)return alert('Reduce la longitud de referencias antes de registrar.');
- if(id==='g15'&&!remove&&!online(p))return alert('Registra primero el escenario CC con conexión interactiva.');
- if(!remove&&id==='t15'&&a.curve&&!readCurve(a.curve))return alert('Revisa los puntos. Se esperan de 2 a 120 filas positivas con corriente creciente.');
- if(!confirm(remove?'¿Retirar el registro de la memoria?':'¿Registrar esta revisión y sus soportes? Sustituye el registro previo.'))return;
- if(id==='g15'){if(remove)delete p.grid15;else p.grid15=JSON.stringify({a,stamp:stamp(p)})}
- else if(remove)delete c.pair15;else c.pair15={a,stamp:stamp(p,c)};
- persist();renderAll();restore(id);
-}
-function card(id,title,desc){
- const grid=id==='g15',b=$(id+'box');
- if(!b||$(id+'out'))return;
- b.innerHTML='<div class="eyebrow">Ingeniería · R15</div><h3>'+title+'</h3><p>'+desc+'</p>'+(grid?'':'<label>Ramal protegido por QG<select id="sel15"></select></label>')+input(id,config(id))+'<div class="notice" id="'+id+'out"></div><p id="'+id+'state" aria-live="polite"></p><div class="actions"><button type="button" class="btn primary">Guardar en memoria</button><button type="button" class="btn">Recuperar registro</button><button type="button" class="btn">Retirar registro</button></div>';
- b.oninput=()=>preview(id);
- const buttons=b.querySelectorAll('button');
- buttons[0].onclick=()=>commit(id);buttons[1].onclick=()=>restore(id);buttons[2].onclick=()=>commit(id,true);
- if(!grid)$('sel15').onchange=()=>restore(id);
-}
-function items(){
- const p=state.project,rows=[];
- if(p.grid15)rows.push(['Enlace CA · Inversor FV',study(p),diagram(parse(p.grid15).a)]);
- state.circuits.forEach((c,i)=>{if(c.pair15){const r=study(p,c);rows.push(['QG / C-'+String(i+1).padStart(2,'0')+' · '+docShort(c.name,32),r,chart(r)])}});
- return rows;
-}
-function flat(){return items().flatMap(([title,r])=>[[title,r.status],...r.rows])}
-function mount(reset=false){
- card('t15','Coordinación y selectividad · QG y ramal','RETIE 3.8.1 · Usa curvas del fabricante a los ajustes reales. Una fila por punto, separada por punto y coma. Corriente en A, tiempo máximo de despeje del ramal en s y tiempo mínimo de actuación de QG en s. Usa puntos comunes y cubre desde la falla mínima hasta la Icc del cuadro de cargas. En modo radial usa igual corriente por ambos equipos. Con aportes distintos introduce por cada falla la corriente total y ambos tiempos obtenidos del estudio externo según la corriente vista por cada dispositivo. Solo se comparan esos puntos. Guarda cada ramal antes de cambiar.');
- card('g15','Interconexión FV · Corriente alterna','Registra primero el diseño CC interactivo. Una fuente FV y una red. RETIE 3.18.2–3 y NTC 705. El método del 120 % requiere dos fuentes en extremos opuestos de una barra con cargas, dimensionamiento del artículo 220 y rótulo. Para cero exportación registra 0 kW y el ensayo del control. El tiempo máximo debe proceder del requisito aplicable, sin valores predeterminados. Los soportes son referencias declaradas.');
- if(!$('sel15'))return;
- const sel=$('sel15'),before=sel.value;
- sel.replaceChildren(...state.circuits.map((c,i)=>new Option('C-'+String(i+1).padStart(2,'0')+' · '+c.name,c.id)));
- if(!reset&&state.circuits.some(c=>c.id===before))sel.value=before;
- for(const id of ['g15','t15']){
- if(!$(id+'box'))continue;
- if(reset||!$(id+'box').dataset.loaded||id==='t15'&&sel.value!==before){restore(id);$(id+'box').dataset.loaded='1'}
- else{preview(id);saved(id)}
- }
- $('report15').innerHTML='<h3>Coordinación y conexión · R15</h3><p>'+state.circuits.filter(c=>c.pair15).length+' de '+state.circuits.length+' ramales con estudio registrado. '+(online(state.project)&&!state.project.grid15?'Falta registrar la interconexión CA.':'')+'</p>'+items().map(([title,r])=>'<h4>'+esc(title)+'</h4>'+blocks(r)).join('');
-}
-function sheets(title,out){
- for(const [name,r,svg] of items())out.push(title('R15   /   Registro de ingeniería',esc(name))+'<div class="fmuted">RETIE 3.8.1 y 3.18 · NTC 2050, 2.ª actualización · Estudio preliminar</div>'+svg+'<div class="data15">'+blocks(r)+'</div><div class="fband">Verificar ajustes, curvas completas, aportes, tiempos, coordinación en sobrecarga y soportes. No acredita selectividad total ni permiso de conexión.</div>');
-}
-function progress(rows){
- const p=state.project,cs=state.circuits;
- if(online(p)||p.grid15){
-  rows.find(r=>r[2]==='conductors')[1]-=3;
-  const r=study(p);rows.push(['Interconexión CA y soportes del operador',3,'solar',!!r?.ready,'g15side',!!r?.bad]);
- }
- if(cs.some(c=>c.pair15)){
-  rows.find(r=>r[2]==='protections')[1]-=5;
-  const checks=cs.map(c=>study(p,c));
-  rows.push(['Coordinación de todos los ramales con QG',5,'protections',checks.every(r=>r?.ready),'sel15',checks.some(r=>r?.bad)]);
- }
-}
-return {pair,ac,stamp,study,readCurve,envelope,mount,flat,sheets,checkImport,progress,online};
-})();
-
-
-const Demand19=(()=>{
-const kinds={
- general:'Alumbrado y tomas generales',small:'Pequeños artefactos · circuito de 1 500 VA',laundry:'Lavandería · circuito de 1 500 VA',
- fixed:'Artefacto fijo elegible · 220.53',stove:'Cocción doméstica · 220.55',dryer:'Secadora doméstica · 220.54',
- motor:'Motor individual · 430.6(A)',other:'Otra carga al 100 %'
-};
-const arrangements=['A','B','C','AB','BC','CA','ABC'];
-const f=x=>fmt(x,2),text=escapeHTML;
-const number=x=>((typeof x==='number'||typeof x==='string')&&String(x).trim()!=='')?Number(x):NaN;
-const range=(x,lo,hi)=>Number.isFinite(x)&&x>=lo&&x<=hi;
-const generalVA=va=>Math.min(va,3000)+.35*Math.min(117000,Math.max(0,va-3000))+.25*Math.max(0,va-120000);
-function dryerFactor(q){
- if(q<=4)return 1;
- if(q<=11)return [.85,.75,.65,.60,.55,.50,.47][q-5];
- if(q<=13)return .47-.01*(q-11);
- // This copy of the second update omits 14–23. Diversity is optional.
- if(q<=23)return 1;
- if(q<=42)return .35-.005*(q-23);
- return .25;
-}
-const cookingC=q=>q===0?0:q<=5?5000+3000*q:q<=40?1000*(15+q):1000*(25+.75*q);
-const quantities=rows=>rows.reduce((sum,r)=>sum+r.qty,0);
-const total=(rows,key)=>rows.reduce((sum,r)=>sum+r.qty*r[key],0);
-const guess=c=>({
- 'Iluminación':'general','Tomacorrientes':'general','Cocina':'small','Lavandería':'laundry',
- 'Estufa':'stove','Secadora':'dryer','Motor / bomba':'motor'
-}[c.type]||'other');
-function decode(p){
- if(!p.demand19)return {boards:[],loads:[],ref:''};
- if(typeof p.demand19!=='string'||p.demand19.length>100000)throw Error('Registro de demanda inválido.');
- const data=JSON.parse(p.demand19);
- const validText=(value,limit)=>typeof value==='string'&&value.length<=limit;
- if(!data||!Array.isArray(data.boards)||!Array.isArray(data.loads)||!validText(data.ref,200)||data.boards.length>12||data.loads.length>450||
-  data.boards.some(b=>!b||!validText(b.id,14)||!/^[A-Z0-9-]+$/.test(b.id)||b.id==='GENERAL'||!arrangements.includes(b.lines)||!validText(b.area,18))||
-  new Set(data.boards.map(b=>b.id)).size!==data.boards.length||
-  data.loads.some(a=>!a||!validText(a.id,80)||!validText(a.board,14)||!Object.hasOwn(kinds,a.kind)||!validText(a.flc,18)||!validText(a.ref,120))||
-  new Set(data.loads.map(a=>a.id)).size!==data.loads.length)throw Error('Registro de demanda inválido.');
- return data;
-}
-function appliance(rows,lines,isDry){
- const eligible=isDry?rows:rows.filter(r=>r.w>1750&&r.w<=27000);
- const full=isDry?0:total(rows.filter(r=>!eligible.includes(r)),'va');
- let qty=quantities(eligible),scale=1,base=total(eligible,'plate'),extra=0,fallback=full;
- const notes=[];
- if(lines==='ABC'&&qty>=2){
-  // Annex D5(a): double the largest pair for the table, then convert its VA to three-phase equivalent.
-  const pairs=['AB','BC','CA'].map(pair=>quantities(eligible.filter(r=>r.connection===pair)));
-  if(pairs.reduce((a,b)=>a+b,0)!==qty||new Set(eligible.map(r=>r.plate)).size!==1){
-   const max=Math.max(...eligible.map(r=>r.plate));
-   fallback+=1.5*2*qty*max;
-   notes.push('Grupo 3F mixto: reserva a placa máxima sin diversidad. Verificar distribución y corriente de fase.');
-   return {qty:0,scale:1,base:0,extra:0,fallback,notes};
-  }
-  qty=2*Math.max(...pairs);scale=1.5;base=qty*eligible[0].plate;
- }
- if(!isDry&&qty){
-  const above=eligible.some(r=>r.w>12000);
-  if(above&&eligible.some(r=>r.w<=8750)){
-   fallback+=base*scale;
-   notes.push('Cocción de rangos mixtos: se conserva carga de placa sin diversidad.');
-   return {qty:0,scale:1,base:0,extra:0,fallback,notes};
-  }
-  if(above){
-   const avg=total(eligible.map(r=>({...r,equivalent:Math.max(r.w,12000)})),'equivalent')/quantities(eligible);
-   extra=Math.max(0,Math.floor((avg-12000)/1000+.5));
-  }
- }
- if(isDry&&qty>=14&&qty<=23)notes.push('Secadoras 14–23: se mantiene 100 % porque la copia consultada omite ese intervalo.');
- return {qty,scale,base,extra,fallback,notes};
-}
-function scope(board,rows,issues=[]){
- if(!rows.length)issues.push('Tablero sin circuitos');
- const subset=(...keys)=>rows.filter(r=>keys.includes(r.kind));
- const s=appliance(subset('stove'),board.lines,false),d=appliance(subset('dryer'),board.lines,true);
- const motors=subset('motor');
- const largest=motors.slice().sort((a,b)=>b.flc-a.flc||b.motorVA-a.motorVA)[0];
- const area=number(board.area),lighting=board.lighting??total(subset('general'),'va');
- const ancillary=subset('small','laundry').reduce((sum,r)=>sum+Math.max(r.va*r.qty,1500),0);
- const fixed=subset('fixed'),fixedCount=quantities(fixed),fixedVA=total(fixed,'va');
- const other=total(subset('other'),'va');
- const moving=total(motors,'motorVA'),big=largest?.motorVA??0;
- const duty=subset(...Object.keys(kinds).filter(k=>k!=='motor')).filter(r=>r.continuous).reduce((sum,r)=>{
-  const basis=r.kind==='dryer'?r.plate:r.va;
-  return sum+(r.kind==='small'||r.kind==='laundry'?Math.max(r.qty*basis,1500):r.qty*basis)*.25;
- },0);
- const parts=[
-  generalVA(Math.max(area*33,lighting)+ancillary),
-  fixedVA*(fixedCount>=4?.75:1),
-  other,moving+big*.25,
-  Math.min(s.base,cookingC(s.qty)*(1+s.extra*.05))*s.scale+s.fallback,
-  d.base*dryerFactor(d.qty)*d.scale+d.fallback,duty
- ];
- if(parts.some(x=>!Number.isFinite(x)))issues.push('Carga numérica fuera de alcance');
- return {...board,parts,issues,notes:[...s.notes,...d.notes],count:rows.length,
-  inputs:[area,lighting,ancillary,fixedCount,fixedVA,other,moving,big,s.qty,s.base,s.extra,s.scale,s.fallback,d.qty,d.base,d.scale,d.fallback,duty],
-  demand:issues.length?null:parts.reduce((a,b)=>a+b,0)};
-}
-function calculate(p=state.project,cs=state.circuits){
- const data=decode(p),issues=[],diagnostics=[];
- if(!data.boards.length)return {data,scopes:[],scopesReady:false,diagnostics};
- if(!data.ref.trim())issues.push('Falta soporte del alcance residencial y del reparto de áreas.');
- const active=Object.keys(phaseAngles()).join('');
- const supported=String(p.type)==='residencial'||String(p.type)==='multifamiliar';
- if(!supported||!active)issues.push('Requiere suministro residencial válido.');
- if(active==='ABC'&&!range(number(p.vLL)/number(p.vLN),1.68,1.79))issues.push('El método 3F requiere suministro en estrella con neutro.');
- const mapped=new Map(data.loads.map(a=>[a.id,a]));
- const byBoard=new Map(data.boards.map(b=>[b.id,[]]));
- const local=new Map(data.boards.map(b=>[b.id,[]]));
- if(cs.some(c=>!mapped.has(c.id)))issues.push('Hay circuitos nuevos sin clasificar.');
- const rows=[];
- const invalid=(a,id,message)=>{
-  diagnostics.push(id+' · '+message);
-  local.get(a?.board)?.push(id+' · '+message);
- };
- for(const [i,c] of cs.entries()){
-  const id='C-'+docNo(i+1),a=mapped.get(c.id);
-  const b=data.boards.find(b=>b.id===a?.board),r=circuitCalc(c);
-  if(!b){invalid(a,id,'Selecciona tablero válido');continue}
-  if(!r.valid||r.P>1e10||r.S>1e10||+c.qty>100000||!Array.from(c.connection.replace('N','')).every(x=>b.lines.includes(x))){invalid(a,id,'Revisar entradas o conexión del tablero');continue}
-  const flc=number(a.flc),w=+c.w,va=r.S/+c.qty;
-  if((['motor','dryer','stove'].includes(guess(c))&&a.kind!==guess(c))||(a.kind==='motor'&&(!range(flc,.01,10000)||!a.ref.trim()))){invalid(a,id,'Verifica la categoría especial y, para motor, su FLC y fuente');continue}
-  if(['stove','dryer'].includes(a.kind)&&(!a.ref.trim()||!range(w,1,1000000))){invalid(a,id,'Documenta placa y tensión aplicable');continue}
-  if(['small','laundry'].includes(a.kind)&&!c.connection.endsWith('N')){invalid(a,id,'Los 1 500 VA se aplican por ramal bifilar de vivienda');continue}
-  if(a.kind==='fixed'&&!a.ref.trim()){invalid(a,id,'Identifica la elegibilidad para 220.53');continue}
-  const plate=a.kind==='dryer'?Math.max(5000,w,va):w;
-  const row={id,key:c.id,board:b.id,kind:a.kind,qty:+c.qty,connection:c.connection,w,va,plate,continuous:c.continuous,ref:a.ref,
-   motorVA:a.kind==='motor'?r.V*flc*(c.connection==='ABC'?Math.sqrt(3):1):0,flc:a.kind==='motor'?flc:0};
-  rows.push(row);byBoard.get(b.id).push(row);
- }
- const boardIssues=b=>[
-  ...issues,...local.get(b.id),...(!range(number(b.area),0,1e6)?['Área servida pendiente']:[]),
-  ...(![...b.lines].every(x=>active.includes(x))?['Fases ajenas al suministro']:[])
- ];
- const boards=data.boards.map(b=>scope(b,byBoard.get(b.id),boardIssues(b)));
- const area=data.boards.reduce((sum,b)=>sum+number(b.area),0);
- const lighting=boards.reduce((sum,b)=>sum+Math.max(b.inputs[0]*33,b.inputs[1]),0);
- const all=scope({id:'GENERAL',area,lines:active,lighting},rows,[
-  ...new Set([...issues,...boards.flatMap(b=>b.issues),...diagnostics]),
-  ...(!(area>0)?['Documenta el área residencial total']:[])
- ]);
- return {data,rows,scopes:[all,...boards],scopesReady:all.demand!==null,diagnostics};
-}
-function layout(data){
- const cfg=$('d19config');
- if(!cfg)return;
- cfg.querySelector('textarea').value=data.boards.map(b=>[b.id,b.lines,b.area].join(';')).join('\n');
- $('d19support').value=data.ref;
- const map=new Map(data.loads.map(a=>[a.id,a]));
- $('d19rows').innerHTML=state.circuits.map((c,i)=>{
-  const a=map.get(c.id),selected=a?.kind||guess(c);
-  return '<tr><td>C-'+docNo(i+1)+' · '+text(c.name)+'</td><td><input aria-label="Tablero circuito '+(i+1)+'" data-d19="board" size="10" maxlength="14" value="'+text(a?.board||'')+'"></td>'+
-   '<td><select aria-label="Categoría circuito '+(i+1)+'" data-d19="kind">'+Object.entries(kinds).map(([k,v])=>'<option value="'+k+'"'+(k===selected?' selected':'')+'>'+text(v)+'</option>').join('')+'</select></td>'+
-   '<td><input aria-label="FLC circuito '+(i+1)+'" data-d19="flc" type="number" min="0" step="any" value="'+text(a?.flc||'')+'"></td>'+
-   '<td><input aria-label="Soporte circuito '+(i+1)+'" data-d19="ref" maxlength="120" value="'+text(a?.ref||'')+'"></td></tr>';
- }).join('');
- cfg.dataset.circuits=state.circuits.map(c=>c.id+'='+c.name).join('|');
- cfg.dataset.saved=state.project.demand19||'';
-}
-function save(){
- const cfg=$('d19config');
- const boards=$('d19boards').value.trim().split(/\r?\n/).filter(x=>x.trim()).map(line=>{
-  const fields=line.split(';').map(v=>v.trim());
-  if(fields.length!==3)throw Error('Escribe una fila por tablero con código, fases y área.');
-  return {id:fields[0].toUpperCase(),lines:fields[1].toUpperCase(),area:fields[2].replace(',','.')};
- });
- const loads=[...$('d19rows').rows].map((tr,i)=>{
-  const out={id:state.circuits[i].id};
-  tr.querySelectorAll('[data-d19]').forEach(el=>out[el.dataset.d19]=el.value.trim().slice(0,el.dataset.d19==='flc'?18:120));
-  out.board=out.board.toUpperCase();return out;
- });
- const p=state.project,serialized=JSON.stringify({boards,loads,ref:$('d19support').value.trim()});
- decode({demand19:serialized});p.demand19=serialized;cfg.dataset.saved=serialized;persist();renderAll();
-}
-function render(){
- const cfg=$('d19config');
- if(!cfg)return;
- if(cfg.dataset.circuits!==state.circuits.map(c=>c.id+'='+c.name).join('|')||cfg.dataset.saved!==(state.project.demand19||''))layout(decode(state.project));
- const a=calculate();
- $('d19status').innerHTML=a.scopes.length?'<div class="tablewrap"><table><thead><tr><th>Alcance</th><th>Circuitos</th><th>Demanda (VA)</th><th>Estado</th></tr></thead><tbody>'+
-  a.scopes.map(s=>'<tr><td>'+text(s.id)+'</td><td>'+s.count+'</td><td>'+(s.demand===null?'—':f(s.demand))+'</td><td>'+text(s.issues[0]||s.notes.join(' ')||'Revisión profesional')+'</td></tr>').join('')+
-  '</tbody></table></div>':'<p class="hint">Guarda los tableros y asigna cada circuito para calcular la demanda.</p>';
-}
-function annex(title){
- const a=calculate();
- return a.scopes.map(s=>title('Demanda residencial / '+s.id,'Alimentadores y acometida')+
-  '<div class="fmuted">NTC 2050 segunda actualización · Método estándar · RETIE 40284/2026 Libro 3</div>'+
-  '<div class="fnotes">'+['Alumbrado y artefactos de uso general','Artefactos fijos','Otras cargas','Motores al 100 % + 25 % del mayor','Cocción doméstica','Secadoras','Incremento por otras cargas continuas'].map((name,i)=>'<div><b>'+text(name)+'</b> · '+(Number.isFinite(s.parts[i])?f(s.parts[i])+' VA':'Pendiente')+'</div>').join('')+'</div>'+
-  '<div class="fband">Demanda '+(s.demand===null?'pendiente':f(s.demand)+' VA')+' · '+text(s.lines)+' · '+s.count+' circuitos</div>'+
-  '<div class="fnotes"><div>'+text(docShort(a.data.ref,170))+'</div><div>'+text(docShort([...s.issues,...s.notes].join(' · '),310))+'</div></div>'+
-  '<div class="fmuted">El total general se recalcula desde circuitos únicos. Los VA de motores utilizan la FLC documentada. Verificar corrientes de fase, neutro, tensión, caída y protecciones para el diseño definitivo.</div>');
-}
-function diagram(){
- const a=calculate();
- if(!a.scopes.length)return '';
- const feed=Feed20.calculate(),s=a.scopes[0],summary=s.demand===null?'Demanda general pendiente':'Demanda general '+f(s.demand)+' VA';
- const title=(x,y,v,style='')=>'<text x="'+x+'" y="'+y+'" '+style+'>'+text(v)+'</text>';
- const line=(x,y,a,b)=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="#137f75" stroke-width="2" fill="none"/>';
- const step=feed.active?51:42,h=125+step*(a.scopes.length-1),map=new Map(a.data.loads.map(x=>[x.id,x.board]));
- let svg='<svg class="diagram diagram-demand19" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 '+h+'" role="img" aria-label="Unifilar de tableros" font-family="Arial, sans-serif" fill="#14334b"><rect width="700" height="'+h+'" fill="white"/>';
- svg+=title(12,21,'SUMINISTRO Y TABLEROS','font-size="13" font-weight="bold"')+title(688,21,issueCode18(),'text-anchor="end" font-size="13"');
- svg+=title(12,47,summary,'font-size="15" font-weight="bold"')+line(33,60,33,h-39);
- for(const [i,b] of a.scopes.slice(1).entries()){
-  const y=85+i*step,branch=feed.rows.find(r=>r.id===b.id),ids=state.circuits.flatMap((c,j)=>map.get(c.id)===b.id?['C-'+docNo(j+1)]:[]);
-  svg+=line(33,y-5,97,y-5)+line(59,y-5,73,y-15)+'<circle cx="33" cy="'+(y-5)+'" r="4" fill="#137f75"/>'+
-   title(105,y,b.id+' · '+b.lines,'font-size="14" font-weight="bold"')+
-   title(282,y,b.demand===null?'Pendiente':f(b.demand)+' VA','font-size="14"')+
-   title(448,y,(ids.length<=4?ids.join(' · '):ids.slice(0,3).join(' · ')+' · +'+(ids.length-3))||'Sin circuitos','font-size="12"');
-  if(feed.active&&branch)svg+=title(105,y+16,Feed20.label(branch)+' · Ib '+f(branch.peak)+' A · IN '+f(branch.inN)+' A · ΔV '+f(branch.choice?.drop)+' %','font-size="12" font-weight="bold"');
- }
- return svg+title(12,h-9,'Esquema funcional · confirmar protecciones, conductores y tensión por tablero','font-size="12"')+'</svg>';
-}
-function workbook(fc){
- const a=calculate();
- if(!a.scopes.length)return {};
- const names=['Alcance','Fases','Área m²','VA generales conectados','VA pequeños artefactos/lav.','Fijos · cantidad','Fijos VA','Otros VA','Motores · suma VA','Motor mayor VA','Cocción · cantidad de tabla','Cocción · base VA','Incrementos de 5 %','Cocción · conversión 3F','Cocción · VA sin diversidad','Secadoras · cantidad de tabla','Secadoras · base VA','Secadoras · conversión 3F','Secadoras · VA sin diversidad','Incremento VA de cargas continuas','General VA','Fijos VA demanda','Motores VA demanda','Cocción VA demanda','Secadoras VA demanda','Demanda VA','Emitida VA','Cotejo','Estado / observaciones'];
- const sheet=[names],register=[['Circuito','Tablero','Categoría','Cantidad','Conexión','W unitarios','VA unitarios','VA de placa aplicables','FLC de motor A','VA unitarios de motor','Fuente']];
- for(const row of a.rows)register.push([row.id,row.board,kinds[row.kind],row.qty,row.connection,row.w,row.va,row.plate,row.flc||'',row.motorVA||'',row.ref]);
- a.scopes.forEach((s,i)=>{
-  const j=i+2;
-  const expr=[
-   'MIN(MAX(C#*33,D#)+E#,3000)+0.35*MIN(117000,MAX(0,MAX(C#*33,D#)+E#-3000))+0.25*MAX(0,MAX(C#*33,D#)+E#-120000)',
-   'G#*IF(F#>=4,0.75,1)',
-   'I#+0.25*J#',
-   'MIN(L#,IF(K#=0,0,IF(K#<=5,5000+3000*K#,IF(K#<=40,1000*(15+K#),1000*(25+0.75*K#))))*(1+0.05*M#))*N#+O#',
-   'Q#*IF(P#<=4,1,IF(P#<=11,CHOOSE(P#-4,0.85,0.75,0.65,0.60,0.55,0.50,0.47),IF(P#<=13,0.47-0.01*(P#-11),IF(P#<=23,1,IF(P#<=42,0.35-0.005*(P#-23),0.25)))))*R#+S#'
-  ];
-  const results=[s.parts[0],s.parts[1],s.parts[3],s.parts[4],s.parts[5]];
-  sheet.push([s.id,s.lines,...s.inputs.map(x=>Number.isFinite(x)?x:''),
-   ...expr.map((x,k)=>fc(x.replaceAll('#',j),Number.isFinite(results[k])?results[k]:'')),
-   fc(s.demand===null?'""':('SUM(U#:Y#)+H#+T#').replaceAll('#',j),s.demand??''),s.demand??'',
-   fc(s.demand===null?'"PENDIENTE"':('IF(ABS(Z#-AA#)<=MAX(1,ABS(AA#))*1E-8,"COINCIDE","DIFIERE")').replaceAll('#',j),s.demand===null?'PENDIENTE':'COINCIDE'),
-   [...s.issues,...s.notes].join(' · ')||'Revisión profesional']);
- });
- return {Demanda:sheet,'Registro demanda':register};
-}
-return {decode,render,save,calculate,annex,diagram,workbook,scope,dryerFactor,cookingC,generalVA};
-})();
-
-const Parallel21=(()=>{
- const fields=[
-  ['sets','Conductores en paralelo por fase y N'],['layout','Tendido paralelo'],
-  ['geometry','Soporte de simetría y terminales'],['il','IEC · I₁ de diseño por fase (A)'],
-  ['i3','IEC · I₃ conocida por fase (A)'],['trip','IEC · RMS de armónicos 3n por fase (A)'],
-  ['ih','IEC · RMS de todos los armónicos por fase (A)'],['iecIz','IEC · IzB corregida por calibre, antes de armónicos'],
-  ['evidence','IEC · Soporte espectral y del caso equilibrado']
- ];
- const iec='IEC 60364-5-52:2024',layouts=['Canalizaciones separadas','Canalización compartida'];
- const factors=[.99,.98,.96,.93,.89,.86,.82,.78,.74,.71];
- const number=x=>x==null||String(x).trim()===''?NaN:Number(x);
- function factor(percent){
-  return Number.isFinite(percent)&&percent>=0&&percent<=50?factors[Math.max(0,Math.ceil(percent/5-1e-12)-1)]:NaN;
- }
- function inputs(d,lines,q,peak){
-  const count=String(d.sets??'').trim()===''?1:number(d.sets);
-  const parallel=count>1,validCount=Number.isInteger(count)&&count>=1&&count<=6;
-  const errors=[];
-  if(!validCount||parallel&&(!layouts.includes(d.layout)||!d.geometry?.trim()))errors.push('Paralelos · declara cantidad, tendido y verificación de igualdad, reparto y terminales.');
-  const minQ=(lines.length+1)*(parallel&&d.layout===layouts[1]?count:1);
-  if(q<minQ)errors.push('Portadores por canalización inferiores a '+minQ+' (incluye neutro).');
-  const harmonic=d.mode===iec;
-  if(!harmonic)return {count,minQ,errors,harmonic,layout:d.layout,geometry:d.geometry};
-  const [il,i3,trip,ih]=[d.il,d.i3,d.trip,d.ih].map(number);
-  const percent=100*trip/il,k=factor(percent),rms=Math.hypot(il,ih),inN=3*trip;
-  const ratings=new Map();
-  const tokens=String(d.iecIz||'').split(';').map(v=>v.trim());
-  for(const text of tokens){
-   const [size,amp,...rest]=text.split('=').map(v=>v.trim());
-   const value=number(amp?.replace(',','.'));
-   if(!REF_WIRES.some(w=>w.awg===size)||!Number.isFinite(value)||value<=0||value>2000||rest.length||ratings.has(size)){
-    errors.push('IzB IEC requiere calibres válidos y únicos. Ejemplo 3/0=190;4/0=215.');
-    break;
-   }
-   ratings.set(size,value);
-  }
-  if(lines!=='ABC'||!(il>=peak&&il>0&&i3>=0&&trip>=i3&&ih>=trip&&ih<=il&&Number.isFinite(k))||!d.evidence?.trim())
-   errors.push('IEC · caso 3F equilibrado documentado, I₁ ≥ envolvente, 0 ≤ I₃ ≤ I₃ₙ ≤ Iₕ y contenido triplen ≤ 50 %.');
-  if(parallel&&d.layout===layouts[1])errors.push('IEC en paralelo · usa grupos simétricos separados con IzB por grupo, o documenta un cálculo térmico externo.');
-  return {count,minQ,errors,harmonic,il,i3,trip,ih,percent,k,rms,inN,ratings,evidence:d.evidence||'',layout:d.layout,geometry:d.geometry};
- }
- function eligible(phase,neutral,cfg){
-  if(!cfg.harmonic)return true;
-  if(phase.w.awg!==neutral.w.awg)return false;
-  const thermalBase=cfg.ratings.get(phase.w.awg)*cfg.count;
-  return cfg.il<=cfg.k*thermalBase&&Math.hypot(cfg.rms,cfg.inN/Math.sqrt(3))<=thermalBase;
- }
- return {fields,iec,layouts,factor,inputs,eligible};
-})();
-const Spectrum22=(()=>{
- const mode='Fasores 3F desequilibrados';
- const fields=[['spec22','Espectro común · orden;A;∠A;B;∠B;C;∠C'],['iz22','Iz corregida por conductor · calibre=A'],['thermal22','Estudio térmico y protección del neutro']];
- const rms=v=>Math.hypot(...v);
- const num=v=>v.trim()!==''?Number(v.trim().replace(',','.')):NaN;
- function analyze(source){
-  const rows=String(source||'').trim().split(/\r?\n/).filter(s=>s.trim()).map(s=>s.split(';').map(num));
-  if(rows.length<2||rows.length>50||rows.some(r=>r.length!==7||!Number.isInteger(r[0])||r[0]<1||r[0]>50||
-   r.slice(1).some((v,i)=>!Number.isFinite(v)||(i%2===0?(v<0||v>100000):Math.abs(v)>360)))||
-   new Set(rows.map(r=>r[0])).size!==rows.length||![1,3].every(h=>rows.some(r=>r[0]===h)))
-   throw Error('Usa 2 a 50 órdenes únicos. Incluye 1 y 3, magnitudes RMS y ángulos absolutos comunes a las tres fases.');
-  const orders=rows.sort((a,b)=>a[0]-b[0]).map(row=>{
-   const sum=fn=>[1,3,5].reduce((v,i)=>v-row[i]*fn(row[i+1]*Math.PI/180),0);
-   const re=sum(Math.cos),im=sum(Math.sin);
-   return {row,re,im,neutral:Math.hypot(re,im)};
-  });
-  const phase=[1,3,5].map(i=>rms(orders.map(o=>o.row[i])));
-  const fundamental=orders[0];
-  return {orders,phase,rms:Math.max(...phase),inN:rms(orders.map(o=>o.neutral)),
-   neutral1:fundamental.neutral,fundamental:Math.max(fundamental.row[1],fundamental.row[3],fundamental.row[5]),
-   third:orders.find(o=>o.row[0]===3).neutral};
- }
- function apply(d,scope,design,dc){
-  if(d.mode!==mode)return dc;
-  dc.unbalanced=true;dc.evidence=d.thermal22||'';
-  if(scope.lines!=='ABC')dc.errors.push('El análisis fasorial requiere tres fases con neutro.');
-  try{dc.spectrum=analyze(d.spec22)}catch(e){dc.errors.push(e.message)}
-  const limits=new Map();
-  for(const token of String(d.iz22||'').split(';')){
-   const [wire,amps,...rest]=token.split('=').map(s=>s.trim());
-   const v=amps===undefined?NaN:num(amps);
-   if(rest.length||!REF_WIRES.some(x=>x.awg===wire)||limits.has(wire)||!(v>0&&v<=2000)){
-    dc.errors.push('Indica Iz térmica ya corregida por calibre, por ejemplo 1/0=115;2/0=145.');break
-   }
-   limits.set(wire,v);
-  }
-  dc.limits=limits;
-  if(!dc.evidence.trim())dc.errors.push('Documenta el escenario, la instalación, el estudio térmico y la protección de N.');
-  if(dc.spectrum&&dc.spectrum.phase.some((v,i)=>v+1e-7<design[i]))dc.errors.push('El espectro no cubre la envolvente de diseño de una o más fases.');
-  return dc;
- }
- function eligible(ph,nn,dc,breaker){
-  if(!dc.unbalanced)return true;
-  const cap=dc.limits.get(ph.w.awg)*dc.count;
-  return ph.w.awg===nn.w.awg&&cap>=breaker&&cap>=dc.spectrum.inN;
- }
- return {mode,fields,analyze,apply,eligible};
-})();
-const Feed20=(()=>{
- const fields=[
-  ['l','Longitud de ida (m)'],['t','Ambiente (°C)'],['q','Portadores agrupados'],['term','Terminales (°C)'],
-  ['br','Interruptor (A)'],['limit','Objetivo caída alim. (%)'],['neutral','Máx. A de N por unidad de estufa/secadora'],['mode','Cargas no lineales'],
-  ['icc','Icc (kA)'],['cut','Icn/Icu (kA)'],['source','Soporte de entradas'],...Parallel21.fields,...Spectrum22.fields
- ];
- const modes=['Lineales verificadas','IEEE 519','IEEE 1100','IEC 60364-5-52 externo',Parallel21.iec,Spectrum22.mode];
- const N=x=>typeof x==='number'||typeof x==='string'&&x.trim()?Number(x):NaN;
- const between=(x,lo,hi)=>Number.isFinite(x)&&x>=lo&&x<=hi;
- const F=x=>fmt(x,2),E=escapeHTML;
- const numbers=x=>x.every(Number.isFinite);
- const cord=w=>w?w.awg+(+w.awg>=250?' kcmil':' AWG'):'—';
- function decode(p){
-  if(!p.feed20)return [];
-  if(typeof p.feed20!=='string'||p.feed20.length>280000)throw Error('Registro de alimentadores inválido.');
-  const data=JSON.parse(p.feed20);
-  if(!Array.isArray(data)||data.length>12||data.some(a=>!a||typeof a.id!=='string'||!/^[A-Z0-9-]{1,14}$/.test(a.id)||fields.some(([k])=>{const optional=[...Parallel21.fields,...Spectrum22.fields].some(([name])=>name===k); const limit=k==='spec22'?16000:optional?360:k==='source'?120:k==='mode'?64:25;return a[k]===undefined&&optional?false:typeof a[k]!=='string'||a[k].length>limit}))||
-    new Set(data.map(a=>a.id)).size!==data.length)throw Error('Registro de alimentadores inválido.');
-  return data;
- }
- function branch(c,r=circuitCalc(c)){
-  const [l,R,X]=[c.length,c.r,c.x].map(N);
-  if(!r.valid||!(l>0&&R>0&&X>=0))return NaN;
-  return (c.connection==='ABC'?Math.sqrt(3):2)*r.I*l*(R*r.pf+X*Math.sqrt(Math.max(0,1-r.pf*r.pf)))/(10*r.V);
- }
- function current(scope,items,p,declared){
-  const phases=Array.from(scope.lines),sums={A:0,B:0,C:0},boost={A:0,B:0,C:0},neutralMotor={A:0,B:0,C:0},sumGeneral=items.filter(a=>a.kind==='general').reduce((sum,a)=>sum+a.qty*a.va,0);
-  const VLN=N(p.vLN),VLL=N(p.vLL),reserve=Math.max(0,N(scope.area)*33-sumGeneral)/VLN;
-  let neutral=reserve,applianceUpper=false;
-  for(const a of items){
-   const c=a.connection,LN=c.endsWith('N'),tri=c==='ABC',v=LN?VLN:VLL,motor=a.kind==='motor';
-   let va=(a.kind==='dryer'?Math.max(a.va,a.plate):a.va)*a.qty;
-   if(a.kind==='small'||a.kind==='laundry')va=Math.max(1500,va);
-   const factor=!motor&&a.continuous?1.25:1;
-   const unit=motor?a.flc:va*factor/(v*(tri?Math.sqrt(3):1))/a.qty;
-   for(const phase of Array.from(c.replace('N',''))){
-    sums[phase]+=a.qty*unit;
-    if(motor)boost[phase]=Math.max(boost[phase],unit/4);
-   }
-   if(LN){
-    neutral+=a.qty*unit;
-    if(motor)neutralMotor[c[0]]=Math.max(neutralMotor[c[0]],unit/4);
-   }else if(['stove','dryer'].includes(a.kind)){
-    const full=va/VLN;
-    neutral+=Number.isFinite(declared)?a.qty*declared*factor:full*factor;
-    if(!Number.isFinite(declared))applianceUpper=true;
-   }
-  }
-  const design=['A','B','C'].map(x=>phases.includes(x)?sums[x]+boost[x]+reserve:0);
-  return {design,peak:Math.max(...design),neutral:neutral+Object.values(neutralMotor).reduce((a,b)=>a+b,0),reserve,applianceUpper};
- }
- function selection(scope,items,p,config,tails){
-  const d=config||{},param=Object.fromEntries(fields.map(([k])=>[k,N(d[k])]));
-  const {l,t,q,term,br,limit,icc,cut,neutral}=param;
-  const {lines}=scope,V=N(p.vLN),U=N(p.vLL),three=lines==='ABC',method=d.mode;
-  const currentData=current(scope,items,p,neutral);
-  const {design,reserve,applianceUpper}=currentData;
-  const dc=Spectrum22.apply(d,scope,design,Parallel21.inputs(d,lines,q,currentData.peak));
-  const peak=dc.spectrum?.rms??(dc.harmonic&&Number.isFinite(dc.rms)?dc.rms:currentData.peak);
-  const fundamental=dc.spectrum?.fundamental??(dc.harmonic?dc.il:peak);
-  const issues=[...dc.errors],notes=[];
-  if(dc.count>1)notes.push('Cada juego conserva composición y reparto documentados. Verificar canalización, conectores y PE.');
-  if(dc.harmonic)notes.push('Neutro IEC: caso equilibrado con espectro documentado. La caída indicada es a 60 Hz.');
-  const faultReady=icc>0&&cut>0;
-  if(applianceUpper)notes.push('N de estufas/secadoras acotado con los VA de placa sobre V L-N.');
-  if(scope.demand===null||!items.length)issues.push('Completa el estudio de demanda del tablero.');
-  if(!(V>0&&V<=600&&(lines.length===1||U>0&&U<=600)&&N(p.freq)===60))issues.push('Usa tensiones válidas de BT y 60 Hz.');
-  if(!(between(l,.01,1000)&&between(t,10,85)&&Number.isInteger(q)&&q>=dc.minQ&&q<=100&&[60,75].includes(term)&&between(br,15,800)&&between(limit,.1,5)&&d.source?.trim()&&modes.includes(method)&&(!d.neutral||between(neutral,0,10000))))issues.push('Completa longitud, temperatura, portadores, terminales, In, objetivo y soporte.');
-  if(method==='IEC 60364-5-52 externo')issues.push('Adjunta dimensionamiento armónico externo; esta vía no se automatiza.');
-  if(!three&&method!=='Lineales verificadas')issues.push('Verificar externamente cargas no lineales para este suministro.');
-  if(term===75)notes.push('Verificar marcado de terminales a 75 °C en ambos extremos.');
-  if(!(peak>0&&numbers([...design,currentData.neutral,reserve])))issues.push('Corriente de cálculo no válida.');
-  const multiplier=three&&['IEEE 519','IEEE 1100'].includes(method)?1.73:0;
-  const inN=dc.spectrum?.inN??(dc.harmonic?dc.inN:Math.max(currentData.neutral,peak*multiplier));
-  const fundamentalN=dc.spectrum?.neutral1??(dc.harmonic?0:inN);
-  const basePE=REF_WIRES.find(w=>w.awg===pe14(br));
-  const worst=tails.length&&numbers(tails)?Math.max(...tails):NaN;
-  const maxFeeder=Math.min(limit,Number.isFinite(worst)?5-worst:5);
-  const candidates=REF_WIRES.filter(w=>dc.count===1||w.mm2>=53.5).map(w=>{
-   const spec=cu14(w,t,q,term);
-   return {w,z:Math.hypot(w.r,w.x),...spec,amp:spec?.amp*dc.count};
-  });
-  const pairs=[];
-  if(!issues.length&&peak<=br&&basePE){
-   const orig=candidates.find(u=>u.amp>=br&&u.w.maxBk>=br);
-   const neutralSet=candidates.filter(u=>u.w.mm2>=basePE.mm2&&u.amp>=inN);
-   for(const ph of candidates.filter(u=>u.amp>=br&&u.w.maxBk>=br)){
-    for(const nn of neutralSet){
-     if(!Parallel21.eligible(ph,nn,dc)||!Spectrum22.eligible(ph,nn,dc,br))continue;
-     const ln=l*(fundamental*ph.z+fundamentalN*nn.z)/(10*V*dc.count);
-     const ll=lines.length>1?2*l*fundamental*ph.z/(10*U*dc.count):0;
-     const drop=Math.max(ln,ll);
-     if(drop<=maxFeeder)pairs.push({ph,nn,drop,orig});
-    }
-   }
-  }
-  pairs.sort((a,b)=>lines.length*(a.ph.w.mm2-b.ph.w.mm2)+a.nn.w.mm2-b.nn.w.mm2||a.drop-b.drop);
-  const choice=pairs[0];
-  const service=N(p.retService);
-  if(!choice&&!issues.length)issues.push(peak>br?'In inferior a corriente de diseño.':'Ningún calibre del catálogo satisface ampacidad, caída o contraste IEC en el alcance indicado.');
-  if(choice&&!Number.isFinite(worst))issues.push('Faltan caídas de uno o más ramales.');
-  if(!faultReady)issues.push('Documenta Icc e Icn/Icu.');
-  else if(cut<icc)issues.push('Icn/Icu inferior a Icc.');
-  if(!(between(service,0,3)&&p.retBasis?.trim()))issues.push('Verifica soporte y caída de acometida hasta el corte.');
-  if(choice&&choice.ph.w.mm2>choice.orig.w.mm2)notes.push('Fase aumentada por caída. Revisar aumento proporcional del PE, NTC 250.122(B).');
-  if(reserve>0)notes.push('Reserva general de '+F(reserve)+' A aplicada por fase y neutro.');
-  return {id:scope.id,lines,design,peak,inN,baseN:dc.spectrum?.neutral1??(dc.harmonic?0:currentData.neutral),multiplier,choice,dc,fundamental,fundamentalN,maxFeeder,worst,param,V,U,source:d.source||'',method:method||'',basePE,issues,notes};
- }
- let cachedKey='',cachedValue=null;
- function calculate(){
-  const p=state.project;
-  const key=JSON.stringify([p.feed20,p.demand19,p.type,p.phases,p.sequence,p.vLN,p.vLL,p.freq,p.retService,p.retBasis,state.circuits]);
-  if(key===cachedKey)return cachedValue;
-  const a=Demand19.calculate(),data=decode(p),rows=a.scopes.slice(1).map(scope=>{
-   const items=a.rows.filter(row=>row.board===scope.id);
-   const tails=items.map(row=>branch(state.circuits.find(c=>c.id===row.key)));
-   return selection(scope,items,p,data.find(b=>b.id===scope.id),tails);
-  });
-  const value={active:data.length>0,rows,byCircuit:new Map(a.data.loads.map(x=>[x.id,x.board]))};
-  cachedKey=key;cachedValue=value;
-  return value;
- }
- function route(c,drop){
-  const p=state.project;
-  if(!p.feed20)return routeCheck(p,drop);
-  const a=calculate();
-  if(!a.active)return routeCheck(p,drop);
-  const row=a.rows.find(b=>b.id===a.byCircuit.get(c.id));
-  return routeCheck({...p,retFeeder:row?.choice?.drop??'',retBasis:row?.source&&p.retBasis?row.source:''},drop);
- }
- function routes(ds){
-  return ds.map((drop,i)=>route(state.circuits[i],drop));
- }
- function mount(){
-  const el=$('feed20rows');
-  if(!el)return;
-  const a=calculate(),configs=decode(state.project),key=JSON.stringify([a.rows.map(r=>[r.id,r.lines]),configs]);
-  if(el.dataset.key!==key){
-   el.dataset.key=key;
-   el.innerHTML=a.rows.map(a=>{
-    const source=configs.find(x=>x.id===a.id)||{};
-    return '<fieldset class="panel" data-feed20="'+E(a.id)+'"><legend><b>'+E(a.id+' · '+a.lines)+'</b></legend><div class="formgrid">'+fields.map(([k,label])=>{
-     const value=source[k]??'';
-     const opts=k==='mode'?modes:k==='layout'?Parallel21.layouts:null;
-     const isText=['source','geometry','iecIz','evidence','iz22','thermal22'].includes(k);
-     const control=k==='spec22'?'<textarea data-key="spec22" rows="4" maxlength="16000" placeholder="1;150;0;130;-120;125;120">'+E(value)+'</textarea>':opts?'<select data-key="'+k+'"><option value="">Selecciona</option>'+opts.map(x=>'<option'+(x===value?' selected':'')+'>'+E(x)+'</option>').join('')+'</select>':
-      '<input data-key="'+k+'" type="'+(isText?'text':'number')+'" '+(isText?'maxlength="'+(k==='source'?120:360)+'"':'step="any"')+' value="'+E(value)+'">';
-     return '<label class="field">'+label+control+'</label>';
-    }).join('')+'</div></fieldset>';
-   }).join('');
-  }
-  $('feed20result').innerHTML=a.active?a.rows.map(r=>'<div class="check"><div><strong>'+E(r.id)+' · Ib '+F(r.peak)+' A · N '+F(r.inN)+' A · '+E(label(r))+'</strong><small>'+E([...r.issues,...r.notes].join(' · ')||'Contraste preliminar')+'</small></div></div>').join(''):'<p class="hint">Guarda primero la demanda por tableros. Después registra los datos de cada alimentador.</p>';
- }
- function save(){
-  const rows=[...$('feed20rows').querySelectorAll('[data-feed20]')].map(el=>{
-   const r={id:el.dataset.feed20};
-   el.querySelectorAll('[data-key]').forEach(input=>r[input.dataset.key]=input.value.trim());
-   return r;
-  });
-  const json=JSON.stringify(rows);
-  decode({feed20:json});state.project.feed20=json;persist();renderAll();
- }
- function label(r){
-  const prefix=r.dc.count>1?r.dc.count+' × ':'';
-  return !r.choice?'Calibre pendiente':'F '+prefix+cord(r.choice.ph.w)+' / N '+prefix+cord(r.choice.nn.w);
- }
- function sheets(title){
-  const a=calculate();
-  if(!a.active)return [];
-  return a.rows.flatMap(r=>{
-   const notes=[...r.issues,...r.notes];
-   const report=title('Alimentador / '+r.id,'Fases y neutro')+
-    '<div class="fmuted">RETIE 40284/2026 Libro 3 · NTC 2050 segunda actualización · '+E(r.lines)+'</div>'+
-    '<div class="fnotes"><div><b>Corrientes de diseño A / B / C</b> · '+r.design.map(F).join(' / ')+' A</div>'+
-    '<div><b>Fase de mayor corriente</b> · '+F(r.peak)+' A · In '+F(r.param.br)+' A</div>'+
-    '<div><b>Neutro</b> · '+(r.dc.spectrum?'I₁ N '+F(r.dc.spectrum.neutral1)+' A · I₃ N '+F(r.dc.spectrum.third)+' A · RMS '+F(r.inN)+' A':r.dc.harmonic?'3 × '+F(r.dc.trip)+' A (3n) = '+F(r.inN)+' A':'base '+F(r.baseN)+' A · factor de fase '+F(r.multiplier)+' · requiere '+F(r.inN)+' A')+'</div>'+
-    (r.dc.spectrum?'<div><b>RMS A / B / C</b> · '+r.dc.spectrum.phase.map(F).join(' / ')+' A · Iz térmica documentada '+F(r.dc.limits.get(r.choice?.ph.w.awg))+' A por juego</div>':'')+
-    (r.dc.harmonic?'<div><b>IEC Anexo E</b> · I₁ '+F(r.dc.il)+' A · I₃ '+F(r.dc.i3)+' A · I RMS '+F(r.dc.rms)+' A · k '+F(r.dc.k)+' · IzB '+F(r.dc.ratings.get(r.choice?.ph.w.awg))+' A por juego</div>':'')+
-    '<div><b>Instalación</b> · '+F(r.dc.count)+' juego(s) · Cu 90 °C · '+F(r.param.l)+' m · '+F(r.param.t)+' °C · '+F(r.param.q)+' portadores · terminal '+F(r.param.term)+' °C</div>'+
-    '<div><b>Ampacidad corregida</b> · fase '+F(r.choice?.ph.amp)+' A / N '+F(r.choice?.nn.amp)+' A · PE base '+E(cord(r.basePE))+'</div>'+
-    '<div><b>Caída a 60 Hz</b> · alimentador '+F(r.choice?.drop)+' % · ramal crítico '+F(r.worst)+' % · conjunto '+F((r.choice?.drop??NaN)+r.worst)+' %</div></div>'+
-    '<div class="fband">'+E(label(r))+' · '+E(r.method||'Neutro pendiente')+'</div>'+
-    '<div class="fnotes"><div>'+E(docShort(r.source,120))+'</div><div>'+E(docShort(r.dc.evidence||'',160))+'</div><div>'+E(docShort(notes.join(' · '),360))+'</div></div>'+
-    '<div class="fmuted">Se suman corrientes por fase para una estimación conservadora. Confirma método de instalación, armónicos, disparo, conductor de protección y condiciones de campo.</div>';
-   const orders=r.dc.spectrum?.orders||[], annexes=[];
-   for(let i=0;i<orders.length;i+=12){
-    const set=orders.slice(i,i+12);
-    annexes.push(title('Armónicos / '+r.id+' / '+(i+1)+'–'+(i+set.length),'Espectro del neutro')+
-     '<div class="fnotes">Fasores RMS con referencia angular común. Se suman por orden y se combinan sus magnitudes en RMS.</div>'+
-     '<div class="fnotes">'+set.map(o=>'<div><b>Orden '+o.row[0]+'</b> · A '+F(o.row[1])+' ∠ '+F(o.row[2])+'° · B '+F(o.row[3])+' ∠ '+F(o.row[4])+'° · C '+F(o.row[5])+' ∠ '+F(o.row[6])+'° · N '+F(o.neutral)+' A</div>').join('')+'</div>');
-   }
-   return [report,...annexes];
-  });
- }
- function workbook(fc){
-  const a=calculate();
-  if(!a.active||!a.rows.length)return {};
-  const columns=['Tablero','A diseño','B diseño','C diseño','Fase máxima A','N base A','Factor N por fase','N diseño A','In (A)','Longitud (m)','Tensión L-N (V)','Tensión L-L (V)','Ft','Fg','Fase Cu','N Cu','Fase Iz90','Fase tope terminal','N Iz90','N tope terminal','Iz fase (A)','Iz N (A)','Z fase Ω/km','Z N Ω/km','ΔV alim. %','Ramal crítico %','ΔV conjunto %','Ib emitida','N emitida','ΔV alim. emitida','Cotejo','Revisión','% objetivo alim.','PE base','Fuente','Fase emitida','N emitido','Iz fase emitida (A)','Iz N emitida (A)','Juegos','I₁ fase A','I₃ fase A','I 3n fase A','I armónica total fase A','k IEC','IzB IEC por juego','IzB IEC·k total','N fundamental A','Fase fundamental A','Juegos emitidos','k IEC emitido','I₃ emitida A','Equivalente térmico A','IzB total IEC A','Soporte IEC','Tendido','Soporte de reparto','I₃ N (A)','Iz térmica por conductor','I₃ N emitida (A)'];
-  const rows=[columns],clean=v=>Number.isFinite(v)?v:'';
-  const spectral=[['Tablero','Orden','A RMS','A °','B RMS','B °','C RMS','C °','N real A','N imaginaria A','N por orden A']];
-  a.rows.forEach((r,i)=>{
-   const j=i+2,c=r.choice,p=r.param,d=r.dc,baseIEC=d.ratings?.get(c?.ph.w.awg);
-   const formula=(f,v)=>fc(f.replaceAll('#',j),clean(v));
-   const start=spectral.length+1,s=d.spectrum;
-   if(s)for(const order of s.orders){
-    const k=spectral.length+1;
-    spectral.push([r.id,...order.row,
-     fc('-C'+k+'*COS(RADIANS(D'+k+'))-E'+k+'*COS(RADIANS(F'+k+'))-G'+k+'*COS(RADIANS(H'+k+'))',order.re),
-     fc('-C'+k+'*SIN(RADIANS(D'+k+'))-E'+k+'*SIN(RADIANS(F'+k+'))-G'+k+'*SIN(RADIANS(H'+k+'))',order.im),
-     fc('SQRT(I'+k+'^2+J'+k+'^2)',order.neutral)]);
-   }
-   const end=spectral.length,range=col=>"'Espectro N'!"+col+start+':'+col+end;
-   const at=(col,offset=0)=>"'Espectro N'!"+col+(start+offset);
-   rows.push([r.id,...r.design.map(clean),formula(s?'MAX('+['C','E','G'].map(c=>'SQRT(SUMSQ('+range(c)+'))').join(',')+')':'IF(COUNT(AO#,AR#)=2,SQRT(AO#^2+AR#^2),MAX(B#:D#))',r.peak),clean(r.baseN),r.multiplier,formula(s?'SQRT(SUMSQ('+range('K')+'))':'IF(COUNT(AO#,AQ#)=2,3*AQ#,MAX(F#,E#*G#))',r.inN),clean(p.br),clean(p.l),clean(r.V),r.lines.length>1?clean(r.U):'',
-    clean(c?.ph.ft),clean(c?.ph.fg),c?cord(c.ph.w):'',c?cord(c.nn.w):'',clean(c?.ph.w.iz90),clean(c?.ph.cap),clean(c?.nn.w.iz90),clean(c?.nn.cap),
-    formula('IF(COUNT(M#,N#,Q#,R#)=4,AN#*MIN(Q#*M#*N#,R#),"")',c?.ph.amp),
-    formula('IF(COUNT(M#,N#,S#,T#)=4,AN#*MIN(S#*M#*N#,T#),"")',c?.nn.amp),
-    clean(c?.ph.z),clean(c?.nn.z),
-    formula('IF(COUNT(J#,K#,W#,X#)=4,MAX(J#*(AW#*W#+AV#*X#)/(10*K#*AN#),IF(ISNUMBER(L#),2*J#*AW#*W#/(10*L#*AN#),0)),"")',c?.drop),
-    clean(r.worst),formula('IF(COUNT(Y#,Z#)=2,Y#+Z#,"")',c?c.drop+r.worst:NaN),
-    clean(r.peak),clean(r.inN),clean(c?.drop),
-    fc((c?'IF(AND(COUNT(Y#,AB#,AC#,AD#,U#,V#,AL#,AM#)=8,EXACT(O#,AJ#),EXACT(P#,AK#),ABS(E#-AB#)<1E-7,ABS(H#-AC#)<1E-7,ABS(Y#-AD#)<1E-7,ABS(U#-AL#)<1E-7,ABS(V#-AM#)<1E-7,AN#=AX#,IF(ISNUMBER(BF#),AND(ABS(BF#-BH#)<1E-7,AN#*BG#>=MAX(H#,I#)),BH#=""),IF(ISNUMBER(AS#),AND(ABS(AS#-AY#)<1E-7,AP#=AZ#,ISNUMBER(AU#),AO#<=AU#,BA#<=BB#),AY#="")),"COINCIDE","DIFIERE")':'"PENDIENTE"').replaceAll('#',j),c?'COINCIDE':'PENDIENTE'),
-    [...r.issues,...r.notes].join(' · ')||'Contraste preliminar',clean(p.limit),r.basePE?cord(r.basePE):'',r.source,c?cord(c.ph.w):'',c?cord(c.nn.w):'',clean(c?.ph.amp),clean(c?.nn.amp),clean(d.count),clean(d.il),clean(d.i3),clean(d.trip),clean(d.ih),
-    formula('IF(COUNT(AO#,AQ#)=2,IF(AND(AO#>0,AQ#>=0,AQ#<=AO#*0.5),CHOOSE(MAX(1,ROUNDUP(20*AQ#/AO#-1E-12,0)),0.99,0.98,0.96,0.93,0.89,0.86,0.82,0.78,0.74,0.71),""),"")',d.k),
-    clean(baseIEC),formula('IF(COUNT(AS#,AT#,AN#)=3,AS#*AT#*AN#,"")',d.k*baseIEC*d.count),
-    formula(s?at('K'):'IF(ISNUMBER(AO#),0,H#)',r.fundamentalN),formula(s?'MAX('+['C','E','G'].map(c=>at(c)).join(',')+')':'IF(ISNUMBER(AO#),AO#,E#)',r.fundamental),
-    clean(d.count),clean(d.k),clean(d.i3),formula('IF(ISNUMBER(AO#),SQRT(E#^2+H#^2/3),"" )',d.harmonic?Math.hypot(d.rms,d.inN/Math.sqrt(3)):NaN),formula('IF(ISNUMBER(AT#),AT#*AN#,"")',baseIEC*d.count),d.evidence||'',d.layout||'',d.geometry||'',s?fc(at('K',s.orders.findIndex(o=>o.row[0]===3)),s.third):'',clean(d.limits?.get(c?.ph.w.awg)),clean(s?.third)]);
-  });
-  return {Alimentadores:rows,...(spectral.length>1?{'Espectro N':spectral}:{})};
- }
- return {decode,calculate,selection,branch,route,routes,mount,save,sheets,workbook,label};
-})();
-
-
-function readProject(d){
- const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
- if(!record(d)||!record(d.project)||!Array.isArray(d.circuits)||
-    (d.assemblies!==undefined&&!Array.isArray(d.assemblies)))throw Error('Formato de proyecto no reconocido.');
- const ids=new Set();
- const circuits=d.circuits.map((item,i)=>{
-  if(item?.cu14!=null&&(!record(item.cu14)||typeof item.cu14.awg!=='string'||typeof item.cu14.ref!=='string'||item.cu14.ref.length>60||!['t','q','term','ue','poles'].every(k=>Number.isFinite(item.cu14[k]))))throw Error('Perfil Cu inválido.');
-  if(!record(item))throw Error('Circuito inválido en fila '+(i+1));
-  const c={...defaults(),...item,qty:item.qty??'',connection:item.connection??''};
-  if(!/^[a-z0-9_-]{1,80}$/i.test(String(c.id))||typeof c.id!=='string'||ids.has(c.id)||c.id in Object.prototype)c.id=crypto.randomUUID();
-  ids.add(c.id);
-  for(const key of ['name','type','connection','source','notes']){
-   if(c[key]==null)c[key]='';
-   if(typeof c[key]!=='string')throw Error('Texto inválido en circuito '+(i+1));
-  }
-  for(const key of ['continuous','locked','scVerified']){
-   if(c[key]!==undefined&&typeof c[key]!=='boolean')throw Error('Indicador inválido en circuito '+(i+1));
-  }
-  for(const key of numericFields()){
-   const v=c[key];
-   if(v==null||v===''){c[key]='';continue}
-   if(!['string','number'].includes(typeof v)||!String(v).trim()||!Number.isFinite(Number(v)))throw Error('Dato numérico inválido en circuito '+(i+1));
-   c[key]=Number(v);
-  }
-  return c;
- });
- const assemblies=(d.assemblies??initialAssemblies).map(a=>{
-  if(!record(a)||['or','level','code','rev','url'].some(k=>typeof (a[k]??'')!=='string')||
-     (a.url&&!/^https:\/\//i.test(a.url)))throw Error('Referencia de armado inválida. Usa enlaces HTTPS.');
-  return {...a};
- });
- const project={...blankProject,...d.project};
- project.start=project.start||project.startDate||'';
- project.or=project.or||project.operator||'';
- for(const [key,value] of Object.entries(project)){
-  if(/^g(Check[0-5]|Sample)$/.test(key)&&typeof value!=='boolean')throw Error('Indicador de tierra inválido.');
-  if(key==='gRaw'&&(typeof value!=='string'||value.length>100000||value.split('\n').length>1001))throw Error('Registro Wenner inválido o demasiado extenso.');
-  if(key==='_balBefore')continue;
-  if(value!=null&&!['number','string','boolean'].includes(typeof value))throw Error('Campo de proyecto inválido.');
- }
- for(const key of ['phases','vLN','vLL','freq','designTemp','altitude','txKVA','iccMax','accounts','reservePct']){
-  if(project[key]!=null&&project[key]!==''&&!Number.isFinite(Number(project[key])))throw Error('Revisa el dato numérico '+key);
- }
- R16.validate(project);R15.checkImport(project,circuits);Demand19.decode(project);Feed20.decode(project);
- if(d.studio!==undefined){if(circuits.some((c,i)=>c.id!==d.circuits[i].id))throw Error('El respaldo contiene identificadores de circuito ambiguos.');return {project,circuits,assemblies,studio:Studio.validate(d.studio,circuits)}}
- return {project,circuits,assemblies};
-}
-function numericFields(){return ['qty','w','pf','length','ampacity','tempFactor','groupFactor','breaker','isc','icu','r','x','vdLimit']}
-function loadState(){
- if(Studio.localReview)return;
- try{
-  storedProject=localStorage.getItem(projectStorageKey);
-  if(storedProject!==null)state=readProject(JSON.parse(storedProject));
- }catch(e){
-  saveBlocked=true;
-  saveNotice('No se pudo leer el proyecto local. Se bloqueó el autoguardado para conservarlo. Descarga tus cambios en JSON antes de salir.');
- }
-}
-async function persist({reset=false}={}){
- if($('ayorkProgressBar'))queueMicrotask(updateProjectProgress);
- proposal=null;
- if($('balanceProposal'))$('balanceProposal').textContent='';
- if(Studio.localReview){saveNotice('Cambios privados en memoria. Descarga un JSON o guarda una copia del equipo.');return false}
- if(!navigator.locks){saveNotice('Este contexto del navegador no permite el guardado seguro entre pestañas. Exporta un respaldo JSON.');return false}
- try{
-  const draft=JSON.stringify(state);
-  return await navigator.locks.request(projectStorageKey,()=>{
-   if(localStorage.getItem(projectStorageKey)!==storedProject){
-    saveNotice('Otra pestaña cambió el proyecto guardado. Los cambios de esta pestaña siguen en memoria.',true);
-    return false;
-   }
-   if(saveBlocked&&!reset)return false;
-   localStorage.setItem(projectStorageKey,draft);
-   storedProject=draft;
-   saveBlocked=false;
-   saveNotice('');
-   return true;
-  });
- }catch(e){
-  saveNotice('Cambios sin guardar. Descarga un respaldo JSON antes de cerrar esta pestaña.');
-  return false;
- }
-}
-function syncProjectExtras(p){
- const fields={zTemp:'designTemp',zAlt:'altitude',zSal:'salinity',zOr:'or',zTx:'txKVA',zIcc:'iccMax',zAccounts:'accounts',zStart:'start',zReserve:'reservePct'};
- for(const [id,key] of Object.entries(fields))if($(id))$(id).value=p[key]??(key==='reservePct'?20:'');
- if($('zBill'))$('zBill').checked=p.billConfirmed===true;
-}
-function projectRead({save=true}={}){const p=state.project;
- const supply=[p.phases,p.vLN,p.vLL,p.sequence].join('|');const map={retService:'retService',retFeeder:'retFeeder',retBasis:'retBasis',retAct:'retAct',retNL:'retNL',retNRule:'retNRule',retIz:'retIz',retHarm:'retHarm',retBoard:'retBoard',retBus:'retBus',retMain:'retMain',retBreak:'retBreak',retChange:'retChange',retRisk:'retRisk',retAssume:'retAssume',retExcept:'retExcept',retI:'retI',retGen:'retGen',docClient:'docClient',docCode:'docCode',docRev:'docRev',pName:'name',pDept:'dept',pCity:'city',pAddress:'address',pOR:'or',pDesigner:'designer',pLicense:'license',pAccounts:'accounts',pCapacity:'capacity',pType:'type',pStart:'start',pStage:'stage',phases:'phases',vLN:'vLN',vLL:'vLL',freq:'freq',sequence:'sequence',earthing:'earthing',demandFactor:'demandFactor',demandRef:'demandRef',demandNote:'demandNote',soilRho:'soilRho',rodL:'rodL',rodD:'rodD',earthFault:'earthFault',earthTime:'earthTime',earthMeasured:'earthMeasured'};
- Object.entries(map).forEach(([id,k])=>{const el=$(id);if(el)p[k]=el.value});p.accounts=n(p.accounts)||0;p.phases=p.phases===''?'':n(p.phases);
- if(supply!==[p.phases,p.vLN,p.vLL,p.sequence].join('|'))Ground.invalidate(); if(supply!==[p.phases,p.vLN,p.vLL,p.sequence].join('|')){p.retBasis='';$('retBasis').value='';p.billConfirmed=false;state.circuits.forEach(c=>c.scVerified=false)}
- p.operator=p.or;p.startDate=p.start;syncProjectExtras(p);const saving=save?persist():undefined;renderAll();return saving}
-function projectWrite(){MeshStudy.clear();R15.mount(true);R16.mount(true);restorePV();const p=state.project;syncProjectExtras(p);const map={retService:'retService',retFeeder:'retFeeder',retBasis:'retBasis',retAct:'retAct',retNL:'retNL',retNRule:'retNRule',retIz:'retIz',retHarm:'retHarm',retBoard:'retBoard',retBus:'retBus',retMain:'retMain',retBreak:'retBreak',retChange:'retChange',retRisk:'retRisk',retAssume:'retAssume',retExcept:'retExcept',retI:'retI',retGen:'retGen',docClient:'docClient',docCode:'docCode',docRev:'docRev',pName:'name',pDept:'dept',pCity:'city',pAddress:'address',pOR:'or',pDesigner:'designer',pLicense:'license',pAccounts:'accounts',pCapacity:'capacity',pType:'type',pStart:'start',pStage:'stage',phases:'phases',vLN:'vLN',vLL:'vLL',freq:'freq',sequence:'sequence',earthing:'earthing',demandFactor:'demandFactor',demandRef:'demandRef',demandNote:'demandNote',soilRho:'soilRho',rodL:'rodL',rodD:'rodD',earthFault:'earthFault',earthTime:'earthTime',earthMeasured:'earthMeasured'};Object.entries(map).forEach(([id,k])=>{if($(id))$(id).value=p[k]??''});renderAll()}
+        { "id": "600HOA", "k1": 0.111147, "k2": 1.008, "k3": -0.24, "k4": 0, "k5": 0, "k6": -3.895E-09, "k7": 0.000001641, "k8": -0.000mandRef',demandNote:'demandNote',soilRho:'soilRho',rodL:'rodL',rodD:'rodD',earthFault:'earthFault',earthTime:'earthTime',earthMeasured:'earthMeasured'};Object.entries(map).forEach(([id,k])=>{if($(id))$(id).value=p[k]??''});renderAll()}
 // RETIE 40284/2026 · Libro 3. Un solo tablero y un alimentador común.
 function routeCheck(p,drop){
  const service=gNum(p.retService),feeder=gNum(p.retFeeder);
@@ -3796,12 +2470,12 @@ const Studio=(()=>{
   for(const k of ['stVersions','stRole','stTarget','stCommands','stDraft'])$(k).textContent='';
   for(const k of ['opAsset','opSignals','opOrders','opCopies','opSummary','opVersion','opMsg','opHint'])$(k).replaceChildren();
   $('opOrder').reset();$('opSensor').reset();$('opCreate').open=$('opAdd').open=false;
-  clearManagement23();$('stAccounts22').hidden=false;$('stWork').hidden=true;$('stNote').value='';$('stJoin').hidden=$('stKey').hidden=false;
+  resetProjects24();clearManagement23();$('stAccounts22').hidden=false;$('stWork').hidden=true;$('stNote').value='';$('stJoin').hidden=$('stKey').hidden=false;
  }
  function review(){
   const {me,versions}=room,last=versions.at(-1),editor=me.role==='editor',reader=me.role==='lector',open=last&&last.status!=='Aprobada';
   $('stAccounts22').hidden=true;$('stWork').hidden=false;$('stJoin').hidden=$('stKey').hidden=true;
-  $('stRole').textContent=me.team+' / '+me.user+' · '+me.role;
+  $('stRole').textContent=me.team+' / '+me.user+' · '+me.role+(me.projectName?' · '+me.projectName:'');
   if(me.manager!==true)clearManagement23();
   else $('manage23').hidden=false;
   $('stPreview').hidden=!editor;preview();controls();
@@ -3984,7 +2658,7 @@ const Studio=(()=>{
    if(!room||!active||!localReview)return;
    const n=++seq,session=room,sensor=active.id,target=active.asset;
    try{
-    const res=await fetch('/review',{method:'POST',redirect:'error',credentials:'same-origin',signal:AbortSignal.timeout(12000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({op:'series',target,payload:{sensor}})});
+    const res=await fetch('/review',{method:'POST',redirect:'error',credentials:'same-origin',signal:AbortSignal.timeout(12000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({op:'series',project:project24,target,payload:{sensor}})});
     const r=await res.json();if(n!==seq||session!==room)return;
     if(res.status===401||res.status===403){logout();$('stResponse').textContent='Acceso finalizado.';return}
     if(!res.ok)throw Error();
@@ -4058,7 +2732,7 @@ const Studio=(()=>{
   const temp=s.unit==='°C',mac=p.mac.replace(/[:-]/g,'').toUpperCase(),ip=p.host.split('.');
   if(!/^[0-9A-F]{12}$/.test(mac)||/^0{12}$/.test(mac)||ip.length!==4||ip.some(v=>!/^([1-9]\d{0,2}|0)$/.test(v)||+v>255)||![10].includes(+ip[0])&&!(+ip[0]===192&&+ip[1]===168)&&!(+ip[0]===172&&+ip[1]>=16&&+ip[1]<=31)||+ip[3]===0||+ip[3]===255)return alert('Verifica la IPv4 privada y la MAC base.');
   if(p.verified&&!p.checkRef)return alert('Registra una referencia del acta antes de marcar el canal verificado.');
-  saveFile({...envelope(s),team:room.me.team,project:room.versions.at(-1).model.id,protocol:'shelly',
+  saveFile({...envelope(s),team:room.me.team,project:room.versions.at(-1).model.id,...(project24!=='general'?{workspace:project24}:{}),protocol:'shelly',
    host:p.host,port:80,mac,model:temp?'SNSN-0043X':'SPEM-003CEBEU',component:temp?p.component:'em:0',
    field:temp?'tC':p.field,period:s.seconds,verified:!!p.verified,checkRef:p.verified?p.checkRef:''},'AYORK-'+id);
   $('opMsg').textContent='Archivo listo. En la consola usa probar AYORK-'+id+'.json antes de guardar muestras.';
@@ -4121,10 +2795,10 @@ const Studio=(()=>{
  function postReview(body){
   return fetch('/review',{method:'POST',redirect:'error',credentials:'same-origin',headers:{
    'Content-Type':'application/json',Authorization:'Bearer '+token
-  },body:JSON.stringify(body)});
+  },body:JSON.stringify({...body,project:project24||undefined})});
  }
  async function exportHistory(){
-  if(!localReview||busy||!room)return;
+  if(!localReview||busy||!room?.me.project)return;
   busy=true;
   const session=token,status=$('stResponse');
   $('stHistory').disabled=true;
@@ -4160,9 +2834,9 @@ const Studio=(()=>{
   finally{busy=false;$('stHistory').disabled=false}
  }
  async function request(op,payload){
-  if(!localReview||busy)return;
+  if(!localReview||busy||(!project24&&op!=='exit'))return;
   const model=op==='submit'?snapshot():undefined;
-  if(model&&!confirm('¿Compartir la ficha de ingeniería de '+model.name+' con '+room.me.team+'? Revisa la vista previa antes del envío.'))return;
+  if(model&&!confirm('¿Compartir la ficha de ingeniería de '+model.name+' en '+room.me.projectName+'? Revisa la vista previa antes del envío.'))return;
   if(op==='approve'&&!confirm('¿Aprobar la ficha V'+room.versions.length+'? Esta decisión interna no certifica la instalación.'))return;
   busy=true;
   const status=payload?$('opMsg'):$('stResponse');status.textContent='Consultando…';
@@ -4171,13 +2845,16 @@ const Studio=(()=>{
    const res=await postReview({op,model,payload,epoch:room?.epoch,target:payload?$('opAsset').value:$('stTarget').value,note:$('stNote').value.trim(),version:room?.versions.length||0,revision:room?.revision||'',count:room?.versions.at(-1)?.comments.length||0});
    const result=await res.json();
    if(res.status===401){logout();$('stResponse').textContent='Sesión inválida o revocada.';return}
+   if(res.status===403&&result==='Proyecto no disponible para esta cuenta.'){
+    project24='';$('pickProject24').value='';clearScope24();$('projectStatus24').textContent='El acceso cambió. Actualiza la lista de proyectos.';return;
+   }
    if(!res.ok)throw Error(result);
    if(op==='copyRead'){readProject(result.body);saveFile(result.body,'AYORK-copia-'+payload.seq);status.textContent='Copia descargada. Puedes abrirla desde Informes.';return}
    if(op==='series'){saveFile({...envelope(result.sensor),samples:result.rows},'AYORK-serie-'+result.sensor.id);status.textContent='Descargadas las últimas '+result.rows.length+' muestras.';return}
    if(op==='exit'){logout();status.textContent='Sesión finalizada.';return}
    room=result;updateProjectProgress();clearTimeout(expiry);
    expiry=setTimeout(()=>{logout();status.textContent='Sesión vencida.'},Math.max(0,room.me.expires-Date.now()));
-   if(op!=='read'&&!payload)$('stNote').value='';review();
+   if(op!=='read'&&!payload)$('stNote').value='';renderScope24();
    if(op==='copySave')$('opCopies').selectedIndex=0;
    status.textContent=payload?'Registro guardado en el equipo.':'Historial actualizado. Las decisiones solo aplican a la ficha publicada.';
   }catch(e){status.textContent=e.message;if(op==='exit')logout()}
@@ -4207,7 +2884,7 @@ const Studio=(()=>{
     token=result.token;
    }catch(error){status.textContent=error.message;return}
    finally{busy=false}
-   await request('read');
+   await workspace24();
   };
  }
  let managementBusy23=false,nextUsers23='',managementEpoch23=0;
@@ -4289,7 +2966,144 @@ const Studio=(()=>{
  $('hideSecret23').onclick=hideSecret23;
  $('invite23').onsubmit=event=>{event.preventDefault();requestManagement23({op:'invite',...Object.fromEntries(new FormData(event.target))})};
 
- $('stJoin').onclick=()=>{if(!busy){token=$('stKey').value.trim();$('stKey').value='';request('read')}};
+ let project24='',presence24=null,nextAccess24=null,accessUser24='',projectChanging24=false,accessSequence24=0;
+ function projectState24(){
+  return {versions:[],sensors:[],orders:[],copies:[],units:[],epoch:0,revision:'',me:{...presence24,role:'lector',project:null}};
+ }
+ function resetProjects24(){
+  project24='';presence24=null;nextAccess24=null;accessUser24='';accessSequence24++;
+  for(const key of ['accessRows24','grantRows24','pickProject24','projectStatus24'])$(key).replaceChildren();
+  $('projectHistory24').open=$('projectAdmin24').open=false;
+  $('olderAccess24').hidden=true;
+  for(const key of ['access24','grant24','addProject24'])$(key).reset();
+ }
+ async function postProject24(body){
+  const credential=token;
+  const response=await fetch('/project',{method:'POST',redirect:'error',credentials:'same-origin',headers:{
+   'Content-Type':'application/json',Authorization:'Bearer '+credential
+  },body:JSON.stringify(body)});
+  const data=await response.json();
+  if(credential!==token)throw Error('La sesión cambió.');
+  if(response.status===401){logout();throw Error('Inicia sesión de nuevo.')}
+  if(!response.ok)throw Error(typeof data==='string'?data:'No se pudo consultar el proyecto.');
+  return data;
+ }
+ function displayProject24(){
+  const active=Boolean(room?.me.project);
+  $('opPanel').hidden=!active;
+  $('stHistory').disabled=!active;
+  $('projectAdmin24').hidden=room?.me.manager!==true;
+  $('otherUser24').hidden=room?.me.manager!==true;
+ }
+ function clearScope24(){
+  Trend.clear();$('opOrder').reset();$('opSensor').reset();$('stNote').value='';
+  room=projectState24();
+  renderScope24();
+ }
+ function renderScope24(){
+  review();
+  displayProject24();
+ }
+ async function workspace24(){
+  if(!token||busy||projectChanging24)return;
+  busy=true;
+  const status=$('projectStatus24');
+  try{
+   const catalog=await postProject24({op:'list'});
+   presence24=catalog.me;
+   const pick=$('pickProject24');
+   pick.replaceChildren(...catalog.projects.map(item=>new Option(item.label+' · '+item.role,item.id)));
+   pick.disabled=!catalog.projects.length;
+   pick.value=catalog.projects.some(x=>x.id===project24)?project24:catalog.projects[0]?.id||'';
+   project24=pick.value;
+   clearScope24();
+   clearTimeout(expiry);
+   expiry=setTimeout(()=>{logout();$('stResponse').textContent='Sesión vencida.'},Math.max(0,presence24.expires-Date.now()));
+   status.textContent=project24?'':'Todavía no tienes permisos sobre un proyecto. Puedes consultar tus accesos.';
+  }catch(error){status.textContent=error.message;return}
+  finally{busy=false}
+  if(project24)await request('read');
+ }
+ $('pickProject24').onchange=async e=>{
+  if(busy||projectChanging24){e.target.value=project24;return}
+  project24=e.target.value;
+  $('projectStatus24').textContent='';
+  clearScope24();
+  if(project24)await request('read');
+ };
+ $('reloadProjects24').onclick=workspace24;
+ async function updateAccess24(older=false){
+  const box=$('accessRows24'),status=$('projectStatus24');
+  const name=$('otherUser24').hidden?'':$('access24').elements.user.value.trim();
+  const sequence=++accessSequence24;
+  try{
+   const result=await postProject24({op:'access',user:older?accessUser24:name||undefined,before:older?nextAccess24:undefined});
+   if(sequence!==accessSequence24)return;
+   if(!older)box.replaceChildren();
+   accessUser24=result.user;nextAccess24=result.next;
+   $('olderAccess24').hidden=!nextAccess24;
+   if(!result.rows.length)box.textContent='Sin accesos registrados.';
+   for(const row of result.rows){
+    const item=document.createElement('p');
+    item.className='check';
+    item.textContent=result.user+' · '+row.stamp+' · '+row.kind+(row.project?' · '+row.project:'');
+    box.append(item);
+   }
+  }catch(error){if(sequence===accessSequence24)status.textContent=error.message}
+ }
+ $('access24').onsubmit=e=>{e.preventDefault();updateAccess24()};
+ $('olderAccess24').onclick=()=>{if(nextAccess24)updateAccess24(true)};
+ async function catalogProjects24(){
+  const result=await postProject24({op:'catalog'}),picker=$('grant24').elements.project,former=picker.value;
+  picker.replaceChildren(...result.projects.filter(p=>p.restricted).map(p=>new Option(p.label,p.id)));
+  if([...picker.options].some(o=>o.value===former))picker.value=former;
+  $('restrict24').hidden=result.projects.some(p=>p.id==='general'&&p.restricted);
+ }
+ async function roster24(){
+  const area=$('grantRows24'),key=$('grant24').elements.project.value;
+  area.replaceChildren();
+  if(!key)return;
+  const result=await postProject24({op:'roster',project:key});
+  for(const row of result.rows){
+   const item=document.createElement('p');
+   item.className='check';
+   item.textContent=row.user+' · '+row.role+(!row.enabled?' · Suspendido':row.role!=='lector'&&row.role!==row.teamRole?' · Requiere actualizar el permiso':'');
+   area.append(item);
+  }
+  if(!result.rows.length)area.textContent='Este proyecto aún no tiene permisos asignados.';
+ }
+ async function changeProject24(body){
+  if(projectChanging24||busy)return;
+  projectChanging24=true;
+  const status=$('projectStatus24');
+  try{
+   await postProject24(body);
+   await catalogProjects24();
+   if(body.op==='create'||body.op==='restrict')$('grant24').elements.project.value=body.project;
+   await roster24();
+   status.textContent='Cambio guardado.';
+  }catch(error){status.textContent=error.message;return}
+  finally{projectChanging24=false}
+  if(body.op==='restrict'||body.user?.toLowerCase()===presence24?.user.toLowerCase())await workspace24();
+ }
+ $('projectAdmin24').ontoggle=()=>{if($('projectAdmin24').open)catalogProjects24().catch(e=>$('projectStatus24').textContent=e.message)};
+ $('addProject24').onsubmit=e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target));
+  changeProject24({op:'create',project:data.project.trim().toLowerCase(),label:data.label});
+ };
+ $('restrict24').onclick=()=>{
+  if(confirm('¿Restringir el espacio existente? Las revisiones se conservan y solo serán accesibles a los usuarios con permiso asignado.'))
+   changeProject24({op:'restrict',project:'general',label:'Proyecto compartido existente'});
+ };
+ $('grant24').onsubmit=e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target));
+  changeProject24({op:'grant',project:data.project,user:data.user.trim(),role:data.role||null});
+ };
+ $('showGrants24').onclick=()=>roster24().catch(e=>$('projectStatus24').textContent=e.message);
+
+ $('stJoin').onclick=()=>{if(!busy){token=$('stKey').value.trim();$('stKey').value='';workspace24()}};
  $('stRefresh').onclick=()=>request('read');
  $('stExit').onclick=()=>request('exit');
  $('stCommands').onclick=e=>{if(e.target.dataset.op)request(e.target.dataset.op)};
@@ -5570,7 +4384,7 @@ function exportWorkbook18(){
  });
  const totalFormula=(col,value)=>fc(limit>1?'SUM(Circuitos!'+col+'2:'+col+limit+')':'0',value);
  const control=[
-  ['AYORK · Cotejo de ingeniería','Edición R23 · Prediseño'],
+  ['AYORK · Cotejo de ingeniería','Prediseño'],
   ['Proyecto',p.name||'Proyecto sin nombre'],['Código',p.docCode||'AYORK'],['Revisión',p.docRev||'01'],['Identificador de emisión',issue],
   ['ΔV acometida (%)',finite(svc.service)],['ΔV alimentador (%)',finite(svc.feeder)],['Soporte del recorrido',p.retBasis||''],['Fases disponibles',n(p.phases)],
   ['Potencia instalada (W)',totalFormula('X',t.P)],['Potencia instalada (VA)',totalFormula('Y',t.S)],['Circuitos con corriente válida',fc(limit>1?'COUNT(Circuitos!Z2:Z'+limit+')':'0',t.valid)],
@@ -6353,7 +5167,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   const _ft=content.querySelector('.footer');
   (_ft||content).insertAdjacentHTML(_ft?'beforebegin':'beforeend',`
    <section class="page" id="about">
-    <div class="head"><div><div class="eyebrow">Identidad institucional</div><h1>Acerca de AYORK</h1><p>AYORK 2.0 · R23 · Ingeniería eléctrica y documentación de prediseño para Colombia.</p></div></div>
+    <div class="head"><div><div class="eyebrow">Identidad institucional</div><h1>Acerca de AYORK</h1><p>AYORK · Ingeniería eléctrica y documentación de prediseño para Colombia.</p></div></div>
     <div class="ayork-about-hero">
      <div class="ayork-about-hero-logo">${logoSrc}</div>
      <div class="ayork-hero-copy">
