@@ -404,9 +404,9 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
   <div class="field"><label>Operador de red (confirmar factura)</label><input id="pOR" placeholder="Operador de red"></div>
   <div class="field"><label>Diseñador responsable</label><input id="pDesigner" placeholder="Nombre completo"></div>
   <div class="field"><label>Matrícula profesional</label><input id="pLicense" placeholder="Número y consejo"></div>
-  <div class="field"><label>Número de cuentas de energía</label><input id="pAccounts" type="number" min="1" step="1" value="1"></div>
+  <div class="field"><label>Número de cuentas de energía</label><input id="pAccounts" type="number" min="1" step="1"></div>
   <div class="field"><label>Capacidad instalable estimada (kVA)</label><input id="pCapacity" type="number" min="0" step=".01" placeholder="No confundir con demanda"></div>
-  <div class="field"><label>Tipo de instalación</label><select id="pType"><option value="residencial">Residencial básica</option><option value="multifamiliar">Edificación multifamiliar / agrupación</option><option value="especial">Instalación especial</option><option value="publica">Atención al público / alta concentración</option><option value="urbanizacion">Urbanización / agrupación de edificaciones</option><option value="educacion">Institución de enseñanza</option><option value="grandesuperficies">Gran superficie</option><option value="generacion">Incluye generación FNCER</option></select></div>
+  <div class="field"><label>Tipo de instalación</label><select id="pType"><option value="">Seleccionar uso</option><option value="residencial">Residencial básica</option><option value="multifamiliar">Edificación multifamiliar / agrupación</option><option value="especial">Instalación especial</option><option value="publica">Atención al público / alta concentración</option><option value="urbanizacion">Urbanización / agrupación de edificaciones</option><option value="educacion">Institución de enseñanza</option><option value="grandesuperficies">Gran superficie</option><option value="generacion">Incluye generación FNCER</option></select></div>
   <div class="field"><label>Fecha de inicio de obra</label><input id="pStart" type="date"></div>
   <div class="field"><label>Etapa declarada (manual)</label><select id="pStage"><option>Prediseño</option><option>Diseño básico</option><option>Diseño detallado</option><option>Construcción</option><option>As-built</option></select></div>
  </div><div id="scopeResult" class="notice" style="margin-top:16px"></div></div>
@@ -437,7 +437,7 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
   <div class="field"><label>Tensión fase-neutro (V)</label><input id="vLN" type="number" min="1" step=".1" placeholder="Ej. 120"></div>
   <div class="field"><label>Tensión fase-fase (V)</label><input id="vLL" type="number" min="1" step=".1" placeholder="Ej. 208"></div>
   <div class="field"><label>Frecuencia (Hz)</label><input id="freq" type="number" min="1" step=".1" placeholder="Dato de suministro"></div>
-  <div class="field"><label>Secuencia / ángulo fases</label><select id="sequence"><option value="ABC">ABC (A=0°, B=-120°, C=+120°)</option><option value="ACB">ACB (A=0°, C=-120°, B=+120°)</option><option value="SPLIT">Split-phase (A=0°, B=180°)</option></select></div>
+  <div class="field"><label>Secuencia / ángulo fases</label><select id="sequence"><option value="">Seleccionar secuencia</option><option value="ABC">ABC (A=0°, B=-120°, C=+120°)</option><option value="ACB">ACB (A=0°, C=-120°, B=+120°)</option><option value="SPLIT">Split-phase (A=0°, B=180°)</option></select></div>
   <div class="field"><label>Régimen de conexión a tierra</label><select id="earthing"><option value="">Seleccionar según suministro</option><option>TN-S</option><option>TN-C-S</option><option>TT</option><option>IT</option><option>Otro / por confirmar</option></select></div>
  </div><p class="hint">No se asignan tensiones automáticamente por municipio. Registra las tensiones de la factura, certificación del operador o medición.</p></div>
  <div class="panel" style="margin-top:16px"><h3>Demanda y simultaneidad</h3><div class="formgrid">
@@ -775,7 +775,7 @@ const initialAssemblies=[
  {or:'CENS / referencia EPM',level:'MT 7,62 kV',code:'NC-RA3-404',rev:'Rev. 0 · 2020 · revalidar',url:'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/estructuras-homologadas-7.6kv/NC-RA3-404.pdf'},
  {or:'Enel Colombia',level:'BT',code:'LA320',rev:'Rev. 2 · 17/06/2019 · revalidar',url:'https://likinormas.enelcol.com.co/node/429/pdfla320-circuito-secundario-sencillo-en-conductor-trenzado-construccion-en-line'}
 ];
-const blankProject={name:'',dept:'',city:'',address:'',or:'',designer:'',license:'',accounts:1,capacity:'',type:'residencial',start:'',stage:'Prediseño',phases:'',vLN:'',vLL:'',freq:'',sequence:'ABC',earthing:'',demandFactor:'',demandRef:'',demandNote:'',soilRho:'',rodL:'',rodD:'',earthFault:'',earthTime:'',earthMeasured:''};
+const blankProject={name:'',dept:'',city:'',address:'',or:'',designer:'',license:'',accounts:'',capacity:'',type:'',start:'',stage:'Prediseño',phases:'',vLN:'',vLL:'',freq:'',sequence:'',earthing:'',demandFactor:'',demandRef:'',demandNote:'',soilRho:'',rodL:'',rodD:'',earthFault:'',earthTime:'',earthMeasured:''};
 let state={project:{...blankProject},circuits:[],assemblies:initialAssemblies.map(x=>({...x}))},proposal=null;
 const types=['Iluminación','Tomacorrientes','Cocina','Lavandería','Electrodoméstico fijo','Estufa','Secadora','Aire acondicionado','Motor / bomba','Otro'];
 const defaults=()=>({id:crypto.randomUUID(),name:'Circuito nuevo',type:'Otro',qty:1,w:0,pf:'',connection:'AN',phase:'A',length:'',continuous:false,ampacity:'',tempFactor:'',groupFactor:'',breaker:'',icu:'',isc:'',r:'',x:'',vdLimit:'',source:''});
@@ -1664,7 +1664,7 @@ function sky(id){
 }
 function solar(){
  if(!$('sun16')||!$('pv14grid'))return;
- const G=+$('irr16').value,T=+$('temp16').value,coef=N($('coef16').value),base=['solKwh','solHsp','solPr','solPanelW','solVmp','solVoc','pvNs','pvBeta','pvTemp','pvMax'].map(k=>$(k).value),raw=take14(),v=solar14(base,raw);
+ const G=N($('irr16').value),T=N($('temp16').value),coef=N($('coef16').value),base=['solKwh','solHsp','solPr','solPanelW','solVmp','solVoc','pvNs','pvBeta','pvTemp','pvMax'].map(k=>$(k).value),raw=take14(),v=solar14(base,raw);
  const dc=v.mp?v.mp*v.np*v.ns*N(base[3])/1000:NaN,kw=coef<0&&coef>=-2?dc*G/1000*(1+coef*(T-25)/100):NaN;
  const grid=raw.grid==='si',sun=G/1200;
  let s=start('Producción fotovoltaica · escenario instantáneo',294)+sky('sunny')+txt(20,28,'SOLAR   /   '+G+' W/m²   ·   '+T+' °C')+txt(680,28,'CC '+F(kw)+' kW','#ffcf73','end');
@@ -2693,12 +2693,12 @@ async function persist({reset=false}={}){
 }
 function syncProjectExtras(p){
  const fields={zTemp:'designTemp',zAlt:'altitude',zSal:'salinity',zOr:'or',zTx:'txKVA',zIcc:'iccMax',zAccounts:'accounts',zStart:'start',zReserve:'reservePct'};
- for(const [id,key] of Object.entries(fields))if($(id))$(id).value=p[key]??(key==='reservePct'?20:'');
+ for(const [id,key] of Object.entries(fields))if($(id))$(id).value=p[key]??'';
  if($('zBill'))$('zBill').checked=p.billConfirmed===true;
 }
 function projectRead({save=true}={}){const p=state.project;
  const supply=[p.phases,p.vLN,p.vLL,p.sequence].join('|');const map={retService:'retService',retFeeder:'retFeeder',retBasis:'retBasis',retAct:'retAct',retNL:'retNL',retNRule:'retNRule',retIz:'retIz',retHarm:'retHarm',retBoard:'retBoard',retBus:'retBus',retMain:'retMain',retBreak:'retBreak',retChange:'retChange',retRisk:'retRisk',retAssume:'retAssume',retExcept:'retExcept',retI:'retI',retGen:'retGen',docClient:'docClient',docCode:'docCode',docRev:'docRev',pName:'name',pDept:'dept',pCity:'city',pAddress:'address',pOR:'or',pDesigner:'designer',pLicense:'license',pAccounts:'accounts',pCapacity:'capacity',pType:'type',pStart:'start',pStage:'stage',phases:'phases',vLN:'vLN',vLL:'vLL',freq:'freq',sequence:'sequence',earthing:'earthing',demandFactor:'demandFactor',demandRef:'demandRef',demandNote:'demandNote',soilRho:'soilRho',rodL:'rodL',rodD:'rodD',earthFault:'earthFault',earthTime:'earthTime',earthMeasured:'earthMeasured'};
- Object.entries(map).forEach(([id,k])=>{const el=$(id);if(el)p[k]=el.value});p.accounts=n(p.accounts)||0;p.phases=p.phases===''?'':n(p.phases);
+ Object.entries(map).forEach(([id,k])=>{const el=$(id);if(el)p[k]=el.value});p.accounts=p.accounts===''?'':n(p.accounts)||0;p.phases=p.phases===''?'':n(p.phases);
  if(supply!==[p.phases,p.vLN,p.vLL,p.sequence].join('|'))Ground.invalidate(); if(supply!==[p.phases,p.vLN,p.vLL,p.sequence].join('|')){p.retBasis='';$('retBasis').value='';p.billConfirmed=false;state.circuits.forEach(c=>c.scVerified=false)}
  p.operator=p.or;p.startDate=p.start;syncProjectExtras(p);const saving=save?persist():undefined;renderAll();return saving}
 function projectWrite(){MeshStudy.clear();R15.mount(true);R16.mount(true);restorePV();const p=state.project;syncProjectExtras(p);const map={retService:'retService',retFeeder:'retFeeder',retBasis:'retBasis',retAct:'retAct',retNL:'retNL',retNRule:'retNRule',retIz:'retIz',retHarm:'retHarm',retBoard:'retBoard',retBus:'retBus',retMain:'retMain',retBreak:'retBreak',retChange:'retChange',retRisk:'retRisk',retAssume:'retAssume',retExcept:'retExcept',retI:'retI',retGen:'retGen',docClient:'docClient',docCode:'docCode',docRev:'docRev',pName:'name',pDept:'dept',pCity:'city',pAddress:'address',pOR:'or',pDesigner:'designer',pLicense:'license',pAccounts:'accounts',pCapacity:'capacity',pType:'type',pStart:'start',pStage:'stage',phases:'phases',vLN:'vLN',vLL:'vLL',freq:'freq',sequence:'sequence',earthing:'earthing',demandFactor:'demandFactor',demandRef:'demandRef',demandNote:'demandNote',soilRho:'soilRho',rodL:'rodL',rodD:'rodD',earthFault:'earthFault',earthTime:'earthTime',earthMeasured:'earthMeasured'};Object.entries(map).forEach(([id,k])=>{if($(id))$(id).value=p[k]??''});renderAll()}
@@ -5185,9 +5185,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   p.innerHTML=`<h3>Corrección del Factor de Potencia (Banco de Condensadores)</h3>
    <p class="hint">Cálculo preliminar de potencia reactiva capacitiva requerida (kVAR) para mejorar el factor de potencia.</p>
    <div class="pfc-grid">
-    <div><label>Potencia activa P (kW)</label><input id="pfcP" type="number" step="0.1" value="10" oninput="calcPFC()"></div>
-    <div><label>FP actual (FP₁)</label><input id="pfc1" type="number" step="0.01" min="0.1" max="0.99" value="0.75" oninput="calcPFC()"></div>
-    <div><label>FP objetivo (FP₂)</label><input id="pfc2" type="number" step="0.01" min="0.1" max="1" value="0.95" oninput="calcPFC()"></div>
+    <div><label>Potencia activa P (kW)</label><input id="pfcP" type="number" step="0.1" oninput="calcPFC()"></div>
+    <div><label>FP actual (FP₁)</label><input id="pfc1" type="number" step="0.01" min="0.1" max="0.99" oninput="calcPFC()"></div>
+    <div><label>FP objetivo (FP₂)</label><input id="pfc2" type="number" step="0.01" min="0.1" max="1" oninput="calcPFC()"></div>
    </div>
    <div id="pfcOut" class="memo-card" style="margin-top:10px"></div>`;
   balSec.append(p);
@@ -5497,7 +5497,7 @@ function restorePV(){
  for(const [id,key] of [['solTariff','tariff'],['solCostWp','costWp']]){
   $(id).value=Number.isFinite(gPos(economics?.[key]))?economics[key]:'';
  }
- if($('coef16'))$('coef16').value='';
+ for(const id of ['irr16','temp16','coef16'])if($(id))$(id).value='';
  calcSolar();
 }
 function recordSolarCase(){
@@ -5594,12 +5594,12 @@ const WIRE_AREA_MM2={
  '14':6.26,'12':8.58,'10':13.6,'8':23.6,'6':32.7,'4':53.2,'2':74.7,'1/0':119.7,'2/0':143.4,'3/0':172.8,'4/0':208.8
 };
 function calcConduit(){
- const size=(document.getElementById('cndSize')||{}).value||'3/4"';
- const awg=(document.getElementById('cndAwg')||{}).value||'12';
+ const size=$('cndSize')?.value;
+ const awg=$('cndAwg')?.value;
  const qty=n((document.getElementById('cndQty')||{}).value);
  const out=document.getElementById('cndOut');
  if(!out)return;
- if(!(Number.isSafeInteger(qty)&&qty>=1&&Object.hasOwn(CONDUIT_PVC,size)&&Object.hasOwn(WIRE_AREA_MM2,awg))){out.innerHTML='Ingresa una cantidad válida de conductores (≥ 1).';return}
+ if(!(Number.isSafeInteger(qty)&&qty>=1&&Object.hasOwn(CONDUIT_PVC,size)&&Object.hasOwn(WIRE_AREA_MM2,awg))){out.innerHTML='Selecciona tubería y calibre e ingresa una cantidad válida de conductores (≥ 1).';return}
  const aTube=CONDUIT_PVC[size];
  const aWire=WIRE_AREA_MM2[awg]*qty;
  const pct=aWire/aTube*100;
@@ -5657,9 +5657,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     <h3>Cálculo rápido de llenado de tubería PVC (Ref. NTC 2050)</h3>
     <p class="hint">Regla de referencia de ocupación máxima: 53 % (1 conductor), 31 % (2 conductores), 40 % (3 o más conductores). Verificar áreas exactas con ficha del fabricante.</p>
     <div class="formgrid">
-     <div class="field"><label>Diámetro tubería PVC</label><select id="cndSize" onchange="calcConduit()"><option value='1/2"'>1/2"</option><option value='3/4"' selected>3/4"</option><option value='1"'>1"</option><option value='1 1/4"'>1 1/4"</option><option value='1 1/2"'>1 1/2"</option><option value='2"'>2"</option></select></div>
-     <div class="field"><label>Calibre Cu THHN (AWG)</label><select id="cndAwg" onchange="calcConduit()"><option>14</option><option selected>12</option><option>10</option><option>8</option><option>6</option><option>4</option><option>2</option><option>1/0</option><option>2/0</option><option>3/0</option><option>4/0</option></select></div>
-     <div class="field"><label>Cantidad de conductores</label><input id="cndQty" type="number" min="1" value="3" oninput="calcConduit()"></div>
+     <div class="field"><label>Diámetro tubería PVC</label><select id="cndSize" onchange="calcConduit()"><option value="">Seleccionar</option><option value='1/2"'>1/2"</option><option value='3/4"'>3/4"</option><option value='1"'>1"</option><option value='1 1/4"'>1 1/4"</option><option value='1 1/2"'>1 1/2"</option><option value='2"'>2"</option></select></div>
+     <div class="field"><label>Calibre Cu THHN (AWG)</label><select id="cndAwg" onchange="calcConduit()"><option value="">Seleccionar</option><option>14</option><option>12</option><option>10</option><option>8</option><option>6</option><option>4</option><option>2</option><option>1/0</option><option>2/0</option><option>3/0</option><option>4/0</option></select></div>
+     <div class="field"><label>Cantidad de conductores</label><input id="cndQty" type="number" min="1" oninput="calcConduit()"></div>
     </div>
     <div id="cndOut" style="margin-top:12px"></div>
    </div>
@@ -5941,7 +5941,7 @@ function calcDemandBreakdown(){
   map[tp].S+=r.S;map[tp].demS+=r.S*df.f;map[tp].count++;
   totalInst+=r.S;totalDem+=r.S*df.f;
  });
- const resPct=(state.project.reservePct!==undefined&&state.project.reservePct!==''&&state.project.reservePct!==null)?Math.max(0,n(state.project.reservePct)):20;
+ const resPct=(state.project.reservePct!==undefined&&state.project.reservePct!==''&&state.project.reservePct!==null)?Math.max(0,n(state.project.reservePct)):0;
  const withRes=totalDem*(1+resPct/100);
  return {rows:Object.values(map),totalInst,totalDem,resPct,withRes};
 }
@@ -5985,8 +5985,11 @@ function autoBalancePhases(){
 }
 
 function distributeApartments(){
- const nApt=Math.max(1,parseInt(document.getElementById('aptCount')?.value||'6',10));
- const vaApt=Math.max(100,n(document.getElementById('aptVA')?.value)||4000);
+ const nApt=Number($('aptCount').value),vaApt=gPos($('aptVA').value);
+ if(!Number.isSafeInteger(nApt)||nApt<1||nApt>1000||!(vaApt>=100)){
+  $('aptDistOut').textContent='Indica de 1 a 1.000 apartamentos y una carga por apartamento de al menos 100 VA.';
+  return;
+ }
  const vLL=208,vLN=120;
  const phs=['A','B','C'];const acc={A:0,B:0,C:0};const rows=[];
  for(let i=1;i<=nApt;i++){
@@ -6375,7 +6378,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     <label>Operador de red<input id="zOr" type="text" value="${escapeHTML(state.project.or||'')}" onchange="state.project.or=state.project.operator=this.value;$('pOR').value=this.value;persist();renderAll()"></label>
     <label>Transformador (kVA)<input id="zTx" type="number" value="${state.project.txKVA||''}" onchange="state.project.txKVA=n(this.value);state.circuits.forEach(c=>c.scVerified=false);persist();renderAll()"></label>
     <label>Icc disponible (kA)<input id="zIcc" type="number" step="0.1" value="${state.project.iccMax||''}" onchange="state.project.iccMax=n(this.value);state.circuits.forEach(c=>c.scVerified=false);persist();renderAll()"></label>
-    <label>N.° de cuentas/medidores<input id="zAccounts" type="number" value="${state.project.accounts??1}" onchange="state.project.accounts=n(this.value);$('pAccounts').value=this.value;persist();renderAll()"></label>
+    <label>N.° de cuentas/medidores<input id="zAccounts" type="number" value="${state.project.accounts??''}" onchange="state.project.accounts=this.value===''?'':n(this.value);$('pAccounts').value=this.value;persist();renderAll()"></label>
     <label>Inicio de obra<input id="zStart" type="date" value="${escapeHTML(state.project.start||'')}" onchange="state.project.start=state.project.startDate=this.value;$('pStart').value=this.value;persist();renderAll()"></label>
    </div>
    <label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input id="zBill" type="checkbox" ${state.project.billConfirmed?'checked':''} onchange="state.project.billConfirmed=this.checked;persist();renderAll()"> Confirmo tensión y sistema directamente con la factura de energía (no asignado por ciudad).</label>
@@ -6386,7 +6389,7 @@ window.addEventListener('DOMContentLoaded',()=>{
  if(loadsSec&&!document.getElementById('demandSuitePanel')){
   loadsSec.insertAdjacentHTML('beforeend',`<div id="demandSuitePanel" class="panel" style="margin-top:16px"><h3>C. Demanda por tipo de carga, reserva e importación CSV</h3>
    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px">
-    <label>Reserva ampliaciones (%) <input id="zReserve" type="number" min="0" max="100" style="width:80px" value="${(state.project.reservePct!==undefined&&state.project.reservePct!==''&&state.project.reservePct!==null)?state.project.reservePct:20}" onchange="state.project.reservePct=(this.value===''?0:Math.max(0,Math.min(100,n(this.value))));persist();renderBMAll()"></label>
+    <label>Reserva ampliaciones (%) <input id="zReserve" type="number" min="0" max="100" style="width:80px" value="${(state.project.reservePct!==undefined&&state.project.reservePct!==''&&state.project.reservePct!==null)?state.project.reservePct:''}" onchange="state.project.reservePct=(this.value===''?'':Math.max(0,Math.min(100,n(this.value))));persist();renderBMAll()"></label>
     <label class="btn" style="cursor:pointer">Importar CSV de AYORK <input type="file" accept=".csv,.txt" style="display:none" onchange="importLoadsCSV(this)"></label><p class="hint">Usa el CSV exportado por AYORK en UTF-8. En archivos antiguos, revisa la condición de carga continua y el límite de caída. Para restaurar el proyecto completo usa JSON.</p>
     <button class="btn" onclick="if(state.circuits.length)duplicateCircuit(state.circuits[state.circuits.length-1].id)">Duplicar último circuito</button>
    </div>
@@ -6425,8 +6428,8 @@ window.addEventListener('DOMContentLoaded',()=>{
    <hr style="margin:12px 0;opacity:.2">
    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px">
     <b>Reparto de apartamentos:</b>
-    <label>Cantidad <input id="aptCount" type="number" value="6" min="1" style="width:65px"></label>
-    <label>VA/apto <input id="aptVA" type="number" value="4000" min="100" style="width:90px"></label>
+    <label>Cantidad <input id="aptCount" type="number" min="1" style="width:65px"></label>
+    <label>VA/apto <input id="aptVA" type="number" min="100" style="width:90px"></label>
     <button class="btn" onclick="distributeApartments()">Repartir fases</button>
    </div>
    <div id="aptDistOut"></div>
@@ -6745,7 +6748,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     <div class="field"><label>Voc panel (V)</label><input id="solVoc" type="number" step="0.5" oninput="calcSolar()"></div>
    `);
   }
-  solSec.querySelector('.head').insertAdjacentHTML('afterend',`<div class="panel box16"><div class="eyebrow">Simulador de generación · escenario temporal</div><h3>Del módulo a la instalación</h3><div id="sun16"></div><div class="formgrid" oninput="R16.solar()"><label>Irradiancia (W/m²)<input type="range" min="0" max="1200" id="irr16" value="800"></label><label>Temperatura de célula (°C)<input type="range" min="-20" max="85" id="temp16" value="45"></label><label>γPmax (%/°C) de placa<input type="number" id="coef16" step="any"></label></div><button class="btn" onclick="motion16(this)">Pausar animación</button> <button class="btn" onclick="go('lightning')">Evaluar pararrayos</button></div>`);
+  solSec.querySelector('.head').insertAdjacentHTML('afterend',`<div class="panel box16"><div class="eyebrow">Simulador de generación · escenario temporal</div><h3>Del módulo a la instalación</h3><div id="sun16"></div><div class="formgrid" oninput="R16.solar()"><label>Irradiancia (W/m²)<input type="number" min="0" max="1200" id="irr16" step="any"></label><label>Temperatura de célula (°C)<input type="number" min="-20" max="85" id="temp16" step="any"></label><label>γPmax (%/°C) de placa<input type="number" id="coef16" step="any"></label></div><button class="btn" onclick="motion16(this)">Pausar animación</button> <button class="btn" onclick="go('lightning')">Evaluar pararrayos</button></div>`);
  solSec.insertAdjacentHTML('beforeend',`<div class="panel"><h3>Contraste de tensión de la serie · Libro 3, art. 3.17.23</h3>
 <div class="formgrid"><label>Módulos por serie<input id="pvNs" type="number" min="1" oninput="showPVString()"></label><label>βVoc (%/°C, con signo)<input id="pvBeta" type="number" step="any" oninput="showPVString()"></label><label>Temperatura ambiente mínima (°C)<input id="pvTemp" type="number" step="any" oninput="showPVString()"></label><label>Tensión máxima CC del inversor (V)<input id="pvMax" type="number" min="0" step="any" oninput="showPVString()"></label></div>
 <p id="pvReview" class="notice"></p><details open style="margin:18px 0"><summary>Diseño CC · Cadenas iguales por seguidor</summary><p>NTC 2050 · 690.7–9. Ingresa la temperatura ambiente mínima para Voc y la máxima de célula para Vmp. Confirma la ficha y las tolerancias. El modelo supone un inversor y una salida común por MPPT, sin optimizadores.</p>

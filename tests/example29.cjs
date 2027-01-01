@@ -16,7 +16,14 @@ const root=path.resolve(__dirname,'..');
   await page.evaluate(()=>$('splash')?.click());
   const solarIds=['solKwh','solHsp','solPr','solPanelW','solVmp','solVoc','solTariff','solCostWp','pvNs','pvBeta','pvTemp','pvMax'];
   const values=()=>page.evaluate(ids=>ids.map(id=>$(id).value),solarIds);
+  const assertBlank=async()=>{
+   const entries=await page.evaluate(()=>[...document.querySelectorAll('.page input,.page textarea')]
+    .filter(el=>['number','text','date','search','url','textarea'].includes(el.type)&&el.value!=='')
+    .map(el=>[el.closest('.page').id,el.id||el.name,el.value]));
+   assert.deepEqual(entries,[],'Los campos de datos deben quedar vacíos en todas las secciones.');
+  };
   assert((await values()).every(v=>v===''));
+  await assertBlank();
   await page.getByRole('button',{name:'Cargar ejemplo integral',exact:true}).click();
   await page.waitForFunction(()=>state.project.docCode==='AY-D01');
   const check=await page.evaluate(()=>{
@@ -56,6 +63,12 @@ const root=path.resolve(__dirname,'..');
   await page.evaluate(()=>go('solar',{instant:true}));
   assert((await values()).every(v=>v===''));
   assert.match(await page.locator('#solOut').textContent(),/Completa consumo/);
+  await assertBlank();
+  await page.evaluate(()=>{
+   for(const id of ['cndSize','cndAwg','pType','sequence'])if($(id).value)throw Error('Selección con datos de estudio: '+id);
+   calcPFC();calcConduit();distributeApartments();
+  });
+  assert.match(await page.locator('#aptDistOut').textContent(),/Indica/);
   assert.deepEqual(errors,[]);
   console.log('PASS ejemplo integral, 15 pantallas, 7 circuitos, malla y Solar FV sin valores al restablecer · '+issue);
  }finally{await browser.close()}
