@@ -199,7 +199,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  assert((await p.locator('#r16lightningout').innerText()).includes('punta 6 m'));
  await p.locator('#lightning button').first().click();assert(await p.locator('#lightning.paused16').count());
  await p.locator('#r16lightningh').fill('5');await p.locator('#lightning16').screenshot({path:'light.png'});
- await p.locator('#nav [data-page="solar"]').click();await p.locator('#coef16').fill('-0.35');
+ await p.locator('#nav [data-page="solar"]').click();await p.locator('#irr16').fill('800');await p.locator('#temp16').fill('45');await p.locator('#coef16').fill('-0.35');
  assert((await p.locator('#sun16').innerText()).includes('14,88'));await p.locator('#sun16').screenshot({path:'sun.png'});
  await p.locator('#pv14grid').selectOption('no');assert(!(await p.locator('#sun16').innerText()).includes('Red ·'));await p.locator('#pv14grid').selectOption('si');await p.locator('#irr16').fill('0');assert(await p.locator('#sun16.stop16').count());assert(!await p.locator('#solEnhancedBox .panel').first().isVisible());
  await p.locator('#nav [data-page="reports"]').click();

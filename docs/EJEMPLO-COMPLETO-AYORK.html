@@ -20,15 +20,16 @@ code{background:#edf3f5;padding:1px 3px;overflow-wrap:anywhere}.samples{display:
 <main>
 <nav aria-label="Contenido"><a href="#inicio">Archivos</a><a href="#calculo">Diseño</a><a href="#entregas">Entregables</a><a href="#equipo">Equipo</a><a href="#operacion">Operación</a><a href="#contraste">Cotejo</a></nav>
 <section id="inicio"><h2>Preparar el ejercicio</h2>
-<p>Descarga el proyecto con el activo QF-01 y el lote simulado. Abre AYORK y desde <strong>Ajustes → Importar respaldo JSON</strong> selecciona el proyecto. Antes de importar en un espacio propio, guarda un respaldo de tu trabajo.</p>
-<p class="samples"><a href="../index.html#dashboard">Abrir AYORK</a><a href="../proyecto-prueba.json" download>Proyecto de prueba JSON</a><a href="../serie-simulada.json" download>Serie simulada JSON</a></p>
+<p>En el Panel principal pulsa <strong>Cargar ejemplo integral</strong>, o importa el JSON desde <strong>Ajustes → Importar respaldo JSON</strong>. Usa el mismo proyecto durante toda la práctica. Guarda un respaldo antes de reemplazar tu trabajo.</p>
+<p>En <strong>Panel principal</strong> consulta el avance y los pendientes. En <strong>Ajustes</strong> prueba el control de animaciones y guarda un respaldo. <strong>Acerca de AYORK</strong> presenta el alcance y enlaza al historial del proyecto.</p>
+<p class="samples"><a href="../index.html#dashboard">Abrir AYORK</a><a href="../ejemplos/vivienda-integral-ayork.json" download>Vivienda integral JSON</a><a href="../serie-simulada.json" download>Serie simulada de QF-01</a></p>
 </section>
 <section id="calculo"><h2>Diseñar y revisar</h2>
 <ol>
 <li>En <strong>Proyecto</strong> revisa ubicación, suministro y supuestos. En <strong>Cuadro de cargas</strong> identifica cada circuito, la tensión, el factor de potencia y la longitud.</li>
 <li>En <strong>Equilibrio de fases</strong> compara las corrientes. En <strong>Conductores</strong> revisa la ampacidad corregida, la caída y el alimentador por tablero. Los datos sin fuente quedan pendientes.</li>
 <li>En <strong>Protecciones</strong> revisa corriente asignada, capacidad de corte y coordinación. Abre <strong>Puesta a tierra</strong> para visualizar la malla, y <strong>Pararrayos</strong> para explorar el modelo de cobertura. Completa solo los escenarios con parámetros de estudio.</li>
-<li>En <strong>Solar FV</strong> revisa el arreglo, voltajes y MPPT, protecciones CC/CA e interconexión. En <strong>Normativa</strong> consulta las referencias aplicables. Para este ejercicio los datos pendientes del operador, fabricante o responsable quedan como tales.</li>
+<li>En <strong>Solar FV</strong> revisa el consumo de 1.920 kWh/mes del ejercicio, 4 HSP y PR de 0,80. El escenario arroja 40 módulos de 500 W, 20 kWp y 545 V de Voc corregida por serie de 10 módulos. Revisa MPPT, protecciones CC/CA e interconexión. Consulta <strong>Normativa</strong> y deja pendientes las verificaciones que requieren datos de campo, fabricante u operador.</li>
 <li>Abre <strong>Modelo e inventario</strong> y cambia entre isométrica, planta y perfil. Selecciona QF-01 y verifica su vínculo con C-01 y su ficha.</li>
 </ol></section>
 <section id="entregas"><h2>Preparar Excel, memoria y unifilar</h2>
@@ -53,9 +54,9 @@ code{background:#edf3f5;padding:1px 3px;overflow-wrap:anywhere}.samples{display:
 <li>Si pruebas proyección, usa el caso simulado de la guía de operación. Descarga el informe de condición cuando la ventana tenga suficientes muestras recientes y válidas. Las lecturas históricas pueden quedar fuera de la ventana útil.</li>
 </ol>
 <p><a href="OPERACION.md">Guía de operación y respaldo</a></p></section>
-<section id="contraste"><h2>Repetir el cotejo de ingeniería</h2>
-<p>Usa este segundo archivo para reproducir la comprobación de neutro con armónicos. Sus documentos de referencia pertenecen a la emisión <strong>A1605948</strong>. Comprueba la corriente de neutro de <strong>27,24 A</strong> y el calibre <strong>F 2 × 1/0 AWG / N 2 × 1/0 AWG</strong>.</p>
-<p class="samples"><a href="../ejemplos/armonicos-r22.json" download>Proyecto de cotejo JSON</a><a href="../excel/Cotejo-Accesos.xlsx" download>Excel</a><a href="Memoria-Cotejo-Accesos.pdf">Memoria PDF</a><a href="Unifilar-Cotejo-Accesos.svg">Unifilar</a></p>
+<section id="contraste"><h2>Comparar los entregables de la misma vivienda</h2>
+<p>Abre el Excel, la memoria y el unifilar del ejemplo integral. Comprueba la misma emisión impresa y el mismo cuadro de cargas. Para empezar desde cero usa <strong>Ajustes → Restablecer proyecto</strong>. Comprueba que los datos del proyecto, las cargas, las entradas de estudios y los parámetros de Solar FV quedan vacíos. Las guías y los archivos del ejemplo siguen disponibles para volver a practicar.</p>
+<p class="samples"><a href="../excel/Vivienda-integral.xlsx" download>Excel de la vivienda</a><a href="Vivienda-integral.pdf">Memoria PDF</a><a href="Vivienda-integral.svg">Unifilar</a></p>
 </section>
 </main>
 </body>
