@@ -10,7 +10,7 @@ const {pathToFileURL}=require('node:url');
   const page=await browser.newPage({viewport:{width:1200,height:900}});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+  await page.goto(process.env.AYORK_TEST_URL||pathToFileURL(path.resolve(__dirname,'../index.html')).href);
   const seed=fs.readFileSync(path.resolve(__dirname,'../ejemplos/paralelos-r21.json'),'utf8');
   const run=await page.evaluate(raw=>{
    const checks=[],ok=(v,label)=>{if(!v)throw Error(label);checks.push(label)};
