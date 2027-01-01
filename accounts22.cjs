@@ -1,5 +1,5 @@
 'use strict';
-const {randomBytes,scrypt,timingSafeEqual}=require('node:crypto');
+const {createHash,randomBytes,scrypt,timingSafeEqual}=require('node:crypto');
 const {promisify}=require('node:util');
 const derive=promisify(scrypt);
 const params={N:32768,r:8,p:3,maxmem:48*1024*1024};
@@ -11,8 +11,42 @@ const error=(status,message)=>Object.assign(new Error(message),{status});
 const unauthenticated=()=>error(401,'No se pudo validar el acceso.');
 const duration=60*60*1000;
 
-module.exports=function accountService(db,issueSession){
- const invitations=new Map();
+module.exports=function accountService(db,issueSession,invalidate){
+ const invitations=new Map(),recoveries=new Map();
+ const resetDuration=15*60*1000;
+ const resetKey=code=>createHash('sha256').update(code).digest('hex');
+ function issueRecovery(team,user,actor){
+  if(!identifier(team)||!identifier(user))throw error(422,'Indica equipo y usuario válidos.');
+  const member=db.member(team,user);
+  if(!member?.enabled||!db.account(team,member.name))throw error(409,'Se requiere una cuenta habilitada.');
+  for(const [key,item] of recoveries){
+   if(item.expires<=Date.now()||item.team===team&&item.user.toLowerCase()===member.name.toLowerCase())recoveries.delete(key);
+  }
+  if(recoveries.size>=300)throw error(429,'Espera a que venzan los códigos anteriores.');
+  const code=randomBytes(24).toString('base64url');
+  db.tx(()=>db.audit(db.get(team),actor,'Recuperación emitida',member.name));
+  recoveries.set(resetKey(code),{team,user:member.name,generation:member.generation,expires:Date.now()+resetDuration});
+  return code;
+ }
+ async function reset(data,certificateName){
+  const code=data.recovery;
+  const key=typeof code==='string'&&/^[A-Za-z0-9_-]{32}$/.test(code)?resetKey(code):'';
+  const invitation=recoveries.get(key);
+  if(!invitation||invitation.expires<=Date.now()||certificateName!=null&&certificateName!==invitation.user)throw unauthenticated();
+  const {team,user,generation}=invitation;
+  const salt=randomBytes(16);
+  const digest=await derive(data.password,salt,32,params);
+  db.tx(()=>{
+   const member=db.member(team,user);
+   if(recoveries.get(key)!==invitation||invitation.expires<=Date.now()||!member?.enabled||member.generation!==generation||!db.account(team,user))throw unauthenticated();
+   db.resetAccount(team,user,salt,digest);
+   db.updateMember(team,user,member.role,member.enabled);
+   db.audit(db.get(team),{team,user,role:member.role},'Contraseña restablecida');
+  });
+  recoveries.delete(key);
+  invalidate(team,user);
+  return {ok:true};
+ }
  let pending=0;
 
  function invite(team,user,role){
@@ -30,12 +64,13 @@ module.exports=function accountService(db,issueSession){
 
  async function perform(action,data,certificateName){
   if(!data||!validPassword(data.password)){
-   if(action==='register')throw error(422,'Usa una contraseña de al menos 15 caracteres.');
+   if(action==='register'||action==='reset')throw error(422,'Usa una contraseña de al menos 15 caracteres.');
    throw unauthenticated();
   }
   if(pending>=2)throw error(429,'El servicio está ocupado. Reintenta en unos segundos.');
   pending++;
   try{
+   if(action==='reset')return await reset(data,certificateName);
    if(action==='register'){
     const token=data.invitation;
     const item=typeof token==='string'&&token.length===32?invitations.get(token):null;
@@ -62,6 +97,6 @@ module.exports=function accountService(db,issueSession){
    return issueSession(identity);
   }finally{pending--}
  }
- return {invite,perform};
+ return {invite,perform,issueRecovery};
 };
 
