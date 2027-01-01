@@ -67,7 +67,7 @@ const {pathToFileURL}=require('node:url');
   await page.waitForFunction(()=>!window.settingsBeforeReset&&document.getElementById('dashboard')?.classList.contains('active'));
   await page.evaluate(()=>$('splash')?.click());
   assert.equal(new URL(page.url()).hash,'#dashboard');
-  assert(await page.getByRole('button',{name:/Cargar ejemplo residencial/}).isVisible());
+  assert(await page.getByRole('button',{name:'Cargar ejemplo integral'}).isVisible());
   assert(await page.getByRole('link',{name:'Abrir guía del ejemplo'}).isVisible());
   assert(await page.evaluate(()=>!state.project.name&&state.circuits.length===0&&projectChecklist().score===0));
   await settings();
