@@ -149,7 +149,9 @@ const entry=process.argv[2]||require('node:path').join(__dirname,'..','index.htm
   if(!$('simView').textContent)throw Error('lost simulation');
  },{"gShape":"Malla rectangular","gX":70,"gY":70,"gNx":10,"gNy":10,"gDepth":0.5,"gSoil":"Homogéneo","gRods":"Sin varillas","freq":60,"soilRho":400,"simD":10,"gStudy":"Anexo B.1","gOR":"Ejemplo","earthFault":3180,"simSf":0.6,"simDf":1,"simMode":"Falla × Sf × Df","simSurface":2500,"simThickness":0.102,"simShock":0.5,"gCover":"Con capa superficial","simPath":"Malla a punto externo","simX":150,"simY":35,"simAsset":"Servicio de ejemplo"});
  if(process.env.AYORK_PREVIEW){await page.emulateMedia({media:'print'});assert.equal(await page.locator('.folio').count(),6);await page.pdf({path:'simulation.pdf',preferCSSPageSize:true});await page.emulateMedia({media:'screen'})}
- await page.evaluate(async()=>{await persist();localStorage.setItem('ayork-v2',window.snapshot8)});
+ assert(await page.evaluate(async()=>{
+  state=readProject(JSON.parse(window.snapshot8));projectWrite();return persist();
+ }));
  await page.evaluate(()=>{go('grounding',{instant:true});state.project.simD=11;renderReport();if($('simView').textContent)throw Error('stale');$('simDemo').click()});
  await page.setViewportSize({width:390,height:844});
  await page.waitForTimeout(800);
@@ -162,11 +164,18 @@ const entry=process.argv[2]||require('node:path').join(__dirname,'..','index.htm
  await page.evaluate(()=>{localStorage.setItem('ayork-v2','broken')});
  await page.reload();
  assert(await page.evaluate(async()=>!await persist()&&localStorage.getItem('ayork-v2')==='broken'));
- await page.evaluate(()=>{localStorage.removeItem('ayork-v2')});
- await page.reload();
- await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw Error('quota')};return saveProject()});
- assert(await page.locator('#saveWarning').isVisible());
- assert.match(await page.locator('#saveWarning').innerText(),/sin guardar/i);
+ const quotaContext=await b.newContext();
+ const quotaPage=await quotaContext.newPage();
+ await quotaPage.goto(pathToFileURL(entry).href);
+ assert.equal(await quotaPage.evaluate(async()=>{
+  const setItem=Storage.prototype.setItem;
+  Storage.prototype.setItem=()=>{throw Error('quota')};
+  try{return await persist()}finally{Storage.prototype.setItem=setItem}
+ }),false);
+ assert(await quotaPage.locator('#saveWarning').isVisible());
+ assert.match(await quotaPage.locator('#saveWarning').innerText(),/sin guardar/i);
+ assert(await quotaPage.evaluate(()=>persist()));
+ await quotaContext.close();
  assert.deepEqual(errors,[]);
  const twoTabs=await b.newContext();
  const [left,right]=await Promise.all([twoTabs.newPage(),twoTabs.newPage()]);
@@ -193,11 +202,17 @@ const entry=process.argv[2]||require('node:path').join(__dirname,'..','index.htm
  right.on('dialog',d=>d.accept());
  await right.getByRole('button',{name:'Recargar proyecto guardado'}).click();
  await right.waitForFunction(()=>$('pName').value==='Nombre guardado');
- const results=await Promise.all([left,right].map((tab,i)=>tab.evaluate(name=>{
-  state.project.name=name;return persist();
+ const results=await Promise.all([left,right].map((tab,i)=>tab.evaluate(async name=>{
+  const getItem=Storage.prototype.getItem;
+  const cached=storedProject;
+  Storage.prototype.getItem=function(key){
+   return this===localStorage&&key===projectStorageKey?cached:getItem.call(this,key);
+  };
+  try{state.project.name=name;return await persist()}
+  finally{Storage.prototype.getItem=getItem}
  },'Cambio simultáneo '+i)));
  assert.equal(results.filter(Boolean).length,1);
- assert.equal(await left.evaluate(()=>JSON.parse(localStorage.getItem(projectStorageKey)).project.name),
+ await left.waitForFunction(name=>JSON.parse(localStorage.getItem(projectStorageKey)).project.name===name,
   'Cambio simultáneo '+results.indexOf(true));
  await twoTabs.close();
  console.log('PASS conflicto entre pestañas, exportación del borrador, recarga y guardado simultáneo');

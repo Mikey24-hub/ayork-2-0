@@ -2573,6 +2573,47 @@ function loadState(){
   saveNotice('No se pudo leer el proyecto local. Se bloqueó el autoguardado para conservarlo. Descarga tus cambios en JSON antes de salir.');
  }
 }
+// Read the committed copy through IndexedDB, which serializes access across renderers.
+// localStorage remains the synchronous mirror and the source of legacy projects.
+let projectSaveDb;
+function openProjectSaveDb(){
+ if(!projectSaveDb){
+  projectSaveDb=new Promise((resolve,reject)=>{
+   const suffix=location.protocol==='file:'?':'+location.pathname:'';
+   const request=indexedDB.open('ayork-project-save'+suffix,1);
+   request.onupgradeneeded=()=>request.result.createObjectStore('project');
+   request.onerror=()=>reject(request.error);
+   request.onsuccess=()=>resolve(request.result);
+  }).catch(error=>{projectSaveDb=undefined;throw error});
+ }
+ return projectSaveDb;
+}
+async function commitProjectDraft(draft,expected){
+ const db=await openProjectSaveDb();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('project','readwrite');
+  const store=tx.objectStore('project');
+  const read=store.get(projectStorageKey);
+  let written=false, failure;
+  tx.oncomplete=()=>resolve(written);
+  tx.onabort=()=>{
+   if(written)try{
+    if(expected===null)localStorage.removeItem(projectStorageKey);
+    else localStorage.setItem(projectStorageKey,expected);
+   }catch{}
+   reject(failure||tx.error);
+  };
+  read.onsuccess=()=>{
+   try{
+    const mirror=localStorage.getItem(projectStorageKey);
+    if(mirror!==expected||(read.result!==undefined&&read.result!==expected))return;
+    store.put(draft,projectStorageKey);
+    localStorage.setItem(projectStorageKey,draft);
+    written=true;
+   }catch(error){failure=error;tx.abort()}
+  };
+ });
+}
 async function persist({reset=false}={}){
  if($('ayorkProgressBar'))queueMicrotask(updateProjectProgress);
  proposal=null;
@@ -2581,13 +2622,12 @@ async function persist({reset=false}={}){
  if(!navigator.locks){saveNotice('Este contexto del navegador no permite el guardado seguro entre pestañas. Exporta un respaldo JSON.');return false}
  try{
   const draft=JSON.stringify(state);
-  return await navigator.locks.request(projectStorageKey,()=>{
-   if(localStorage.getItem(projectStorageKey)!==storedProject){
+  return await navigator.locks.request(projectStorageKey,async()=>{
+   if(saveBlocked&&!reset)return false;
+   if(!await commitProjectDraft(draft,storedProject)){
     saveNotice('Otra pestaña cambió el proyecto guardado. Los cambios de esta pestaña siguen en memoria.',true);
     return false;
    }
-   if(saveBlocked&&!reset)return false;
-   localStorage.setItem(projectStorageKey,draft);
    storedProject=draft;
    saveBlocked=false;
    saveNotice('');
