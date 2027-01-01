@@ -101,7 +101,7 @@ function service(file=':memory:',secure=null,hostedOrigin=null){
   if(req.headers.host!==host)return send(403,'Origen inválido');
   if(hosted&&(req.socket.remoteAddress!=='127.0.0.1'||req.headers['x-forwarded-proto']!=='https'))
    return send(403,'Abre la dirección HTTPS del servicio.');
-  if(req.method==='GET'&&req.url==='/'){
+  if(req.method==='GET'&&['/','/index.html','/AYORK.html'].includes(req.url)){
    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('<head>','<head><meta name="ayork-review" content="local">'));
   }
   if(hosted&&req.method==='GET'&&require('./hosted-assets.cjs')(req.url,res))return;

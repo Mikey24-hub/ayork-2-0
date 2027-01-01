@@ -45,6 +45,7 @@ function request(port,target,body,headers={}){
   assert.equal((await request(port,'/',undefined,{Host:'otro.example.com'})).status,403);
   assert.equal((await request(port,'/',undefined,{'X-Forwarded-Proto':'http'})).status,403);
   assert.equal((await request(port,'/',undefined)).status,200);
+  assert.equal((await request(port,'/index.html')).status,200);
   assert.equal((await request(port,'/docs/EJEMPLO-COMPLETO-AYORK.html')).status,200);
   assert.equal((await request(port,'/docs/%2e%2e/review.cjs')).status,404);
   assert.equal((await request(port,'/equipos.sqlite')).status,404);
