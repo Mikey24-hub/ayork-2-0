@@ -1,15 +1,18 @@
 const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
+const http=require('node:http'),fs=require('node:fs');
+const entry=process.argv[2]||require('node:path').join(__dirname,'..','index.html');
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true});
+ let staticServer;
  try{
  const page=await b.newPage({viewport:{width:1280,height:850}});
  const errors=[];
  page.on('pageerror',e=>{errors.push(e.message);console.log(e.stack)});
  page.on('dialog',async d=>{console.log('dialog',d.message().slice(0,140));await d.accept()});
  await page.route(/^https?:/,r=>r.abort());
- await page.goto(pathToFileURL(process.argv[2]||require('node:path').join(__dirname,'..','index.html')).href);
+ await page.goto(pathToFileURL(entry).href);
  await page.waitForTimeout(700);
  const checks=await page.evaluate(async()=>{
  const checks=[];
@@ -167,7 +170,14 @@ const assert=require('node:assert/strict');
  assert.deepEqual(errors,[]);
  const twoTabs=await b.newContext();
  const [left,right]=await Promise.all([twoTabs.newPage(),twoTabs.newPage()]);
- const projectUrl=page.url().split('#')[0]+'#project';
+ // Compare tabs on an explicit shared origin, as GitHub Pages serves the app.
+ const bytes=fs.readFileSync(entry);
+ staticServer=http.createServer((req,res)=>{
+  if(req.method!=='GET'||req.url!=='/'){res.writeHead(404);res.end();return}
+  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(bytes);
+ });
+ await new Promise((resolve,reject)=>staticServer.once('error',reject).listen(0,'127.0.0.1',resolve));
+ const projectUrl='http://127.0.0.1:'+staticServer.address().port+'/#project';
  await left.goto(projectUrl);
  assert(await left.evaluate(()=>{state.project.name='Base';return persist()}));
  await right.goto(projectUrl);
@@ -192,7 +202,10 @@ const assert=require('node:assert/strict');
  await twoTabs.close();
  console.log('PASS conflicto entre pestañas, exportación del borrador, recarga y guardado simultáneo');
  console.log('PASS');
- }finally{await b.close()}
+ }finally{
+  await b.close();
+  if(staticServer?.listening)await new Promise(resolve=>staticServer.close(resolve));
+ }
 })().catch(e=>{console.error(e);process.exitCode=1});
 
 
