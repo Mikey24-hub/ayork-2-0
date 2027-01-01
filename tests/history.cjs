@@ -20,7 +20,7 @@ const service=require('../review.cjs')();
   await post({...common,op:'samples',epoch:2,payload:batch});
   const p=await b.newPage({viewport:{width:1450,height:1250}});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.goto(base+'/#studio');await p.fill('#stKey',key);await p.click('#stJoin');
+  await p.goto(base+'/#account');await p.fill('#stKey',key);await p.click('#stJoin');
   await p.waitForFunction(()=>document.getElementById('trStatus').textContent.includes('Consultado'));
   await p.locator('#trend').evaluate(x=>x.scrollIntoView({block:'center',behavior:'instant'}));
   await p.waitForTimeout(600);

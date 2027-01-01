@@ -24,6 +24,13 @@ for(const [,attrs,body] of index.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>
 assert(inlineScripts>0,'Falta el arranque JavaScript de AYORK.');
 fs.mkdirSync(dest);
 for(const name of entries)fs.cpSync(path.join(root,name),path.join(dest,name),{recursive:true});
+const hosted=require('../team-origin.cjs')(process.env.AYORK_PUBLIC_SERVICE_URL);
+if(hosted){
+ const placeholder='<meta name="ayork-team-origin" content="">';
+ assert(index.includes(placeholder),'Falta la configuración del enlace de Cuenta.');
+ const published=index.replace(placeholder,'<meta name="ayork-team-origin" content="'+hosted.origin+'">');
+ for(const name of ['index.html','AYORK.html'])fs.writeFileSync(path.join(dest,name),published);
+}
 for(const match of index.matchAll(/["']((?:docs\/|excel\/)[^"'#]+\.(?:pdf|html|md|xlsx)|AYORK_logo\.svg)["']/g)){
  assert(fs.statSync(path.join(dest,match[1])).isFile(),'Recurso estático ausente: '+match[1]);
 }
