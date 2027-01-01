@@ -1,5 +1,6 @@
 'use strict';
 const {DatabaseSync}=require('node:sqlite');
+const projectStore=require('./project-store24.cjs');
 const {randomUUID}=require('node:crypto');
 const fs=require('node:fs'),path=require('node:path');
 module.exports=function storage(file=':memory:'){
@@ -13,7 +14,7 @@ module.exports=function storage(file=':memory:'){
  try{
   tx(()=>{
    const schema=db.prepare('PRAGMA user_version').get().user_version;
-   if(![0,1,2,3,4].includes(schema))throw Error('Versión de almacenamiento incompatible.');
+   if(![0,1,2,3,4,5].includes(schema))throw Error('Versión de almacenamiento incompatible.');
    if(!schema)db.exec(`
     CREATE TABLE teams (team TEXT PRIMARY KEY, payload TEXT NOT NULL);
     CREATE TABLE members (team TEXT REFERENCES teams, name TEXT COLLATE NOCASE, role TEXT NOT NULL, enabled INTEGER NOT NULL, generation TEXT NOT NULL, PRIMARY KEY(team,name));
@@ -43,6 +44,7 @@ module.exports=function storage(file=':memory:'){
     );
     PRAGMA user_version=4;
    `);
+   if(schema<5)projectStore.migrate(db);
   });
  }catch(e){db.close();throw e}
  const get=team=>JSON.parse(db.prepare('SELECT payload FROM teams WHERE team=?').get(team).payload);
@@ -51,11 +53,14 @@ module.exports=function storage(file=':memory:'){
  const insertEvent=db.prepare('INSERT INTO audit_events(team,payload) VALUES(?,?)');
  const latestEvent=db.prepare('SELECT COALESCE(MAX(id),0) AS id FROM audit_events WHERE team=?');
  const readEvents=db.prepare('SELECT id,payload FROM audit_events WHERE team=? AND id>? AND id<=? ORDER BY id LIMIT 501');
+ const projectReadEvents=db.prepare(`SELECT id,payload FROM audit_events WHERE team=? AND id>? AND id<=?
+   AND json_extract(payload,'$.action') IN ('submit','comment','approve','return','copyRead','copySave','order','startOrder','finishOrder','closeOrder','sensor','limits','samples')
+   ORDER BY id LIMIT 501`);
  function audit(room,u,action,detail=''){
   insertEvent.run(u.team,JSON.stringify({team:u.team,user:u.user,role:u.role,action,detail,v:room.versions.length,date:new Date().toISOString()}));
  }
- function auditPage(team,after=0,through=latestEvent.get(team).id){
-  const rows=readEvents.all(team,after,through);
+ function auditPage(team,after=0,through=latestEvent.get(team).id,projectOnly=false){
+  const rows=(projectOnly?projectReadEvents:readEvents).all(team,after,through);
   const more=rows.length>500;
   if(more)rows.pop();
   return {events:rows.map(row=>JSON.parse(row.payload)),through,next:more?rows.at(-1).id:null};
@@ -109,5 +114,5 @@ module.exports=function storage(file=':memory:'){
     LEFT JOIN team_managers g ON g.team=m.team AND g.name=m.name
     WHERE m.team=? AND m.name>? COLLATE NOCASE ORDER BY m.name COLLATE NOCASE LIMIT 101`);
  const listMembers=(t,after)=>memberRows.all(t,after);
- return {tx,get,put,member,account,addAccount,resetAccount,updateMember,isManager,setManager,listMembers,audit,auditPage,grant,revoke,backup,copies,read,save,sample,recent,close:()=>db.close()};
+ return {projects:projectStore.connect(db),tx,get,put,member,account,addAccount,resetAccount,updateMember,isManager,setManager,listMembers,audit,auditPage,grant,revoke,backup,copies,read,save,sample,recent,close:()=>db.close()};
 };
