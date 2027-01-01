@@ -11,4 +11,8 @@ El equipo utiliza su navegador. GitHub Pages conserva el espacio de cálculo loc
 
 La configuración local con `node review.cjs` y el transporte privado con certificados siguen disponibles. El modo alojado comparte proyectos, documentos y telemetría importada. Los capturadores que necesitan acceso a una red de equipos se ejecutan en esa red conforme al flujo local existente.
 
+## Piloto con alojamiento gratuito
+
+Oracle Cloud Always Free ofrece máquinas Linux y hasta 200 GB combinados de volúmenes de arranque y bloques en la región principal, dentro de su cuota gratuita. Permite instalar el servicio actual y asignar un volumen de bloques independiente a `/var/lib/ayork`. Verifica que tanto la máquina como el volumen se indiquen como Always Free antes de crearlos. La disponibilidad depende de la región. Oracle puede recuperar máquinas inactivas y normalmente pide teléfono y tarjeta para verificar el alta. Conserva una copia SQLite fuera del proveedor y verifica su restauración. La alternativa gratuita de Render usa almacenamiento local efímero y sus discos persistentes requieren un servicio de pago. [Recursos Always Free de Oracle](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) · [Registro de Oracle Cloud Free Tier](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm) · [Discos persistentes de Render](https://render.com/docs/disks)
+
 [Documentación de HTTPS automático de Caddy](https://caddyserver.com/docs/automatic-https) · [Guía de proxy inverso de Caddy](https://caddyserver.com/docs/quick-starts/reverse-proxy)

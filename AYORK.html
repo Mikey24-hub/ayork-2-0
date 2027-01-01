@@ -306,32 +306,81 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
  #stAccounts22 .accountForms{grid-template-columns:1fr}
 }
 </style>
+<style>
+#menu28{display:none}
+.topPath28{display:flex;align-items:center;gap:8px;min-width:0}
+#nav{display:grid;gap:14px}
+#nav .navGroup28{display:grid;gap:3px;min-width:0}
+#nav .navLabel28{font-size:11px;letter-spacing:.055em;font-weight:700;color:#b2cddd;padding:0 9px 3px}
+#nav button{width:100%;font-size:13px;line-height:1.2;padding:9px 12px;white-space:normal;align-items:center}
+#nav button.active{padding-left:12px;background:#ffffff1c}
+#nav button:focus-visible{outline:2px solid #ffcb64;outline-offset:-2px}
+#dashboard .example28{margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#dashboard .example28 h3{margin:0}
+#dashboard .example28 p{margin:.25rem 0 0;color:var(--muted)}
+#dashboard .example28 a{display:inline-flex;text-decoration:none}
+@media(max-width:980px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{display:contents}
+ .side .brand,.sidefoot{display:none}
+ #menu28{display:inline-flex;padding:7px 8px;font-size:12px;white-space:nowrap}
+ #nav{display:none;position:fixed;inset:var(--ayork-menu-top,58px) 0 auto;max-height:calc(100dvh - var(--ayork-menu-top,58px));overflow:auto;overscroll-behavior:contain;background:var(--navy);z-index:9;padding:14px;box-shadow:0 10px 24px #081c3040;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ #nav.is-open{display:grid}
+ .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:8px;height:auto;min-height:52px}
+ .top .crumb{min-width:0;overflow-wrap:anywhere}
+ .top .accountActions{flex-wrap:wrap;gap:4px}
+ .top .status{max-width:100%;min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:360px){#nav{grid-template-columns:1fr}.topPath28{gap:5px}.top strong{font-size:12px}}
+</style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle class="ring" cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g class="cube"><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon class="f f1" fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon class="f f2" fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon class="f f3" fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path class="rays" stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg><div><b><span class="ayname" aria-label="AYORK"><i aria-hidden="true" style="--i:0">A</i><i aria-hidden="true" style="--i:1">Y</i><i aria-hidden="true" style="--i:2">O</i><i aria-hidden="true" style="--i:3">R</i><i aria-hidden="true" style="--i:4">K</i></span></b><small>DISEÑO ELÉCTRICO RESIDENCIAL</small></div></div>
- <nav class="nav" id="nav">
-  <button class="active" data-page="dashboard"><span class="ico">▦</span>Panel principal</button>
-  <button data-page="project"><span class="ico">⌂</span>Proyecto</button>
-  <button data-page="loads"><span class="ico">▤</span>Cuadro de cargas</button>
-  <button data-page="studio"><span class="ico">◇</span>Modelo e inventario</button>
-  <button data-page="balance"><span class="ico">◉</span>Equilibrio de fases</button>
-  <button data-page="conductors"><span class="ico">∿</span>Conductores</button>
-  <button data-page="protections"><span class="ico">⛨</span>Protecciones</button>
-  <button data-page="lightning"><span class="ico">ϟ</span>Pararrayos</button><button data-page="grounding"><span class="ico">⏚</span>Puesta a tierra</button>
-  <button data-page="norms"><span class="ico">▣</span>Normativa</button>
-  <button data-page="reports"><span class="ico">⇩</span>Informes</button>
+ <nav class="nav" id="nav" aria-label="Navegación principal">
+  <div class="navGroup28" role="group" aria-label="Proyecto">
+   <div class="navLabel28" aria-hidden="true">Proyecto</div>
+   <button type="button" data-page="dashboard" class="active" aria-current="page">Panel principal</button>
+   <button type="button" data-page="project">Datos del proyecto</button>
+   <button type="button" data-page="loads">Cuadro de cargas</button>
+   <button type="button" data-page="balance">Equilibrio de fases</button>
+  </div>
+  <div class="navGroup28" role="group" aria-label="Estudios eléctricos">
+   <div class="navLabel28" aria-hidden="true">Estudios eléctricos</div>
+   <button type="button" data-page="conductors">Conductores</button>
+   <button type="button" data-page="protections">Protecciones</button>
+   <button type="button" data-page="grounding">Puesta a tierra</button>
+   <button type="button" data-page="lightning">Pararrayos</button>
+   <button type="button" data-page="solar">Solar FV</button>
+   <button type="button" data-page="norms">Normativa</button>
+  </div>
+  <div class="navGroup28" role="group" aria-label="Entregables y activos">
+   <div class="navLabel28" aria-hidden="true">Entregables y activos</div>
+   <button type="button" data-page="reports">Informes</button>
+   <button type="button" data-page="studio">Modelo e inventario</button>
+  </div>
+  <div class="navGroup28" role="group" aria-label="Configuración">
+   <div class="navLabel28" aria-hidden="true">Configuración</div>
+   <button type="button" data-page="settings">Ajustes</button>
+   <button type="button" data-page="about">Acerca de AYORK</button>
+  </div>
  </nav>
  <div class="sidefoot">AYORK<br>Prediseño y memoria técnica asistida<br>Los resultados requieren revisión profesional.</div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="crumb">AYORK / <strong id="crumb">Panel principal</strong></div></div><div class="accountActions"><span id="projectStatus" class="status" role="status">Sin iniciar</span><button class="btn" type="button" id="openAccount26" onclick="openTeamAccount26()">Cuenta</button></div></header>
+<header class="top"><div class="topPath28"><button class="btn" id="menu28" type="button" aria-expanded="false" aria-controls="nav">Menú</button><div class="crumb">AYORK / <strong id="crumb">Panel principal</strong></div></div><div class="accountActions"><span id="projectStatus" class="status" role="status">Sin iniciar</span><button class="btn" type="button" id="openAccount26" onclick="openTeamAccount26()">Cuenta</button></div></header>
 <div class="content">
 <div id="saveWarning" hidden><span id="saveMessage" role="alert"></span> <span id="saveConflictActions" hidden><button class="btn" onclick="exportJSON({draftOnly:true})">Exportar borrador JSON</button> <button class="btn" onclick="reloadStoredProject()">Recargar proyecto guardado</button></span></div>
 <section class="page active" id="dashboard"><div class="hero-brand"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle class="ring" cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g class="cube"><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon class="f f1" fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon class="f f2" fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon class="f f3" fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path class="rays" stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg><span class="ayname" aria-label="AYORK"><i aria-hidden="true" style="--i:0">A</i><i aria-hidden="true" style="--i:1">Y</i><i aria-hidden="true" style="--i:2">O</i><i aria-hidden="true" style="--i:3">R</i><i aria-hidden="true" style="--i:4">K</i></span></div><svg class="grid-svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M70 115V15M530 115V15M45 30H95M505 30H555" stroke="#9db2c7" stroke-width="6"/><path class="wire" stroke="#e45b5b" d="M70 30Q300 62 530 30"/><path class="wire" stroke="#2ba878" d="M70 48Q300 80 530 48"/><path class="wire" stroke="#428bd6" d="M70 66Q300 98 530 66"/></svg>
  <div class="head"><div><div class="eyebrow">Resumen del proyecto</div><h1>Panel principal</h1><p>Herramienta de cálculo preliminar para instalaciones residenciales. Completa los datos reales antes de interpretar resultados.</p></div><div class="actions"><button class="btn" onclick="newProject()">Nuevo proyecto</button><button class="btn primary" onclick="go('loads')">Abrir cuadro de cargas</button></div></div>
- <p><a href="docs/EJEMPLO-COMPLETO-AYORK.html" target="_blank" rel="noopener">Guía del ejemplo completo de AYORK</a></p>
+ <section class="panel example28" aria-labelledby="exampleTitle28">
+  <div><h3 id="exampleTitle28">Ejemplo completo</h3><p>Practica el diseño, la entrega y la revisión con un proyecto ficticio.</p></div>
+  <div class="actions">
+   <button class="btn accent" id="btnLoadEx" type="button" onclick="loadResidentialExample()">Cargar ejemplo residencial</button>
+   <a class="btn" href="docs/EJEMPLO-COMPLETO-AYORK.html" target="_blank" rel="noopener">Abrir guía del ejemplo</a>
+  </div>
+ </section>
  <div class="notice"><strong>Control de validez</strong>AYORK no declara conformidad RETIE ni reemplaza la memoria firmada por una persona competente. Los campos sin respaldo documental permanecen como pendientes; no se rellenan con valores supuestos.</div>
  <div class="grid cards">
   <div class="card metric"><small>Potencia activa instalada</small><b id="mW">0 W</b><span>Σ cantidad × potencia unitaria</span></div>
@@ -3156,8 +3205,47 @@ function updateDelivery(){
  persist();renderReport();
 }
 function renderAll(){if($('studio').classList.contains('active')||$('account').classList.contains('active'))Studio.render();renderCircuits();renderBalance();renderConductors();renderProtections();renderEarth();renderDashboard();renderScope();Demand19.render();Feed20.mount();renderReport();const t=totals();$('sumP').textContent=fmt(t.P,0)+' W';$('sumS').textContent=fmt(t.S,0)+' VA';$('sumQ').textContent=fmt(t.Q,0)+' var';const a19=Demand19.calculate(),va19=a19.scopes.length?a19.scopes[0].demand:t.demandVA;$('sumDemand').textContent=va19===null?'Pendiente':fmt(va19,0)+' VA';}
-function go(id,opts){if(id==='assemblies')id='conductors';if(id==='studio'||id==='account')Studio.render();if(!id||!document.getElementById(id))return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const crumbs={account:'Cuenta y equipo',dashboard:'Panel principal',project:'Datos del proyecto',loads:'Cuadro de cargas',balance:'Equilibrio de fases',conductors:'Conductores',protections:'Protecciones',grounding:'Puesta a tierra',assemblies:'Armados BT / MT',norms:'Normativa',reports:'Informes',settings:'Ajustes',solar:'Energía Solar FV'};const navBtn=document.querySelector(`.nav button[data-page="${id}"]`);const crumb=$('crumb');if(crumb)crumb.textContent=crumbs[id]||(navBtn?navBtn.textContent.replace(/^[^\wÁÉÍÓÚáéíóúÑñ]+/,'').trim():'Panel principal');try{localStorage.setItem('ayork_active_page',id)}catch(e){}try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}if(navBtn&&navBtn.scrollIntoView)try{navBtn.scrollIntoView({block:'nearest'})}catch(e){}if(!(opts&&opts.noScroll)){window.scrollTo({top:0,behavior:(opts&&opts.instant)?'auto':'smooth'})}}
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+function go(id,opts){if(id==='assemblies')id='conductors';if(id==='studio'||id==='account')Studio.render();if(!id||!document.getElementById(id))return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));markNavigation28(id);const crumbs={account:'Cuenta y equipo',dashboard:'Panel principal',project:'Datos del proyecto',loads:'Cuadro de cargas',balance:'Equilibrio de fases',conductors:'Conductores',protections:'Protecciones',grounding:'Puesta a tierra',assemblies:'Armados BT / MT',norms:'Normativa',reports:'Informes',settings:'Ajustes',solar:'Energía Solar FV'};const navBtn=document.querySelector(`.nav button[data-page="${id}"]`);const crumb=$('crumb');if(crumb)crumb.textContent=crumbs[id]||(navBtn?navBtn.textContent.replace(/^[^\wÁÉÍÓÚáéíóúÑñ]+/,'').trim():'Panel principal');try{localStorage.setItem('ayork_active_page',id)}catch(e){}try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}if(!(opts&&opts.noScroll)){window.scrollTo({top:0,behavior:(opts&&opts.instant)?'auto':'smooth'})}}
+const mobileNavigation28=matchMedia('(max-width:980px)');
+function showNavigation28(show){
+ const nav=$('nav'), trigger=$('menu28');
+ if(show)nav.style.setProperty('--ayork-menu-top',Math.ceil(trigger.closest('.top').getBoundingClientRect().bottom)+'px');
+ nav.classList.toggle('is-open',show);
+ trigger.setAttribute('aria-expanded',String(show));
+}
+function markNavigation28(id){
+ for(const button of $('nav').querySelectorAll('button[data-page]')){
+  const active=button.dataset.page===id;
+  button.classList.toggle('active',active);
+  if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ }
+ $('openAccount26').toggleAttribute('aria-current',id==='account');
+ if(id==='account')$('openAccount26').setAttribute('aria-current','page');
+ showNavigation28(false);
+}
+$('menu28').onclick=()=>{
+ const open=!$('nav').classList.contains('is-open');
+ showNavigation28(open);
+ if(open)($('nav').querySelector('[aria-current]')||$('nav').querySelector('button')).focus();
+};
+$('nav').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-page]');
+ if(!button)return;
+ go(button.dataset.page);
+ if(mobileNavigation28.matches){
+  const heading=$(button.dataset.page).querySelector('h1');
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
+ }
+});
+document.addEventListener('click',event=>{
+ if(!$('nav').contains(event.target)&&!$('menu28').contains(event.target))showNavigation28(false);
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&$('nav').classList.contains('is-open')){
+  showNavigation28(false);$('menu28').focus();
+ }
+});
+mobileNavigation28.addEventListener('change',()=>showNavigation28(false));
 $('circuits').addEventListener('change',e=>{const c=e.target.closest('.circuit');if(!c)return;const obj=state.circuits.find(x=>x.id===c.dataset.id);if(!obj)return;const k=e.target.dataset.key;if(!k)return;let v=e.target.value;if(['isc','icu','breaker','connection'].includes(k))obj.scVerified=false;if(['continuous','locked','scVerified'].includes(k))v=v==='Sí';else if(e.target.type==='number')v=v===''?'':n(v);obj[k]=v;persist();renderAll()});
 $('earthing').addEventListener('change',()=>Ground.invalidate());document.querySelectorAll('#project input,#project select').forEach(el=>el.addEventListener('change',projectRead));
 for(const id of ['earthFault','earthTime','earthMeasured','soilRho','rodL','rodD'])$(id).addEventListener('change',()=>{Ground.invalidate();projectRead()});
@@ -4855,10 +4943,6 @@ function renderCatalog(){
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
- const dashAct=document.querySelector('#dashboard .head .actions');
- if(dashAct && !document.getElementById('btnLoadEx')){
-  const b=document.createElement('button');b.id='btnLoadEx';b.className='btn accent';b.textContent='⚡ Cargar ejemplo residencial';b.onclick=loadResidentialExample;dashAct.prepend(b);
- }
  const condHead=document.querySelector('#conductors .head');
  if(condHead && !document.getElementById('btnAutoSize')){
   const d=document.createElement('div');d.className='actions';
@@ -5336,7 +5420,7 @@ const _origGoSettings=go;
 go=function(id,opts){
  if(id==='settings'){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='settings'));
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='settings'));
+  markNavigation28('settings');
   const cr=$('crumb');if(cr)cr.textContent='Ajustes';
   try{localStorage.setItem('ayork_active_page','settings')}catch(e){}
   try{if(location.hash!=='#settings')history.replaceState(null,'','#settings')}catch(e){}
@@ -5350,10 +5434,6 @@ go=function(id,opts){
 document.addEventListener('DOMContentLoaded',()=>{
  applySettings();
  // Añadir botón Ajustes en la barra lateral
- const nav=document.getElementById('nav');
- if(nav && !nav.querySelector('button[data-page="settings"]')){
-  nav.insertAdjacentHTML('beforeend','<button data-page="settings"><span class="ico">⚙</span>Ajustes</button>');
- }
  // Crear sección Ajustes dentro de .content
  const content=document.querySelector('.content');
  if(content && !document.getElementById('settings')){
@@ -5524,7 +5604,7 @@ const _origGoSolar=go;
 go=function(id,opts){
  if(id==='solar'){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='solar'));
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='solar'));
+  markNavigation28('solar');
   const cr=$('crumb');if(cr)cr.textContent='Solar FV';
   try{localStorage.setItem('ayork_active_page','solar')}catch(e){}
   try{if(location.hash!=='#solar')history.replaceState(null,'','#solar')}catch(e){}
@@ -5536,13 +5616,6 @@ go=function(id,opts){
 };
 
 document.addEventListener('DOMContentLoaded',()=>{
- const nav=document.getElementById('nav');
- const settingsBtn=nav&&nav.querySelector('button[data-page="settings"]');
- if(nav && !nav.querySelector('button[data-page="solar"]')){
-  const btn='<button data-page="solar"><span class="ico">☀</span>Solar FV</button>';
-  if(settingsBtn) settingsBtn.insertAdjacentHTML('beforebegin',btn);
-  else nav.insertAdjacentHTML('beforeend',btn);
- }
  const content=document.querySelector('.content');
  if(content && !document.getElementById('solar')){
   const _ft=content.querySelector('.footer');
@@ -6780,10 +6853,6 @@ window.addEventListener('DOMContentLoaded',()=>{
 })();
 
 window.addEventListener('DOMContentLoaded',()=>{
- const nav=document.getElementById('nav');
- if(nav&&!nav.querySelector('button[data-page="about"]')){
-  nav.insertAdjacentHTML('beforeend','<button data-page="about"><span class="ico">ℹ</span>Acerca de AYORK</button>');
- }
  const content=document.querySelector('.content');
  if(content&&!document.getElementById('about')){
   const logoSrc=document.querySelector('.hero-brand .logo')?.outerHTML||'';
