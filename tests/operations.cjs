@@ -98,7 +98,7 @@ async function api(key,op,b={},status=200){
  assert.equal(thirdPage.events[1].action,'Sesión renovada');
  await api(fresh,'history',{payload:{after:through,through}},422);
  const migrated=new DatabaseSync(legacy,{readOnly:true});
- assert.equal(migrated.prepare('PRAGMA user_version').get().user_version,2);
+ assert.equal(migrated.prepare('PRAGMA user_version').get().user_version,3);
  assert.equal(migrated.prepare("SELECT json_type(payload,'$.events') AS type FROM teams WHERE team='Equipo'").get().type,null);
  migrated.close();
  await stop();

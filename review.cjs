@@ -15,8 +15,11 @@ function service(file=':memory:',secure=null){
  const takeRequest=require('./review-limits.cjs')();
  function invite(team,user,role){
   if(!uid(team)||!uid(user)||!roles.includes(role))throw Error('Usa equipo, nombre y rol válidos.');
-  const u=db.grant(team,user,role);
-  for(const [key,x] of sessions)if(x.expires<=Date.now()||(x.team===team&&x.user===user))sessions.delete(key);
+  return issueSession(db.grant(team,user,role));
+ }
+ const accounts=require('./accounts22.cjs')(db,u=>({token:issueSession(u)}));
+ function issueSession(u){
+  for(const [key,x] of sessions)if(x.expires<=Date.now()||x.team===u.team&&x.user.toLowerCase()===u.user.toLowerCase())sessions.delete(key);
   const key=randomBytes(32).toString('base64url');sessions.set(key,{...u,expires:Date.now()+3600000});return key;
  }
  function revoke(team,user){
@@ -90,8 +93,20 @@ function service(file=':memory:',secure=null){
   if(req.method==='GET'&&req.url==='/'){
    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('<head>','<head><meta name="ayork-review" content="local">'));
   }
-  if(req.method!=='POST'||req.url!=='/review')return send(404,'Ruta no disponible');
+  const accountAction=req.url==='/account/login'?'login':req.url==='/account/register'?'register':'';
+  if(req.method!=='POST'||req.url!=='/review'&&!accountAction)return send(404,'Ruta no disponible');
   if(req.headers.origin!==(secure?'https://':'http://')+host||req.headers['content-type']!=='application/json')return send(403,'Origen inválido');
+  if(accountAction){
+   const retryAfter=takeRequest(null);
+   if(retryAfter){res.setHeader('Retry-After',retryAfter);return send(429,'Espera antes de reintentar.')}
+   try{
+    const chunks=[];let size=0;
+    for await(const chunk of req){size+=chunk.length;if(size>4096)return send(413,'Solicitud demasiado grande.');chunks.push(chunk)}
+    const cn=secure?req.socket.getPeerCertificate().subject?.CN:undefined;
+    if(secure&&!cn)return send(403,'Identidad de certificado inválida.');
+    return send(200,await accounts.perform(accountAction,JSON.parse(Buffer.concat(chunks).toString('utf8')),cn));
+   }catch(e){return send(e.status|| (e instanceof SyntaxError?400:503),e.status?e.message:'No se pudo procesar el acceso.')}
+  }
   const key=(req.headers.authorization||'').replace(/^Bearer /,'');
   const u=sessions.get(key);
   const certificateMismatch=secure&&u&&req.socket.getPeerCertificate().subject?.CN!==u.user;
@@ -118,7 +133,7 @@ function service(file=':memory:',secure=null){
   }
  });
  server.on('close',db.close);
- return {server,invite,revoke,backup:db.backup,capture:(c,opts)=>require('./gateway.cjs').capture(db,c,opts)};
+ return {server,invite,revoke,registerInvite:accounts.invite,backup:db.backup,capture:(c,opts)=>require('./gateway.cjs').capture(db,c,opts)};
 }
 module.exports=service;
 if(require.main===module){
@@ -133,9 +148,9 @@ if(require.main===module){
   port=c.port;
   secure={host:c.host,cert:fs.readFileSync(c.cert),key:fs.readFileSync(c.key),ca:fs.readFileSync(c.ca)};
  }
- const {server,invite,revoke,backup,capture}=service(file,secure);
+ const {server,invite,revoke,registerInvite,backup,capture}=service(file,secure);
  const host=secure?.host||'127.0.0.1';
- server.listen(port,host,()=>console.log((secure?'https://':'http://')+host+':'+server.address().port+'/#studio\nDatos locales en '+file+'\nalta EQUIPO USUARIO editor|revisor|lector · baja EQUIPO USUARIO · respaldo · probar ARCHIVO · leer ARCHIVO · seguir ARCHIVO · parar'));
+ server.listen(port,host,()=>console.log((secure?'https://':'http://')+host+':'+server.address().port+'/#studio\nDatos locales en '+file+'\nalta EQUIPO USUARIO editor|revisor|lector · registro EQUIPO USUARIO ROL · baja EQUIPO USUARIO · respaldo · probar ARCHIVO · leer ARCHIVO · seguir ARCHIVO · parar'));
  let loop=null,running=false;
  async function run(list,job,preview=false){
   if(running)return;
@@ -159,6 +174,7 @@ if(require.main===module){
  require('node:readline').createInterface({input:process.stdin}).on('line',line=>{
   const [op,t,n,r]=line.trim().split(/\s+/);
   try{if(op==='alta')console.log('Acceso privado de una hora · '+invite(t,n,r));
+   else if(op==='registro')console.log('Invitación privada, de un solo uso y de una hora · '+registerInvite(t,n,r));
    else if(op==='baja'&&t&&n)console.log(revoke(t,n)?'Revocado':'Sin acceso activo');
    else if(op==='respaldo')console.log('Copia comprobada en '+backup());
    else if(op==='parar'){clearTimeout(loop?.timer);loop=null;console.log('Sin nuevos ciclos. La lectura en curso puede finalizar.')}

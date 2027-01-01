@@ -13,7 +13,7 @@ module.exports=function storage(file=':memory:'){
  try{
   tx(()=>{
    const schema=db.prepare('PRAGMA user_version').get().user_version;
-   if(![0,1,2].includes(schema))throw Error('Versión de almacenamiento incompatible.');
+   if(![0,1,2,3].includes(schema))throw Error('Versión de almacenamiento incompatible.');
    if(!schema)db.exec(`
     CREATE TABLE teams (team TEXT PRIMARY KEY, payload TEXT NOT NULL);
     CREATE TABLE members (team TEXT REFERENCES teams, name TEXT COLLATE NOCASE, role TEXT NOT NULL, enabled INTEGER NOT NULL, generation TEXT NOT NULL, PRIMARY KEY(team,name));
@@ -28,6 +28,13 @@ module.exports=function storage(file=':memory:'){
      ORDER BY teams.team,CAST(event.key AS INTEGER);
     UPDATE teams SET payload=json_remove(payload,'$.events') WHERE json_type(payload,'$.events') IS NOT NULL;
     PRAGMA user_version=2;
+   `);
+   if(schema<3)db.exec(`
+    CREATE TABLE IF NOT EXISTS accounts (
+      team TEXT NOT NULL, name TEXT COLLATE NOCASE NOT NULL, salt BLOB NOT NULL, digest BLOB NOT NULL,
+      PRIMARY KEY(team,name), FOREIGN KEY(team,name) REFERENCES members(team,name)
+    );
+    PRAGMA user_version=3;
    `);
   });
  }catch(e){db.close();throw e}
@@ -79,5 +86,7 @@ module.exports=function storage(file=':memory:'){
  const save=(t,n,user,body)=>db.prepare('INSERT INTO copies VALUES(?,?,?,?,?)').run(t,n,user,new Date().toISOString(),body);
  const sample=(t,s,row)=>db.prepare('INSERT OR IGNORE INTO samples VALUES(?,?,?,?,?)').run(t,s.asset,s.id,row.at,JSON.stringify(row)).changes;
  const recent=(t,s,n)=>db.prepare('SELECT payload FROM samples WHERE team=? AND asset=? AND sensor=? ORDER BY stamp DESC LIMIT ?').all(t,s.asset,s.id,n).map(x=>JSON.parse(x.payload));
- return {tx,get,put,member,audit,auditPage,grant,revoke,backup,copies,read,save,sample,recent,close:()=>db.close()};
+ const account=(t,n)=>db.prepare('SELECT salt,digest FROM accounts WHERE team=? AND name=?').get(t,n);
+ const addAccount=(t,n,salt,digest)=>db.prepare('INSERT INTO accounts(team,name,salt,digest) VALUES(?,?,?,?)').run(t,n,salt,digest);
+ return {tx,get,put,member,account,addAccount,audit,auditPage,grant,revoke,backup,copies,read,save,sample,recent,close:()=>db.close()};
 };
