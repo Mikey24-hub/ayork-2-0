@@ -346,6 +346,13 @@ body.contrast35 :focus-visible{outline:3px solid #995315;outline-offset:2px}
 .aboutFlow35>div{border-left:3px solid var(--teal);padding-left:12px}
 .aboutFlow35 p{margin:.4rem 0 0}
 </style>
+<style>
+#deliveryLogoPreview36{display:block;max-width:160px;max-height:64px;object-fit:contain;margin-top:10px}
+#deliveryLogoPreview36[hidden]{display:none}
+.deliverySign36{margin:24px 0 0;width:min(100%,310px);border-top:1px solid #14334b;padding-top:5px;break-inside:avoid}
+.deliverySign36 span{display:block;font-size:11px;color:#456076}
+.deliveryBrand36 img{max-width:145px;max-height:33px;object-fit:contain}
+</style>
 </head>
 <body>
 <div class="app">
@@ -788,6 +795,119 @@ const initialAssemblies=[
  {or:'CENS / referencia EPM',level:'MT 7,62 kV',code:'NC-RA3-404',rev:'Rev. 0 · 2020 · revalidar',url:'https://www.cens.com.co/Portals/cens/institucional/Especificaciones/Documentos-en-revision/estructuras-homologadas-7.6kv/NC-RA3-404.pdf'},
  {or:'Enel Colombia',level:'BT',code:'LA320',rev:'Rev. 2 · 17/06/2019 · revalidar',url:'https://likinormas.enelcol.com.co/node/429/pdfla320-circuito-secundario-sencillo-en-conductor-trenzado-construccion-en-line'}
 ];
+const deliveryFields36={company:85,taxId:28,contact:100,address:105};
+let deliveryPreference36;
+function deliverySettings36(){
+ if(deliveryPreference36)return deliveryPreference36;
+ let saved;
+ try{saved=JSON.parse(localStorage.getItem('ayork-delivery'))}catch{}
+ const data=Object.fromEntries(Object.entries(deliveryFields36).map(([key,max])=>[key,typeof saved?.[key]==='string'?saved[key].trim().slice(0,max):'']));
+ const logo=saved?.logo;
+ data.logo=logo&&typeof logo.png==='string'&&logo.png.length<=350000&&logo.png.startsWith('data:image/png;base64,')&&/^[A-Za-z0-9+/]+={0,2}$/.test(logo.png.slice(22))&&
+  Number.isInteger(logo.width)&&Number.isInteger(logo.height)&&logo.width>0&&logo.width<=640&&logo.height>0&&logo.height<=240?logo:null;
+ data.signature=saved?.signature===true;
+ return deliveryPreference36=data;
+}
+function renderDeliverySettings36(){
+ const form=$('deliverySettings36');if(!form)return;
+ const data=deliverySettings36();
+ for(const key of Object.keys(deliveryFields36))form.elements[key].value=data[key];
+ form.elements.signature.checked=data.signature;
+ const logo=$('deliveryLogoPreview36');
+ if(data.logo)logo.src=data.logo.png;else logo.removeAttribute('src');
+ logo.hidden=!data.logo;$('removeDeliveryLogo36').hidden=!data.logo;
+}
+async function encodeDeliveryLogo36(file){
+ if(!['image/png','image/jpeg'].includes(file.type)||file.size>3*1024*1024)throw Error('Selecciona PNG o JPG de hasta 3 MB.');
+ const bitmap=await createImageBitmap(file);
+ try{
+  const scale=Math.min(1,640/bitmap.width,240/bitmap.height);
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const png=canvas.toDataURL('image/png');
+  if(png.length>350000)throw Error('El logo procesado pesa demasiado. Usa una imagen más simple.');
+  return {png,width:canvas.width,height:canvas.height};
+ }finally{bitmap.close()}
+}
+function saveDeliverySettings36(data){
+ localStorage.setItem('ayork-delivery',JSON.stringify(data));
+ deliveryPreference36=data;
+ renderDeliverySettings36();
+ renderReport();
+}
+function mountDeliverySettings36(){
+ const form=$('deliverySettings36'),status=$('deliveryStatus36');
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  const next={...deliverySettings36(),signature:form.elements.signature.checked};
+  for(const [key,max] of Object.entries(deliveryFields36))next[key]=form.elements[key].value.trim().slice(0,max);
+  const file=form.elements.logo.files[0];
+  const button=$('saveDelivery36');button.disabled=true;$('removeDeliveryLogo36').disabled=true;
+  try{
+   if(file)next.logo=await encodeDeliveryLogo36(file);
+   saveDeliverySettings36(next);form.elements.logo.value='';status.textContent='Identidad guardada para las próximas exportaciones.';
+  }catch(e){status.textContent=e?.message||'No se pudo guardar la identidad.'}
+  finally{button.disabled=false;$('removeDeliveryLogo36').disabled=false}
+ };
+ $('removeDeliveryLogo36').onclick=()=>{
+  try{
+   saveDeliverySettings36({...deliverySettings36(),logo:null});
+   form.elements.logo.value='';status.textContent='Logo retirado.';
+  }catch{status.textContent='No se pudo guardar el cambio.'}
+ };
+}
+function deliveryCompanyLines36(b){
+ return [b.company,[b.taxId?'NIT / ID '+b.taxId:'',b.contact].filter(Boolean).join(' · '),b.address].filter(Boolean);
+}
+function deliverySigner36(p){
+ return [p.designer,p.license?'Mat. '+p.license:''].filter(Boolean).join(' · ');
+}
+function deliveryCover36(b,p){
+ const esc=escapeHTML,company=deliveryCompanyLines36(b);
+ const identity=company.length?'<div class="fmuted">'+company.map(esc).join(' · ')+'</div>':'';
+ const signature=b.signature?'<div class="deliverySign36"><b>Firma profesional</b><span>'+esc(deliverySigner36(p)||'Nombre y matrícula por diligenciar')+'</span></div>':'';
+ return identity+signature;
+}
+function decoratePlans36(host,b,p){
+ const company=deliveryCompanyLines36(b);
+ if(!company.length&&!b.logo&&!b.signature)return;
+ for(const svg of host.querySelectorAll('svg.diagram')){
+  const {x,y,width,height}=svg.viewBox.baseVal;
+  if(width<=0||height<=0)continue;
+  const y0=y+height,band=75,left=x+10,textLeft=left+(b.logo?118:0);
+  const make=(tag,attrs,value)=>{
+   const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+   for(const [key,v] of Object.entries(attrs))el.setAttribute(key,v);
+   if(value)el.textContent=value;
+   svg.append(el);
+  };
+  svg.setAttribute('viewBox',[x,y,width,height+band].join(' '));
+  make('rect',{x,y:y0,width,height:band,fill:'#edf5f6'});
+  if(b.logo)make('image',{x:left,y:y0+9,width:105,height:46,href:b.logo.png,preserveAspectRatio:'xMidYMid meet'});
+  const slots=b.signature?0.51:0.96;
+  const available=Math.max(1,Math.floor((width*slots-(textLeft-x))/6));
+  company.forEach((value,i)=>make('text',{x:textLeft,y:y0+20+i*16,fill:'#14334b','font-size':i===0?12:10},docShort(value,available)));
+  if(b.signature){
+   const sx=x+width*0.55,max=Math.max(1,Math.floor(width*0.42/6));
+   make('path',{d:'M'+sx+' '+(y0+36)+'H'+(x+width-10),stroke:'#14334b',fill:'none'});
+   make('text',{x:sx,y:y0+50,fill:'#14334b','font-size':10},'Firma profesional');
+   make('text',{x:sx,y:y0+65,fill:'#14334b','font-size':10},docShort(deliverySigner36(p)||'Nombre y matrícula por diligenciar',max));
+  }
+ }
+}
+function addWorkbookLogo36(files,logo,rels,pkg){
+ const drawing='http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing';
+ const drawingMain='http://schemas.openxmlformats.org/drawingml/2006/main';
+ const scale=Math.min(150/logo.width,72/logo.height),cx=Math.round(9525*logo.width*scale),cy=Math.round(9525*logo.height*scale);
+ files['xl/media/identity.png']=Uint8Array.from(atob(logo.png.split(',')[1]),c=>c.charCodeAt(0));
+ files['[Content_Types].xml']=files['[Content_Types].xml'].replace('</Types>','<Default Extension="png" ContentType="image/png"/><Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>');
+ files['xl/worksheets/_rels/sheet1.xml.rels']='<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rels+'/drawing" Target="../drawings/drawing1.xml"/></Relationships>';
+ files['xl/drawings/_rels/drawing1.xml.rels']='<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rels+'/image" Target="../media/identity.png"/></Relationships>';
+ files['xl/drawings/drawing1.xml']='<xdr:wsDr xmlns:xdr="'+drawing+'" xmlns:a="'+drawingMain+'" xmlns:r="'+rels+'"><xdr:oneCellAnchor><xdr:from><xdr:col>5</xdr:col><xdr:colOff>76200</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>38100</xdr:rowOff></xdr:from><xdr:ext cx="'+cx+'" cy="'+cy+'"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="1" name="Logo de empresa"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor></xdr:wsDr>';
+}
+
 const blankProject={name:'',dept:'',city:'',address:'',or:'',designer:'',license:'',accounts:'',capacity:'',type:'',start:'',stage:'Prediseño',phases:'',vLN:'',vLL:'',freq:'',sequence:'',earthing:'',demandFactor:'',demandRef:'',demandNote:'',soilRho:'',rodL:'',rodD:'',earthFault:'',earthTime:'',earthMeasured:''};
 let state={project:{...blankProject},circuits:[],assemblies:initialAssemblies.map(x=>({...x}))},proposal=null;
 const types=['Iluminación','Tomacorrientes','Cocina','Lavandería','Electrodoméstico fijo','Estufa','Secadora','Aire acondicionado','Motor / bomba','Otro'];
@@ -3110,6 +3230,7 @@ function calculationRow({c,r,v,id}){
  <div class="${v.status==='PRELIMINAR*'?'fmuted':'review'}">${escapeHTML(v.reason)}</div></div>`;
 }
 function renderReport(){
+ const identity=deliverySettings36();
  const p=state.project,t=totals(),rows=state.circuits.map((c,i)=>({c,id:'C-'+docNo(i+1),r:circuitCalc(c),v:conductorCalc(c)}));
  const pending=rows.filter(x=>x.v.status!=='PRELIMINAR*').length;
  const esc=(v,max=120)=>escapeHTML(docShort(v||'Pendiente',max));
@@ -3142,6 +3263,7 @@ function renderReport(){
  <div><b>Protección.</b> Ib = I × 1,25 para cargas marcadas continuas. En las demás se usa Ib = I. Se compara Ib ≤ In ≤ Iz, con Iz corregida por temperatura y agrupamiento.</div>
  <div><b>Caída.</b> ΔV (%) = k × I × L × (R cos φ + X sen φ) / (10 × V). L es la longitud de ida en m, R y X se expresan en Ω/km. Se usa k = √3 en trifásico y 2 en los demás circuitos.</div></div>
  <div class="fband"><b>${rows.length?pending+' de '+rows.length+' circuitos por revisar':'Sin circuitos registrados'}</b> · Prediseño sujeto a verificación de demanda, cortocircuito, coordinación, puesta a tierra y condiciones reales. No autoriza construcción ni certifica cumplimiento.</div>
+ ${deliveryCover36(identity,p)}
  <div class="fmuted">${planCount?'Contenido   /   '+planCount+(planCount===1?' plano':' planos')+' · '+calcCount+(calcCount===1?' hoja de cálculo':' hojas de cálculo')+(hasEarth?' · Anexo de puesta a tierra':''):''}</div>`;
  sheets.push(summary);
  for(let i=0;i<planCount;i++){
@@ -3207,9 +3329,10 @@ function renderReport(){
  if(rows.length||p.retSolar||p.retAct||p.retRisk||p.retBasis)sheets.push(retieFolio(title));
  folios14(title,sheets);R15.sheets(title,sheets);R16.sheets(title,sheets);
  Studio.append(sheets,title);
- const brand='<div class="fbrand"><svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg>AYORK</div>';
+ const brand=identity.logo?'<div class="fbrand deliveryBrand36"><img alt="Logo de empresa" src="'+identity.logo.png+'">AYORK</div>':'<div class="fbrand"><svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 368" role="img" aria-label="Logo AYORK"><circle cx="184" cy="184" r="166" fill="#1d1e8c"/><circle cx="184" cy="184" r="178" fill="none" stroke="#e4072f" stroke-width="8"/><circle cx="184" cy="184" r="169" fill="none" stroke="#fff" stroke-width="10"/><g><path fill="#fff" d="M184 62 301 127V255L184 322 66 255V127Z"/><polygon fill="#009457" points="184,70 294,131 184,192 74,131"/><polygon fill="#fca400" points="74,131 184,192 184,314 74,251"/><polygon fill="#e4072f" points="294,131 294,251 184,314 184,192"/><g fill="none" stroke="#fff" stroke-linejoin="round"><path stroke-width="15" d="M184 62 301 127V255L184 322 66 255V127Z"/><path stroke-width="13" d="M66 127 184 192 301 127M184 192V322"/><path stroke-width="11" stroke-linecap="round" d="M184 192V91M184 192 97 240M184 192 271 240"/></g></g></svg>AYORK</div>';
  $('reportStatus').innerHTML=sheets.map((body,i)=>`<div class="folio"><div class="between fhead">${brand}<div style="text-align:right"><div class="kicker">${code} · Rev. ${rev}</div><div class="fmuted">${date} · Prediseño · ${emission}</div></div></div>
  <div class="printBlock21">${body}</div><div class="ffoot"><div class="between"><span>${esc(p.name||'Proyecto sin nombre',58)} · Requiere revisión profesional</span><span class="fpage">${docNo(i+1)} / ${docNo(sheets.length)}</span></div></div></div>`).join('');
+ decoratePlans36($('reportStatus'),identity,p);
  const select=$('planNumber'),old=select.value,countPlans=planCount+Number(!!layout19);
  select.innerHTML=Array.from({length:countPlans},(_,i)=>'<option value="'+i+'">Plano U-'+docNo(i+1)+(i===planCount?' · Tableros':'')+'</option>').join('');
  if(old&&Number(old)<countPlans)select.value=old;
@@ -5318,6 +5441,7 @@ function renderSettingsPage(){
  $('setProgress35').checked=s.expandedProgress;
  $('settingsMode26').textContent=Studio.localReview?'Servicio colaborativo':'Espacio de trabajo del navegador';
  $('resetBrowser26').hidden=Studio.localReview;
+ renderDeliverySettings36();
 }
 function updateSettingFromUI(){
  const s={calm:!$('setCalm').checked,contrast:$('setContrast35').checked,
@@ -5473,6 +5597,24 @@ document.addEventListener('DOMContentLoaded',()=>{
    <section class="page" id="settings">
     <div class="head"><div><h1>Ajustes</h1><p id="settingsMode26"></p></div></div>
     <div class="set-grid">
+     <div class="panel" style="grid-column:1/-1">
+      <h3>Identidad de los entregables</h3>
+      <p>Personaliza el Excel, la memoria y el unifilar. La identidad se guarda en este navegador. La firma se diligencia después de la revisión profesional.</p>
+      <form id="deliverySettings36" class="formgrid">
+       <label class="field">Empresa<input name="company" maxlength="85" autocomplete="organization"></label>
+       <label class="field">NIT o identificación<input name="taxId" maxlength="28"></label>
+       <label class="field">Contacto comercial<input name="contact" maxlength="100"></label>
+       <label class="field">Dirección comercial<input name="address" maxlength="105" autocomplete="street-address"></label>
+       <label class="field">Logo de empresa<input name="logo" type="file" accept="image/png,image/jpeg"></label>
+       <label class="motionChoice"><input name="signature" type="checkbox"> Incluir espacio para firma profesional</label>
+       <div class="actions">
+        <button id="saveDelivery36" class="btn primary" type="submit">Guardar identidad</button>
+        <button id="removeDeliveryLogo36" class="btn" type="button" hidden>Retirar logo</button>
+       </div>
+      </form>
+      <img id="deliveryLogoPreview36" alt="Vista previa del logo" hidden>
+      <p id="deliveryStatus36" class="hint" role="status"></p>
+     </div>
      <div class="panel">
       <h3>Interfaz y animaciones</h3>
       <label class="motionChoice"><input id="setCalm" type="checkbox" onchange="updateSettingFromUI()"> Activar animaciones</label>
@@ -5510,6 +5652,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     </div>
    </section>
   `);
+  mountDeliverySettings36();
   renderSettingsPage();
  }
  renderWidgets();
@@ -6081,7 +6224,7 @@ function zip18(parts){
   return bytes;
  };
  for(const [path,content] of Object.entries(parts)){
-  const name=encode.encode(path),data=encode.encode(content),crc=crc18(data);
+  const name=encode.encode(path),data=content instanceof Uint8Array?content:encode.encode(content),crc=crc18(data);
   const local=record(30,[[0,0x04034b50,1],[4,20],[12,33],[14,crc,1],[18,data.length,1],[22,data.length,1],[26,name.length]]);
   const entry=record(46,[[0,0x02014b50,1],[4,20],[6,20],[14,33],[16,crc,1],[20,data.length,1],[24,data.length,1],[28,name.length],[42,offset,1]]);
   files.push(local,name,data);entries.push(entry,name);
@@ -6150,7 +6293,15 @@ function exportWorkbook18(capture=false){
   ['Estado al emitir','Prediseño'],
  ];
  summary35.forEach(([label,value],i)=>{control[i][3]=label;control[i][4]=value});
- const blob=workbook18({Control:control,Circuitos:circuits,Emitido:issued,...demandSheets19,...Feed20.workbook(fc)});
+ const identity=deliverySettings36();
+ if(deliveryCompanyLines36(identity).length||identity.signature){
+  const details=[];
+  for(const [key,label] of [['company','Empresa'],['taxId','NIT / identificación'],['contact','Contacto comercial'],['address','Dirección comercial']])
+   if(identity[key])details.push([label,identity[key]]);
+  if(identity.signature)details.push(['Firma profesional','______________________________'],['Responsable y matrícula',deliverySigner36(p)||'Por diligenciar']);
+  details.forEach(([label,value],i)=>{control[i+8][3]=label;control[i+8][4]=value});
+ }
+ const blob=workbook18({Control:control,Circuitos:circuits,Emitido:issued,...demandSheets19,...Feed20.workbook(fc)},identity.logo);
  if(capture===true)return {blob,issue};
  download(blob,'AYORK-'+issue+'.xlsx');
 }
@@ -6159,7 +6310,7 @@ function column18(i){
  while(i>0){i--;name=String.fromCharCode(65+i%26)+name;i=Math.floor(i/26)}
  return name;
 }
-function workbook18(tables){
+function workbook18(tables,logo=null){
  const mains='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rels='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
  const names=Object.keys(tables),xml=s=>escapeHTML(String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''));
  const files={
@@ -6169,6 +6320,7 @@ function workbook18(tables){
  'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+pkg+'">'+names.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rels+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="styles" Type="'+rels+'/styles" Target="styles.xml"/></Relationships>',
  'xl/styles.xml':'<styleSheet xmlns="'+mains+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00###"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14334B"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF08776D"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE7F2F4"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5"><xf xfId="0"/><xf xfId="0" fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf xfId="0" numFmtId="164" applyNumberFormat="1"/><xf xfId="0" fontId="1" fillId="3" applyFont="1" applyFill="1"/><xf xfId="0" fillId="4" numFmtId="164" applyFill="1" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
  };
+ if(logo)addWorkbookLogo36(files,logo,rels,pkg);
  names.forEach((name,s)=>{
   const rows=tables[name],control=s===0;
   const cells=rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((c,j)=>{
@@ -6180,7 +6332,7 @@ function workbook18(tables){
    return value===''||value==null?'':start+' t="inlineStr"><is><t xml:space="preserve">'+xml(value)+'</t></is></c>';
   }).join('')+'</row>').join('');
   const columns=control?'<col min="1" max="1" width="35" customWidth="1"/><col min="2" max="2" width="105" customWidth="1"/><col min="3" max="3" width="4" customWidth="1"/><col min="4" max="4" width="29" customWidth="1"/><col min="5" max="5" width="24" customWidth="1"/>':'<col min="1" max="1" width="13" customWidth="1"/><col min="2" max="2" width="35" customWidth="1"/><col min="3" max="'+rows[0].length+'" width="22" customWidth="1"/>';
-  files['xl/worksheets/sheet'+(s+1)+'.xml']='<worksheet xmlns="'+mains+'"><sheetViews><sheetView workbookViewId="0" showGridLines="'+(control?'0':'1')+'"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+columns+'</cols><sheetData>'+cells+'</sheetData>'+(!control?'<autoFilter ref="A1:'+column18(rows[0].length)+rows.length+'"/>':'')+'</worksheet>';
+  files['xl/worksheets/sheet'+(s+1)+'.xml']='<worksheet xmlns="'+mains+'" xmlns:r="'+rels+'"><sheetViews><sheetView workbookViewId="0" showGridLines="'+(control?'0':'1')+'"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+columns+'</cols><sheetData>'+cells+'</sheetData>'+(!control?'<autoFilter ref="A1:'+column18(rows[0].length)+rows.length+'"/>':'')+(control&&logo?'<drawing r:id="rId1"/>':'')+'</worksheet>';
  });
  return zip18(files);
 }
