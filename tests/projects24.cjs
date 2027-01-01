@@ -102,7 +102,7 @@ const service=require('../review.cjs');
 
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'/#studio');
+  await page.goto(base+'/#account');
   await page.evaluate(()=>$('splash')?.click());
   await page.locator('#ayorkLogin22 [name=team]').fill('Equipo');
   await page.locator('#ayorkLogin22 [name=user]').fill('Gestora');

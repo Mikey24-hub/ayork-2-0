@@ -1,0 +1,24 @@
+[Unit]
+Description=Servicio colaborativo AYORK
+After=network.target
+
+[Service]
+Type=simple
+User=ayork
+Group=ayork
+WorkingDirectory=/opt/ayork
+ExecStart=/usr/bin/env node /opt/ayork/hosted.cjs
+EnvironmentFile=/etc/ayork/hosted.env
+StateDirectory=ayork
+StateDirectoryMode=0700
+RuntimeDirectory=ayork
+RuntimeDirectoryMode=0700
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

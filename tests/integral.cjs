@@ -66,7 +66,7 @@ const {server,invite,revoke}=require('../review.cjs')();
  const edit=invite('A','Ana','editor'),review=invite('A','Luis','revisor'),read=invite('A','Eva','lector'),other=invite('B','Leo','editor');
  const post=async(key,body,origin=url)=>{const r=await fetch(url+'/review',{method:'POST',headers:{Authorization:'Bearer '+key,Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});return [r.status,await r.json()]};
  const login=async key=>{
-  const x=await page(url+'/#studio');await x.fill('#stKey',key);await x.click('#stJoin');await x.waitForSelector('#stWork:visible');return x;
+  const x=await page(url+'/#account');await x.fill('#stKey',key);await x.click('#stJoin');await x.waitForSelector('#stWork:visible');return x;
  };
  assert.equal((await post(edit,{op:'submit',version:0,revision:'',count:0,note:'Inválido',model:{id:'Z',name:'Prueba',rows:[]}}))[0],422);
  assert.equal((await post('invalid',{op:'read'}))[0],401);
@@ -160,6 +160,7 @@ const {server,invite,revoke}=require('../review.cjs')();
  assert.match(await rv.innerText('#trChart'),/1 de 1/);
  console.log('OK límites, calidad, gráfico, actualización periódica y permisos');
  
+ await ed.evaluate(()=>go('studio',{instant:true}));
  await ed.selectOption('#stPick',{index:1});
  assert.match(await ed.innerText('#opHint'),/25[.,]7 °C/);
  await ed.click('#opJump');
@@ -200,7 +201,9 @@ const {server,invite,revoke}=require('../review.cjs')();
  assert.equal(await rep.locator('svg circle').count(),16);
  assert(!(await rep.content()).includes(edit));
  await rep.pdf({path:'condicion.pdf',format:'A4',printBackground:true});await rep.close();
+ await ed.evaluate(()=>go('studio',{instant:true}));
  await ed.locator('#stScene').screenshot({path:'gemelo.png'});
+ await ed.evaluate(()=>go('account',{instant:true}));
  await ed.locator('#trend').screenshot({path:'pronostico.png'});
  console.log('OK proyección simulada, modelo 3D, informe autónomo y PDF');
  await ed.click('#opAdd summary');

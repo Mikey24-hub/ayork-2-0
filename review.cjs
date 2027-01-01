@@ -6,7 +6,9 @@ const roles=['editor','revisor','lector'];
 const clean=(s,n=120)=>typeof s==='string'&&s.trim()&&s.length<=n&&!/[\x00-\x1f]/.test(s);
 const uid=s=>typeof s==='string'&&/^[a-z0-9_-]{1,80}$/i.test(s);
 const {operate,check,units}=require('./operations.cjs');
-function service(file=':memory:',secure=null){
+function service(file=':memory:',secure=null,hostedOrigin=null){
+ const hosted=require('./team-origin.cjs')(hostedOrigin);
+ if(hosted&&secure)throw Error('Elige un solo modo de transporte.');
  if(secure){
   const {host,cert,key,ca}=secure;
   if(require('node:net').isIPv4(host)===false||!/^(?:127\.0\.0\.1$|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(host)||!cert||!key||!ca)throw Error('El modo privado requiere IPv4 privada concreta y certificados.');
@@ -89,20 +91,24 @@ function service(file=':memory:',secure=null){
  const server=secure?require('node:https').createServer({key:secure.key,cert:secure.cert,ca:secure.ca,minVersion:'TLSv1.3',requestCert:true,rejectUnauthorized:true}):http.createServer();
  server.on('request',async(req,res)=>{
   const send=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data))};
-  const host=(secure?.host||'127.0.0.1')+':'+server.address().port;
+  const host=hosted?.host??((secure?.host||'127.0.0.1')+':'+server.address().port);
+  const origin=hosted?.origin??((secure?'https://':'http://')+host);
   if(secure&&!req.socket.authorized)return send(403,'Certificado obligatorio.');
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','no-referrer');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-ancestors 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-ancestors 'none'");
   if(req.headers.host!==host)return send(403,'Origen inválido');
-  if(req.method==='GET'&&req.url==='/'){
+  if(hosted&&(req.socket.remoteAddress!=='127.0.0.1'||req.headers['x-forwarded-proto']!=='https'))
+   return send(403,'Abre la dirección HTTPS del servicio.');
+  if(req.method==='GET'&&['/','/index.html','/AYORK.html'].includes(req.url)){
    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('<head>','<head><meta name="ayork-review" content="local">'));
   }
+  if(hosted&&req.method==='GET'&&require('./hosted-assets.cjs')(req.url,res))return;
   const accountAction=req.url==='/account/login'?'login':req.url==='/account/register'?'register':req.url==='/account/reset'?'reset':'';
   const manageRequest=req.url==='/account/manage',projectRequest=req.url==='/project',docsRequest=req.url==='/document-review';
   if(req.method!=='POST'||req.url!=='/review'&&!accountAction&&!manageRequest&&!projectRequest&&!docsRequest)return send(404,'Ruta no disponible');
-  if(req.headers.origin!==(secure?'https://':'http://')+host||req.headers['content-type']!=='application/json')return send(403,'Origen inválido');
+  if(req.headers.origin!==origin||req.headers['content-type']!=='application/json')return send(403,'Origen inválido');
   if(accountAction){
    const retryAfter=takeRequest(null);
    if(retryAfter){res.setHeader('Retry-After',retryAfter);return send(429,'Espera antes de reintentar.')}
@@ -164,6 +170,7 @@ function service(file=':memory:',secure=null){
 }
 module.exports=service;
 if(require.main===module){
+ if(process.env.AYORK_HOSTED_ORIGIN)throw Error('Inicia el servicio alojado mediante hosted.cjs.');
  const dir=path.join(require('node:os').homedir(),'.ayork-local');
  fs.mkdirSync(dir,{recursive:true,mode:0o700});
  const file=path.join(dir,'equipos.sqlite');

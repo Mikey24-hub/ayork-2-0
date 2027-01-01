@@ -32,6 +32,8 @@ jobs:
           npx --no-install playwright install chrome
           python -m pip install cryptography==50.0.2
       - name: Build the static site
+        env:
+          AYORK_PUBLIC_SERVICE_URL: ${{ vars.AYORK_PUBLIC_SERVICE_URL }}
         run: node scripts/build-pages.cjs "$RUNNER_TEMP/ayork-site"
       - name: Run all suites
         run: |
