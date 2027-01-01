@@ -9,7 +9,7 @@
 
 El **Proyecto compartido existente** mantiene sus datos y los permisos anteriores del equipo al actualizar. Para gestionarlo mediante asignaciones explícitas, pulsa **Restringir el proyecto existente** y después otorga los permisos necesarios. La restricción conserva sus revisiones, órdenes, respaldos y mediciones. Hasta que se asignen permisos, ningún miembro puede abrirlo. No se reabre automáticamente el acceso por equipo.
 
-Los proyectos separados cuentan con revisiones, aprobaciones, copias, activos y series independientes. El servidor valida el permiso al recibir cada solicitud. Retirarlo bloquea accesos posteriores sin terminar la sesión del usuario en otros proyectos. El rol del equipo y las reglas de aprobación siguen siendo obligatorios. Los archivos de pasarela exportados para un proyecto independiente incluyen `workspace`; conserva ese valor al configurar la adquisición.
+Los proyectos separados cuentan con revisiones, aprobaciones, copias, activos y series independientes. El servidor valida el permiso al recibir cada solicitud. Retirarlo bloquea accesos posteriores sin terminar la sesión del usuario en otros proyectos. El rol del equipo y las reglas de aprobación siguen siendo obligatorios. Conserva el valor de `workspace` en los archivos de pasarela exportados para un proyecto independiente.
 
 ## Historial de accesos
 
