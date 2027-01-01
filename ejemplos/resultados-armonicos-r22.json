@@ -1,0 +1,24 @@
+{
+  "issue": "A1605948",
+  "checks": [
+    "Fundamental desequilibrada",
+    "Tercer armónico con cancelación parcial",
+    "RMS de órdenes distintos",
+    "Composición de fase",
+    "Contraste con caso equilibrado",
+    "Datos espectrales inválidos",
+    "Datos espectrales inválidos",
+    "Datos espectrales inválidos",
+    "Lectura del espectro en la interfaz",
+    "Dimensionamiento con térmica documentada",
+    "Soporte térmico obligatorio para calibre",
+    "Bloqueo por ampacidad térmica",
+    "Bloqueo por fase de diseño no cubierta"
+  ],
+  "neutral": 27.239676943752524,
+  "third": 10.770329614269011,
+  "in1": 22.91287847477926,
+  "phase": 151.71025014810306,
+  "drop": 0.4796947994211695,
+  "label": "F 2 × 1/0 AWG / N 2 × 1/0 AWG"
+}

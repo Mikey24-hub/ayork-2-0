@@ -255,5 +255,15 @@
       "IEC 60364-5-52:2009+AMD1:2024, 523, 524 y anexo E.52.1"
     ],
     "ficha": "docs/PARALELOS-ARMONICOS-R21.md"
+  },
+  "r22": {
+    "version": "22.0",
+    "alcance": "Fasores de neutro 3F desequilibrado por orden y verificación de ampacidad documentada",
+    "referencias": [
+      "RETIE 40284/2026 Libro 3",
+      "NTC 2050 215.2, 220.61 y 310.15(B)",
+      "IEC 60364-5-52:2024 e IEC 60364-4-43:2023"
+    ],
+    "ficha": "docs/ARMONICOS-Y-CUENTAS-R22.md"
   }
 }
