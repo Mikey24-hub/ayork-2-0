@@ -326,7 +326,10 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
  #menu28{display:inline-flex;padding:7px 8px;font-size:12px;white-space:nowrap}
  #nav{display:none;position:fixed;inset:var(--ayork-menu-top,58px) 0 auto;max-height:calc(100dvh - var(--ayork-menu-top,58px));overflow:auto;overscroll-behavior:contain;background:var(--navy);z-index:9;padding:14px;box-shadow:0 10px 24px #081c3040;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
  #nav.is-open{display:grid}
- .top .crumb{overflow-wrap:anywhere}
+ .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:8px;height:auto;min-height:52px}
+ .top .crumb{min-width:0;overflow-wrap:anywhere}
+ .top .accountActions{flex-wrap:wrap;gap:4px}
+ .top .status{max-width:100%;min-width:0;overflow-wrap:anywhere}
 }
 @media(max-width:360px){#nav{grid-template-columns:1fr}.topPath28{gap:5px}.top strong{font-size:12px}}
 </style>
