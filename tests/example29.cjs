@@ -33,6 +33,20 @@ const root=path.resolve(__dirname,'..');
   assert.deepEqual(check.embedded,JSON.parse(fs.readFileSync(path.join(root,'ejemplos/vivienda-integral-ayork.json'),'utf8')));
   assert(check.solar.includes('40 × 500 W'),check.solar);assert(check.solar.includes('545'));
   assert(check.mesh);assert.equal(check.asset,'QF-01');assert.equal(check.circuits,7);
+  const audit=await page.evaluate(()=>{
+   const checklist=projectChecklist();
+   return {score:checklist.score,pending:checklist.pending.map(row=>row[0]),
+    coordination:state.circuits.every(c=>R15.study(state.project,c)?.ready),
+    solarAC:R15.study(state.project)?.ready,status:$('projectStatus').textContent};
+  });
+  assert.deepEqual(audit,{score:100,pending:[],coordination:true,solarAC:true,status:'Prediseño'});
+  assert(await page.evaluate(()=>{
+   const p=state.project;
+   const demo=p.trainingEvidence30;delete p.trainingEvidence30;
+   const pending=projectChecklist().pending.some(row=>row[0]==='Diseñador y matrícula');
+   p.trainingEvidence30=demo;
+   return pending;
+  }));
   for(const id of ['dashboard','project','loads','balance','conductors','protections','grounding','lightning','solar','norms','reports','studio','account','settings','about']){
    await page.evaluate(id=>go(id,{instant:true}),id);
    assert(await page.locator('#'+id).isVisible(),id);
