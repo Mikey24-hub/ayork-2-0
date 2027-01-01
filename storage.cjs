@@ -13,7 +13,7 @@ module.exports=function storage(file=':memory:'){
  try{
   tx(()=>{
    const schema=db.prepare('PRAGMA user_version').get().user_version;
-   if(![0,1,2,3].includes(schema))throw Error('Versión de almacenamiento incompatible.');
+   if(![0,1,2,3,4].includes(schema))throw Error('Versión de almacenamiento incompatible.');
    if(!schema)db.exec(`
     CREATE TABLE teams (team TEXT PRIMARY KEY, payload TEXT NOT NULL);
     CREATE TABLE members (team TEXT REFERENCES teams, name TEXT COLLATE NOCASE, role TEXT NOT NULL, enabled INTEGER NOT NULL, generation TEXT NOT NULL, PRIMARY KEY(team,name));
@@ -35,6 +35,13 @@ module.exports=function storage(file=':memory:'){
       PRIMARY KEY(team,name), FOREIGN KEY(team,name) REFERENCES members(team,name)
     );
     PRAGMA user_version=3;
+   `);
+   if(schema<4)db.exec(`
+    CREATE TABLE IF NOT EXISTS team_managers(
+      team TEXT NOT NULL, name TEXT COLLATE NOCASE NOT NULL, PRIMARY KEY(team,name),
+      FOREIGN KEY(team,name) REFERENCES members(team,name)
+    );
+    PRAGMA user_version=4;
    `);
   });
  }catch(e){db.close();throw e}
@@ -88,5 +95,19 @@ module.exports=function storage(file=':memory:'){
  const recent=(t,s,n)=>db.prepare('SELECT payload FROM samples WHERE team=? AND asset=? AND sensor=? ORDER BY stamp DESC LIMIT ?').all(t,s.asset,s.id,n).map(x=>JSON.parse(x.payload));
  const account=(t,n)=>db.prepare('SELECT salt,digest FROM accounts WHERE team=? AND name=?').get(t,n);
  const addAccount=(t,n,salt,digest)=>db.prepare('INSERT INTO accounts(team,name,salt,digest) VALUES(?,?,?,?)').run(t,n,salt,digest);
- return {tx,get,put,member,account,addAccount,audit,auditPage,grant,revoke,backup,copies,read,save,sample,recent,close:()=>db.close()};
+ const resetAccount=(t,n,salt,digest)=>db.prepare('UPDATE accounts SET salt=?,digest=? WHERE team=? AND name=?').run(salt,digest,t,n);
+ const updateMember=(t,n,role,enabled)=>db.prepare('UPDATE members SET role=?,enabled=?,generation=? WHERE team=? AND name=?').run(role,Number(enabled),randomUUID(),t,n);
+ const managerRow=db.prepare('SELECT 1 FROM team_managers WHERE team=? AND name=?');
+ const isManager=(t,n)=>Boolean(managerRow.get(t,n));
+ const addManager=db.prepare('INSERT INTO team_managers(team,name) VALUES(?,?)');
+ const delManager=db.prepare('DELETE FROM team_managers WHERE team=? AND name=?');
+ const setManager=(t,n,on)=>(on?addManager:delManager).run(t,n);
+ const memberRows=db.prepare(`SELECT m.name AS user,m.role,m.enabled,a.name IS NOT NULL AS registered,
+           g.name IS NOT NULL AS manager
+    FROM members m
+    LEFT JOIN accounts a ON a.team=m.team AND a.name=m.name
+    LEFT JOIN team_managers g ON g.team=m.team AND g.name=m.name
+    WHERE m.team=? AND m.name>? COLLATE NOCASE ORDER BY m.name COLLATE NOCASE LIMIT 101`);
+ const listMembers=(t,after)=>memberRows.all(t,after);
+ return {tx,get,put,member,account,addAccount,resetAccount,updateMember,isManager,setManager,listMembers,audit,auditPage,grant,revoke,backup,copies,read,save,sample,recent,close:()=>db.close()};
 };

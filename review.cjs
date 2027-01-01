@@ -17,14 +17,18 @@ function service(file=':memory:',secure=null){
   if(!uid(team)||!uid(user)||!roles.includes(role))throw Error('Usa equipo, nombre y rol válidos.');
   return issueSession(db.grant(team,user,role));
  }
- const accounts=require('./accounts22.cjs')(db,u=>({token:issueSession(u)}));
+ const accounts=require('./accounts22.cjs')(db,u=>({token:issueSession({...u,passwordAuth:true})}),invalidate);
+ const users=require('./users23.cjs')(db,accounts,invalidate);
+ function invalidate(team,user){
+  for(const [key,x] of sessions)if(x.team===team&&x.user.toLowerCase()===user.toLowerCase())sessions.delete(key);
+ }
  function issueSession(u){
   for(const [key,x] of sessions)if(x.expires<=Date.now()||x.team===u.team&&x.user.toLowerCase()===u.user.toLowerCase())sessions.delete(key);
   const key=randomBytes(32).toString('base64url');sessions.set(key,{...u,expires:Date.now()+3600000});return key;
  }
  function revoke(team,user){
   const ok=db.revoke(team,user);
-  for(const [key,x] of sessions)if(x.team===team&&x.user.toLowerCase()===user.toLowerCase())sessions.delete(key);
+  invalidate(team,user);
   return ok;
  }
  function handle(u,b,size){
@@ -78,7 +82,7 @@ function service(file=':memory:',secure=null){
     }
     db.audit(room,u,op);db.put(team,room);
    }
-   return {...room,sensors:sensors(),units,copies:role==='editor'?db.copies(team):[],revision:list.at(-1)?.id||'',me:{team,user,role,expires}};
+   return {...room,sensors:sensors(),units,copies:role==='editor'?db.copies(team):[],revision:list.at(-1)?.id||'',me:{team,user,role,expires,manager:u.passwordAuth===true&&db.isManager(team,user)}};
  }
  const server=secure?require('node:https').createServer({key:secure.key,cert:secure.cert,ca:secure.ca,minVersion:'TLSv1.3',requestCert:true,rejectUnauthorized:true}):http.createServer();
  server.on('request',async(req,res)=>{
@@ -93,8 +97,9 @@ function service(file=':memory:',secure=null){
   if(req.method==='GET'&&req.url==='/'){
    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('<head>','<head><meta name="ayork-review" content="local">'));
   }
-  const accountAction=req.url==='/account/login'?'login':req.url==='/account/register'?'register':'';
-  if(req.method!=='POST'||req.url!=='/review'&&!accountAction)return send(404,'Ruta no disponible');
+  const accountAction=req.url==='/account/login'?'login':req.url==='/account/register'?'register':req.url==='/account/reset'?'reset':'';
+  const manageRequest=req.url==='/account/manage';
+  if(req.method!=='POST'||req.url!=='/review'&&!accountAction&&!manageRequest)return send(404,'Ruta no disponible');
   if(req.headers.origin!==(secure?'https://':'http://')+host||req.headers['content-type']!=='application/json')return send(403,'Origen inválido');
   if(accountAction){
    const retryAfter=takeRequest(null);
@@ -119,9 +124,10 @@ function service(file=':memory:',secure=null){
   if(!u||u.expires<=Date.now())return send(401,'Sesión inválida o vencida.');
   try{
    let size=0,chunks=[];
-   for await(const chunk of req){size+=chunk.length;if(size>2100000)return send(413,'Revisión demasiado grande.');chunks.push(chunk)}
+   for await(const chunk of req){size+=chunk.length;if(size>(manageRequest?4096:2100000))return send(413,'Solicitud demasiado grande.');chunks.push(chunk)}
    if(sessions.get(key)!==u||u.expires<=Date.now())return send(401,'Acceso finalizado.');
    const body=JSON.parse(Buffer.concat(chunks).toString());
+   if(manageRequest)return send(200,users.manage(u,body));
    const answer=db.tx(()=>handle(u,body,size));
    if(body.op==='exit')sessions.delete(key);
    send(200,answer);
@@ -133,7 +139,7 @@ function service(file=':memory:',secure=null){
   }
  });
  server.on('close',db.close);
- return {server,invite,revoke,registerInvite:accounts.invite,backup:db.backup,capture:(c,opts)=>require('./gateway.cjs').capture(db,c,opts)};
+ return {server,invite,revoke,registerInvite:accounts.invite,setManager:users.setManager,reactivate:users.reactivate,issueRecovery:users.issueRecovery,backup:db.backup,capture:(c,opts)=>require('./gateway.cjs').capture(db,c,opts)};
 }
 module.exports=service;
 if(require.main===module){
@@ -148,9 +154,9 @@ if(require.main===module){
   port=c.port;
   secure={host:c.host,cert:fs.readFileSync(c.cert),key:fs.readFileSync(c.key),ca:fs.readFileSync(c.ca)};
  }
- const {server,invite,revoke,registerInvite,backup,capture}=service(file,secure);
+ const {server,invite,revoke,registerInvite,setManager,reactivate,issueRecovery,backup,capture}=service(file,secure);
  const host=secure?.host||'127.0.0.1';
- server.listen(port,host,()=>console.log((secure?'https://':'http://')+host+':'+server.address().port+'/#studio\nDatos locales en '+file+'\nalta EQUIPO USUARIO editor|revisor|lector · registro EQUIPO USUARIO ROL · baja EQUIPO USUARIO · respaldo · probar ARCHIVO · leer ARCHIVO · seguir ARCHIVO · parar'));
+ server.listen(port,host,()=>console.log((secure?'https://':'http://')+host+':'+server.address().port+'/#studio\nDatos locales en '+file+'\nalta EQUIPO USUARIO editor|revisor|lector · registro EQUIPO USUARIO ROL · administrador EQUIPO USUARIO · sin-admin EQUIPO USUARIO · recuperar EQUIPO USUARIO · reactivar EQUIPO USUARIO · baja EQUIPO USUARIO · respaldo · probar ARCHIVO · leer ARCHIVO · seguir ARCHIVO · parar'));
  let loop=null,running=false;
  async function run(list,job,preview=false){
   if(running)return;
@@ -175,6 +181,9 @@ if(require.main===module){
   const [op,t,n,r]=line.trim().split(/\s+/);
   try{if(op==='alta')console.log('Acceso privado de una hora · '+invite(t,n,r));
    else if(op==='registro')console.log('Invitación privada, de un solo uso y de una hora · '+registerInvite(t,n,r));
+   else if(op==='administrador'||op==='sin-admin')console.log(setManager(t,n,op==='administrador')?'Permiso actualizado. Inicia sesión de nuevo.':'Permiso sin cambios.');
+   else if(op==='recuperar')console.log('Código privado de recuperación · 15 minutos · '+issueRecovery(t,n));
+   else if(op==='reactivar')console.log(reactivate(t,n)?'Usuario reactivado.':'El usuario ya está activo.');
    else if(op==='baja'&&t&&n)console.log(revoke(t,n)?'Revocado':'Sin acceso activo');
    else if(op==='respaldo')console.log('Copia comprobada en '+backup());
    else if(op==='parar'){clearTimeout(loop?.timer);loop=null;console.log('Sin nuevos ciclos. La lectura en curso puede finalizar.')}
@@ -191,6 +200,6 @@ if(require.main===module){
     }
     run(list,loop,op==='probar');
    }else console.log('Usa alta, baja, respaldo, probar, leer, seguir o parar.');
-  }catch(e){console.log(op==='alta'?e.message:'Operación rechazada. Comprueba parámetros, archivo y permisos.')}
+  }catch(e){console.log(['alta','registro','administrador','sin-admin','recuperar','reactivar'].includes(op)?e.message:'Operación rechazada. Comprueba parámetros, archivo y permisos.')}
  });
 }

@@ -409,12 +409,38 @@ body.calm .hero-brand canvas,body.calm #bar{display:none !important}
    <button class="btn" type="submit">Registrar cuenta</button>
   </form>
  </div>
+ <details id="ayorkRecovery23">
+  <summary>Recuperar contraseña</summary>
+  <p class="hint">Pide al responsable de tu equipo un código privado de recuperación. Vence en 15 minutos.</p>
+  <form id="ayorkReset23">
+   <label class="field">Código de recuperación<input name="recovery" type="password" required pattern="[A-Za-z0-9_\-]{32}" maxlength="32" autocomplete="off"></label>
+   <label class="field">Nueva contraseña<input name="password" type="password" required minlength="15" autocomplete="new-password"></label>
+   <button class="btn primary" type="submit">Restablecer contraseña</button>
+  </form>
+ </details>
  <p class="hint">El administrador emite la invitación y asigna permisos. También puedes usar un código temporal.</p>
 </div>
 <p class="stText">Sesión de una hora. Los cambios del equipo se guardan en SQLite. Los cambios privados requieren respaldo JSON. Usa perfiles de navegador separados y pulsa Actualizar para consultar otras entregas.</p>
 <div class="actions"><input type="password" autocomplete="off" id="stKey" placeholder="Código de sesión" aria-label="Código de sesión"><button class="btn primary" id="stJoin">Entrar</button></div>
 <div id="stWork" hidden>
 <div class="actions"><button class="btn" id="stRefresh">Actualizar</button><button class="btn" id="stHistory">Exportar historial</button><button class="btn" id="stExit">Salir</button></div>
+<details class="panel" id="manage23" hidden>
+  <summary><b>Usuarios y roles del equipo</b></summary>
+  <p class="hint">El rol determina las acciones de ingeniería. La autorización para gestionar usuarios se asigna por separado desde la consola.</p>
+  <form id="invite23" class="formgrid">
+    <label class="field">Usuario a invitar<input name="user" required maxlength="80" autocomplete="off"></label>
+    <label class="field">Rol inicial<select name="role"><option value="lector">Lector</option><option value="editor">Editor</option><option value="revisor">Revisor</option></select></label>
+    <div class="actions"><button class="btn" type="submit">Emitir invitación</button></div>
+  </form>
+  <div id="userRows23" class="checklist"></div>
+  <div class="actions"><button id="firstUsers23" class="btn" type="button">Actualizar usuarios</button><button id="moreUsers23" class="btn" type="button" hidden>Siguiente página</button></div>
+  <p id="manageMessage23" role="status"></p>
+  <div id="secretPanel23" hidden>
+    <label class="field">Código de un solo uso<input id="secretCode23" type="text" readonly autocomplete="off" spellcheck="false"></label>
+    <p class="hint">Compártelo de forma privada con la persona identificada. No se incluye en el historial.</p>
+    <button class="btn" id="hideSecret23" type="button">Ocultar código</button>
+  </div>
+</details>
 <section id="opPanel">
 <div id="opVault" hidden><h3>Respaldo del equipo</h3><p class="stText">Las copias completas incluyen datos personales, enlaces y mediciones. Solo los editores de este equipo podrán descargarlas. La publicación del resumen se gestiona por separado.</p>
 <div class="actions"><button class="btn" id="opSave">Guardar copia completa</button><select id="opCopies" aria-label="Versiones del respaldo"></select><button class="btn" id="opGet">Descargar JSON</button></div></div>
@@ -3770,12 +3796,14 @@ const Studio=(()=>{
   for(const k of ['stVersions','stRole','stTarget','stCommands','stDraft'])$(k).textContent='';
   for(const k of ['opAsset','opSignals','opOrders','opCopies','opSummary','opVersion','opMsg','opHint'])$(k).replaceChildren();
   $('opOrder').reset();$('opSensor').reset();$('opCreate').open=$('opAdd').open=false;
-  $('stAccounts22').hidden=false;$('stWork').hidden=true;$('stNote').value='';$('stJoin').hidden=$('stKey').hidden=false;
+  clearManagement23();$('stAccounts22').hidden=false;$('stWork').hidden=true;$('stNote').value='';$('stJoin').hidden=$('stKey').hidden=false;
  }
  function review(){
   const {me,versions}=room,last=versions.at(-1),editor=me.role==='editor',reader=me.role==='lector',open=last&&last.status!=='Aprobada';
   $('stAccounts22').hidden=true;$('stWork').hidden=false;$('stJoin').hidden=$('stKey').hidden=true;
   $('stRole').textContent=me.team+' / '+me.user+' · '+me.role;
+  if(me.manager!==true)clearManagement23();
+  else $('manage23').hidden=false;
   $('stPreview').hidden=!editor;preview();controls();
   $('stVersions').innerHTML=versions.slice().reverse().map((v,i)=>{
    const before=versions[v.v-2]?.model.rows||[],prior=new Map(before.map(r=>[r.id,r]));
@@ -4156,7 +4184,7 @@ const Studio=(()=>{
   finally{busy=false}
  }
 
- for(const [id,action] of [['ayorkLogin22','login'],['ayorkRegister22','register']]){
+ for(const [id,action] of [['ayorkLogin22','login'],['ayorkRegister22','register'],['ayorkReset23','reset']]){
   $(id).onsubmit=async e=>{
    e.preventDefault();
    if(!localReview||busy)return;
@@ -4165,16 +4193,102 @@ const Studio=(()=>{
    const form=e.target,body=Object.fromEntries(new FormData(form));
    form.elements.password.value='';
    if(form.elements.invitation)form.elements.invitation.value='';
+   if(form.elements.recovery)form.elements.recovery.value='';
    try{
     const r=await fetch('/account/'+action,{method:'POST',credentials:'same-origin',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const result=await r.json();
     if(!r.ok)throw Error(typeof result==='string'?result:'No se pudo validar el acceso.');
+    if(action==='reset'){
+     $('ayorkRecovery23').open=false;
+     status.textContent='Contraseña actualizada. Inicia sesión con la nueva contraseña.';
+     $('ayorkLogin22').elements.team.focus();
+     return;
+    }
     token=result.token;
    }catch(error){status.textContent=error.message;return}
    finally{busy=false}
    await request('read');
   };
  }
+ let managementBusy23=false,nextUsers23='',managementEpoch23=0;
+ const roles23={lector:'Lector',editor:'Editor',revisor:'Revisor'};
+ function hideSecret23(){
+  $('secretCode23').value='';$('secretPanel23').hidden=true;
+ }
+ function clearManagement23(){
+  managementEpoch23++;
+  $('manage23').hidden=true;$('manage23').open=false;
+  $('userRows23').replaceChildren();$('moreUsers23').hidden=true;
+  $('manageMessage23').textContent='';$('invite23').reset();nextUsers23='';
+  hideSecret23();
+ }
+ function managementRows23(result){
+  const root=$('userRows23');
+  root.replaceChildren();
+  for(const user of result.rows){
+   const block=document.createElement('div');
+   block.className='check';
+   const summary=document.createElement('strong');
+   summary.textContent=user.user+' · '+(user.enabled?'Activo':'Suspendido')+' · '+(user.registered?'Cuenta registrada':'Sin cuenta')+(user.manager?' · Gestor':'');
+   block.append(summary);
+   if(!user.manager){
+    const controls=document.createElement('div');
+    controls.className='actions';
+    const role=document.createElement('select');
+    role.setAttribute('aria-label','Rol de '+user.user);
+    for(const [value,label] of Object.entries(roles23))role.add(new Option(label,value,false,value===user.role));
+    const action=(label,name,make)=>{
+     const button=document.createElement('button');
+     button.type='button';button.className='btn';button.textContent=label;
+     button.dataset.userAction=name;
+     button.onclick=()=>{
+      const payload=make();
+      if(payload)requestManagement23({op:name,user:user.user,...payload});
+     };
+     return button;
+    };
+    controls.append(role,action('Guardar rol','role',()=>({role:role.value})),
+     action(user.enabled?'Suspender':'Reactivar','state',()=>confirm((user.enabled?'¿Suspender a ':'¿Reactivar a ')+user.user+'?')?{enabled:!user.enabled}:null));
+    if(user.enabled&&user.registered)controls.append(action('Emitir recuperación','recover',()=>confirm('¿Emitir recuperación para '+user.user+'? Verifica su identidad antes de compartir el código.')?{}:null));
+    block.append(controls);
+   }else block.append(document.createTextNode(' '+roles23[user.role]+' · Gestionado desde consola'));
+   root.append(block);
+  }
+  nextUsers23=result.next||'';$('moreUsers23').hidden=!nextUsers23;
+ }
+ async function requestManagement23(data){
+  if(managementBusy23||room?.me.manager!==true)return;
+  managementBusy23=true;
+  const activeToken=token,epoch=managementEpoch23,status=$('manageMessage23');
+  const sameSession=()=>activeToken===token&&epoch===managementEpoch23;
+  hideSecret23();status.textContent='Consultando…';
+  let refresh=false;
+  try{
+   const response=await fetch('/account/manage',{method:'POST',credentials:'same-origin',redirect:'error',headers:{'Content-Type':'application/json',Authorization:'Bearer '+activeToken},body:JSON.stringify(data)});
+   const result=await response.json();
+   if(!sameSession())return;
+   if(response.status===401){logout();$('stResponse').textContent='La sesión terminó. Inicia sesión de nuevo.';return}
+   if(response.status===403&&data.op==='list'){clearManagement23();$('stResponse').textContent='La gestión no está disponible para esta cuenta.';return}
+   if(!response.ok)throw Error(typeof result==='string'?result:'No se pudo completar la operación.');
+   if(data.op==='list'){managementRows23(result);status.textContent=result.rows.length?'Usuarios actualizados.':'No hay usuarios en esta página.'}
+   else if(result.code){
+    $('secretCode23').value=result.code;$('secretPanel23').hidden=false;
+    status.textContent='Código emitido para '+data.user+'. Vence en '+result.minutes+' minutos.';
+    $('secretCode23').focus();
+   }else{status.textContent='Cambio guardado.';refresh=true}
+  }catch(error){if(sameSession())status.textContent=error.message}
+  finally{managementBusy23=false}
+  if(refresh&&sameSession())await requestManagement23({op:'list'});
+ }
+ $('manage23').ontoggle=()=>{
+  if($('manage23').open)requestManagement23({op:'list'});
+  else hideSecret23();
+ };
+ $('firstUsers23').onclick=()=>requestManagement23({op:'list'});
+ $('moreUsers23').onclick=()=>nextUsers23&&requestManagement23({op:'list',after:nextUsers23});
+ $('hideSecret23').onclick=hideSecret23;
+ $('invite23').onsubmit=event=>{event.preventDefault();requestManagement23({op:'invite',...Object.fromEntries(new FormData(event.target))})};
+
  $('stJoin').onclick=()=>{if(!busy){token=$('stKey').value.trim();$('stKey').value='';request('read')}};
  $('stRefresh').onclick=()=>request('read');
  $('stExit').onclick=()=>request('exit');
@@ -5456,7 +5570,7 @@ function exportWorkbook18(){
  });
  const totalFormula=(col,value)=>fc(limit>1?'SUM(Circuitos!'+col+'2:'+col+limit+')':'0',value);
  const control=[
-  ['AYORK · Cotejo de ingeniería','Edición R22 · Prediseño'],
+  ['AYORK · Cotejo de ingeniería','Edición R23 · Prediseño'],
   ['Proyecto',p.name||'Proyecto sin nombre'],['Código',p.docCode||'AYORK'],['Revisión',p.docRev||'01'],['Identificador de emisión',issue],
   ['ΔV acometida (%)',finite(svc.service)],['ΔV alimentador (%)',finite(svc.feeder)],['Soporte del recorrido',p.retBasis||''],['Fases disponibles',n(p.phases)],
   ['Potencia instalada (W)',totalFormula('X',t.P)],['Potencia instalada (VA)',totalFormula('Y',t.S)],['Circuitos con corriente válida',fc(limit>1?'COUNT(Circuitos!Z2:Z'+limit+')':'0',t.valid)],
@@ -6239,7 +6353,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   const _ft=content.querySelector('.footer');
   (_ft||content).insertAdjacentHTML(_ft?'beforebegin':'beforeend',`
    <section class="page" id="about">
-    <div class="head"><div><div class="eyebrow">Identidad institucional</div><h1>Acerca de AYORK</h1><p>AYORK 2.0 · R22 · Ingeniería eléctrica y documentación de prediseño para Colombia.</p></div></div>
+    <div class="head"><div><div class="eyebrow">Identidad institucional</div><h1>Acerca de AYORK</h1><p>AYORK 2.0 · R23 · Ingeniería eléctrica y documentación de prediseño para Colombia.</p></div></div>
     <div class="ayork-about-hero">
      <div class="ayork-about-hero-logo">${logoSrc}</div>
      <div class="ayork-hero-copy">
