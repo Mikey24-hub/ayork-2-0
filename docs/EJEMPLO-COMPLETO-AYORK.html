@@ -25,10 +25,11 @@ code{background:#edf3f5;padding:1px 3px;overflow-wrap:anywhere}.samples{display:
 <p class="samples"><a href="../index.html#dashboard">Abrir AYORK</a><a href="../ejemplos/vivienda-integral-ayork.json" download>Vivienda integral JSON</a><a href="../serie-simulada.json" download>Serie simulada de QF-01</a></p>
 </section>
 <section id="calculo"><h2>Diseñar y revisar</h2>
+<p class="result"><strong>Resultado esperado</strong> · Avance técnico de <strong>100 %</strong>, lista completa y estado <strong>Prediseño</strong>. AY-D01, revisión 02, usa una identidad de simulación y soportes ficticios. La matrícula profesional y la comprobación en obra corresponden a una instalación real.</p>
 <ol>
-<li>En <strong>Proyecto</strong> revisa ubicación, suministro y supuestos. En <strong>Cuadro de cargas</strong> identifica cada circuito, la tensión, el factor de potencia y la longitud.</li>
+<li>En <strong>Proyecto</strong> coteja la ficha ficticia SIM-SUM-01 de 120/208 V, 3 fases y 60 Hz. En <strong>Cuadro de cargas</strong> identifica los siete circuitos, su tensión, factor de potencia y longitud. El soporte SIM-DEM-01 conserva la carga conectada íntegra.</li>
 <li>En <strong>Equilibrio de fases</strong> compara las corrientes. En <strong>Conductores</strong> revisa la ampacidad corregida, la caída y el alimentador por tablero. Los datos sin fuente quedan pendientes.</li>
-<li>En <strong>Protecciones</strong> revisa corriente asignada, capacidad de corte y coordinación. Abre <strong>Puesta a tierra</strong> para visualizar la malla, y <strong>Pararrayos</strong> para explorar el modelo de cobertura. Completa solo los escenarios con parámetros de estudio.</li>
+<li>En <strong>Protecciones</strong> revisa Icc, capacidad de corte y las siete curvas SIM-SEL con FV aislada para el escenario radial. Abre <strong>Puesta a tierra</strong> para visualizar la malla SIM-TIE-01 y <strong>Pararrayos</strong> para explorar el modelo. Las evidencias de puesta a tierra son de práctica y las curvas son datos didácticos.</li>
 <li>En <strong>Solar FV</strong> revisa el consumo de 1.920 kWh/mes del ejercicio, 4 HSP y PR de 0,80. El escenario arroja 40 módulos de 500 W, 20 kWp y 545 V de Voc corregida por serie de 10 módulos. Revisa MPPT, protecciones CC/CA e interconexión. Consulta <strong>Normativa</strong> y deja pendientes las verificaciones que requieren datos de campo, fabricante u operador.</li>
 <li>Abre <strong>Modelo e inventario</strong> y cambia entre isométrica, planta y perfil. Selecciona QF-01 y verifica su vínculo con C-01 y su ficha.</li>
 </ol></section>
