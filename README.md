@@ -2,6 +2,8 @@
 
 Aplicación web independiente de prediseño y documentación eléctrica, lista para ejecutarse desde cualquier navegador mediante **GitHub Pages** o de forma local sin instalación ni servidor.
 
+[Informe final de auditoría, pruebas y despliegue](docs/Informe-auditoria-AYORK-2.0-actualizado.md)
+
 ## Piloto con instrumentos de campo
 
 Abre [la guía de campo](docs/CAMPO.html) en el navegador. Para probar dos instrumentos simulados sobre la interfaz local ejecuta `node tests/field.cjs` con Node 24. La prueba crea un directorio temporal y utiliza credenciales sintéticas de proceso. No requiere acceso al tablero.
