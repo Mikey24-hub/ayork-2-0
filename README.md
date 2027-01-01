@@ -32,6 +32,8 @@ Consulta [la guía de seguimiento y acceso privado](docs/SEGUIMIENTO.md). Hay un
 3. Los proyectos se guardan localmente en el navegador usando `localStorage`.
 4. Usa **Respaldo JSON** dentro de la app para exportar e importar tus proyectos en cualquier equipo.
 
+El guardado usa Web Locks para coordinar pestañas. Si otra pestaña guarda primero, puedes exportar el borrador de la pestaña actual o recargar el proyecto guardado. En contextos sin Web Locks, conserva tu trabajo mediante el respaldo JSON.
+
 ## Verificación antes de entregar
 
 1. Guarda una copia JSON antes de editar. El almacenamiento es local al navegador y al sitio. Si aparece un aviso de guardado, exporta el JSON antes de cerrar.
@@ -70,6 +72,7 @@ Para los cálculos nuevos usa [la plantilla revisada](excel/AYORK-Plantilla.xlsx
 
 - Desde la raíz ejecuta `node tests/ayork_tests.js`.
 - Para las pruebas de interfaz instala Playwright con `npm install --no-save --package-lock=false playwright` en un entorno de desarrollo con Google Chrome. Ejecuta `node tests/browser.cjs`. Se usa un perfil temporal sin acceso a tus proyectos guardados.
+- El flujo de GitHub Pages ejecuta las suites de Node del repositorio con Node 24, Playwright, Chrome y Python con `cryptography`. Puedes construir el mismo sitio estático con `node scripts/build-pages.cjs RUTA_NUEVA`.
 - Las pruebas cubren los HTML principales. Los archivos separados para CodePen son una copia anterior.
 
 ## Novedades implementadas
