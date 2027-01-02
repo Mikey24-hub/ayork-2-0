@@ -48,18 +48,36 @@ const root=path.resolve(__dirname,'..');
   const workbook=await download;
   const bytes=fs.readFileSync(await workbook.path());
   for(const marker of [issue,'xl/media/identity.png','xl/drawings/drawing1.xml','Ingeniería &amp; Diseño QA','Firma profesional'])assert(bytes.includes(Buffer.from(marker)),marker);
+  await page.emulateMedia({media:'print'});
+  const pagination=await page.evaluate(()=>{
+   const report=$('reportStatus'),original=report.children.length;
+   const ids=()=>[...report.querySelectorAll('.fcalc .fcid')].map(node=>node.textContent.trim());
+   const titles=()=>[...report.querySelectorAll('.ftitle')].filter(node=>node.textContent!=='Cálculo por circuito').map(node=>node.textContent);
+   const before=ids(),headings=titles(),drawings=report.querySelectorAll('.diagram').length;
+   compactReport21();
+   const packed=report.children.length;
+   const after=ids(),retained=titles(),sameDrawings=report.querySelectorAll('.diagram').length===drawings;
+   const heights=[...report.children].map(el=>Math.round(el.getBoundingClientRect().height));
+   window.dispatchEvent(new Event('afterprint'));
+   return {original,packed,before,after,headings,retained,sameDrawings,heights,restored:report.children.length};
+  });
+  assert(pagination.packed<=pagination.original-3,JSON.stringify(pagination.heights));
+  assert.deepEqual(pagination.before,pagination.after);
+  assert.deepEqual(pagination.headings,pagination.retained);
+  assert(pagination.sameDrawings);
+  assert(pagination.heights.every(n=>n<=1025),JSON.stringify(pagination.heights));
+  assert.equal(pagination.restored,pagination.original);
   if(process.env.AYORK_BRAND_TEST_OUTPUT){
    await workbook.saveAs('Vivienda-integral.xlsx');
    fs.writeFileSync('Vivienda-integral.svg',plan);
-   await page.emulateMedia({media:'print'});
    await page.pdf({path:'Vivienda-integral.pdf',preferCSSPageSize:true});
-   await page.emulateMedia({media:'screen'});
   }
+  await page.emulateMedia({media:'screen'});
   await page.evaluate(()=>go('settings',{instant:true}));
   await page.getByRole('button',{name:'Retirar logo'}).click();
   assert(await page.locator('#deliveryLogoPreview36').isHidden());
   assert.equal(await page.getByRole('textbox',{name:'Empresa',exact:true}).inputValue(),'Ingeniería & Diseño QA');
   assert.deepEqual(errors,[]);
-  console.log('PASS logo, datos, persistencia, firma y emisión común '+issue);
+  console.log('PASS logo, datos, firma y emisión '+issue+' · '+pagination.original+' páginas de vista a '+pagination.packed+' de impresión');
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});
