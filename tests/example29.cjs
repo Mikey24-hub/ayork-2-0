@@ -56,7 +56,10 @@ const root=path.resolve(__dirname,'..');
   assert((await values()).every(Boolean));
   await page.evaluate(()=>{go('reports',{instant:true});projectRead({save:false});renderReport()});
   const issue=await page.evaluate(()=>issueCode18());
-  assert.match(await page.locator('.summary35').textContent(),/Avance técnico100 %/);
+  const pdfSummary=await page.locator('.summary35').textContent();
+  assert.match(pdfSummary,/Favorable parcial6 \/ 7/);
+  assert.match(pdfSummary,/Datos completos1 \/ 7/);
+  assert.doesNotMatch(pdfSummary,/Circuitos válidos|Avance técnico/);
   const waiting=page.waitForEvent('download');
   await page.getByRole('button',{name:'Excel del proyecto (.xlsx)',exact:true}).click();
   const workbook=await waiting;
@@ -65,7 +68,7 @@ const root=path.resolve(__dirname,'..');
   assert(bytes.includes(Buffer.from(issue)));
   const version=await page.evaluate(()=>engineeringReport38.version);
   assert.match(version,/^[A-F0-9]{8}$/);
-  for(const name of ['Indicadores','Anexos emitidos','Figuras','xl/media/figura1.png',version]){
+  for(const name of ['Resumen ejecutivo','Datos y cargas','Memorias de cálculo','Dashboards y análisis','Diagramas y figuras','Criterios y trazabilidad','Registro emisión','xl/tables/table1.xml','xl/charts/chart1.xml','xl/media/figura1.png',version]){
    assert(bytes.includes(Buffer.from(name)),name);
   }
   for(const heading of await page.locator('.reportVersion38').allTextContents()){
