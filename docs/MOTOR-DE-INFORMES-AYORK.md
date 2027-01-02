@@ -3,9 +3,9 @@
 ## Emitir un estudio
 
 1. Completa los datos y revisa los avisos de los módulos que correspondan.
-2. En **Entregables**, selecciona **Emitir Excel y abrir PDF**. AYORK descarga el libro y abre la impresión de la memoria. Selecciona **Guardar como PDF** en el navegador.
+2. En **Informes**, selecciona **Emitir Excel y abrir PDF**. AYORK descarga el libro y abre la impresión de la memoria. Selecciona **Guardar como PDF** en el navegador.
 3. Compara el código de emisión y la versión del informe en la portada y en **Control** del Excel. La versión también queda en el atributo `data-ayork-report-version` de cada SVG.
-4. En **Cuenta → Equipo y revisiones → Revisión documental**, adjunta ese PDF y confirma ambos códigos antes de enviar. AYORK adjunta el Excel y los unifilares de la versión actual. La revisión profesional sigue en el flujo de aprobación del proyecto.
+4. En **Cuenta → Revisión de planos y cálculos**, adjunta ese PDF y confirma ambos códigos antes de enviar. AYORK adjunta el Excel y los unifilares de la versión actual. La revisión profesional sigue en el flujo de aprobación del proyecto.
 
 En el Excel, **Circuitos** y las hojas de demanda, alimentadores y neutro conservan las fórmulas y filtros. **Emitido** guarda los valores del momento de emisión. **Indicadores** reúne potencias, avance y corrientes. **Anexos emitidos** transcribe las tablas, criterios, observaciones y referencias de la memoria. **Figuras** contiene los gráficos y planos emitidos. Para incorporar cambios de un estudio en el PDF, actualiza los datos en AYORK y vuelve a emitir.
 
