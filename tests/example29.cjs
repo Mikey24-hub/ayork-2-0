@@ -72,11 +72,15 @@ const root=path.resolve(__dirname,'..');
    assert(heading.includes(version));
   }
   assert(await page.evaluate(()=>{
-   const original=state.project.pvModuleW;
-   state.project.pvModuleW=Number(original||0)+1;
-   const changed=buildEngineeringReport38().version!==engineeringReport38.version;
-   state.project.pvModuleW=original;
-   return changed;
+   const original=state.project.retSolar,pv=JSON.parse(original);
+   const before=engineeringReport38;
+   pv[0]='1968';
+   state.project.retSolar=JSON.stringify(pv);
+   try{
+    const updated=buildEngineeringReport38();
+    return updated.version!==before.version&&updated.emission===before.emission
+     &&updated.sheets.some(sheet=>sheet.includes('1968 kWh/mes'));
+   }finally{state.project.retSolar=original}
   }));
   const drawing=await page.locator('.folio .diagram').first().evaluate(el=>el.outerHTML);
   assert(drawing.includes(issue));
