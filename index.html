@@ -96,12 +96,20 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:gri
 
 .printBlock21{display:contents}
 .compact21 .printBlock21{display:flow-root;break-inside:avoid}
-.compact21 .printBlock21+.printBlock21{border-top:1px solid #cad8df;margin-top:13px;padding-top:11px}
-.compact21 .printBlock21 svg:not([aria-label^="Diagrama unifilar"]):not(.diagram-demand19){max-height:275px}
-.compact21 .printBlock21 .fcalc{padding-top:8px;padding-bottom:6px}
+.compact21 .printBlock21+.printBlock21{border-top:1px solid #cad8df;margin-top:8px;padding-top:7px}
+.compact21 .printBlock21 svg:not(.diagram){max-height:205px}
+:is(#reportSheet,#reportMeasure21) .folio.compact21 .fhead{padding-bottom:8px;margin-bottom:11px}
+:is(#reportSheet,#reportMeasure21) .folio.compact21 .ffoot{padding-top:10px}
+:is(#reportSheet,#reportMeasure21) .folio.compact21 .ffoot>div{padding-top:7px}
+:is(#reportSheet,#reportMeasure21) .folio.compact21 .ftitle{font-size:22px;margin:3px 0 5px}
+:is(#reportSheet,#reportMeasure21) .folio.compact21 .fsub{margin:9px 0 5px}
+:is(#reportSheet,#reportMeasure21) .folio.compact21 .fband{padding:6px 9px;margin:5px 0}
+:is(#reportSheet,#reportMeasure21) .folio.compact21 .fcalc{padding:7px 0 5px}
+.compact21 .printBlock21 :is(.data15,.box16) p{padding:5px 7px;margin:4px 0}
+.compact21 .printBlock21 .box16 svg{margin:5px auto}
 body>#reportMeasure21{position:fixed!important;top:0!important;left:-5000px!important;width:185mm!important;visibility:hidden!important;pointer-events:none!important;display:block!important}
 #reportMeasure21 .folio{width:185mm!important;max-width:185mm!important;min-height:0!important;margin:0!important;padding:0!important}
-@media print{#reportSheet .folio.compact21{min-height:260mm}}
+@media print{#reportSheet .folio.compact21{min-height:255mm}}
 /* === Logo AYORK y Animaciones === */
 :root{--e:cubic-bezier(.2,.8,.2,1)}
 .brand .logo{width:clamp(42px,4.5vw,52px);height:auto;flex:none}
@@ -3410,36 +3418,97 @@ function download(blob,name){const a=document.createElement('a'),url=URL.createO
 /* R21: compactación solo para PDF. La vista de proyecto no cambia de página. */
 let printOriginal21=null;
 function compactReport21(){
- const el=$('reportStatus');
- if(!el||printOriginal21)return;
- const pages=[...el.children];
- if(pages.length<2)return;
+ const host=$('reportStatus');
+ if(!host||printOriginal21)return;
+ const originals=[...host.children];
+ if(originals.length<2||originals.some(p=>!p.querySelector('.printBlock21')))return;
  const rack=document.createElement('div');
  rack.id='reportMeasure21';rack.setAttribute('aria-hidden','true');
  document.body.append(rack);
- const groups=[];
- try{
-  let group=null;
-  for(const page of pages){
-   const block=page.querySelector('.printBlock21');
-   if(!block)continue;
-   if(group){
-    const next=block.cloneNode(true);
-    group.insertBefore(next,group.lastElementChild);
-    if(group.getBoundingClientRect().height<=1000)continue;
-    next.remove();
-    groups.push(group);
-   }
-   group=page.cloneNode(true);
-   group.classList.add('compact21');
-   rack.append(group);
+ const groups=[],maxHeight=994;
+ let page,calc;
+ function begin(source){
+  page=source.cloneNode(true);
+  page.classList.add('compact21');
+  page.querySelector('.printBlock21').remove();
+  rack.replaceChildren(page);
+  groups.push(page);calc=null;
+ }
+ function add(block){page.insertBefore(block,page.lastElementChild)}
+ function fits(){return page.getBoundingClientRect().height<=maxHeight}
+ function calcHeader(block){
+  const ids=[...block.querySelectorAll('.fcid')].map(el=>el.textContent.trim());
+  const title=block.querySelector('.kicker');
+  if(ids.length&&title)title.textContent='Memoria de cálculo / '+ids[0]+(ids.length>1?' a '+ids.at(-1):'');
+ }
+ function appendStudy(source,block){
+  const parts=[...block.children];
+  const title=block.querySelector('.ftitle')?.textContent;
+  const firstContent=parts.findIndex(el=>!el.matches('.kicker,.ftitle,.fmuted'));
+  if(firstContent<0||!title)return false;
+  const units=parts.slice(firstContent).flatMap(el=>{
+   if(!el.matches('.data15,.reportBox16'))return [el.cloneNode(true)];
+   return [...el.children].map(child=>{
+    const wrapper=el.cloneNode(false);wrapper.append(child.cloneNode(true));return wrapper;
+   });
+  });
+  if(units.length<2)return false;
+  let section=block.cloneNode(false);
+  section.append(...parts.slice(0,firstContent).map(el=>el.cloneNode(true)),units[0]);
+  add(section);
+  if(!fits()){section.remove();return false}
+  for(const unit of units.slice(1)){
+   section.append(unit);
+   if(fits())continue;
+   unit.remove();begin(source);
+   section=block.cloneNode(false);
+   const continuation=document.createElement('div');
+   continuation.className='fmuted continuation37';continuation.textContent=title+' · Continuación';
+   section.append(continuation,unit);add(section);
   }
-  if(group)groups.push(group);
+  return true;
+ }
+ try{
+  originals.forEach((source,index)=>{
+   const block=source.querySelector('.printBlock21');
+   if(index===0||block.querySelector('svg.diagram')){
+    begin(source);add(block.cloneNode(true));page=null;return;
+   }
+   const rows=[...block.children].filter(el=>el.classList.contains('fcalc'));
+   if(rows.length){
+    for(const row of rows){
+     const item=row.cloneNode(true);
+     if(calc){
+      calc.append(item);calcHeader(calc);
+      if(fits())continue;
+      item.remove();calcHeader(calc);calc=null;
+     }
+     const head=block.cloneNode(false);
+     for(const el of block.children)if(!el.classList.contains('fcalc'))head.append(el.cloneNode(true));
+     head.append(item);calcHeader(head);
+     if(!page){begin(source);add(head)}
+     else{
+      add(head);
+      if(!fits()){head.remove();begin(source);add(head)}
+     }
+     calc=head;
+    }
+    return;
+   }
+   calc=null;
+   const next=block.cloneNode(true);
+   if(!page){begin(source);add(next);return}
+   add(next);
+   if(!fits()){
+    next.remove();
+    if(block.querySelector('.data15,.reportBox16')&&appendStudy(source,block))return;
+    begin(source);add(next);
+   }
+  });
  }finally{rack.remove()}
- if(!groups.length||groups.length>=pages.length)return;
- groups.forEach((page,i)=>{page.querySelector('.ffoot .fpage').textContent=docNo(i+1)+' / '+docNo(groups.length)});
- printOriginal21=pages;
- el.replaceChildren(...groups);
+ groups.forEach((sheet,i)=>{sheet.querySelector('.ffoot .fpage').textContent=docNo(i+1)+' / '+docNo(groups.length)});
+ printOriginal21=originals;
+ host.replaceChildren(...groups);
 }
 window.addEventListener('beforeprint',compactReport21);
 window.addEventListener('afterprint',()=>{
