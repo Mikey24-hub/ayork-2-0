@@ -200,6 +200,16 @@ const {server,invite,revoke}=require('../review.cjs')();
  assert.equal(await rep.locator('script').count(),0);
  assert.equal(await rep.locator('svg circle').count(),16);
  assert(!(await rep.content()).includes(edit));
+ const ec=ed.waitForEvent('download');await ed.click('#coExcel38');
+ const conditionWorkbook=await ec;
+ const cv=conditionWorkbook.suggestedFilename().match(/-([A-F0-9]{8})\.xlsx$/)[1];
+ assert.equal(file.suggestedFilename(),'AYORK-Condicion-TEMP_01-'+cv+'.html');
+ assert.match(await rep.innerText('header'),new RegExp(cv));
+ const contents=require('node:fs').readFileSync(await conditionWorkbook.path());
+ for(const value of [cv,'Lecturas','Posible cruce','xl/media/figura1.png','21.5']){
+  assert(contents.includes(Buffer.from(value)),value);
+ }
+ await conditionWorkbook.saveAs('condicion.xlsx');
  await rep.pdf({path:'condicion.pdf',format:'A4',printBackground:true});await rep.close();
  await ed.evaluate(()=>go('studio',{instant:true}));
  await ed.locator('#stScene').screenshot({path:'gemelo.png'});

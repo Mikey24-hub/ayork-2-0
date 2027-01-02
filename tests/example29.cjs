@@ -61,7 +61,27 @@ const root=path.resolve(__dirname,'..');
   await page.getByRole('button',{name:'Excel del proyecto (.xlsx)',exact:true}).click();
   const workbook=await waiting;
   assert(workbook.suggestedFilename().includes(issue));
-  assert(fs.readFileSync(await workbook.path()).includes(Buffer.from(issue)));
+  const bytes=fs.readFileSync(await workbook.path());
+  assert(bytes.includes(Buffer.from(issue)));
+  const version=await page.evaluate(()=>engineeringReport38.version);
+  assert.match(version,/^[A-F0-9]{8}$/);
+  for(const name of ['Indicadores','Anexos emitidos','Figuras','xl/media/figura1.png',version]){
+   assert(bytes.includes(Buffer.from(name)),name);
+  }
+  for(const heading of await page.locator('.reportVersion38').allTextContents()){
+   assert(heading.includes(version));
+  }
+  assert(await page.evaluate(()=>{
+   const original=state.project.retSolar,pv=JSON.parse(original);
+   const before=engineeringReport38;
+   pv[0]='1968';
+   state.project.retSolar=JSON.stringify(pv);
+   try{
+    const updated=buildEngineeringReport38();
+    return updated.version!==before.version&&updated.emission===before.emission
+     &&updated.sheets.some(sheet=>sheet.includes('1968 kWh/mes'));
+   }finally{state.project.retSolar=original}
+  }));
   const drawing=await page.locator('.folio .diagram').first().evaluate(el=>el.outerHTML);
   assert(drawing.includes(issue));
   assert(drawing.includes('7 ramales')&&drawing.includes('#edf5f6'));
@@ -73,6 +93,13 @@ const root=path.resolve(__dirname,'..');
    await page.pdf({path:'Vivienda-integral.pdf',preferCSSPageSize:true});
    await page.emulateMedia({media:'screen'});
   }
+  await page.evaluate(()=>{window.print=()=>{window.versionAtPrint38=engineeringReport38.version}});
+  const paired=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Emitir Excel y abrir PDF',exact:true}).click();
+  const pairedWorkbook=await paired;
+  await page.waitForFunction(()=>window.versionAtPrint38);
+  assert.equal(await page.evaluate(()=>window.versionAtPrint38),version);
+  assert(fs.readFileSync(await pairedWorkbook.path()).includes(Buffer.from(version)));
   await page.evaluate(()=>go('settings',{instant:true}));
   await page.locator('#resetBrowser26 summary').click();
   await page.evaluate(()=>{window.beforeExampleReset29=true});

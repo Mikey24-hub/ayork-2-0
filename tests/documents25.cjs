@@ -60,13 +60,16 @@ const service=require('../review.cjs');
   const sample=fs.readFileSync(path.resolve(__dirname,'../ejemplos/armonicos-r22.json'),'utf8');
   const fixture=await page.evaluate(raw=>{
    state=readProject(JSON.parse(raw));projectWrite();projectRead();
-   return {issue:issueCode18()};
+   return {issue:issueCode18(),version:engineeringReport38.version};
   },sample);
   assert.equal(fixture.issue,'A1605948');
-  const pdf=fs.existsSync('espectro22.pdf')?path.resolve('espectro22.pdf'):path.resolve(__dirname,'../docs/Memoria-Cotejo-Accesos.pdf');
+  await page.evaluate(()=>go('reports',{instant:true}));
+  const pdf=await page.pdf({preferCSSPageSize:true});
+  await page.getByRole('button',{name:'Cuenta',exact:true}).click();
   await page.locator('#documentReview25 summary').click();
   await page.waitForFunction(()=>$('docList25').textContent.includes('Sin expedientes'));
-  await page.locator('#submitDocs25 [name=pdf]').setInputFiles(pdf);
+  assert.equal(await page.locator('#versionDocs38').textContent(),fixture.version);
+  await page.locator('#submitDocs25 [name=pdf]').setInputFiles({name:'memoria.pdf',mimeType:'application/pdf',buffer:pdf});
   await page.locator('#submitDocs25 [name=note]').fill('Base de revisión con expediente de contraste.');
   await page.locator('#submitDocs25 [name=confirmed]').check();
   await page.locator('#submitDocs25 button').click();
@@ -82,8 +85,11 @@ const service=require('../review.cjs');
    assert.equal(found.status,200);
    const bytes=Buffer.from(found.data.content,'base64');
    assert.equal(createHash('sha256').update(bytes).digest('hex'),item.digest);
-   if(item.kind==='memoria')assert.deepEqual(bytes,fs.readFileSync(pdf));
-   if(item.kind==='excel'||item.kind==='unifilar')assert(bytes.includes(Buffer.from(fixture.issue)));
+   if(item.kind==='memoria')assert.deepEqual(bytes,pdf);
+   if(item.kind==='excel'||item.kind==='unifilar'){
+    assert(bytes.includes(Buffer.from(fixture.issue)));
+    assert(bytes.includes(Buffer.from(fixture.version)));
+   }
    files.push({...item,content:found.data.content});
   }
   assert.equal((await docs(reader,{op:'file',id:one.id,name:'calculos.xlsx'},'sur')).status,404,'Una autorización en Sur no abre Norte.');
